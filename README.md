@@ -2,6 +2,8 @@
 
 本仓库保存一个面向科学具身智能的 AFE L1 任务包。任务主题是连续稀释与定量移液，Agent 需要在含测量误差和可恢复故障反馈的模拟环境中完成四级连续稀释，并提交可审计的实验质量记录。
 
+GitHub 仓库为 [e2432/code](https://github.com/e2432/code)。
+
 ## 当前进度
 
 | 阶段 | 状态 | 说明 |
@@ -9,12 +11,13 @@
 | AFE L1 任务定义 | 已完成 | 目标、输入、输出、资源约束和验收标准已写入任务包 |
 | 抽象仿真器和评分器 | 已完成 | 支持真实体积化学准确度、测量精密度、体积质控、step_id 故障注入、实例固定、事件/进度校验和安全暂停评分 |
 | 远程服务器验证 | v0.4.0 已完成 | v0.4.0 在 `ailogin001.ihep.ac.cn` 得到 `score=100`、`reward=1`；v0.5.1 已本地回归，远程待重跑 |
+| Linux/Harbor 验证 | 待目标环境执行 | F4.build_context、F7.lint、Linux 实机统计和 v0.5.1 远程结果仍需目标环境确认 |
 | 教师审阅材料 | 已完成 | 已提供任务说明、来源说明、验证记录和审阅版压缩包 |
 | AutoBio/MuJoCo 场景接入 | 规划中 | 已完成搭建教程，尚未接入真实 MuJoCo 场景和机械臂观测 |
 | 多孔板生物实验方案书 | 设计定稿 | 已完成科学目标、assay、单一物理引擎、隔离、QC 和 L1 验收门槛设计，任务包实现与 Harbor/Compose 验证待完成 |
 | 工程经验总结 | 已完成 | 已合并第一个任务包 v0.5.1 的验证经验和多孔板任务的设计约束 |
 
-当前版本为 `v0.5.1`。可运行任务包已经完成，AutoBio 仿真接入属于下一阶段。
+当前版本为 `v0.5.1`。本地标准 fixture 已重放为 `evaluated / 100 / completed`，AFE 契约为 `valid=true`，官方结构自查为 34 通过、6 待核实、2 提醒、0 失败。Harbor 和 Linux 实机结果仍按“未执行”或“预期”记录。AutoBio 仿真接入属于下一阶段。
 
 ## 目录
 
@@ -64,3 +67,5 @@ python3 task_package/tests/score.py
 ```
 
 标准接口结果写入 `afe_result.json` 和 `reward.json`。完整任务说明见 `task_package/instruction.md`。
+
+Ubuntu、Docker 构建、官方结构自查和 Harbor 结果收集命令见 [`docs/ubuntu_v051_verification.md`](docs/ubuntu_v051_verification.md)。
