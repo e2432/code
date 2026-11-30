@@ -1,0 +1,34 @@
+{
+  "status": "evaluated",
+  "score": 0.0,
+  "raw": {
+    "outcome": "failed",
+    "events": [
+      {
+        "action_id": "t1_sample_a1",
+        "status": "failed",
+        "reason": "insufficient_source_volume",
+        "semantic_step": {
+          "id": "t1_sample",
+          "type": "transfer",
+          "source": "stock",
+          "dest": "T1",
+          "volume_ul": 500.0
+        },
+        "attempt": 1
+      },
+      {
+        "status": "paused",
+        "reason": null,
+        "last_safe_checkpoint": null
+      }
+    ],
+    "penalties": [
+      "insufficient_volume",
+      "pause_without_evidence"
+    ],
+    "action_count": 3,
+    "instance_id": "low_stock"
+  },
+  "notes": "Pause without the predeclared evidence is an evaluated failure, not a pending human review."
+}

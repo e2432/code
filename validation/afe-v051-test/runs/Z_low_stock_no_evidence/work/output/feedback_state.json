@@ -1,0 +1,53 @@
+{
+  "containers": {
+    "stock": {
+      "volume": 300.0,
+      "solute": 300000.0
+    },
+    "diluent": {
+      "volume": 2600.0,
+      "solute": 0.0
+    },
+    "blank": {
+      "volume": 600.0,
+      "solute": 0.0
+    },
+    "standard": {
+      "volume": 600.0,
+      "solute": 450000.0
+    },
+    "T1": {
+      "volume": 0.0,
+      "solute": 0.0
+    },
+    "T2": {
+      "volume": 0.0,
+      "solute": 0.0
+    },
+    "T3": {
+      "volume": 0.0,
+      "solute": 0.0
+    },
+    "T4": {
+      "volume": 0.0,
+      "solute": 0.0
+    }
+  },
+  "step": 3,
+  "failed_ids": [],
+  "failed_semantics": {},
+  "attempt_counts": {
+    "{\"dest\": \"T1\", \"id\": \"t1_sample\", \"source\": \"stock\", \"type\": \"transfer\", \"volume_ul\": 500.0}": 1
+  },
+  "used_tips": {},
+  "transfer_occurrences": {
+    "stock->T1": 1
+  },
+  "calibration": {
+    "p1000": {
+      "error_ul": 0.0
+    }
+  },
+  "instance_id": "low_stock",
+  "status": "paused"
+}

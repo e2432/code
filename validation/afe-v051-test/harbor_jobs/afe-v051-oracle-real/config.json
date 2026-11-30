@@ -1,0 +1,10 @@
+{
+    "job_name": "afe-v051-oracle-real",
+    "jobs_dir": "/home/robot/project1/agent/afe-v051-test/harbor_jobs",
+    "n_concurrent_trials": 1,
+    "tasks": [
+        {
+            "path": "/home/robot/project1/agent/afe-v051-test/harbor_task/task_package"
+        }
+    ]
+}

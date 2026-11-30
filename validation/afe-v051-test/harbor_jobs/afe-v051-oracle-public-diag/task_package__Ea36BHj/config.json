@@ -1,0 +1,8 @@
+{
+    "task": {
+        "path": "/home/robot/project1/agent/afe-v051-test/harbor_task_public/task_package"
+    },
+    "trial_name": "task_package__Ea36BHj",
+    "trials_dir": "/home/robot/project1/agent/afe-v051-test/harbor_jobs/afe-v051-oracle-public-diag",
+    "job_id": "fd37b868-9abe-491a-af69-56c2b8621eff"
+}

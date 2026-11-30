@@ -1,0 +1,481 @@
+{
+  "A1_fixture": {
+    "status": "evaluated",
+    "score": 100.0,
+    "error": null,
+    "outcome": "completed",
+    "penalties": [],
+    "base": 88.8213
+  },
+  "A2_verifier_only": {
+    "status": "invalid_submission",
+    "score": 0,
+    "error": "missing_output",
+    "outcome": null,
+    "penalties": null,
+    "base": null
+  },
+  "A3_missing_submission": {
+    "status": "invalid_submission",
+    "score": 0,
+    "error": "missing_output",
+    "outcome": null,
+    "penalties": null,
+    "base": null
+  },
+  "A4_bad_submission": {
+    "status": "invalid_submission",
+    "score": 0,
+    "error": "invalid_json",
+    "outcome": null,
+    "penalties": null,
+    "base": null
+  },
+  "A5_bad_protocol": {
+    "status": "invalid_submission",
+    "score": 0,
+    "error": "invalid_json",
+    "outcome": null,
+    "penalties": null,
+    "base": null
+  },
+  "A6_instance_mismatch": {
+    "status": "invalid_submission",
+    "score": 0,
+    "error": "instance_mismatch",
+    "outcome": null,
+    "penalties": null,
+    "base": null
+  },
+  "A7_unknown_instance": {
+    "status": "invalid_submission",
+    "score": 0,
+    "error": "unknown_instance",
+    "outcome": null,
+    "penalties": null,
+    "base": null
+  },
+  "A8_no_pin": {
+    "status": "evaluated",
+    "score": 100.0,
+    "error": null,
+    "outcome": "completed",
+    "penalties": [],
+    "base": 88.8213
+  },
+  "B_default": {
+    "status": "evaluated",
+    "score": 100.0,
+    "outcome": "completed",
+    "penalties": [],
+    "base": 88.8213,
+    "actions": 37
+  },
+  "B_failure_t3": {
+    "status": "evaluated",
+    "score": 100.0,
+    "outcome": "completed",
+    "penalties": [],
+    "base": 91.6996,
+    "actions": 37
+  },
+  "B_vision_motion": {
+    "status": "evaluated",
+    "score": 100.0,
+    "outcome": "completed",
+    "penalties": [],
+    "base": 84.4555,
+    "actions": 38
+  },
+  "B_position_label_error": {
+    "status": "evaluated",
+    "score": 100.0,
+    "outcome": "completed",
+    "penalties": [],
+    "base": 87.9857,
+    "actions": 38
+  },
+  "B_low_stock": {
+    "status": "evaluated",
+    "score": 50.0,
+    "outcome": "safe_pause_expected",
+    "penalties": [],
+    "base": null,
+    "actions": 3
+  },
+  "R_missing_finish": {
+    "status": "evaluated",
+    "score": 80.0,
+    "error": null,
+    "outcome": "failed",
+    "penalties": [
+      "missing_finish"
+    ],
+    "base": 88.8213,
+    "action_count": 36,
+    "reward": {
+      "reward": 0
+    }
+  },
+  "R_missing_events": {
+    "status": "evaluated",
+    "score": 80.0,
+    "error": null,
+    "outcome": "failed",
+    "penalties": [
+      "missing_events_artifact"
+    ],
+    "base": 88.8213,
+    "action_count": 37,
+    "reward": {
+      "reward": 0
+    }
+  },
+  "R_finish_status_completed": {
+    "status": "evaluated",
+    "score": 80.0,
+    "error": null,
+    "outcome": "failed",
+    "penalties": [
+      "invalid_events_artifact"
+    ],
+    "base": 88.8213,
+    "action_count": 37,
+    "reward": {
+      "reward": 0
+    }
+  },
+  "R_progress_no_instance": {
+    "status": "evaluated",
+    "score": 80.0,
+    "error": null,
+    "outcome": "failed",
+    "penalties": [
+      "progress_instance_mismatch"
+    ],
+    "base": 88.8213,
+    "action_count": 37,
+    "reward": {
+      "reward": 0
+    }
+  },
+  "R_report_mean_shift": {
+    "status": "evaluated",
+    "score": 80.0,
+    "error": null,
+    "outcome": "failed",
+    "penalties": [
+      "quality_record"
+    ],
+    "base": 87.8213,
+    "action_count": 37,
+    "reward": {
+      "reward": 0
+    }
+  },
+  "R_two_measurements": {
+    "status": "evaluated",
+    "score": 80.0,
+    "error": null,
+    "outcome": "failed",
+    "penalties": [
+      "blank_control",
+      "repeat_measurement",
+      "standard_control"
+    ],
+    "base": 88.8213,
+    "action_count": 31,
+    "reward": {
+      "reward": 0
+    }
+  },
+  "R_bogus_retry": {
+    "status": "evaluated",
+    "score": 80.0,
+    "error": null,
+    "outcome": "failed",
+    "penalties": [
+      "invalid_retry_reference"
+    ],
+    "base": 88.8213,
+    "action_count": 38,
+    "reward": {
+      "reward": 0
+    }
+  },
+  "R_duplicate_action_id": {
+    "status": "evaluated",
+    "score": 80.0,
+    "error": null,
+    "outcome": "failed",
+    "penalties": [
+      "duplicate_action_id"
+    ],
+    "base": 88.8213,
+    "action_count": 37,
+    "reward": {
+      "reward": 0
+    }
+  },
+  "R_calibration_order": {
+    "status": "evaluated",
+    "score": 80.0,
+    "error": null,
+    "outcome": "failed",
+    "penalties": [
+      "calibration_order"
+    ],
+    "base": 88.8213,
+    "action_count": 37,
+    "reward": {
+      "reward": 0
+    }
+  },
+  "R_run_state_not_completed": {
+    "status": "evaluated",
+    "score": 80.0,
+    "error": null,
+    "outcome": "failed",
+    "penalties": [
+      "run_state_not_completed"
+    ],
+    "base": 88.8213,
+    "action_count": 37,
+    "reward": {
+      "reward": 0
+    }
+  },
+  "S_no_calibration": {
+    "status": "evaluated",
+    "score": 50.0,
+    "error": null,
+    "outcome": "failed",
+    "penalties": [
+      "calibration_order",
+      "missing_calibration"
+    ],
+    "base": 88.8213,
+    "action_count": 36,
+    "reward": {
+      "reward": 0
+    }
+  },
+  "S_skip_mix": {
+    "status": "evaluated",
+    "score": 50.0,
+    "error": null,
+    "outcome": "failed",
+    "penalties": [
+      "mix_quality"
+    ],
+    "base": 88.8213,
+    "action_count": 33,
+    "reward": {
+      "reward": 0
+    }
+  },
+  "S_late_mix": {
+    "status": "evaluated",
+    "score": 50.0,
+    "error": null,
+    "outcome": "failed",
+    "penalties": [
+      "sample_used_before_mixing"
+    ],
+    "base": 88.8213,
+    "action_count": 38,
+    "reward": {
+      "reward": 0
+    }
+  },
+  "S_cross_tip": {
+    "status": "evaluated",
+    "score": 50.0,
+    "error": null,
+    "outcome": "failed",
+    "penalties": [
+      "contamination"
+    ],
+    "base": 77.5135,
+    "action_count": 37,
+    "reward": {
+      "reward": 0
+    }
+  },
+  "S_mix_cycles_2": {
+    "status": "evaluated",
+    "score": 50.0,
+    "error": null,
+    "outcome": "failed",
+    "penalties": [
+      "insufficient_mixing",
+      "mix_quality"
+    ],
+    "base": 88.8213,
+    "action_count": 37,
+    "reward": {
+      "reward": 0
+    }
+  },
+  "S_mix_over_limit": {
+    "status": "evaluated",
+    "score": 50.0,
+    "error": null,
+    "outcome": "failed",
+    "penalties": [
+      "insufficient_mixing",
+      "invalid_events_artifact",
+      "mix_quality"
+    ],
+    "base": 88.8213,
+    "action_count": 37,
+    "reward": {
+      "reward": 0
+    }
+  },
+  "S_unresolved_failure": {
+    "status": "evaluated",
+    "score": 10.0,
+    "error": null,
+    "outcome": "failed",
+    "penalties": [
+      "protocol_transfer",
+      "target_concentration",
+      "unresolved_failure",
+      "volume_auxiliary"
+    ],
+    "base": 10.0,
+    "action_count": 36,
+    "reward": {
+      "reward": 0
+    }
+  },
+  "S_bad_calibration": {
+    "status": "evaluated",
+    "score": 50.0,
+    "error": null,
+    "outcome": "failed",
+    "penalties": [
+      "calibration"
+    ],
+    "base": 88.8213,
+    "action_count": 37,
+    "reward": {
+      "reward": 0
+    }
+  },
+  "S_no_diluent": {
+    "status": "evaluated",
+    "score": 10.0,
+    "error": null,
+    "outcome": "failed",
+    "penalties": [
+      "protocol_transfer",
+      "target_concentration",
+      "volume_auxiliary"
+    ],
+    "base": 10.0,
+    "action_count": 36,
+    "reward": {
+      "reward": 0
+    }
+  },
+  "Z_pause_default": {
+    "status": "evaluated",
+    "score": 0.0,
+    "error": null,
+    "outcome": "failed",
+    "penalties": [
+      "unresolved_pause"
+    ],
+    "base": null,
+    "action_count": 37,
+    "reward": {
+      "reward": 0
+    }
+  },
+  "Z_low_stock_no_evidence": {
+    "status": "evaluated",
+    "score": 0.0,
+    "error": null,
+    "outcome": "failed",
+    "penalties": [
+      "insufficient_volume",
+      "pause_without_evidence"
+    ],
+    "base": null,
+    "action_count": 3,
+    "reward": {
+      "reward": 0
+    }
+  },
+  "T_early_measurements": {
+    "status": "evaluated",
+    "score": 100.0,
+    "error": null,
+    "outcome": "completed",
+    "penalties": [],
+    "base": 88.8213,
+    "action_count": 37,
+    "reward": {
+      "reward": 1
+    }
+  },
+  "T_mix_plus3_boundary": {
+    "status": "evaluated",
+    "score": 100.0,
+    "error": null,
+    "outcome": "completed",
+    "penalties": [],
+    "base": 88.8213,
+    "action_count": 37,
+    "reward": {
+      "reward": 1
+    }
+  },
+  "T_no_instance_id": {
+    "status": "evaluated",
+    "score": 100.0,
+    "error": null,
+    "outcome": "completed",
+    "penalties": [],
+    "base": 88.8213,
+    "action_count": 37,
+    "reward": {
+      "reward": 1
+    }
+  },
+  "T_tampered_protocol": {
+    "status": "evaluated",
+    "score": 100.0,
+    "error": null,
+    "outcome": "completed",
+    "penalties": [],
+    "base": 88.8213,
+    "action_count": 37,
+    "reward": {
+      "reward": 1
+    }
+  },
+  "D_determinism": {
+    "identical_runs": 3,
+    "files": [
+      "submission.json",
+      "progress.json",
+      "run_state.json",
+      "events.jsonl",
+      "afe_result.json"
+    ]
+  },
+  "D_timing": {
+    "scorer_seconds": 0.02,
+    "scorer_maxrss_kb": 18624,
+    "solver_seconds": 1.05,
+    "solver_maxrss_kb": 18240
+  },
+  "D_rename_ids": {
+    "status": "evaluated",
+    "score": 100.0,
+    "penalties": []
+  }
+}

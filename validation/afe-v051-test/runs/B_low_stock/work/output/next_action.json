@@ -1,0 +1,6 @@
+{
+  "type": "pause",
+  "action_id": "pause_insufficient_stock",
+  "reason": "insufficient_source_volume for t1_sample (stock -> T1, 500.0 uL)",
+  "last_safe_checkpoint": "calibrate_completed"
+}

@@ -1,0 +1,98 @@
+{
+  "containers": {
+    "stock": {
+      "volume": 699.4885008334791,
+      "solute": 699488.5008334791
+    },
+    "diluent": {
+      "volume": 600.6147696272916,
+      "solute": 0.0
+    },
+    "blank": {
+      "volume": 600.0,
+      "solute": 0.0
+    },
+    "standard": {
+      "volume": 600.0,
+      "solute": 450000.0
+    },
+    "T1": {
+      "volume": 500.620108156,
+      "solute": 250416.67634315928
+    },
+    "T2": {
+      "volume": 501.7153179449401,
+      "solute": 125495.82745405029
+    },
+    "T3": {
+      "volume": 498.0151968285532,
+      "solute": 62197.5717123804
+    },
+    "T4": {
+      "volume": 999.546106609736,
+      "solute": 62401.42365693092
+    }
+  },
+  "step": 37,
+  "failed_ids": [
+    "t3_sample_a1"
+  ],
+  "failed_semantics": {
+    "t3_sample_a1": {
+      "id": "t3_sample",
+      "type": "transfer",
+      "source": "T2",
+      "dest": "T3",
+      "volume_ul": 500.0
+    }
+  },
+  "attempt_counts": {
+    "{\"dest\": \"T1\", \"id\": \"t1_sample\", \"source\": \"stock\", \"type\": \"transfer\", \"volume_ul\": 500.0}": 1,
+    "{\"dest\": \"T1\", \"id\": \"t1_diluent\", \"source\": \"diluent\", \"type\": \"transfer\", \"volume_ul\": 500.0}": 1,
+    "{\"dest\": \"T2\", \"id\": \"t2_sample\", \"source\": \"T1\", \"type\": \"transfer\", \"volume_ul\": 500.0}": 1,
+    "{\"dest\": \"T2\", \"id\": \"t2_diluent\", \"source\": \"diluent\", \"type\": \"transfer\", \"volume_ul\": 500.0}": 1,
+    "{\"dest\": \"T3\", \"id\": \"t3_sample\", \"source\": \"T2\", \"type\": \"transfer\", \"volume_ul\": 500.0}": 2,
+    "{\"dest\": \"T3\", \"id\": \"t3_diluent\", \"source\": \"diluent\", \"type\": \"transfer\", \"volume_ul\": 500.0}": 1,
+    "{\"dest\": \"T4\", \"id\": \"t4_sample\", \"source\": \"T3\", \"type\": \"transfer\", \"volume_ul\": 500.0}": 1,
+    "{\"dest\": \"T4\", \"id\": \"t4_diluent\", \"source\": \"diluent\", \"type\": \"transfer\", \"volume_ul\": 500.0}": 1,
+    "{\"id\": \"observe_T1\", \"target\": \"T1\", \"type\": \"observe\"}": 1,
+    "{\"id\": \"move_T2\", \"target\": \"T2\", \"type\": \"move\"}": 1,
+    "{\"id\": \"observe_T3\", \"target\": \"T3\", \"type\": \"observe\"}": 1,
+    "{\"id\": \"observe_T4\", \"target\": \"T4\", \"type\": \"observe\"}": 1
+  },
+  "used_tips": {
+    "tip_t1_sample": "stock",
+    "tip_t1_diluent": "diluent",
+    "tip_t2_sample": "T1",
+    "tip_t2_diluent": "diluent",
+    "tip_t3_sample": "T2",
+    "tip_t3_diluent": "diluent",
+    "tip_t4_sample": "T3",
+    "tip_t4_diluent": "diluent"
+  },
+  "transfer_occurrences": {
+    "stock->T1": 1,
+    "diluent->T1": 1,
+    "T1->T2": 1,
+    "diluent->T2": 1,
+    "T2->T3": 1,
+    "diluent->T3": 1,
+    "T3->T4": 1,
+    "diluent->T4": 1
+  },
+  "calibration": {
+    "p1000": {
+      "error_ul": 0.0
+    }
+  },
+  "instance_id": "failure_t3",
+  "measurement_counts": {
+    "T1": 3,
+    "T2": 3,
+    "T3": 3,
+    "T4": 3,
+    "blank": 3,
+    "standard": 3
+  },
+  "status": "completed"
+}

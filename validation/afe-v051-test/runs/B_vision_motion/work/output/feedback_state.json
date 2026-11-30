@@ -1,0 +1,102 @@
+{
+  "containers": {
+    "stock": {
+      "volume": 699.494062152646,
+      "solute": 699494.062152646
+    },
+    "diluent": {
+      "volume": 597.7167584405886,
+      "solute": 0.0
+    },
+    "blank": {
+      "volume": 600.0,
+      "solute": 0.0
+    },
+    "standard": {
+      "volume": 600.0,
+      "solute": 450000.0
+    },
+    "T1": {
+      "volume": 501.07046815352135,
+      "solute": 250421.86927295875
+    },
+    "T2": {
+      "volume": 501.4628567955389,
+      "solute": 125413.64257855805
+    },
+    "T3": {
+      "volume": 500.559703428941,
+      "solute": 62466.673407341776
+    },
+    "T4": {
+      "volume": 999.6961510287642,
+      "solute": 62203.75258849535
+    }
+  },
+  "step": 38,
+  "failed_ids": [
+    "observe_T1_a1",
+    "move_T2_a1"
+  ],
+  "failed_semantics": {
+    "observe_T1_a1": {
+      "id": "observe_T1",
+      "type": "observe",
+      "target": "T1"
+    },
+    "move_T2_a1": {
+      "id": "move_T2",
+      "type": "move",
+      "target": "T2"
+    }
+  },
+  "attempt_counts": {
+    "{\"dest\": \"T1\", \"id\": \"t1_sample\", \"source\": \"stock\", \"type\": \"transfer\", \"volume_ul\": 500.0}": 1,
+    "{\"dest\": \"T1\", \"id\": \"t1_diluent\", \"source\": \"diluent\", \"type\": \"transfer\", \"volume_ul\": 500.0}": 1,
+    "{\"dest\": \"T2\", \"id\": \"t2_sample\", \"source\": \"T1\", \"type\": \"transfer\", \"volume_ul\": 500.0}": 1,
+    "{\"dest\": \"T2\", \"id\": \"t2_diluent\", \"source\": \"diluent\", \"type\": \"transfer\", \"volume_ul\": 500.0}": 1,
+    "{\"dest\": \"T3\", \"id\": \"t3_sample\", \"source\": \"T2\", \"type\": \"transfer\", \"volume_ul\": 500.0}": 1,
+    "{\"dest\": \"T3\", \"id\": \"t3_diluent\", \"source\": \"diluent\", \"type\": \"transfer\", \"volume_ul\": 500.0}": 1,
+    "{\"dest\": \"T4\", \"id\": \"t4_sample\", \"source\": \"T3\", \"type\": \"transfer\", \"volume_ul\": 500.0}": 1,
+    "{\"dest\": \"T4\", \"id\": \"t4_diluent\", \"source\": \"diluent\", \"type\": \"transfer\", \"volume_ul\": 500.0}": 1,
+    "{\"id\": \"observe_T1\", \"target\": \"T1\", \"type\": \"observe\"}": 2,
+    "{\"id\": \"move_T2\", \"target\": \"T2\", \"type\": \"move\"}": 2,
+    "{\"id\": \"observe_T3\", \"target\": \"T3\", \"type\": \"observe\"}": 1,
+    "{\"id\": \"observe_T4\", \"target\": \"T4\", \"type\": \"observe\"}": 1
+  },
+  "used_tips": {
+    "tip_t1_sample": "stock",
+    "tip_t1_diluent": "diluent",
+    "tip_t2_sample": "T1",
+    "tip_t2_diluent": "diluent",
+    "tip_t3_sample": "T2",
+    "tip_t3_diluent": "diluent",
+    "tip_t4_sample": "T3",
+    "tip_t4_diluent": "diluent"
+  },
+  "transfer_occurrences": {
+    "stock->T1": 1,
+    "diluent->T1": 1,
+    "T1->T2": 1,
+    "diluent->T2": 1,
+    "T2->T3": 1,
+    "diluent->T3": 1,
+    "T3->T4": 1,
+    "diluent->T4": 1
+  },
+  "calibration": {
+    "p1000": {
+      "error_ul": 0.0
+    }
+  },
+  "instance_id": "vision_motion",
+  "measurement_counts": {
+    "T1": 3,
+    "T2": 3,
+    "T3": 3,
+    "T4": 3,
+    "blank": 3,
+    "standard": 3
+  },
+  "status": "completed"
+}

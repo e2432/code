@@ -1,0 +1,41 @@
+{
+  "instance_id": "low_stock",
+  "steps": [
+    {
+      "id": "calibrate",
+      "status": "completed"
+    },
+    {
+      "id": "prepare_T1",
+      "status": "pending"
+    },
+    {
+      "id": "prepare_T2",
+      "status": "pending"
+    },
+    {
+      "id": "prepare_T3",
+      "status": "pending"
+    },
+    {
+      "id": "prepare_T4",
+      "status": "pending"
+    },
+    {
+      "id": "blank_control",
+      "status": "pending"
+    },
+    {
+      "id": "repeat_measurements",
+      "status": "pending"
+    },
+    {
+      "id": "quality_report",
+      "status": "pending"
+    },
+    {
+      "id": "finish",
+      "status": "pending"
+    }
+  ]
+}
