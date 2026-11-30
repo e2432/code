@@ -54,6 +54,7 @@ GitHub 仓库为 [e2432/code](https://github.com/e2432/code)。
 │   ├── v0.5.2-ubuntu反馈修订与审阅记录.md   # Ubuntu 反馈、独立裁决和未完成 DeepSeek 审阅
 │   └── 仿真实验室搭建教程-AutoBio参考.md  # AutoBio/MuJoCo 接入教程
 └── dist/
+    ├── afe-serial-dilution-pipetting-v0.5.2-submission.zip
     ├── afe-serial-dilution-pipetting-v0.5.1-submission.zip
     └── afe-serial-dilution-pipetting-v0.5.1-teacher-review.zip
 ```
