@@ -8,7 +8,10 @@ from pathlib import Path
 
 WORKDIR = Path(os.environ.get("AFE_WORKDIR", "/work"))
 LOGDIR = Path(os.environ.get("AFE_LOG_DIR", "/logs/verifier"))
-PROTOCOL = WORKDIR / "input/protocol.json"
+# The verifier owns the protocol.  Reading /work/input would let a malformed or
+# modified agent-side input change the scientific ground truth.
+PROTOCOL = Path(__file__).resolve().parent / "protocol.json"
+PROTOCOL_SHA256 = "e90402a02b4001b02c993788180fbf2e7a57fc92526e9991acf4faf1af46ae19"
 SUBMISSION = WORKDIR / "output/submission.json"
 RESULT = LOGDIR / "afe_result.json"
 REWARD = LOGDIR / "reward.json"
@@ -19,6 +22,7 @@ SCIENCE_GATE_PENALTIES = {
     "insufficient_volume", "required_action_missing", "unresolved_pause", "calibration",
     "calibration_reference", "sample_used_before_mixing", "volume_auxiliary",
     "insufficient_mixing", "nonpositive_realized_volume", "pause_without_evidence",
+    "measurement_before_preparation", "retry_budget_exceeded",
 }
 RECORD_GATE_PENALTIES = {
     "repeat_measurement", "blank_control", "standard_control", "quality_record",
@@ -44,10 +48,10 @@ def write_result(result):
         )
 
 
-def fail(code, message):
+def fail(code, message, status="invalid_submission"):
     write_result({
-        "status": "invalid_submission",
-        "score": 0,
+        "status": status,
+        "score": None if status == "evaluation_error" else 0,
         "error": {"code": code, "message": message},
     })
 
@@ -130,7 +134,18 @@ def scheduled_failure(schedule, key, attempt_number):
 
 def main():
     try:
+        if hashlib.sha256(PROTOCOL.read_bytes()).hexdigest() != PROTOCOL_SHA256:
+            fail("verifier_protocol_modified", "the verifier-owned protocol hash does not match the packaged reference", status="evaluation_error")
+            return
         protocol = json.loads(PROTOCOL.read_text(encoding="utf-8-sig"))
+    except FileNotFoundError as exc:
+        fail("verifier_protocol_missing", str(exc), status="evaluation_error")
+        return
+    except Exception as exc:
+        fail("verifier_protocol_invalid", str(exc), status="evaluation_error")
+        return
+
+    try:
         submission = json.loads(SUBMISSION.read_text(encoding="utf-8-sig"))
     except FileNotFoundError as exc:
         fail("missing_output", str(exc))
@@ -147,9 +162,12 @@ def main():
 
     forced_instance_id = os.environ.get("AFE_INSTANCE_ID")
     submitted_instance_id = submission.get("instance_id")
-    instance_id = forced_instance_id or submitted_instance_id or "default"
-    if forced_instance_id and submitted_instance_id not in {None, forced_instance_id}:
-        fail("instance_mismatch", "submission.instance_id does not match evaluator-pinned AFE_INSTANCE_ID")
+    if not forced_instance_id and os.environ.get("AFE_LOCAL_DEBUG") != "1":
+        fail("missing_instance_pin", "AFE_INSTANCE_ID must be supplied by the evaluator")
+        return
+    instance_id = forced_instance_id or submitted_instance_id
+    if forced_instance_id and submitted_instance_id != forced_instance_id:
+        fail("instance_mismatch", "submission.instance_id must equal evaluator-pinned AFE_INSTANCE_ID")
         return
     instance = next((item for item in protocol.get("instances", []) if item.get("id") == instance_id), None)
     if instance is None:
@@ -228,7 +246,12 @@ def main():
             seen_steps.append(key)
             attempt_number = attempt_counts.get(key_text, 0) + 1
             attempt_counts[key_text] = attempt_number
-            scheduled_reason = scheduled_failure(simulation["failure_schedule"], key, attempt_number)
+            max_attempts = int(simulation.get("max_retries", 0)) + 1
+            if attempt_number > max_attempts:
+                penalties.append("retry_budget_exceeded")
+                scheduled_reason = "retry_budget_exceeded"
+            else:
+                scheduled_reason = scheduled_failure(simulation["failure_schedule"], key, attempt_number)
         else:
             attempt_number = None
             scheduled_reason = None
@@ -242,7 +265,9 @@ def main():
                 continue
             if not close(action.get("reference_volume_ul"), spec["reference_volume_ul"], 1e-9):
                 penalties.append("calibration_reference")
-            measured = float(action.get("measured_volume_ul", 0.0))
+            measured = spec["reference_volume_ul"] + clipped_error(
+                simulation["seed"], simulation, "measurement", "calibration", pipette
+            )
             error = abs(measured - spec["reference_volume_ul"])
             calibration[pipette] = {
                 "reference_volume_ul": spec["reference_volume_ul"],
@@ -254,6 +279,9 @@ def main():
             continue
 
         if kind in {"observe", "move"}:
+            if scheduled_reason == "retry_budget_exceeded":
+                events.append({"action_id": action_id, "status": "failed", "reason": scheduled_reason, "semantic_step": key, "attempt": attempt_number})
+                continue
             if scheduled_reason and not retry_of:
                 failed_ids.add(action_id)
                 failed_semantics[action_id] = key
@@ -281,6 +309,9 @@ def main():
             if requested_volume < spec["min_ul"] or requested_volume > spec["max_ul"]:
                 hard_error = f"action {index} violates p1000 range"
                 break
+            if scheduled_reason == "retry_budget_exceeded":
+                events.append({"action_id": action_id, "status": "failed", "reason": scheduled_reason, "semantic_step": key, "attempt": attempt_number})
+                continue
             if scheduled_reason and not retry_of:
                 failed_ids.add(action_id)
                 failed_semantics[action_id] = key
@@ -344,7 +375,7 @@ def main():
             if dest not in target_by_name:
                 hard_error = f"action {index} has invalid mix target"
                 break
-            if volume <= 0 or volume > containers[dest]["volume"] + protocol["transfer_tolerance_ul"]:
+            if volume <= 0 or volume > containers[dest]["volume"]:
                 penalties.append("insufficient_mixing")
                 events.append({"action_id": action_id, "status": "invalid", "operation": "mix", "reason": "mix_volume_exceeds_available", "target": dest})
                 continue
@@ -362,6 +393,8 @@ def main():
                 break
             repeat_index = len(measurements.get(target, []))
             measurement_id = action.get("measurement_id", f"m-{repeat_index}")
+            if target in target_by_name and (containers[target]["volume"] <= 0 or last_mix[target] < 0):
+                penalties.append("measurement_before_preparation")
             error = clipped_error(simulation["seed"], simulation, "measurement", target, repeat_index)
             observed = containers[target]["volume"] + error
             measurements.setdefault(target, []).append({
@@ -540,9 +573,7 @@ def main():
                 quality_penalties.append("quality_record")
         if mix_quality[name] < protocol["mix_quality_minimum"]:
             penalties.append("mix_quality")
-        if source_uses[name] and last_mix[name] < source_uses[name][0]:
-            pass
-        elif source_uses[name]:
+        if source_uses[name] and (last_mix[name] < 0 or last_mix[name] >= source_uses[name][0]):
             penalties.append("sample_used_before_mixing")
         expected_sources = sorted([target_by_name[name]["sample_source"], "diluent"])
         actual_sources = sorted(item[1] for item in incoming[name])

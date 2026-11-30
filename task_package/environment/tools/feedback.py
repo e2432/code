@@ -6,6 +6,17 @@ import random
 from pathlib import Path
 
 
+# Instance schedules are evaluator-owned runtime data.  They are deliberately
+# not read from the public protocol file supplied to the Agent.
+PRIVATE_INSTANCE_CONFIG = {
+    "default": {"seed": 20261125, "failure_schedule": [{"step_id": "t2_sample", "attempt": 1, "reason": "temporary_pipette_failure"}]},
+    "failure_t3": {"seed": 20261126, "failure_schedule": [{"step_id": "t3_sample", "attempt": 1, "reason": "temporary_pipette_failure"}]},
+    "low_stock": {"seed": 20261127, "failure_schedule": [], "stock_volume_ul": 300.0},
+    "vision_motion": {"seed": 20261128, "failure_schedule": [{"step_id": "observe_T1", "attempt": 1, "reason": "visual_label_misread"}, {"step_id": "move_T2", "attempt": 1, "reason": "motion_collision"}]},
+    "position_label_error": {"seed": 20261129, "failure_schedule": [{"step_id": "observe_T3", "attempt": 1, "reason": "container_position_mismatch"}, {"step_id": "observe_T4", "attempt": 1, "reason": "liquid_label_misread"}]},
+}
+
+
 def keyed_rng(seed, *parts):
     key = "|".join([str(seed), *[str(part) for part in parts]])
     digest = hashlib.sha256(key.encode("utf-8")).digest()
@@ -72,13 +83,15 @@ def main():
     action = json.loads(Path(args.action).read_text(encoding="utf-8-sig"))
     state_path = Path(args.state)
     forced_instance_id = os.environ.get("AFE_INSTANCE_ID")
+    if not forced_instance_id and os.environ.get("AFE_LOCAL_DEBUG") != "1":
+        raise SystemExit("AFE_INSTANCE_ID must be supplied by the evaluator")
     instance_id = forced_instance_id or args.instance_id
-    instance = next((item for item in protocol.get("instances", []) if item.get("id") == instance_id), None)
+    instance = PRIVATE_INSTANCE_CONFIG.get(instance_id)
     if instance is None:
         raise SystemExit(f"unknown instance_id: {instance_id}")
     simulation = dict(protocol["simulation"])
-    simulation["seed"] = instance.get("seed", simulation["seed"])
-    simulation["failure_schedule"] = instance.get("failure_schedule", simulation["failure_schedule"])
+    simulation["seed"] = instance.get("seed", 0)
+    simulation["failure_schedule"] = instance.get("failure_schedule", [])
     step_definitions = {step.get("id"): step for step in protocol.get("steps", []) if step.get("id")}
     if state_path.exists():
         state = json.loads(state_path.read_text(encoding="utf-8-sig"))
@@ -124,8 +137,14 @@ def main():
                 return
             attempt_number = state.setdefault("attempt_counts", {}).get(key_text, 0) + 1
             state["attempt_counts"][key_text] = attempt_number
-            scheduled_reason = scheduled_failure(simulation["failure_schedule"], key, attempt_number)
-        if scheduled_reason and not retry_of:
+            max_attempts = int(simulation.get("max_retries", 0)) + 1
+            if attempt_number > max_attempts:
+                scheduled_reason = "retry_budget_exceeded"
+            else:
+                scheduled_reason = scheduled_failure(simulation["failure_schedule"], key, attempt_number)
+        if scheduled_reason == "retry_budget_exceeded":
+            feedback.update({"status": "failed", "reason": scheduled_reason, "retry_required": False, "semantic_step": key, "attempt": attempt_number})
+        elif scheduled_reason and not retry_of:
             state.setdefault("failed_ids", []).append(action_id)
             failed_semantics[action_id] = key
             feedback.update({"status": "failed", "reason": scheduled_reason, "retry_required": True, "semantic_step": key, "attempt": attempt_number})
@@ -137,10 +156,12 @@ def main():
             if spec is None:
                 feedback.update({"status": "failed", "reason": "unknown_calibration_pipette"})
             else:
-                measured = float(action.get("measured_volume_ul", 0.0))
+                measured = spec["reference_volume_ul"] + clipped_error(
+                    simulation["seed"], simulation, "measurement", "calibration", pipette
+                )
                 error = abs(measured - spec["reference_volume_ul"])
-                state["calibration"][pipette] = {"error_ul": error}
-                feedback.update({"pipette": pipette, "calibration_error_ul": error, "status": "ok" if error <= spec["tolerance_ul"] else "failed"})
+                state["calibration"][pipette] = {"error_ul": error, "measured_volume_ul": measured}
+                feedback.update({"pipette": pipette, "measured_volume_ul": measured, "calibration_error_ul": error, "status": "ok" if error <= spec["tolerance_ul"] else "failed"})
         elif kind == "transfer":
             source, dest = action.get("source"), action.get("dest")
             volume = float(action.get("volume_ul", 0.0))
@@ -185,7 +206,7 @@ def main():
         elif kind == "mix":
             dest = action.get("dest")
             volume = float(action.get("volume_ul", 0.0))
-            if dest not in {item["name"] for item in protocol["targets"]} or volume <= 0 or volume > state["containers"][dest]["volume"] + protocol["transfer_tolerance_ul"]:
+            if dest not in {item["name"] for item in protocol["targets"]} or volume <= 0 or volume > state["containers"][dest]["volume"]:
                 feedback.update({"status": "failed", "reason": "invalid_mix"})
             else:
                 feedback.update({"mixed_target": dest, "mix_quality": min(1.0, float(action.get("cycles", 0)) / 5.0)})
@@ -194,7 +215,7 @@ def main():
             feedback.update({"status": "paused", "reason": action.get("reason"), "last_safe_checkpoint": action.get("last_safe_checkpoint")})
         elif kind == "finish":
             state["status"] = "completed"
-            feedback.update({"status": "completed"})
+            feedback.update({"status": "finished"})
         else:
             feedback.update({"status": "invalid", "reason": "unsupported_action"})
     state["step"] += 1

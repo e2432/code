@@ -32,7 +32,7 @@
       "type": "mix",
       "action_id": "mix_T1",
       "dest": "T1",
-      "volume_ul": 1000.0,
+      "volume_ul": 500.0,
       "cycles": 3
     },
     {
@@ -70,7 +70,7 @@
       "type": "mix",
       "action_id": "mix_T2",
       "dest": "T2",
-      "volume_ul": 1000.0,
+      "volume_ul": 500.0,
       "cycles": 3
     },
     {
@@ -97,7 +97,7 @@
       "type": "mix",
       "action_id": "mix_T3",
       "dest": "T3",
-      "volume_ul": 1000.0,
+      "volume_ul": 500.0,
       "cycles": 3
     },
     {
@@ -124,7 +124,7 @@
       "type": "mix",
       "action_id": "mix_T4",
       "dest": "T4",
-      "volume_ul": 1000.0,
+      "volume_ul": 500.0,
       "cycles": 3
     },
     {

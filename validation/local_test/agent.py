@@ -64,7 +64,7 @@ def main():
 
     actions = []
     events = []
-    status_map = {"ok": "ok", "failed": "failed", "paused": "paused", "completed": "finished", "invalid": "invalid"}
+    status_map = {"ok": "ok", "failed": "failed", "paused": "paused", "finished": "finished", "completed": "finished", "invalid": "invalid"}
 
     def act(action):
         action = dict(action)
@@ -166,7 +166,7 @@ def main():
 
     # 5) 收口
     feedback, _ = act({"type": "finish"})
-    if feedback.get("status") != "completed":
+    if feedback.get("status") != "finished":
         raise SystemExit(f"finish failed: {feedback}")
 
     write_artifacts(work, instance_id, containers, actions, events, protocol,

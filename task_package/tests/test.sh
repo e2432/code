@@ -1,3 +1,3 @@
 #!/bin/sh
 set -eu
-python3 /tests/score.py
+AFE_INSTANCE_ID="${AFE_INSTANCE_ID:-default}" python3 /tests/score.py

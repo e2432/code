@@ -3,4 +3,7 @@ WORKDIR /work
 COPY input/ /work/input/
 COPY tools/ /work/tools/
 RUN chmod +x /work/tools/check_submission.py
-RUN mkdir -p /work/output
+RUN useradd --create-home --uid 10001 afe \
+    && mkdir -p /work/output \
+    && chown -R afe:afe /work/output
+USER afe

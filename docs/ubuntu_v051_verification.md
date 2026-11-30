@@ -1,6 +1,6 @@
-# v0.5.1 Ubuntu 验证说明
+# v0.5.1 / v0.5.2 Ubuntu 验证说明
 
-本文用于在 Linux/Ubuntu 主机上复核第一个任务包。命令只使用任务包随附的 Python 工具和官方 AFE 自查工具。Docker 构建可以在普通 Ubuntu 主机执行，Harbor 运行和 Harbor lint 需要目标平台本身提供对应入口。
+本文用于在 Linux/Ubuntu 主机上复核第一个任务包。v0.5.1 的历史证据保存在 `validation/afe-v051-test/`，当前代码为 v0.5.2。命令只使用任务包随附的 Python 工具和官方 AFE 自查工具。Docker 构建可以在普通 Ubuntu 主机执行，Harbor 运行和 Harbor lint 需要目标平台本身提供对应入口。
 
 ## 1. 下载工程
 
@@ -44,13 +44,14 @@ cp task_package/tests/fixtures/events.jsonl \
 
 AFE_WORKDIR="$RUN_ROOT/work" \
 AFE_LOG_DIR="$RUN_ROOT/logs" \
+AFE_INSTANCE_ID=default \
 python3 task_package/tests/score.py
 
 cat "$RUN_ROOT/logs/afe_result.json"
 cat "$RUN_ROOT/logs/reward.json"
 ```
 
-期望结果是 `status=evaluated`、`score=100`、`raw.outcome=completed` 和 `reward=1`。保留 `RUN_ROOT` 路径，后续契约检查和收集证据会使用它。
+期望结果是 `status=evaluated`、`score=100`、`raw.outcome=completed` 和 `reward=1`。v0.5.2 的评分器从评分镜像内固定协议读取真值，`AFE_INSTANCE_ID` 是正式评测必填项。保留 `RUN_ROOT` 路径，后续契约检查和收集证据会使用它。
 
 ## 4. 检查提交格式和 AFE 契约
 

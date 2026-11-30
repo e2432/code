@@ -9,7 +9,7 @@ GitHub 仓库为 [e2432/code](https://github.com/e2432/code)。
 | 阶段 | 状态 | 说明 |
 |---|---|---|
 | AFE L1 任务定义 | 已完成 | 目标、输入、输出、资源约束和验收标准已写入任务包 |
-| 抽象仿真器和评分器 | 已完成 | 支持真实体积化学准确度、测量精密度、体积质控、step_id 故障注入、实例固定、事件/进度校验和安全暂停评分 |
+| 抽象仿真器和评分器 | v0.5.2 修订 | 评分器使用评分镜像内固定协议和哈希校验，区分 evaluation_error，强制实例钉扎，校准、混匀、测量时机和重试预算均由服务端重算 |
 | 远程服务器验证 | v0.4.0 已完成 | v0.4.0 在 `ailogin001.ihep.ac.cn` 得到 `score=100`、`reward=1`；v0.5.1 已本地回归，远程待重跑 |
 | Linux/Harbor 验证 | 待目标环境执行 | F4.build_context、F7.lint、Linux 实机统计和 v0.5.1 远程结果仍需目标环境确认 |
 | 教师审阅材料 | 已完成 | 已提供任务说明、来源说明、验证记录和审阅版压缩包 |
@@ -20,7 +20,7 @@ GitHub 仓库为 [e2432/code](https://github.com/e2432/code)。
 | 固定配方化学反应方案书 | 设计定稿 | 已完成固定批次过程规格、检查点、混合状态、双空白、滤膜保留产率、预算和三轮 DeepSeek 审查，E1–E7 与入包验证待完成 |
 | 工程经验总结 | 已完成 | 已合并第一个任务包 v0.5.1 的验证经验和多孔板任务的设计约束 |
 
-当前可运行任务包版本为 `v0.5.1`。本地标准 fixture 已重放为 `evaluated / 100 / completed`，AFE 契约为 `valid=true`，官方结构自查为 34 通过、6 待核实、2 提醒、0 失败。显微镜、XRD 和固定配方化学目前是设计定稿，尚未完成对应的 E1–E7、Compose、隔离、服务导出、Harbor 构建和确定性回放。Harbor 和 Linux 实机结果仍按“未执行”或“预期”记录。AutoBio 仿真接入属于下一阶段。
+当前可运行任务包版本为 `v0.5.2`。Ubuntu v0.5.1 反馈已形成 P0/P1 修订，v0.5.2 本地五实例回归保持四个完成实例 100 分和低库存安全暂停 50 分，新增探针已确认评分器不再信任 Agent 侧协议、无实例钉扎会拒绝、空管测量和超界混匀会进入科学门。真实 Docker 构建和 Harbor 目标环境重跑仍需执行。显微镜、XRD 和固定配方化学目前是设计定稿，尚未完成对应的 E1–E7、Compose、隔离、服务导出、Harbor 构建和确定性回放。DeepSeek 本轮新审阅因 Computer Use 通道不可用尚未取得，历史审查记录仍保留。AutoBio 仿真接入属于下一阶段。
 
 ## 目录
 
@@ -51,6 +51,7 @@ GitHub 仓库为 [e2432/code](https://github.com/e2432/code)。
 │   ├── 任务包设计决策说明.md               # 决策背景、已定方案和实施依赖
 │   ├── 任务包工程经验总结.md               # 两个任务包的工程经验与剩余 L1 问题
 │   ├── ubuntu_v051_verification.md         # Ubuntu、Docker 和 Harbor 复核命令
+│   ├── v0.5.2-ubuntu反馈修订与审阅记录.md   # Ubuntu 反馈、独立裁决和未完成 DeepSeek 审阅
 │   └── 仿真实验室搭建教程-AutoBio参考.md  # AutoBio/MuJoCo 接入教程
 └── dist/
     ├── afe-serial-dilution-pipetting-v0.5.1-submission.zip

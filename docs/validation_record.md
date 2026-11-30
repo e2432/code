@@ -2,7 +2,7 @@
 
 ## 当前版本
 
-任务包版本为 `0.5.1`，任务等级为 L1。
+任务包版本为 `0.5.2`，任务等级为 L1。本记录保留 v0.5.1 的历史证据，并在末尾记录 v0.5.2 修订后的回归。
 
 ## 已完成检查
 
@@ -63,3 +63,19 @@ AFE_WORKDIR=/work AFE_LOG_DIR=/logs/verifier python3 /tests/score.py
 ```
 
 期望结果为 `status=evaluated`、`score=100`，并在 `reward.json` 中得到 `reward=1`。
+
+## v0.5.2 反馈修订回归
+
+GitHub 合并提交 `90d377f` 的 Ubuntu 报告发现评分器依赖 `/work/input/protocol.json`、协议真值可篡改、空管测量可得满分、实例钉扎可绕过、mix 边界不一致和工具状态词表不一致。v0.5.2 已作出对应修订，具体裁决和未解决事项见 `docs/v0.5.2-ubuntu反馈修订与审阅记录.md`。
+
+本地实际回归命令如下。
+
+```bash
+python validation/local_test/runner.py
+python validation/local_test/negatives.py
+python validation/local_test/revision_probes.py
+```
+
+五个固定实例的结果为 default、failure_t3、vision_motion、position_label_error 均 `evaluated / 100 / reward=1`，low_stock 安全暂停为 `evaluated / 50 / reward=0`。新增探针确认无实例钉扎时为 `missing_instance_pin`，空管提前测量进入科学门，超当前体积混匀进入科学门，篡改 Agent 侧公开协议不改变评分器固定协议。
+
+本轮没有真实 Docker 构建或 Harbor 目标环境重跑。DeepSeek 新审阅因 Computer Use 原生通道不可用尚未取得，不能将本轮独立裁决记录为 DeepSeek 已确认。

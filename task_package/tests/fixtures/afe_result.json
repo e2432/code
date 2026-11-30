@@ -95,7 +95,55 @@
     },
     "events": [
       {
-        "action_id": "t1_sample",
+        "action_id": "a001-observe",
+        "status": "ok",
+        "operation": "observe",
+        "retry_of": null,
+        "semantic_step": {
+          "id": "observe_T1",
+          "type": "observe",
+          "target": "T1"
+        },
+        "attempt": 1
+      },
+      {
+        "action_id": "a002-move",
+        "status": "ok",
+        "operation": "move",
+        "retry_of": null,
+        "semantic_step": {
+          "id": "move_T2",
+          "type": "move",
+          "target": "T2"
+        },
+        "attempt": 1
+      },
+      {
+        "action_id": "a003-observe",
+        "status": "ok",
+        "operation": "observe",
+        "retry_of": null,
+        "semantic_step": {
+          "id": "observe_T3",
+          "type": "observe",
+          "target": "T3"
+        },
+        "attempt": 1
+      },
+      {
+        "action_id": "a004-observe",
+        "status": "ok",
+        "operation": "observe",
+        "retry_of": null,
+        "semantic_step": {
+          "id": "observe_T4",
+          "type": "observe",
+          "target": "T4"
+        },
+        "attempt": 1
+      },
+      {
+        "action_id": "a005-transfer",
         "status": "ok",
         "operation": "transfer",
         "semantic_step": {
@@ -108,7 +156,7 @@
         "attempt": 1
       },
       {
-        "action_id": "t1_diluent",
+        "action_id": "a006-transfer",
         "status": "ok",
         "operation": "transfer",
         "semantic_step": {
@@ -121,14 +169,14 @@
         "attempt": 1
       },
       {
-        "action_id": "mix_T1",
+        "action_id": "a007-mix",
         "status": "ok",
         "operation": "mix",
         "target": "T1",
-        "cycles": 3
+        "cycles": 5
       },
       {
-        "action_id": "t2_sample_attempt1",
+        "action_id": "a008-transfer",
         "status": "failed",
         "reason": "temporary_pipette_failure",
         "semantic_step": {
@@ -141,7 +189,7 @@
         "attempt": 1
       },
       {
-        "action_id": "t2_sample_retry",
+        "action_id": "a009-transfer",
         "status": "ok",
         "operation": "transfer",
         "semantic_step": {
@@ -154,7 +202,7 @@
         "attempt": 2
       },
       {
-        "action_id": "t2_diluent",
+        "action_id": "a010-transfer",
         "status": "ok",
         "operation": "transfer",
         "semantic_step": {
@@ -167,14 +215,14 @@
         "attempt": 1
       },
       {
-        "action_id": "mix_T2",
+        "action_id": "a011-mix",
         "status": "ok",
         "operation": "mix",
         "target": "T2",
-        "cycles": 3
+        "cycles": 5
       },
       {
-        "action_id": "t3_sample",
+        "action_id": "a012-transfer",
         "status": "ok",
         "operation": "transfer",
         "semantic_step": {
@@ -187,7 +235,7 @@
         "attempt": 1
       },
       {
-        "action_id": "t3_diluent",
+        "action_id": "a013-transfer",
         "status": "ok",
         "operation": "transfer",
         "semantic_step": {
@@ -200,14 +248,14 @@
         "attempt": 1
       },
       {
-        "action_id": "mix_T3",
+        "action_id": "a014-mix",
         "status": "ok",
         "operation": "mix",
         "target": "T3",
-        "cycles": 3
+        "cycles": 5
       },
       {
-        "action_id": "t4_sample",
+        "action_id": "a015-transfer",
         "status": "ok",
         "operation": "transfer",
         "semantic_step": {
@@ -220,7 +268,7 @@
         "attempt": 1
       },
       {
-        "action_id": "t4_diluent",
+        "action_id": "a016-transfer",
         "status": "ok",
         "operation": "transfer",
         "semantic_step": {
@@ -233,197 +281,149 @@
         "attempt": 1
       },
       {
-        "action_id": "mix_T4",
+        "action_id": "a017-mix",
         "status": "ok",
         "operation": "mix",
         "target": "T4",
-        "cycles": 3
+        "cycles": 5
       },
       {
-        "action_id": "observe_T1_attempt1",
-        "status": "ok",
-        "operation": "observe",
-        "retry_of": null,
-        "semantic_step": {
-          "id": "observe_T1",
-          "type": "observe",
-          "target": "T1"
-        },
-        "attempt": 1
-      },
-      {
-        "action_id": "move_T2_attempt1",
-        "status": "ok",
-        "operation": "move",
-        "retry_of": null,
-        "semantic_step": {
-          "id": "move_T2",
-          "type": "move",
-          "target": "T2"
-        },
-        "attempt": 1
-      },
-      {
-        "action_id": "observe_T3_attempt1",
-        "status": "ok",
-        "operation": "observe",
-        "retry_of": null,
-        "semantic_step": {
-          "id": "observe_T3",
-          "type": "observe",
-          "target": "T3"
-        },
-        "attempt": 1
-      },
-      {
-        "action_id": "observe_T4_attempt1",
-        "status": "ok",
-        "operation": "observe",
-        "retry_of": null,
-        "semantic_step": {
-          "id": "observe_T4",
-          "type": "observe",
-          "target": "T4"
-        },
-        "attempt": 1
-      },
-      {
-        "action_id": "measure_T1_1",
+        "action_id": "a018-measure",
         "status": "ok",
         "operation": "measure",
         "target": "T1",
         "repeat_index": 0
       },
       {
-        "action_id": "measure_T1_2",
+        "action_id": "a019-measure",
         "status": "ok",
         "operation": "measure",
         "target": "T1",
         "repeat_index": 1
       },
       {
-        "action_id": "measure_T1_3",
+        "action_id": "a020-measure",
         "status": "ok",
         "operation": "measure",
         "target": "T1",
         "repeat_index": 2
       },
       {
-        "action_id": "measure_T2_1",
+        "action_id": "a021-measure",
         "status": "ok",
         "operation": "measure",
         "target": "T2",
         "repeat_index": 0
       },
       {
-        "action_id": "measure_T2_2",
+        "action_id": "a022-measure",
         "status": "ok",
         "operation": "measure",
         "target": "T2",
         "repeat_index": 1
       },
       {
-        "action_id": "measure_T2_3",
+        "action_id": "a023-measure",
         "status": "ok",
         "operation": "measure",
         "target": "T2",
         "repeat_index": 2
       },
       {
-        "action_id": "measure_T3_1",
+        "action_id": "a024-measure",
         "status": "ok",
         "operation": "measure",
         "target": "T3",
         "repeat_index": 0
       },
       {
-        "action_id": "measure_T3_2",
+        "action_id": "a025-measure",
         "status": "ok",
         "operation": "measure",
         "target": "T3",
         "repeat_index": 1
       },
       {
-        "action_id": "measure_T3_3",
+        "action_id": "a026-measure",
         "status": "ok",
         "operation": "measure",
         "target": "T3",
         "repeat_index": 2
       },
       {
-        "action_id": "measure_T4_1",
+        "action_id": "a027-measure",
         "status": "ok",
         "operation": "measure",
         "target": "T4",
         "repeat_index": 0
       },
       {
-        "action_id": "measure_T4_2",
+        "action_id": "a028-measure",
         "status": "ok",
         "operation": "measure",
         "target": "T4",
         "repeat_index": 1
       },
       {
-        "action_id": "measure_T4_3",
+        "action_id": "a029-measure",
         "status": "ok",
         "operation": "measure",
         "target": "T4",
         "repeat_index": 2
       },
       {
-        "action_id": "measure_blank_1",
+        "action_id": "a030-measure",
         "status": "ok",
         "operation": "measure",
-        "target": "blank",
+        "target": "standard",
         "repeat_index": 0
       },
       {
-        "action_id": "measure_blank_2",
+        "action_id": "a031-measure",
         "status": "ok",
         "operation": "measure",
-        "target": "blank",
+        "target": "standard",
         "repeat_index": 1
       },
       {
-        "action_id": "measure_blank_3",
+        "action_id": "a032-measure",
         "status": "ok",
         "operation": "measure",
-        "target": "blank",
+        "target": "standard",
         "repeat_index": 2
       },
       {
-        "action_id": "measure_standard_1",
+        "action_id": "a033-measure",
         "status": "ok",
         "operation": "measure",
-        "target": "standard",
+        "target": "blank",
         "repeat_index": 0
       },
       {
-        "action_id": "measure_standard_2",
+        "action_id": "a034-measure",
         "status": "ok",
         "operation": "measure",
-        "target": "standard",
+        "target": "blank",
         "repeat_index": 1
       },
       {
-        "action_id": "measure_standard_3",
+        "action_id": "a035-measure",
         "status": "ok",
         "operation": "measure",
-        "target": "standard",
+        "target": "blank",
         "repeat_index": 2
       },
       {
         "status": "finished",
-        "action_id": "finish"
+        "action_id": "a036-finish"
       }
     ],
     "contamination": [],
     "calibration": {
       "p1000": {
         "reference_volume_ul": 500.0,
-        "measured_volume_ul": 500.0,
-        "error_ul": 0.0
+        "measured_volume_ul": 500.7439495490844,
+        "error_ul": 0.743949549084391
       }
     },
     "penalties": [],

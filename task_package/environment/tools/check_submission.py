@@ -1,4 +1,5 @@
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -23,8 +24,12 @@ def main():
     if len(sys.argv)!=3: raise SystemExit("usage: check_submission.py PROTOCOL SUBMISSION")
     protocol=json.loads(Path(sys.argv[1]).read_text(encoding="utf-8-sig")); submission=json.loads(Path(sys.argv[2]).read_text(encoding="utf-8-sig"))
     if not isinstance(submission.get("actions"),list) or not isinstance(submission.get("report"),dict): raise SystemExit("actions and report must be present")
+    if not isinstance(submission.get("instance_id"), str) or not submission["instance_id"]: raise SystemExit("instance_id is required")
+    forced_instance_id=os.environ.get("AFE_INSTANCE_ID")
+    if forced_instance_id and submission["instance_id"] != forced_instance_id: raise SystemExit("instance_id does not match AFE_INSTANCE_ID")
     known={"stock","diluent","blank","standard"}|{t["name"] for t in protocol["targets"]}
     steps={step.get("id"):step for step in protocol.get("steps",[]) if step.get("id")}
+    paused=False
     for index,action in enumerate(submission["actions"]):
         kind=action.get("type")
         if kind=="transfer":
@@ -45,9 +50,16 @@ def main():
             # motion-layer failures.  They do not change liquid state.
             if not action.get("action_id") or action.get("step_id") not in steps or not step_matches(steps[action.get("step_id")], action):
                 raise SystemExit(f"action {index}: observe/move requires a valid step_id and action_id")
-        elif kind in {"pause", "finish"}:
+        elif kind == "pause":
+            if paused or not action.get("reason") or not action.get("last_safe_checkpoint"):
+                raise SystemExit(f"action {index}: pause requires one reason and checkpoint")
+            paused=True
+        elif kind == "finish":
             pass
         else: raise SystemExit(f"action {index}: unsupported type")
+    if paused:
+        print(f"basic validation passed for {len(submission['actions'])} actions (pause path)")
+        return
     names={item.get("name") for item in submission["report"].get("samples",[]) if isinstance(item,dict)}
     expected={t["name"] for t in protocol["targets"]}
     if names!=expected or not isinstance(submission["report"].get("standard"),dict) or not isinstance(submission["report"].get("blank"),dict): raise SystemExit("report must cover target tubes, standard, and blank")

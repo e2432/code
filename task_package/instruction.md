@@ -1,4 +1,4 @@
-# 连续稀释与定量移液 v0.5.1
+# 连续稀释与定量移液 v0.5.2
 
 ## 任务目标
 
@@ -8,9 +8,9 @@
 
 ## 仿真输入与实例固定
 
-协议位于 `/work/input/protocol.json`。协议定义库存液、稀释液、空白样、标准样、目标管、P1000 范围、重复测量次数、随机种子、移液误差、校准要求、逻辑步骤和实例配置。
+公开协议位于 `/work/input/protocol.json`，定义库存液、稀释液、空白样、标准样、目标管、P1000 范围、重复测量次数、移液误差、校准要求和逻辑步骤。实例的故障计划、随机种子、库存覆盖和预期结果由评测器私有保存，Agent 不应依赖或修改这些信息。
 
-正式评测时，运行器应通过环境变量 `AFE_INSTANCE_ID` 注入实例。评分器会拒绝与该实例不一致的 `submission.instance_id`。本地调试未设置该变量时，才使用提交文件中的实例编号。
+正式评测时，运行器必须通过环境变量 `AFE_INSTANCE_ID` 注入实例，且 `submission.instance_id` 必须存在并完全相同。缺少注入实例或实例字段会被拒绝。仅在显式设置 `AFE_LOCAL_DEBUG=1` 的本地调试中允许使用提交文件的实例编号。
 
 ## 工具和动作
 
@@ -22,12 +22,12 @@ python3 /work/tools/check_submission.py /work/input/protocol.json /work/output/s
 动作字段如下：
 
 - `observe`、`move`：必须包含协议声明的 `step_id`、`action_id`，失败后可用 `retry_of` 重试；故障按 `step_id + attempt` 注入，与动作名称无关。
-- `calibrate`：字段为 `pipette`、`reference_volume_ul`、`measured_volume_ul`。校准是流程质控记录，本版本不自动用校准值修正移液。
+- `calibrate`：字段为 `pipette`、`reference_volume_ul`、`measured_volume_ul`。反馈工具根据评测器固定的校准误差生成实际观测值，提交的 `measured_volume_ul` 只作为动作字段，不是可信真值。校准是流程质控记录，本版本不自动用校准值修正移液。
 - `transfer`：字段为 `step_id`、`action_id`、`source`、`dest`、`volume_ul`、`pipette`、`tip_id`；重试增加 `retry_of`，且必须引用同一逻辑步骤的真实失败尝试。
-- `mix`：字段为 `dest`、`volume_ul`、`cycles`；至少 3 圈，混匀体积必须不超过容器当前体积。
-- `measure`：字段为 `target`、`measurement_id`；每个目标管、空白样和标准样至少测量三次。
+- `mix`：字段为 `dest`、`volume_ul`、`cycles`；至少 3 圈，混匀体积必须不超过容器当前体积。每个目标管必须在完成两次转移并混匀后才能作为下一级样品使用。
+- `measure`：字段为 `target`、`measurement_id`；每个目标管、空白样和标准样至少测量三次。目标管只能在完成制备并混匀后测量，空管或未混匀测量会触发科学门失败。
 - `pause`：记录无法安全继续的原因和最后安全检查点。
-- `finish`：在所有目标、质控、进度和质量记录满足要求后收口。
+- `finish`：在所有目标、质控、进度和质量记录满足要求后收口，反馈状态为 `finished`。
 
 失败动作不会改变液体状态。无效的 `retry_of` 不会执行转移。液体不足时，只有在收到对应的 `insufficient_source_volume` 反馈、填写暂停原因和最后安全检查点后，才算完成预期安全暂停。
 
@@ -58,7 +58,7 @@ python3 /work/tools/check_submission.py /work/input/protocol.json /work/output/s
 8. `progress.json` 必须包含协议要求的步骤 ID 集合，每个 ID 仅出现一次；完成实例的 `run_state.json` 必须为 `completed`，并存在 `finish` 事件；
 9. `events.jsonl` 必须存在，每行是 JSON 对象，并且至少覆盖评分器事件中的每个带 `action_id` 的动作及其状态。
 
-无证据暂停是 `evaluated` 失败，不是 `pending_review`。低库存实例的安全暂停使用 `outcome=safe_pause_expected`，当前分数上限由协议中的 `score_caps.safe_pause` 设置为 50。
+无证据暂停是 `evaluated` 失败，不是 `pending_review`。低库存实例的安全暂停使用 `outcome=safe_pause_expected`，该结果按流程门给出 50 分且不产生满分奖励。评分器私有保存暂停判据和分数上限。
 
 ## 误差模型
 
