@@ -1,0 +1,3 @@
+{"action_id": "calibrate_p1000", "status": "ok", "operation": "calibrate"}
+{"action_id": "t1_sample_a1", "status": "failed", "operation": "transfer", "reason": "insufficient_source_volume", "semantic_step": {"id": "t1_sample", "type": "transfer", "source": "stock", "dest": "T1", "volume_ul": 500.0}}
+{"action_id": "pause_insufficient_stock", "status": "paused", "reason": "insufficient_source_volume for t1_sample (stock -> T1, 500.0 uL)", "last_safe_checkpoint": "calibrate_completed"}

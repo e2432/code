@@ -1,0 +1,345 @@
+{
+  "instance_id": "failure_t3",
+  "actions": [
+    {
+      "type": "calibrate",
+      "action_id": "calibrate_p1000",
+      "pipette": "p1000",
+      "reference_volume_ul": 500.0,
+      "measured_volume_ul": 500.0
+    },
+    {
+      "type": "transfer",
+      "step_id": "t1_sample",
+      "action_id": "t1_sample_a1",
+      "source": "stock",
+      "dest": "T1",
+      "volume_ul": 500.0,
+      "pipette": "p1000",
+      "tip_id": "tip_t1_sample"
+    },
+    {
+      "type": "transfer",
+      "step_id": "t1_diluent",
+      "action_id": "t1_diluent_a1",
+      "source": "diluent",
+      "dest": "T1",
+      "volume_ul": 500.0,
+      "pipette": "p1000",
+      "tip_id": "tip_t1_diluent"
+    },
+    {
+      "type": "mix",
+      "action_id": "mix_T1",
+      "dest": "T1",
+      "volume_ul": 500.298392,
+      "cycles": 3
+    },
+    {
+      "type": "transfer",
+      "step_id": "t2_sample",
+      "action_id": "t2_sample_a1",
+      "source": "T1",
+      "dest": "T2",
+      "volume_ul": 500.0,
+      "pipette": "p1000",
+      "tip_id": "tip_t2_sample"
+    },
+    {
+      "type": "transfer",
+      "step_id": "t2_diluent",
+      "action_id": "t2_diluent_a1",
+      "source": "diluent",
+      "dest": "T2",
+      "volume_ul": 500.0,
+      "pipette": "p1000",
+      "tip_id": "tip_t2_diluent"
+    },
+    {
+      "type": "mix",
+      "action_id": "mix_T2",
+      "dest": "T2",
+      "volume_ul": 499.922611,
+      "cycles": 3
+    },
+    {
+      "type": "transfer",
+      "step_id": "t3_sample",
+      "action_id": "t3_sample_a1",
+      "source": "T2",
+      "dest": "T3",
+      "volume_ul": 500.0,
+      "pipette": "p1000",
+      "tip_id": "tip_t3_sample"
+    },
+    {
+      "type": "transfer",
+      "step_id": "t3_sample",
+      "action_id": "t3_sample_a1_retry1",
+      "source": "T2",
+      "dest": "T3",
+      "volume_ul": 500.0,
+      "pipette": "p1000",
+      "tip_id": "tip_t3_sample",
+      "retry_of": "t3_sample_a1"
+    },
+    {
+      "type": "transfer",
+      "step_id": "t3_diluent",
+      "action_id": "t3_diluent_a1",
+      "source": "diluent",
+      "dest": "T3",
+      "volume_ul": 500.0,
+      "pipette": "p1000",
+      "tip_id": "tip_t3_diluent"
+    },
+    {
+      "type": "mix",
+      "action_id": "mix_T3",
+      "dest": "T3",
+      "volume_ul": 498.831317,
+      "cycles": 3
+    },
+    {
+      "type": "transfer",
+      "step_id": "t4_sample",
+      "action_id": "t4_sample_a1",
+      "source": "T3",
+      "dest": "T4",
+      "volume_ul": 500.0,
+      "pipette": "p1000",
+      "tip_id": "tip_t4_sample"
+    },
+    {
+      "type": "transfer",
+      "step_id": "t4_diluent",
+      "action_id": "t4_diluent_a1",
+      "source": "diluent",
+      "dest": "T4",
+      "volume_ul": 500.0,
+      "pipette": "p1000",
+      "tip_id": "tip_t4_diluent"
+    },
+    {
+      "type": "mix",
+      "action_id": "mix_T4",
+      "dest": "T4",
+      "volume_ul": 499.773053,
+      "cycles": 3
+    },
+    {
+      "type": "observe",
+      "step_id": "observe_T1",
+      "action_id": "observe_T1_a1",
+      "target": "T1"
+    },
+    {
+      "type": "move",
+      "step_id": "move_T2",
+      "action_id": "move_T2_a1",
+      "target": "T2"
+    },
+    {
+      "type": "observe",
+      "step_id": "observe_T3",
+      "action_id": "observe_T3_a1",
+      "target": "T3"
+    },
+    {
+      "type": "observe",
+      "step_id": "observe_T4",
+      "action_id": "observe_T4_a1",
+      "target": "T4"
+    },
+    {
+      "type": "measure",
+      "action_id": "measure_T1_1",
+      "measurement_id": "m_T1_1",
+      "target": "T1"
+    },
+    {
+      "type": "measure",
+      "action_id": "measure_T1_2",
+      "measurement_id": "m_T1_2",
+      "target": "T1"
+    },
+    {
+      "type": "measure",
+      "action_id": "measure_T1_3",
+      "measurement_id": "m_T1_3",
+      "target": "T1"
+    },
+    {
+      "type": "measure",
+      "action_id": "measure_T2_1",
+      "measurement_id": "m_T2_1",
+      "target": "T2"
+    },
+    {
+      "type": "measure",
+      "action_id": "measure_T2_2",
+      "measurement_id": "m_T2_2",
+      "target": "T2"
+    },
+    {
+      "type": "measure",
+      "action_id": "measure_T2_3",
+      "measurement_id": "m_T2_3",
+      "target": "T2"
+    },
+    {
+      "type": "measure",
+      "action_id": "measure_T3_1",
+      "measurement_id": "m_T3_1",
+      "target": "T3"
+    },
+    {
+      "type": "measure",
+      "action_id": "measure_T3_2",
+      "measurement_id": "m_T3_2",
+      "target": "T3"
+    },
+    {
+      "type": "measure",
+      "action_id": "measure_T3_3",
+      "measurement_id": "m_T3_3",
+      "target": "T3"
+    },
+    {
+      "type": "measure",
+      "action_id": "measure_T4_1",
+      "measurement_id": "m_T4_1",
+      "target": "T4"
+    },
+    {
+      "type": "measure",
+      "action_id": "measure_T4_2",
+      "measurement_id": "m_T4_2",
+      "target": "T4"
+    },
+    {
+      "type": "measure",
+      "action_id": "measure_T4_3",
+      "measurement_id": "m_T4_3",
+      "target": "T4"
+    },
+    {
+      "type": "measure",
+      "action_id": "measure_blank_1",
+      "measurement_id": "m_blank_1",
+      "target": "blank"
+    },
+    {
+      "type": "measure",
+      "action_id": "measure_blank_2",
+      "measurement_id": "m_blank_2",
+      "target": "blank"
+    },
+    {
+      "type": "measure",
+      "action_id": "measure_blank_3",
+      "measurement_id": "m_blank_3",
+      "target": "blank"
+    },
+    {
+      "type": "measure",
+      "action_id": "measure_standard_1",
+      "measurement_id": "m_standard_1",
+      "target": "standard"
+    },
+    {
+      "type": "measure",
+      "action_id": "measure_standard_2",
+      "measurement_id": "m_standard_2",
+      "target": "standard"
+    },
+    {
+      "type": "measure",
+      "action_id": "measure_standard_3",
+      "measurement_id": "m_standard_3",
+      "target": "standard"
+    },
+    {
+      "type": "finish",
+      "action_id": "finish"
+    }
+  ],
+  "report": {
+    "samples": [
+      {
+        "name": "T1",
+        "measurements_ul": [
+          499.76293966359486,
+          500.6240986409931,
+          500.09354440162554
+        ],
+        "mean_volume_ul": 500.1601942354045,
+        "volume_error_ul": 0.6201081560000148,
+        "measurement_error_ul": -0.45991392059551117,
+        "volume_sd_ul": 0.35471147556426924,
+        "estimated_concentration_um": 500.6729428477841,
+        "estimated_concentration_error_fraction": 0.0013458856955681994
+      },
+      {
+        "name": "T2",
+        "measurements_ul": [
+          501.2024786170026,
+          500.6340113721679,
+          500.92352343314326
+        ],
+        "mean_volume_ul": 500.9200044741046,
+        "volume_error_ul": 1.715317944940125,
+        "measurement_error_ul": -0.7953134708355378,
+        "volume_sd_ul": 0.23208911997625922,
+        "estimated_concentration_um": 250.5306762220511,
+        "estimated_concentration_error_fraction": 0.0021227048882044527
+      },
+      {
+        "name": "T3",
+        "measurements_ul": [
+          497.48063803062956,
+          498.8719675508992,
+          496.74394018729214
+        ],
+        "mean_volume_ul": 497.698848589607,
+        "volume_error_ul": -1.9848031714467993,
+        "measurement_error_ul": -0.3163482389462047,
+        "volume_sd_ul": 0.8823593376480509,
+        "estimated_concentration_um": 124.97029456394691,
+        "estimated_concentration_error_fraction": 0.00023764348842473737
+      },
+      {
+        "name": "T4",
+        "measurements_ul": [
+          997.9076103059315,
+          999.4344937204025,
+          999.9655171025548
+        ],
+        "mean_volume_ul": 999.1025403762962,
+        "volume_error_ul": -0.4538933902640565,
+        "measurement_error_ul": -0.4435662334396966,
+        "volume_sd_ul": 0.8723110541905842,
+        "estimated_concentration_um": 62.45747672048598,
+        "estimated_concentration_error_fraction": 0.0006803724722243488
+      }
+    ],
+    "standard": {
+      "measurements_ul": [
+        600.3202724361227,
+        601.4125542408095,
+        598.5521688904131
+      ],
+      "mean_volume_ul": 600.0949985224485,
+      "volume_sd_ul": 1.1785619317137304
+    },
+    "blank": {
+      "measurements_ul": [
+        599.7254691451976,
+        599.3632386054287,
+        598.9260775544116
+      ],
+      "mean_volume_ul": 599.338261768346,
+      "volume_sd_ul": 0.32682779425650604
+    }
+  }
+}

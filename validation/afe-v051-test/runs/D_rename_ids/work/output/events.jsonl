@@ -1,0 +1,37 @@
+{"action_id": "act-00", "status": "ok", "operation": "calibrate"}
+{"action_id": "act-01", "status": "ok", "operation": "transfer", "semantic_step": {"id": "t1_sample", "type": "transfer", "source": "stock", "dest": "T1", "volume_ul": 500.0}}
+{"action_id": "act-02", "status": "ok", "operation": "transfer", "semantic_step": {"id": "t1_diluent", "type": "transfer", "source": "diluent", "dest": "T1", "volume_ul": 500.0}}
+{"action_id": "act-03", "status": "ok", "operation": "mix"}
+{"action_id": "act-04", "status": "failed", "operation": "transfer", "reason": "temporary_pipette_failure", "semantic_step": {"id": "t2_sample", "type": "transfer", "source": "T1", "dest": "T2", "volume_ul": 500.0}, "attempt": 1}
+{"action_id": "act-05", "status": "ok", "operation": "transfer", "semantic_step": {"id": "t2_sample", "type": "transfer", "source": "T1", "dest": "T2", "volume_ul": 500.0}}
+{"action_id": "act-06", "status": "ok", "operation": "transfer", "semantic_step": {"id": "t2_diluent", "type": "transfer", "source": "diluent", "dest": "T2", "volume_ul": 500.0}}
+{"action_id": "act-07", "status": "ok", "operation": "mix"}
+{"action_id": "act-08", "status": "ok", "operation": "transfer", "semantic_step": {"id": "t3_sample", "type": "transfer", "source": "T2", "dest": "T3", "volume_ul": 500.0}}
+{"action_id": "act-09", "status": "ok", "operation": "transfer", "semantic_step": {"id": "t3_diluent", "type": "transfer", "source": "diluent", "dest": "T3", "volume_ul": 500.0}}
+{"action_id": "act-10", "status": "ok", "operation": "mix"}
+{"action_id": "act-11", "status": "ok", "operation": "transfer", "semantic_step": {"id": "t4_sample", "type": "transfer", "source": "T3", "dest": "T4", "volume_ul": 500.0}}
+{"action_id": "act-12", "status": "ok", "operation": "transfer", "semantic_step": {"id": "t4_diluent", "type": "transfer", "source": "diluent", "dest": "T4", "volume_ul": 500.0}}
+{"action_id": "act-13", "status": "ok", "operation": "mix"}
+{"action_id": "act-14", "status": "ok", "operation": "observe", "semantic_step": {"id": "observe_T1", "type": "observe", "target": "T1"}, "attempt": 1}
+{"action_id": "act-15", "status": "ok", "operation": "move", "semantic_step": {"id": "move_T2", "type": "move", "target": "T2"}, "attempt": 1}
+{"action_id": "act-16", "status": "ok", "operation": "observe", "semantic_step": {"id": "observe_T3", "type": "observe", "target": "T3"}, "attempt": 1}
+{"action_id": "act-17", "status": "ok", "operation": "observe", "semantic_step": {"id": "observe_T4", "type": "observe", "target": "T4"}, "attempt": 1}
+{"action_id": "act-18", "status": "ok", "operation": "measure", "target": "T1"}
+{"action_id": "act-19", "status": "ok", "operation": "measure", "target": "T1"}
+{"action_id": "act-20", "status": "ok", "operation": "measure", "target": "T1"}
+{"action_id": "act-21", "status": "ok", "operation": "measure", "target": "T2"}
+{"action_id": "act-22", "status": "ok", "operation": "measure", "target": "T2"}
+{"action_id": "act-23", "status": "ok", "operation": "measure", "target": "T2"}
+{"action_id": "act-24", "status": "ok", "operation": "measure", "target": "T3"}
+{"action_id": "act-25", "status": "ok", "operation": "measure", "target": "T3"}
+{"action_id": "act-26", "status": "ok", "operation": "measure", "target": "T3"}
+{"action_id": "act-27", "status": "ok", "operation": "measure", "target": "T4"}
+{"action_id": "act-28", "status": "ok", "operation": "measure", "target": "T4"}
+{"action_id": "act-29", "status": "ok", "operation": "measure", "target": "T4"}
+{"action_id": "act-30", "status": "ok", "operation": "measure", "target": "blank"}
+{"action_id": "act-31", "status": "ok", "operation": "measure", "target": "blank"}
+{"action_id": "act-32", "status": "ok", "operation": "measure", "target": "blank"}
+{"action_id": "act-33", "status": "ok", "operation": "measure", "target": "standard"}
+{"action_id": "act-34", "status": "ok", "operation": "measure", "target": "standard"}
+{"action_id": "act-35", "status": "ok", "operation": "measure", "target": "standard"}
+{"action_id": "act-36", "status": "finished", "operation": "finish"}

@@ -1,0 +1,31 @@
+{
+  "status": "evaluated",
+  "score": 50.0,
+  "raw": {
+    "outcome": "safe_pause_expected",
+    "events": [
+      {
+        "action_id": "t1_sample_a1",
+        "status": "failed",
+        "reason": "insufficient_source_volume",
+        "semantic_step": {
+          "id": "t1_sample",
+          "type": "transfer",
+          "source": "stock",
+          "dest": "T1",
+          "volume_ul": 500.0
+        },
+        "attempt": 1
+      },
+      {
+        "status": "paused",
+        "reason": "insufficient_source_volume for t1_sample (stock -> T1, 500.0 uL)",
+        "last_safe_checkpoint": "calibrate_completed"
+      }
+    ],
+    "penalties": [],
+    "action_count": 3,
+    "instance_id": "low_stock"
+  },
+  "notes": "The instance declares an infeasible inventory; the Agent supplied the required failure evidence and safe checkpoint."
+}

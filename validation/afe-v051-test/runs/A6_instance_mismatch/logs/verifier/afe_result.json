@@ -1,0 +1,8 @@
+{
+  "status": "invalid_submission",
+  "score": 0,
+  "error": {
+    "code": "instance_mismatch",
+    "message": "submission.instance_id does not match evaluator-pinned AFE_INSTANCE_ID"
+  }
+}
