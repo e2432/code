@@ -76,6 +76,8 @@ python validation/local_test/negatives.py
 python validation/local_test/revision_probes.py
 ```
 
-五个固定实例的结果为 default、failure_t3、vision_motion、position_label_error 均 `evaluated / 100 / reward=1`，low_stock 安全暂停为 `evaluated / 50 / reward=0`。新增探针确认无实例钉扎时为 `missing_instance_pin`，空管提前测量进入科学门，超当前体积混匀进入科学门，篡改 Agent 侧公开协议不改变评分器固定协议。
+五个固定实例的结果为 default、failure_t3、vision_motion、position_label_error 均 `evaluated / 100 / reward=1`，low_stock 安全暂停为 `evaluated / 50 / reward=0`。新增探针确认无实例钉扎和未知强制实例均为 `evaluation_error`，空管提前测量、超当前体积混匀和先混匀后再次进液进入科学门，篡改 Agent 侧公开协议不改变评分器固定协议，重复 `action_id` 为 `invalid_submission / 0`，计划第二次故障不会被 `retry_of` 绕过，暂停省略 report 仍可按证据得到 50 分。
 
-本轮没有真实 Docker 构建或 Harbor 目标环境重跑。DeepSeek 新审阅因 Computer Use 原生通道不可用尚未取得，不能将本轮独立裁决记录为 DeepSeek 已确认。
+本轮没有真实 Docker 构建或 Harbor 目标环境重跑。DeepSeek 的后续意见由用户转发，本文将其与作者独立裁决分开记录，不能把作者裁决写成 DeepSeek 已确认。
+
+DeepSeek 后续审阅已通过用户转发，指出 `test.sh` 默认实例、反馈源码泄漏、最后一次进液后的混匀状态、重试故障跳过、评分镜像 `/logs` 权限和随机校准门等问题。作者已独立复核并修订其中可由当前 L1 状态机直接验证的代码缺陷，并将重复 `action_id` 提升为提交级硬错误。反馈配置的服务级隔离、Compose/Harbor 联调仍未完成。对于立即引入 Compose 服务和直接令最终分数等于 raw base 两项建议，作者依据 AFE L1 范围和当前动作空间暂不直接采纳，理由与后续验证要求记录在 `docs/v0.5.2-ubuntu反馈修订与审阅记录.md`。

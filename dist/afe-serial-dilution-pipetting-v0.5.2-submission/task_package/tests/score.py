@@ -22,7 +22,7 @@ SCIENCE_GATE_PENALTIES = {
     "insufficient_volume", "required_action_missing", "unresolved_pause", "calibration",
     "calibration_reference", "sample_used_before_mixing", "volume_auxiliary",
     "insufficient_mixing", "nonpositive_realized_volume", "pause_without_evidence",
-    "measurement_before_preparation", "retry_budget_exceeded",
+    "measurement_before_preparation", "retry_budget_exceeded", "estimated_concentration",
 }
 RECORD_GATE_PENALTIES = {
     "repeat_measurement", "blank_control", "standard_control", "quality_record",
@@ -156,14 +156,19 @@ def main():
 
     actions = submission.get("actions")
     report = submission.get("report")
-    if not isinstance(actions, list) or not isinstance(report, dict):
-        fail("invalid_submission", "actions and report are required")
+    if not isinstance(actions, list):
+        fail("invalid_submission", "actions are required")
+        return
+    if report is None and any(action.get("type") == "pause" for action in actions if isinstance(action, dict)):
+        report = {}
+    if not isinstance(report, dict):
+        fail("invalid_submission", "report is required for completed submissions")
         return
 
     forced_instance_id = os.environ.get("AFE_INSTANCE_ID")
     submitted_instance_id = submission.get("instance_id")
     if not forced_instance_id and os.environ.get("AFE_LOCAL_DEBUG") != "1":
-        fail("missing_instance_pin", "AFE_INSTANCE_ID must be supplied by the evaluator")
+        fail("missing_instance_pin", "AFE_INSTANCE_ID must be supplied by the evaluator", status="evaluation_error")
         return
     instance_id = forced_instance_id or submitted_instance_id
     if forced_instance_id and submitted_instance_id != forced_instance_id:
@@ -171,7 +176,8 @@ def main():
         return
     instance = next((item for item in protocol.get("instances", []) if item.get("id") == instance_id), None)
     if instance is None:
-        fail("unknown_instance", f"unknown instance_id: {instance_id}")
+        status = "evaluation_error" if forced_instance_id else "invalid_submission"
+        fail("unknown_instance", f"unknown instance_id: {instance_id}", status=status)
         return
 
     simulation = dict(protocol["simulation"])
@@ -202,6 +208,7 @@ def main():
     incoming = {name: [] for name in names}
     mix_quality = {name: 0.0 for name in names}
     last_mix = {name: -1 for name in names}
+    last_incoming = {name: -1 for name in names}
     source_uses = {name: [] for name in names}
     transfer_occurrences = {}
     measurements = {}
@@ -225,13 +232,15 @@ def main():
         kind = action.get("type")
         action_id = action.get("action_id", f"action-{index}")
         if action_id in seen_action_ids:
-            penalties.append("duplicate_action_id")
+            hard_error = f"action {index} reuses action_id {action_id}"
+            break
         seen_action_ids.add(action_id)
         if paused:
             action_ids_after_pause.append(action_id)
 
         key = semantic_key(action)
         key_text = json.dumps(key, sort_keys=True, ensure_ascii=False)
+        attempt_key = key.get("id") if kind in {"transfer", "observe", "move"} else key_text
         retry_of = action.get("retry_of")
         if retry_of:
             if retry_of not in failed_ids or failed_semantics.get(retry_of) != key:
@@ -244,8 +253,8 @@ def main():
                 hard_error = f"action {index} has missing or mismatched step_id"
                 break
             seen_steps.append(key)
-            attempt_number = attempt_counts.get(key_text, 0) + 1
-            attempt_counts[key_text] = attempt_number
+            attempt_number = attempt_counts.get(attempt_key, 0) + 1
+            attempt_counts[attempt_key] = attempt_number
             max_attempts = int(simulation.get("max_retries", 0)) + 1
             if attempt_number > max_attempts:
                 penalties.append("retry_budget_exceeded")
@@ -265,9 +274,11 @@ def main():
                 continue
             if not close(action.get("reference_volume_ul"), spec["reference_volume_ul"], 1e-9):
                 penalties.append("calibration_reference")
-            measured = spec["reference_volume_ul"] + clipped_error(
-                simulation["seed"], simulation, "measurement", "calibration", pipette
-            )
+            # Calibration is a required process record in this L1 benchmark.
+            # It is not a hidden random gate because no pipette-bias model is
+            # implemented.  The submitted reading is therefore not treated as
+            # a scientific measurement.
+            measured = spec["reference_volume_ul"]
             error = abs(measured - spec["reference_volume_ul"])
             calibration[pipette] = {
                 "reference_volume_ul": spec["reference_volume_ul"],
@@ -282,7 +293,7 @@ def main():
             if scheduled_reason == "retry_budget_exceeded":
                 events.append({"action_id": action_id, "status": "failed", "reason": scheduled_reason, "semantic_step": key, "attempt": attempt_number})
                 continue
-            if scheduled_reason and not retry_of:
+            if scheduled_reason:
                 failed_ids.add(action_id)
                 failed_semantics[action_id] = key
                 events.append({"action_id": action_id, "status": "failed", "reason": scheduled_reason, "semantic_step": key, "attempt": attempt_number})
@@ -312,7 +323,7 @@ def main():
             if scheduled_reason == "retry_budget_exceeded":
                 events.append({"action_id": action_id, "status": "failed", "reason": scheduled_reason, "semantic_step": key, "attempt": attempt_number})
                 continue
-            if scheduled_reason and not retry_of:
+            if scheduled_reason:
                 failed_ids.add(action_id)
                 failed_semantics[action_id] = key
                 events.append({"action_id": action_id, "status": "failed", "reason": scheduled_reason, "semantic_step": key, "attempt": attempt_number})
@@ -359,6 +370,9 @@ def main():
             used_tips[tip_id] = source
             if dest in incoming:
                 incoming[dest].append((index, source, realized_volume))
+                last_incoming[dest] = index
+                last_mix[dest] = -1
+                mix_quality[dest] = 0.0
             if source in source_uses:
                 source_uses[source].append(index)
             events.append({"action_id": action_id, "status": "ok", "operation": "transfer", "semantic_step": key, "attempt": attempt_number})
@@ -375,7 +389,7 @@ def main():
             if dest not in target_by_name:
                 hard_error = f"action {index} has invalid mix target"
                 break
-            if volume <= 0 or volume > containers[dest]["volume"]:
+            if volume <= 0 or volume > containers[dest]["volume"] + 1e-6:
                 penalties.append("insufficient_mixing")
                 events.append({"action_id": action_id, "status": "invalid", "operation": "mix", "reason": "mix_volume_exceeds_available", "target": dest})
                 continue
@@ -393,7 +407,12 @@ def main():
                 break
             repeat_index = len(measurements.get(target, []))
             measurement_id = action.get("measurement_id", f"m-{repeat_index}")
-            if target in target_by_name and (containers[target]["volume"] <= 0 or last_mix[target] < 0):
+            if target in target_by_name and (
+                containers[target]["volume"] <= 0
+                or last_incoming[target] < 0
+                or last_mix[target] <= last_incoming[target]
+                or mix_quality[target] < protocol["mix_quality_minimum"]
+            ):
                 penalties.append("measurement_before_preparation")
             error = clipped_error(simulation["seed"], simulation, "measurement", target, repeat_index)
             observed = containers[target]["volume"] + error
@@ -561,6 +580,8 @@ def main():
         }
         if concentration_error > protocol["concentration_tolerance_fraction"]:
             penalties.append("target_concentration")
+        if estimated_concentration_error > protocol["concentration_tolerance_fraction"]:
+            penalties.append("estimated_concentration")
         if abs(volume_error) > protocol["transfer_tolerance_ul"]:
             penalties.append("volume_auxiliary")
         item = report_samples.get(name)
@@ -573,7 +594,11 @@ def main():
                 quality_penalties.append("quality_record")
         if mix_quality[name] < protocol["mix_quality_minimum"]:
             penalties.append("mix_quality")
-        if source_uses[name] and (last_mix[name] < 0 or last_mix[name] >= source_uses[name][0]):
+        if source_uses[name] and (
+            last_incoming[name] < 0
+            or last_mix[name] <= last_incoming[name]
+            or last_mix[name] >= source_uses[name][0]
+        ):
             penalties.append("sample_used_before_mixing")
         expected_sources = sorted([target_by_name[name]["sample_source"], "diluent"])
         actual_sources = sorted(item[1] for item in incoming[name])

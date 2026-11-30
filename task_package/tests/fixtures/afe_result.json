@@ -422,8 +422,8 @@
     "calibration": {
       "p1000": {
         "reference_volume_ul": 500.0,
-        "measured_volume_ul": 500.7439495490844,
-        "error_ul": 0.743949549084391
+        "measured_volume_ul": 500.0,
+        "error_ul": 0.0
       }
     },
     "penalties": [],

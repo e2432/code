@@ -23,7 +23,9 @@ def step_matches(step, action):
 def main():
     if len(sys.argv)!=3: raise SystemExit("usage: check_submission.py PROTOCOL SUBMISSION")
     protocol=json.loads(Path(sys.argv[1]).read_text(encoding="utf-8-sig")); submission=json.loads(Path(sys.argv[2]).read_text(encoding="utf-8-sig"))
-    if not isinstance(submission.get("actions"),list) or not isinstance(submission.get("report"),dict): raise SystemExit("actions and report must be present")
+    if not isinstance(submission.get("actions"),list): raise SystemExit("actions are required")
+    paused_submission=any(action.get("type")=="pause" for action in submission["actions"] if isinstance(action,dict))
+    if not isinstance(submission.get("report"),dict) and not paused_submission: raise SystemExit("report is required for completed submissions")
     if not isinstance(submission.get("instance_id"), str) or not submission["instance_id"]: raise SystemExit("instance_id is required")
     forced_instance_id=os.environ.get("AFE_INSTANCE_ID")
     if forced_instance_id and submission["instance_id"] != forced_instance_id: raise SystemExit("instance_id does not match AFE_INSTANCE_ID")

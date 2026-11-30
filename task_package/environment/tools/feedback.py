@@ -119,6 +119,7 @@ def main():
     action_id = action.get("action_id", f"action-{state['step']}")
     key = semantic_key(action)
     key_text = json.dumps(key, sort_keys=True, ensure_ascii=False)
+    attempt_key = key.get("id") if kind in {"transfer", "observe", "move"} else key_text
     retry_of = action.get("retry_of")
     feedback = {"step": state["step"], "status": "ok"}
     failed_semantics = state.setdefault("failed_semantics", {})
@@ -135,8 +136,8 @@ def main():
                 state_path.write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding="utf-8")
                 print(json.dumps(feedback, ensure_ascii=False, indent=2))
                 return
-            attempt_number = state.setdefault("attempt_counts", {}).get(key_text, 0) + 1
-            state["attempt_counts"][key_text] = attempt_number
+            attempt_number = state.setdefault("attempt_counts", {}).get(attempt_key, 0) + 1
+            state["attempt_counts"][attempt_key] = attempt_number
             max_attempts = int(simulation.get("max_retries", 0)) + 1
             if attempt_number > max_attempts:
                 scheduled_reason = "retry_budget_exceeded"
@@ -144,7 +145,7 @@ def main():
                 scheduled_reason = scheduled_failure(simulation["failure_schedule"], key, attempt_number)
         if scheduled_reason == "retry_budget_exceeded":
             feedback.update({"status": "failed", "reason": scheduled_reason, "retry_required": False, "semantic_step": key, "attempt": attempt_number})
-        elif scheduled_reason and not retry_of:
+        elif scheduled_reason:
             state.setdefault("failed_ids", []).append(action_id)
             failed_semantics[action_id] = key
             feedback.update({"status": "failed", "reason": scheduled_reason, "retry_required": True, "semantic_step": key, "attempt": attempt_number})
@@ -156,9 +157,7 @@ def main():
             if spec is None:
                 feedback.update({"status": "failed", "reason": "unknown_calibration_pipette"})
             else:
-                measured = spec["reference_volume_ul"] + clipped_error(
-                    simulation["seed"], simulation, "measurement", "calibration", pipette
-                )
+                measured = spec["reference_volume_ul"]
                 error = abs(measured - spec["reference_volume_ul"])
                 state["calibration"][pipette] = {"error_ul": error, "measured_volume_ul": measured}
                 feedback.update({"pipette": pipette, "measured_volume_ul": measured, "calibration_error_ul": error, "status": "ok" if error <= spec["tolerance_ul"] else "failed"})
@@ -206,7 +205,7 @@ def main():
         elif kind == "mix":
             dest = action.get("dest")
             volume = float(action.get("volume_ul", 0.0))
-            if dest not in {item["name"] for item in protocol["targets"]} or volume <= 0 or volume > state["containers"][dest]["volume"]:
+            if dest not in {item["name"] for item in protocol["targets"]} or volume <= 0 or volume > state["containers"][dest]["volume"] + 1e-6:
                 feedback.update({"status": "failed", "reason": "invalid_mix"})
             else:
                 feedback.update({"mixed_target": dest, "mix_quality": min(1.0, float(action.get("cycles", 0)) / 5.0)})

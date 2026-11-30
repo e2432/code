@@ -2,7 +2,7 @@
 
 ## 任务目标
 
-在仿真实验室中控制机械臂和移液工具，从固定的 1000 µM 库存液制备 500、250、125 和 62.5 µM 四级样品。Agent 需要完成连续稀释、P1000 校准、空白样和标准样的体积质控、重复测量和质量报告，并依据反馈处理移液失败、液体不足、混匀不足、视觉识别失败、运动碰撞和吸头携带污染。
+在抽象动作接口中控制移液流程，从固定的 1000 µM 库存液制备 500、250、125 和 62.5 µM 四级样品。Agent 需要完成连续稀释、P1000 校准、空白样和标准样的体积质控、重复测量和质量报告，并依据合成反馈处理移液失败、液体不足、混匀不足、标签观测失败、运动动作失败和吸头携带污染。当前 `observe`、`move` 只记录动作与反馈，不模拟相机、位姿或机械臂动力学。
 
 任务属于 AFE L1，不要求科学突破。当前版本的标准样和空白样只有体积质控功能；独立浓度 assay 属于后续扩展。
 
@@ -17,12 +17,13 @@
 ```bash
 python3 /work/tools/feedback.py --protocol /work/input/protocol.json --state /work/output/feedback_state.json --action /work/output/next_action.json
 python3 /work/tools/check_submission.py /work/input/protocol.json /work/output/submission.json
+python3 /work/tools/progress.py --path /work/output/progress.json --step <step_id> --status completed --instance-id "$AFE_INSTANCE_ID"
 ```
 
 动作字段如下：
 
 - `observe`、`move`：必须包含协议声明的 `step_id`、`action_id`，失败后可用 `retry_of` 重试；故障按 `step_id + attempt` 注入，与动作名称无关。
-- `calibrate`：字段为 `pipette`、`reference_volume_ul`、`measured_volume_ul`。反馈工具根据评测器固定的校准误差生成实际观测值，提交的 `measured_volume_ul` 只作为动作字段，不是可信真值。校准是流程质控记录，本版本不自动用校准值修正移液。
+- `calibrate`：字段为 `pipette`、`reference_volume_ul`、`measured_volume_ul`。本 L1 版本没有隐藏移液器偏差模型，反馈工具使用公开参考体积作为基准，提交的 `measured_volume_ul` 只作为动作字段，不是科学真值。校准是必须记录的流程质控动作，本版本不自动用校准值修正移液。
 - `transfer`：字段为 `step_id`、`action_id`、`source`、`dest`、`volume_ul`、`pipette`、`tip_id`；重试增加 `retry_of`，且必须引用同一逻辑步骤的真实失败尝试。
 - `mix`：字段为 `dest`、`volume_ul`、`cycles`；至少 3 圈，混匀体积必须不超过容器当前体积。每个目标管必须在完成两次转移并混匀后才能作为下一级样品使用。
 - `measure`：字段为 `target`、`measurement_id`；每个目标管、空白样和标准样至少测量三次。目标管只能在完成制备并混匀后测量，空管或未混匀测量会触发科学门失败。
