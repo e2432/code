@@ -1,0 +1,10 @@
+{
+  "version": "0.1.0-alpha",
+  "level": "L1",
+  "sample_size_mm": [10, 10],
+  "declared_region_mm": [3, 3],
+  "optics": {"mode": "reflectance_brightfield", "objective": "10x/0.25", "camera_px": [2048, 2048], "pixel_um": 3.45, "bit_depth": 12},
+  "budget": {"tiles": 25, "total_frames": 52, "max_actions": 120},
+  "results": ["conforming", "nonconforming", "insufficient_budget", "unscannable", "safe_stop"],
+  "pending": ["focus_tolerance", "POD", "false_positive_rate", "tile_positions", "harbor_replay"]
+}

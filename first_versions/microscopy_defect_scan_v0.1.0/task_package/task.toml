@@ -1,0 +1,28 @@
+schema_version = "1.4"
+artifacts = ["/work/output", { source = "/microscope_snapshot/session.json", service = "microscope" }]
+[task]
+name = "afe/microscopy-defect-scan"
+version = "0.1.0-alpha"
+description = "显微镜导航与缺陷扫描的 L1 合成首版任务包"
+authors = [{ name = "AFE scientific embodied intelligence" }]
+[metadata.afe]
+protocol_version = "1.0"
+level = "L1"
+domains = ["材料"]
+[metadata.afe.score_mapping]
+url = "tests/score.py"
+description = "核验扫描覆盖、图像预算、对照和结果"
+[agent]
+timeout_sec = 2400
+[environment]
+workdir = "/work"
+cpus = 2
+memory_mb = 2048
+storage_mb = 4096
+network_mode = "no-network"
+[verifier]
+environment_mode = "separate"
+timeout_sec = 180
+[[verifier.collect]]
+service = "microscope"
+command = "python3 /service/export_state.py"

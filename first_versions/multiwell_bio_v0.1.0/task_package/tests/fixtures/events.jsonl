@@ -1,0 +1,8 @@
+{"event":"observe_plate","action_id":"a1","step_id":"s1","attempt":1,"sequence":1}
+{"event":"mix_plate","action_id":"a2","step_id":"s2","attempt":1,"sequence":2}
+{"event":"incubate","action_id":"a3","step_id":"s3","attempt":1,"sequence":3}
+{"event":"move_plate","action_id":"a4","step_id":"s4","attempt":1,"sequence":4}
+{"event":"plate_read","action_id":"a5","step_id":"s5","attempt":1,"sequence":5}
+{"event":"finish","action_id":"a6","step_id":"s6","attempt":1,"sequence":6}
+{"event":"finished","sequence":7}
+

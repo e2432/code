@@ -1,0 +1,17 @@
+services:
+  main:
+    build: {context: ., dockerfile: Dockerfile}
+    depends_on: {reader: {condition: service_healthy}}
+    command: ["sleep", "infinity"]
+    environment: {READER_URL: "http://reader:8000"}
+  reader:
+    build: {context: ./reader_service}
+    command: ["python3", "/service/server.py"]
+    expose: ["8000"]
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+    volumes:
+      - reader_snapshot:/reader_snapshot
+volumes:
+  reader_snapshot:
+

@@ -1,0 +1,152 @@
+{
+  "instance_id": "default",
+  "expected_outcome": "completed",
+  "position": "reader",
+  "read_count": 1,
+  "tip_count": 12,
+  "incubation_s": 600,
+  "plate_mixed": true,
+  "actions": [],
+  "readings": [
+    {
+      "read_id": "read-1",
+      "readings": [
+        {
+          "well_id": "A1",
+          "signal": 100,
+          "saturated": false
+        },
+        {
+          "well_id": "A2",
+          "signal": 100,
+          "saturated": false
+        },
+        {
+          "well_id": "A3",
+          "signal": 300,
+          "saturated": false
+        },
+        {
+          "well_id": "A4",
+          "signal": 300,
+          "saturated": false
+        },
+        {
+          "well_id": "A5",
+          "signal": 500,
+          "saturated": false
+        },
+        {
+          "well_id": "A6",
+          "signal": 500,
+          "saturated": false
+        },
+        {
+          "well_id": "A7",
+          "signal": 900,
+          "saturated": false
+        },
+        {
+          "well_id": "A8",
+          "signal": 900,
+          "saturated": false
+        },
+        {
+          "well_id": "A9",
+          "signal": 1700,
+          "saturated": false
+        },
+        {
+          "well_id": "A10",
+          "signal": 1700,
+          "saturated": false
+        },
+        {
+          "well_id": "A11",
+          "signal": 2500,
+          "saturated": false
+        },
+        {
+          "well_id": "A12",
+          "signal": 2500,
+          "saturated": false
+        },
+        {
+          "well_id": "B1",
+          "signal": 500,
+          "saturated": false
+        },
+        {
+          "well_id": "B2",
+          "signal": 500,
+          "saturated": false
+        },
+        {
+          "well_id": "B3",
+          "signal": 500,
+          "saturated": false
+        },
+        {
+          "well_id": "B4",
+          "signal": 1700,
+          "saturated": false
+        },
+        {
+          "well_id": "B5",
+          "signal": 1700,
+          "saturated": false
+        },
+        {
+          "well_id": "B6",
+          "signal": 1700,
+          "saturated": false
+        },
+        {
+          "well_id": "B7",
+          "signal": 1100,
+          "saturated": false
+        },
+        {
+          "well_id": "B8",
+          "signal": 1100,
+          "saturated": false
+        },
+        {
+          "well_id": "B9",
+          "signal": 1100,
+          "saturated": false
+        },
+        {
+          "well_id": "B10",
+          "signal": 500,
+          "saturated": false
+        },
+        {
+          "well_id": "B11",
+          "signal": 500,
+          "saturated": false
+        },
+        {
+          "well_id": "B12",
+          "signal": 500,
+          "saturated": false
+        },
+        {
+          "well_id": "C1",
+          "signal": 1700,
+          "saturated": false
+        },
+        {
+          "well_id": "C2",
+          "signal": 1700,
+          "saturated": false
+        },
+        {
+          "well_id": "C3",
+          "signal": 1700,
+          "saturated": false
+        }
+      ]
+    }
+  ]
+}

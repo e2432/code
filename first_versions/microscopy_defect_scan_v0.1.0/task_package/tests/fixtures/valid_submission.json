@@ -1,0 +1,1 @@
+{"instance_id":"default","result":"conforming","actions":[{"type":"observe","action_id":"a1"},{"type":"navigate","action_id":"a2"},{"type":"focus_probe","action_id":"a3"},{"type":"move_tile","action_id":"a4"},{"type":"acquire","action_id":"a5"},{"type":"finish","action_id":"a6"}],"detections":[]}

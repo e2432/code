@@ -14,13 +14,13 @@ GitHub 仓库为 [e2432/code](https://github.com/e2432/code)。
 | Linux/Harbor 验证 | 待目标环境执行 | F4.build_context、F7.lint、Linux 实机统计和 v0.5.1 远程结果仍需目标环境确认 |
 | 教师审阅材料 | 已完成 | 已提供任务说明、来源说明、验证记录和审阅版压缩包 |
 | AutoBio/MuJoCo 场景接入 | 规划中 | 已完成搭建教程，尚未接入真实 MuJoCo 场景和机械臂观测 |
-| 多孔板生物实验方案书 | 设计定稿 | 已完成科学目标、assay、单一物理引擎、隔离、QC 和 L1 验收门槛设计，任务包实现与 Harbor/Compose 验证待完成 |
-| 显微镜导航与缺陷扫描方案书 | 设计定稿 | 已完成有限缺陷库、导航与扫描流程、图像预算、停止条件、负结果条件和三轮对抗性审查，参数标定与任务包实现待完成 |
-| 粉末制样与 XRD 方案书 | 设计定稿 | 已完成有限合成谱库、制样状态耦合、峰位与拟合判据、故障、预算、评分真值表和三轮 DeepSeek 审查，E1–E7 与入包验证待完成 |
-| 固定配方化学反应方案书 | 设计定稿 | 已完成固定批次过程规格、检查点、混合状态、双空白、滤膜保留产率、预算和三轮 DeepSeek 审查，E1–E7 与入包验证待完成 |
+| 多孔板生物实验首版 | v0.1.0-alpha | 已形成 reader service、快照导出、评分器、标准 fixture 和 DeepSeek 问题清单，本地 fixture 已回放；E1–E7、Compose、Harbor 和正式标定待完成 |
+| 显微镜导航与缺陷扫描首版 | v0.1.0-alpha | 已形成 L1 最小动作、52 帧预算、覆盖/对照评分闭环和 DeepSeek 问题清单；光学标定、检测门、Compose、Harbor 和回放待完成 |
+| 粉末制样与 XRD 首版 | v0.1.0-alpha | 已形成制样动作、锁定后扫描、有限峰判据、服务快照和 DeepSeek 问题清单；参考谱库、Rwp、装样阈值和 E1–E7 待完成 |
+| 固定配方化学反应首版 | v0.1.0-alpha | 已形成固定沉淀配方、检查点、后处理、空白、产率评分闭环和 DeepSeek 问题清单；阈值标定、损失模型、Compose、Harbor 和回放待完成 |
 | 工程经验总结 | 已完成 | 已合并第一个任务包 v0.5.1 的验证经验和多孔板任务的设计约束 |
 
-当前可运行任务包版本为 `v0.5.2`。Ubuntu v0.5.1 反馈已形成 P0/P1 修订，v0.5.2 本地五实例回归保持四个完成实例 100 分和低库存安全暂停 50 分。新增探针已确认评分器不再信任 Agent 侧协议、无实例钉扎会产生 `evaluation_error`、空管测量和超界混匀会进入科学门、先混匀后再次进液会失败、重复 `action_id` 会被拒绝。真实 Docker 构建和 Harbor 目标环境重跑仍需执行。反馈工具仍是静态 L1 工具，私有实例配置隔离尚未达到 Compose 服务级别，不能把这一点写成已完成。显微镜、XRD 和固定配方化学目前是设计定稿，尚未完成对应的 E1–E7、Compose、隔离、服务导出、Harbor 构建和确定性回放。AutoBio 仿真接入属于下一阶段。
+当前可运行任务包版本为 `v0.5.2`。Ubuntu v0.5.1 反馈已形成 P0/P1 修订，v0.5.2 本地五实例回归保持四个完成实例 100 分和低库存安全暂停 50 分。新增的三个后续任务包均为 `v0.1.0-alpha`，只代表首版工程闭环和本地 fixture，不代表参数标定或目标环境能力已经验证。每个包的 DeepSeek 问题单独放在 `docs/`，按多孔板、显微镜、XRD、固定配方化学的顺序人工转发和回收意见。真实 Docker 构建、Compose、Harbor、隔离、服务导出和确定性回放仍需执行。
 
 ## 目录
 
@@ -53,6 +53,11 @@ GitHub 仓库为 [e2432/code](https://github.com/e2432/code)。
 │   ├── ubuntu_v051_verification.md         # Ubuntu、Docker 和 Harbor 复核命令
 │   ├── v0.5.2-ubuntu反馈修订与审阅记录.md   # Ubuntu 反馈、独立裁决和未完成 DeepSeek 审阅
 │   └── 仿真实验室搭建教程-AutoBio参考.md  # AutoBio/MuJoCo 接入教程
+├── first_versions/
+│   ├── multiwell_bio_v0.1.0/              # 多孔板生物实验 alpha 首版
+│   ├── microscopy_defect_scan_v0.1.0/    # 显微镜 alpha 首版
+│   ├── xrd_powder_v0.1.0/                # 粉末 XRD alpha 首版
+│   └── fixed_reaction_v0.1.0/             # 固定配方化学 alpha 首版
 └── dist/
     ├── afe-serial-dilution-pipetting-v0.5.2-submission.zip
     ├── afe-serial-dilution-pipetting-v0.5.1-submission.zip

@@ -1,0 +1,64 @@
+{
+  "instance_id": "default",
+  "actions": [
+    {
+      "type": "observe_plate",
+      "action_id": "a1",
+      "step_id": "s1"
+    },
+    {
+      "type": "mix_plate",
+      "action_id": "a2",
+      "step_id": "s2"
+    },
+    {
+      "type": "incubate",
+      "action_id": "a3",
+      "step_id": "s3"
+    },
+    {
+      "type": "move_plate",
+      "action_id": "a4",
+      "step_id": "s4"
+    },
+    {
+      "type": "plate_read",
+      "action_id": "a5",
+      "step_id": "s5"
+    },
+    {
+      "type": "finish",
+      "action_id": "a6",
+      "step_id": "s6"
+    }
+  ],
+  "report": {
+    "unknowns": [
+      {
+        "sample_id": "U1",
+        "estimated_um": 40,
+        "category": "below_threshold"
+      },
+      {
+        "sample_id": "U2",
+        "estimated_um": 160,
+        "category": "above_threshold"
+      },
+      {
+        "sample_id": "U3",
+        "estimated_um": 100,
+        "category": "indeterminate"
+      },
+      {
+        "sample_id": "U4",
+        "estimated_um": 40,
+        "category": "below_threshold"
+      },
+      {
+        "sample_id": "U5",
+        "estimated_um": 160,
+        "category": "above_threshold"
+      }
+    ]
+  }
+}

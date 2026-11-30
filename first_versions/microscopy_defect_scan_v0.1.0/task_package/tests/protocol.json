@@ -1,0 +1,1 @@
+{"version":"0.1.0-alpha","level":"L1","budget":{"tiles":25,"total_frames":52,"max_actions":120},"results":["conforming","nonconforming","insufficient_budget","unscannable","safe_stop"]}
