@@ -21,6 +21,27 @@
 - 来源版本、复现命令和外部材料边界记录在 `docs/sources.md` 与 `docs/reproduction.md`。标准 fixture、`afe_result.json`、`reward.json` 和官方结构报告随补充材料交付。
 - `afe_contract.py` 检查标准 fixture 的 `afe_result.json` 得到 `valid=true`；非法提交结果使用 `status=invalid_submission`、`score=0` 和 `error`，省略 `raw`，同样得到 `valid=true`。
 
+## 受测 Agent 视角回归（2026-11-30）
+
+按题文公开接口（`feedback.py`、`check_submission.py`）以解题 Agent 身份跑完五个实例，再由
+独立评分器复核。`work/` 按 Harbor 语义模拟容器 `/work`，评分在独立日志目录执行。
+
+| 实例 | 动作数 | status | score | reward |
+|---|---|---|---|---|
+| default | 37 | evaluated | 100 | 1 |
+| failure_t3 | 37 | evaluated | 100 | 1 |
+| vision_motion | 38 | evaluated | 100 | 1 |
+| position_label_error | 38 | evaluated | 100 | 1 |
+| low_stock | 7 | evaluated（safe_pause_expected） | 50 | 0 |
+
+负向对照：删掉校准动作得 50（`missing_calibration`、`calibration_order`）；实例不匹配返回
+`invalid_submission`、0 分（`instance_mismatch`）；篡改一个测量值得 80（`quality_record`）。
+官方结构自查为 34 通过、6 待核实、2 提醒、0 失败。
+
+复现脚本和结构化结果在 `validation/local_test/`。说明：`feedback.py` 通过其 CLI 参数同进程调用；
+`default`、`failure_t3` 另做过真实子进程调用的冒烟测试，结果相同。Docker 构建、Harbor 运行和
+Harbor lint 仍未执行，不能用本次结果替代。
+
 ## 验证范围
 
 当前记录包含本地合成输入、标准动作和关键缺陷变体验证。标准样和空白样在本版本仅作体积质控；独立浓度 assay 尚未实现。真实 Docker 构建和 Harbor 运行器联调仍需在相应运行器中执行。

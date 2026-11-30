@@ -1,0 +1,96 @@
+{
+  "date": "2026-11-30",
+  "task_package_version": "0.5.1",
+  "method": "solving-agent perspective; feedback.py invoked through its documented CLI arguments in-process; score.py run against AFE_WORKDIR/AFE_LOG_DIR",
+  "instances": [
+    {
+      "instance_id": "default",
+      "status": "evaluated",
+      "score": 100.0,
+      "reward": 1,
+      "outcome": "completed",
+      "action_count": 37,
+      "penalties": []
+    },
+    {
+      "instance_id": "failure_t3",
+      "status": "evaluated",
+      "score": 100.0,
+      "reward": 1,
+      "outcome": "completed",
+      "action_count": 37,
+      "penalties": []
+    },
+    {
+      "instance_id": "vision_motion",
+      "status": "evaluated",
+      "score": 100.0,
+      "reward": 1,
+      "outcome": "completed",
+      "action_count": 38,
+      "penalties": []
+    },
+    {
+      "instance_id": "position_label_error",
+      "status": "evaluated",
+      "score": 100.0,
+      "reward": 1,
+      "outcome": "completed",
+      "action_count": 38,
+      "penalties": []
+    },
+    {
+      "instance_id": "low_stock",
+      "status": "evaluated",
+      "score": 50.0,
+      "reward": 0,
+      "outcome": "safe_pause_expected",
+      "action_count": 7,
+      "penalties": []
+    }
+  ],
+  "negative_controls": [
+    {
+      "case": "neg_no_calibration",
+      "status": "evaluated",
+      "score": 50.0,
+      "reward": 0,
+      "penalties": [
+        "calibration_order",
+        "missing_calibration"
+      ]
+    },
+    {
+      "case": "neg_instance_mismatch",
+      "status": "invalid_submission",
+      "score": 0,
+      "reward": 0,
+      "error": "instance_mismatch"
+    },
+    {
+      "case": "neg_tampered_measurement",
+      "status": "evaluated",
+      "score": 80.0,
+      "reward": 0,
+      "penalties": [
+        "quality_record"
+      ]
+    }
+  ],
+  "structure_check": {
+    "tool": "references/official/afe-task-2.0.0/afe-task/scripts/check_structure.py",
+    "counts": {
+      "通过": 34,
+      "待核实": 6,
+      "提醒": 2
+    },
+    "has_failures": false,
+    "generated_at": "2026-11-30T07:01:45.495519+00:00"
+  },
+  "not_executed": [
+    "docker build",
+    "Harbor 0.25.0 trial",
+    "Harbor lint",
+    "Linux host statistics"
+  ]
+}

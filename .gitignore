@@ -4,6 +4,7 @@ __pycache__/
 .mypy_cache/
 selfcheck/
 remote_test_fixture/
+_local_test_runs/
 *.log
 slurm-*.out
 .DS_Store
