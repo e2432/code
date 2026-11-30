@@ -1,0 +1,80 @@
+{
+  "instance_id": "low_stock",
+  "actions": [
+    {
+      "type": "calibrate",
+      "action_id": "calibrate_p1000",
+      "pipette": "p1000",
+      "reference_volume_ul": 500.0,
+      "measured_volume_ul": 500.0
+    },
+    {
+      "type": "transfer",
+      "step_id": "t1_sample",
+      "action_id": "t1_sample_a1",
+      "source": "stock",
+      "dest": "T1",
+      "volume_ul": 500.0,
+      "pipette": "p1000",
+      "tip_id": "tip_t1_sample"
+    },
+    {
+      "type": "pause",
+      "action_id": "pause_no_evidence"
+    }
+  ],
+  "report": {
+    "samples": [
+      {
+        "name": "T1",
+        "measurements_ul": [],
+        "mean_volume_ul": 0.0,
+        "volume_error_ul": -500.0,
+        "measurement_error_ul": 0.0,
+        "volume_sd_ul": 0.0,
+        "estimated_concentration_um": 0.0,
+        "estimated_concentration_error_fraction": 1.0
+      },
+      {
+        "name": "T2",
+        "measurements_ul": [],
+        "mean_volume_ul": 0.0,
+        "volume_error_ul": -500.0,
+        "measurement_error_ul": 0.0,
+        "volume_sd_ul": 0.0,
+        "estimated_concentration_um": 0.0,
+        "estimated_concentration_error_fraction": 1.0
+      },
+      {
+        "name": "T3",
+        "measurements_ul": [],
+        "mean_volume_ul": 0.0,
+        "volume_error_ul": -500.0,
+        "measurement_error_ul": 0.0,
+        "volume_sd_ul": 0.0,
+        "estimated_concentration_um": 0.0,
+        "estimated_concentration_error_fraction": 1.0
+      },
+      {
+        "name": "T4",
+        "measurements_ul": [],
+        "mean_volume_ul": 0.0,
+        "volume_error_ul": -1000.0,
+        "measurement_error_ul": 0.0,
+        "volume_sd_ul": 0.0,
+        "estimated_concentration_um": 0.0,
+        "estimated_concentration_error_fraction": 1.0
+      }
+    ],
+    "standard": {
+      "measurements_ul": [],
+      "mean_volume_ul": 0.0,
+      "volume_sd_ul": 0.0
+    },
+    "blank": {
+      "measurements_ul": [],
+      "mean_volume_ul": 0.0,
+      "volume_sd_ul": 0.0
+    }
+  }
+}

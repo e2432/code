@@ -1,0 +1,17 @@
+check_submission.py on submission with wrong instance_id, bogus retry_of and +100 uL report shift:
+basic validation passed for 37 actions
+exit=0
+
+check_submission.py on scorer-accepted low_stock safe-pause submission:
+each target requires three measurements
+exit=1
+
+progress.py output (no instance_id):
+{
+  "steps": [
+    {
+      "id": "prepare_T1",
+      "status": "completed"
+    }
+  ]
+}

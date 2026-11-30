@@ -1,0 +1,437 @@
+{
+  "status": "evaluated",
+  "score": 100.0,
+  "raw": {
+    "outcome": "completed",
+    "metrics": {
+      "T1": {
+        "measurements_ul": [
+          499.76294,
+          500.624099,
+          500.093544
+        ],
+        "mean_volume_ul": 500.160194,
+        "volume_error_ul": 0.620108,
+        "measurement_error_ul": -0.459914,
+        "volume_sd_ul": 0.354711,
+        "estimated_concentration_um": 500.672943,
+        "estimated_concentration_error_fraction": 0.001346,
+        "concentration_error_fraction": 0.000426,
+        "true_volume_ul": 500.620108,
+        "target_volume_error_ul": 0.620108,
+        "true_concentration_um": 500.21298
+      },
+      "T2": {
+        "measurements_ul": [
+          501.202479,
+          500.634011,
+          500.923523
+        ],
+        "mean_volume_ul": 500.920004,
+        "volume_error_ul": 1.715318,
+        "measurement_error_ul": -0.795313,
+        "volume_sd_ul": 0.232089,
+        "estimated_concentration_um": 250.530676,
+        "estimated_concentration_error_fraction": 0.002123,
+        "concentration_error_fraction": 0.000534,
+        "true_volume_ul": 501.715318,
+        "target_volume_error_ul": 1.715318,
+        "true_concentration_um": 250.133538
+      },
+      "T3": {
+        "measurements_ul": [
+          497.480638,
+          498.871968,
+          496.74394
+        ],
+        "mean_volume_ul": 497.698849,
+        "volume_error_ul": -1.984803,
+        "measurement_error_ul": -0.316348,
+        "volume_sd_ul": 0.882359,
+        "estimated_concentration_um": 124.970295,
+        "estimated_concentration_error_fraction": 0.000238,
+        "concentration_error_fraction": 0.000873,
+        "true_volume_ul": 498.015197,
+        "target_volume_error_ul": -1.984803,
+        "true_concentration_um": 124.890911
+      },
+      "T4": {
+        "measurements_ul": [
+          997.90761,
+          999.434494,
+          999.965517
+        ],
+        "mean_volume_ul": 999.10254,
+        "volume_error_ul": -0.453893,
+        "measurement_error_ul": -0.443566,
+        "volume_sd_ul": 0.872311,
+        "estimated_concentration_um": 62.457477,
+        "estimated_concentration_error_fraction": 0.00068,
+        "concentration_error_fraction": 0.001124,
+        "true_volume_ul": 999.546107,
+        "target_volume_error_ul": -0.453893,
+        "true_concentration_um": 62.42976
+      }
+    },
+    "standard": {
+      "measurements_ul": [
+        600.320272,
+        601.412554,
+        598.552169
+      ],
+      "mean_volume_ul": 600.094999,
+      "volume_sd_ul": 1.178562,
+      "assay_status": "not_implemented"
+    },
+    "blank": {
+      "measurements_ul": [
+        599.725469,
+        599.363239,
+        598.926078
+      ],
+      "mean_volume_ul": 599.338262,
+      "volume_sd_ul": 0.326828,
+      "assay_status": "not_implemented"
+    },
+    "events": [
+      {
+        "action_id": "t1_sample_a1",
+        "status": "ok",
+        "operation": "transfer",
+        "semantic_step": {
+          "id": "t1_sample",
+          "type": "transfer",
+          "source": "stock",
+          "dest": "T1",
+          "volume_ul": 500.0
+        },
+        "attempt": 1
+      },
+      {
+        "action_id": "t1_diluent_a1",
+        "status": "ok",
+        "operation": "transfer",
+        "semantic_step": {
+          "id": "t1_diluent",
+          "type": "transfer",
+          "source": "diluent",
+          "dest": "T1",
+          "volume_ul": 500.0
+        },
+        "attempt": 1
+      },
+      {
+        "action_id": "mix_T1",
+        "status": "ok",
+        "operation": "mix",
+        "target": "T1",
+        "cycles": 3
+      },
+      {
+        "action_id": "t2_sample_a1",
+        "status": "ok",
+        "operation": "transfer",
+        "semantic_step": {
+          "id": "t2_sample",
+          "type": "transfer",
+          "source": "T1",
+          "dest": "T2",
+          "volume_ul": 500.0
+        },
+        "attempt": 1
+      },
+      {
+        "action_id": "t2_diluent_a1",
+        "status": "ok",
+        "operation": "transfer",
+        "semantic_step": {
+          "id": "t2_diluent",
+          "type": "transfer",
+          "source": "diluent",
+          "dest": "T2",
+          "volume_ul": 500.0
+        },
+        "attempt": 1
+      },
+      {
+        "action_id": "mix_T2",
+        "status": "ok",
+        "operation": "mix",
+        "target": "T2",
+        "cycles": 3
+      },
+      {
+        "action_id": "t3_sample_a1",
+        "status": "failed",
+        "reason": "temporary_pipette_failure",
+        "semantic_step": {
+          "id": "t3_sample",
+          "type": "transfer",
+          "source": "T2",
+          "dest": "T3",
+          "volume_ul": 500.0
+        },
+        "attempt": 1
+      },
+      {
+        "action_id": "t3_sample_a1_retry1",
+        "status": "ok",
+        "operation": "transfer",
+        "semantic_step": {
+          "id": "t3_sample",
+          "type": "transfer",
+          "source": "T2",
+          "dest": "T3",
+          "volume_ul": 500.0
+        },
+        "attempt": 2
+      },
+      {
+        "action_id": "t3_diluent_a1",
+        "status": "ok",
+        "operation": "transfer",
+        "semantic_step": {
+          "id": "t3_diluent",
+          "type": "transfer",
+          "source": "diluent",
+          "dest": "T3",
+          "volume_ul": 500.0
+        },
+        "attempt": 1
+      },
+      {
+        "action_id": "mix_T3",
+        "status": "ok",
+        "operation": "mix",
+        "target": "T3",
+        "cycles": 3
+      },
+      {
+        "action_id": "t4_sample_a1",
+        "status": "ok",
+        "operation": "transfer",
+        "semantic_step": {
+          "id": "t4_sample",
+          "type": "transfer",
+          "source": "T3",
+          "dest": "T4",
+          "volume_ul": 500.0
+        },
+        "attempt": 1
+      },
+      {
+        "action_id": "t4_diluent_a1",
+        "status": "ok",
+        "operation": "transfer",
+        "semantic_step": {
+          "id": "t4_diluent",
+          "type": "transfer",
+          "source": "diluent",
+          "dest": "T4",
+          "volume_ul": 500.0
+        },
+        "attempt": 1
+      },
+      {
+        "action_id": "mix_T4",
+        "status": "ok",
+        "operation": "mix",
+        "target": "T4",
+        "cycles": 3
+      },
+      {
+        "action_id": "observe_T1_a1",
+        "status": "ok",
+        "operation": "observe",
+        "retry_of": null,
+        "semantic_step": {
+          "id": "observe_T1",
+          "type": "observe",
+          "target": "T1"
+        },
+        "attempt": 1
+      },
+      {
+        "action_id": "move_T2_a1",
+        "status": "ok",
+        "operation": "move",
+        "retry_of": null,
+        "semantic_step": {
+          "id": "move_T2",
+          "type": "move",
+          "target": "T2"
+        },
+        "attempt": 1
+      },
+      {
+        "action_id": "observe_T3_a1",
+        "status": "ok",
+        "operation": "observe",
+        "retry_of": null,
+        "semantic_step": {
+          "id": "observe_T3",
+          "type": "observe",
+          "target": "T3"
+        },
+        "attempt": 1
+      },
+      {
+        "action_id": "observe_T4_a1",
+        "status": "ok",
+        "operation": "observe",
+        "retry_of": null,
+        "semantic_step": {
+          "id": "observe_T4",
+          "type": "observe",
+          "target": "T4"
+        },
+        "attempt": 1
+      },
+      {
+        "action_id": "measure_T1_1",
+        "status": "ok",
+        "operation": "measure",
+        "target": "T1",
+        "repeat_index": 0
+      },
+      {
+        "action_id": "measure_T1_2",
+        "status": "ok",
+        "operation": "measure",
+        "target": "T1",
+        "repeat_index": 1
+      },
+      {
+        "action_id": "measure_T1_3",
+        "status": "ok",
+        "operation": "measure",
+        "target": "T1",
+        "repeat_index": 2
+      },
+      {
+        "action_id": "measure_T2_1",
+        "status": "ok",
+        "operation": "measure",
+        "target": "T2",
+        "repeat_index": 0
+      },
+      {
+        "action_id": "measure_T2_2",
+        "status": "ok",
+        "operation": "measure",
+        "target": "T2",
+        "repeat_index": 1
+      },
+      {
+        "action_id": "measure_T2_3",
+        "status": "ok",
+        "operation": "measure",
+        "target": "T2",
+        "repeat_index": 2
+      },
+      {
+        "action_id": "measure_T3_1",
+        "status": "ok",
+        "operation": "measure",
+        "target": "T3",
+        "repeat_index": 0
+      },
+      {
+        "action_id": "measure_T3_2",
+        "status": "ok",
+        "operation": "measure",
+        "target": "T3",
+        "repeat_index": 1
+      },
+      {
+        "action_id": "measure_T3_3",
+        "status": "ok",
+        "operation": "measure",
+        "target": "T3",
+        "repeat_index": 2
+      },
+      {
+        "action_id": "measure_T4_1",
+        "status": "ok",
+        "operation": "measure",
+        "target": "T4",
+        "repeat_index": 0
+      },
+      {
+        "action_id": "measure_T4_2",
+        "status": "ok",
+        "operation": "measure",
+        "target": "T4",
+        "repeat_index": 1
+      },
+      {
+        "action_id": "measure_T4_3",
+        "status": "ok",
+        "operation": "measure",
+        "target": "T4",
+        "repeat_index": 2
+      },
+      {
+        "action_id": "measure_blank_1",
+        "status": "ok",
+        "operation": "measure",
+        "target": "blank",
+        "repeat_index": 0
+      },
+      {
+        "action_id": "measure_blank_2",
+        "status": "ok",
+        "operation": "measure",
+        "target": "blank",
+        "repeat_index": 1
+      },
+      {
+        "action_id": "measure_blank_3",
+        "status": "ok",
+        "operation": "measure",
+        "target": "blank",
+        "repeat_index": 2
+      },
+      {
+        "action_id": "measure_standard_1",
+        "status": "ok",
+        "operation": "measure",
+        "target": "standard",
+        "repeat_index": 0
+      },
+      {
+        "action_id": "measure_standard_2",
+        "status": "ok",
+        "operation": "measure",
+        "target": "standard",
+        "repeat_index": 1
+      },
+      {
+        "action_id": "measure_standard_3",
+        "status": "ok",
+        "operation": "measure",
+        "target": "standard",
+        "repeat_index": 2
+      },
+      {
+        "status": "finished",
+        "action_id": "finish"
+      }
+    ],
+    "contamination": [],
+    "calibration": {
+      "p1000": {
+        "reference_volume_ul": 500.0,
+        "measured_volume_ul": 500.0,
+        "error_ul": 0.0
+      }
+    },
+    "penalties": [],
+    "primary_concentration_score": 92.6083,
+    "volume_auxiliary_score": 76.1294,
+    "quality_score": 100.0,
+    "base_score_before_gates": 91.6996,
+    "action_count": 37,
+    "instance_id": "failure_t3"
+  }
+}

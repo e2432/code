@@ -1,0 +1,11 @@
+{
+  "type": "transfer",
+  "step_id": "t1_sample",
+  "action_id": "bogus_retry",
+  "retry_of": "does_not_exist",
+  "source": "stock",
+  "dest": "T1",
+  "volume_ul": 500.0,
+  "pipette": "p1000",
+  "tip_id": "tip_bogus"
+}

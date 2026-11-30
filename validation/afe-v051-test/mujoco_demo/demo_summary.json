@@ -1,0 +1,13 @@
+{
+  "episode": 0,
+  "success_final": true,
+  "success_seen_during_run": true,
+  "sim_steps": 7220,
+  "video_frames": 288,
+  "fps": 20,
+  "videos": {
+    "front": "/home/robot/project1/agent/afe-v051-test/mujoco_demo/pipette_image.mp4",
+    "wrist": "/home/robot/project1/agent/afe-v051-test/mujoco_demo/pipette_wrist_image.mp4"
+  },
+  "log_dir": "/home/robot/project1/agent/afe-v051-test/mujoco_demo/autobio_logs/episode0"
+}

@@ -1,0 +1,5 @@
+python 3.11.18 | Linux-6.8.0-138-generic-x86_64-with-glibc2.35
+mujoco 3.3.0 | numpy 2.4.6 | scipy 1.17.1 | jax 0.10.2
+MuJoCo EGL headless smoke:
+headless_step_ok time= 0.020000000000000004 mujoco= 3.3.0
+AutoBio repo cloned: 104M; repo script execution not run (permission denied by auto-mode classifier).
