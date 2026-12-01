@@ -1,0 +1,15 @@
+services:
+  main:
+    build: {context: ., dockerfile: Dockerfile}
+    command: ["sleep", "infinity"]
+    depends_on: {xrd: {condition: service_healthy}}
+  xrd:
+    build: {context: ./xrd_service}
+    command: ["python3", "/service/server.py"]
+    expose: ["8000"]
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+    volumes:
+      - xrd_snapshot:/xrd_snapshot
+volumes:
+  xrd_snapshot:
