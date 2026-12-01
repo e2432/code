@@ -148,6 +148,7 @@ class BaseTaskBridge:
         verified = verifier_path(self.task)
         log_path = self.episode.root / "verifier" / "stdout.log"
         env = os.environ.copy()
+        env["PYTHONDONTWRITEBYTECODE"] = "1"
         env["AFE_WORKDIR"] = str(self.episode.root / "afe_work")
         env["AFE_LOG_DIR"] = str(self.episode.root / "verifier")
         env["AFE_INSTANCE_ID"] = self.instance

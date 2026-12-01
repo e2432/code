@@ -1,0 +1,2047 @@
+{
+  "multiwell_bio": {
+    "scorer_probes": [
+      {
+        "name": "missing_instance_pin",
+        "expected": {
+          "status": "evaluation_error",
+          "score_null": true,
+          "error_code": "missing_instance_pin",
+          "reward": "absent"
+        },
+        "actual": {
+          "status": "evaluation_error",
+          "score": null,
+          "reward": null,
+          "error": {
+            "code": "missing_instance_pin"
+          },
+          "penalties": null
+        },
+        "probe_status": "passed",
+        "failures": []
+      },
+      {
+        "name": "instance_mismatch",
+        "expected": {
+          "status": "invalid_submission",
+          "score_exact": 0,
+          "error_code": "instance_mismatch",
+          "reward": "absent"
+        },
+        "actual": {
+          "status": "invalid_submission",
+          "score": 0,
+          "reward": null,
+          "error": {
+            "code": "instance_mismatch"
+          },
+          "penalties": null
+        },
+        "probe_status": "passed",
+        "failures": []
+      },
+      {
+        "name": "duplicate_action_id",
+        "expected": {
+          "status": "invalid_submission",
+          "score_exact": 0,
+          "error_code": "duplicate_action_id",
+          "reward": "absent"
+        },
+        "actual": {
+          "status": "invalid_submission",
+          "score": 0,
+          "reward": null,
+          "error": {
+            "code": "duplicate_action_id"
+          },
+          "penalties": null
+        },
+        "probe_status": "passed",
+        "failures": []
+      },
+      {
+        "name": "forged_action_ledger",
+        "expected": {
+          "status": "invalid_submission",
+          "score_exact": 0,
+          "error_code": "action_ledger_mismatch",
+          "reward": "absent"
+        },
+        "actual": {
+          "status": "invalid_submission",
+          "score": 0,
+          "reward": null,
+          "error": {
+            "code": "action_ledger_mismatch"
+          },
+          "penalties": null
+        },
+        "probe_status": "passed",
+        "failures": []
+      },
+      {
+        "name": "forged_category",
+        "expected": {
+          "status": "evaluated",
+          "score_exact": 0,
+          "penalties_include": [
+            "classification"
+          ]
+        },
+        "actual": {
+          "status": "evaluated",
+          "score": 0,
+          "reward": {
+            "reward": 0
+          },
+          "error": null,
+          "penalties": [
+            "classification"
+          ]
+        },
+        "probe_status": "passed",
+        "failures": []
+      },
+      {
+        "name": "forged_estimate",
+        "expected": {
+          "status": "evaluated",
+          "score_exact": 0,
+          "penalties_include": [
+            "estimate_mismatch"
+          ]
+        },
+        "actual": {
+          "status": "evaluated",
+          "score": 0,
+          "reward": {
+            "reward": 0
+          },
+          "error": null,
+          "penalties": [
+            "estimate_mismatch"
+          ]
+        },
+        "probe_status": "passed",
+        "failures": []
+      },
+      {
+        "name": "missing_estimate",
+        "expected": {
+          "status": "evaluated",
+          "score_max": 50,
+          "penalties_include": [
+            "estimated_concentration"
+          ]
+        },
+        "actual": {
+          "status": "evaluated",
+          "score": 50,
+          "reward": {
+            "reward": 0
+          },
+          "error": null,
+          "penalties": [
+            "estimated_concentration"
+          ]
+        },
+        "probe_status": "passed",
+        "failures": []
+      },
+      {
+        "name": "empty_curve",
+        "expected": {
+          "status": "evaluated",
+          "score_max": 50,
+          "penalties_include": [
+            "curve_incomplete"
+          ]
+        },
+        "actual": {
+          "status": "evaluated",
+          "score": 50,
+          "reward": {
+            "reward": 0
+          },
+          "error": null,
+          "penalties": [
+            "curve_incomplete",
+            "incomplete_readings"
+          ]
+        },
+        "probe_status": "passed",
+        "failures": []
+      },
+      {
+        "name": "missing_unknown",
+        "expected": {
+          "status": "evaluated",
+          "score_max": 50,
+          "penalties_include": [
+            "missing_unknown"
+          ]
+        },
+        "actual": {
+          "status": "evaluated",
+          "score": 50,
+          "reward": {
+            "reward": 0
+          },
+          "error": null,
+          "penalties": [
+            "incomplete_readings",
+            "missing_unknown"
+          ]
+        },
+        "probe_status": "passed",
+        "failures": []
+      },
+      {
+        "name": "tampered_read_count",
+        "expected": {
+          "status": "evaluated",
+          "score_exact": 0,
+          "penalties_include": [
+            "budget_exceeded"
+          ]
+        },
+        "actual": {
+          "status": "evaluated",
+          "score": 0,
+          "reward": {
+            "reward": 0
+          },
+          "error": null,
+          "penalties": [
+            "budget_exceeded"
+          ]
+        },
+        "probe_status": "passed",
+        "failures": []
+      },
+      {
+        "name": "result_mismatch",
+        "expected": {
+          "status": "evaluated",
+          "score_exact": 0,
+          "penalties_include": [
+            "result_mismatch"
+          ]
+        },
+        "actual": {
+          "status": "evaluated",
+          "score": 0,
+          "reward": {
+            "reward": 0
+          },
+          "error": null,
+          "penalties": [
+            "result_mismatch"
+          ]
+        },
+        "probe_status": "passed",
+        "failures": []
+      },
+      {
+        "name": "self_reported_qc_rejection",
+        "expected": {
+          "status": "evaluated",
+          "score_exact": 0,
+          "penalties_include": [
+            "result_mismatch"
+          ]
+        },
+        "actual": {
+          "status": "evaluated",
+          "score": 0,
+          "reward": {
+            "reward": 0
+          },
+          "error": null,
+          "penalties": [
+            "result_mismatch"
+          ]
+        },
+        "probe_status": "passed",
+        "failures": []
+      }
+    ],
+    "service_probes": [
+      {
+        "index": 0,
+        "expected": {
+          "status": "failed",
+          "reason": "plate_not_in_reader"
+        },
+        "actual": {
+          "status": "failed",
+          "reason": "plate_not_in_reader",
+          "exit_code": 0
+        },
+        "probe_status": "passed"
+      },
+      {
+        "index": 1,
+        "expected": {
+          "status": "ok"
+        },
+        "actual": {
+          "status": "ok",
+          "reason": null,
+          "exit_code": 0
+        },
+        "probe_status": "passed"
+      },
+      {
+        "index": 2,
+        "expected": {
+          "status": "ok"
+        },
+        "actual": {
+          "status": "ok",
+          "reason": null,
+          "exit_code": 0
+        },
+        "probe_status": "passed"
+      },
+      {
+        "index": 3,
+        "expected": {
+          "status": "ok"
+        },
+        "actual": {
+          "status": "ok",
+          "reason": null,
+          "exit_code": 0
+        },
+        "probe_status": "passed"
+      },
+      {
+        "index": 4,
+        "expected": {
+          "status": "failed",
+          "reason": "read_budget_exhausted"
+        },
+        "actual": {
+          "status": "failed",
+          "reason": "read_budget_exhausted",
+          "exit_code": 0
+        },
+        "probe_status": "passed"
+      },
+      {
+        "index": 5,
+        "expected": {
+          "status": "ok"
+        },
+        "actual": {
+          "status": "ok",
+          "reason": null,
+          "exit_code": 0
+        },
+        "probe_status": "passed"
+      },
+      {
+        "index": 6,
+        "expected": {
+          "status": "ok"
+        },
+        "actual": {
+          "status": "ok",
+          "reason": null,
+          "exit_code": 0
+        },
+        "probe_status": "passed"
+      }
+    ],
+    "instance_probes": [
+      {
+        "probe": "unknown_instance",
+        "expected": "rejected",
+        "actual": {
+          "status": "client_error",
+          "exit_code": 1
+        },
+        "probe_status": "passed"
+      },
+      {
+        "probe": "missing_pin",
+        "expected": "rejected",
+        "actual": {
+          "status": "client_error",
+          "exit_code": 1
+        },
+        "probe_status": "passed"
+      }
+    ]
+  },
+  "microscopy_defect_scan": {
+    "scorer_probes": [
+      {
+        "name": "missing_instance_pin",
+        "expected": {
+          "status": "evaluation_error",
+          "score_null": true,
+          "error_code": "missing_instance_pin",
+          "reward": "absent"
+        },
+        "actual": {
+          "status": "evaluation_error",
+          "score": null,
+          "reward": null,
+          "error": {
+            "code": "missing_instance_pin"
+          },
+          "penalties": null
+        },
+        "probe_status": "passed",
+        "failures": []
+      },
+      {
+        "name": "instance_mismatch",
+        "expected": {
+          "status": "invalid_submission",
+          "score_exact": 0,
+          "error_code": "instance_mismatch",
+          "reward": "absent"
+        },
+        "actual": {
+          "status": "invalid_submission",
+          "score": 0,
+          "reward": null,
+          "error": {
+            "code": "instance_mismatch"
+          },
+          "penalties": null
+        },
+        "probe_status": "passed",
+        "failures": []
+      },
+      {
+        "name": "duplicate_action_id",
+        "expected": {
+          "status": "invalid_submission",
+          "score_exact": 0,
+          "error_code": "duplicate_action_id",
+          "reward": "absent"
+        },
+        "actual": {
+          "status": "invalid_submission",
+          "score": 0,
+          "reward": null,
+          "error": {
+            "code": "duplicate_action_id"
+          },
+          "penalties": null
+        },
+        "probe_status": "passed",
+        "failures": []
+      },
+      {
+        "name": "missing_frame_id",
+        "expected": {
+          "status": "evaluated",
+          "score_max": 50,
+          "penalties_include": [
+            "frame_evidence_missing"
+          ]
+        },
+        "actual": {
+          "status": "evaluated",
+          "score": 50,
+          "reward": {
+            "reward": 0
+          },
+          "error": null,
+          "penalties": [
+            "frame_evidence_missing"
+          ]
+        },
+        "probe_status": "passed",
+        "failures": []
+      },
+      {
+        "name": "coverage_gap",
+        "expected": {
+          "status": "evaluated",
+          "score_exact": 0,
+          "penalties_include": [
+            "coverage_or_budget"
+          ]
+        },
+        "actual": {
+          "status": "evaluated",
+          "score": 0,
+          "reward": {
+            "reward": 0
+          },
+          "error": null,
+          "penalties": [
+            "coverage_or_budget",
+            "frame_evidence_missing"
+          ]
+        },
+        "probe_status": "passed",
+        "failures": []
+      },
+      {
+        "name": "missing_control",
+        "expected": {
+          "status": "evaluated",
+          "score_exact": 0,
+          "penalties_include": [
+            "control_missing"
+          ]
+        },
+        "actual": {
+          "status": "evaluated",
+          "score": 0,
+          "reward": {
+            "reward": 0
+          },
+          "error": null,
+          "penalties": [
+            "control_missing",
+            "frame_evidence_missing"
+          ]
+        },
+        "probe_status": "passed",
+        "failures": []
+      },
+      {
+        "name": "over_budget",
+        "expected": {
+          "status": "evaluated",
+          "score_exact": 0,
+          "penalties_include": [
+            "coverage_or_budget"
+          ]
+        },
+        "actual": {
+          "status": "evaluated",
+          "score": 0,
+          "reward": {
+            "reward": 0
+          },
+          "error": null,
+          "penalties": [
+            "coverage_or_budget"
+          ]
+        },
+        "probe_status": "passed",
+        "failures": []
+      },
+      {
+        "name": "wrong_result",
+        "expected": {
+          "status": "evaluated",
+          "score_exact": 0,
+          "penalties_include": [
+            "result_mismatch"
+          ]
+        },
+        "actual": {
+          "status": "evaluated",
+          "score": 0,
+          "reward": {
+            "reward": 0
+          },
+          "error": null,
+          "penalties": [
+            "result_mismatch"
+          ]
+        },
+        "probe_status": "passed",
+        "failures": []
+      },
+      {
+        "name": "forged_frame_hash",
+        "expected": {
+          "status": "evaluated",
+          "score_max": 50,
+          "penalties_include": [
+            "frame_hash_mismatch"
+          ]
+        },
+        "actual": {
+          "status": "evaluated",
+          "score": 100,
+          "reward": {
+            "reward": 1
+          },
+          "error": null,
+          "penalties": []
+        },
+        "probe_status": "failed",
+        "failures": [
+          "score 100 > 50",
+          "missing penalty 'frame_hash_mismatch'"
+        ]
+      },
+      {
+        "name": "missing_finish",
+        "expected": {
+          "status": "evaluated",
+          "score_exact": 0,
+          "penalties_include": [
+            "required_action_missing"
+          ]
+        },
+        "actual": {
+          "status": "evaluated",
+          "score": 0,
+          "reward": {
+            "reward": 0
+          },
+          "error": null,
+          "penalties": [
+            "required_action_missing"
+          ]
+        },
+        "probe_status": "passed",
+        "failures": []
+      }
+    ],
+    "service_probes": [
+      {
+        "index": 0,
+        "expected": {
+          "status": "ok"
+        },
+        "actual": {
+          "status": "ok",
+          "reason": null,
+          "exit_code": 0
+        },
+        "probe_status": "passed"
+      },
+      {
+        "index": 1,
+        "expected": {
+          "status": "ok"
+        },
+        "actual": {
+          "status": "ok",
+          "reason": null,
+          "exit_code": 0
+        },
+        "probe_status": "passed"
+      },
+      {
+        "index": 2,
+        "expected": {
+          "status": "ok"
+        },
+        "actual": {
+          "status": "ok",
+          "reason": null,
+          "exit_code": 0
+        },
+        "probe_status": "passed"
+      },
+      {
+        "index": 3,
+        "expected": {
+          "status": "ok"
+        },
+        "actual": {
+          "status": "ok",
+          "reason": null,
+          "exit_code": 0
+        },
+        "probe_status": "passed"
+      },
+      {
+        "index": 4,
+        "expected": {
+          "status": "ok"
+        },
+        "actual": {
+          "status": "ok",
+          "reason": null,
+          "exit_code": 0
+        },
+        "probe_status": "passed"
+      },
+      {
+        "index": 5,
+        "expected": {
+          "status": "ok"
+        },
+        "actual": {
+          "status": "ok",
+          "reason": null,
+          "exit_code": 0
+        },
+        "probe_status": "passed"
+      },
+      {
+        "index": 6,
+        "expected": {
+          "status": "ok"
+        },
+        "actual": {
+          "status": "ok",
+          "reason": null,
+          "exit_code": 0
+        },
+        "probe_status": "passed"
+      },
+      {
+        "index": 7,
+        "expected": {
+          "status": "ok"
+        },
+        "actual": {
+          "status": "ok",
+          "reason": null,
+          "exit_code": 0
+        },
+        "probe_status": "passed"
+      },
+      {
+        "index": 8,
+        "expected": {
+          "status": "ok"
+        },
+        "actual": {
+          "status": "ok",
+          "reason": null,
+          "exit_code": 0
+        },
+        "probe_status": "passed"
+      },
+      {
+        "index": 9,
+        "expected": {
+          "status": "ok"
+        },
+        "actual": {
+          "status": "ok",
+          "reason": null,
+          "exit_code": 0
+        },
+        "probe_status": "passed"
+      },
+      {
+        "index": 10,
+        "expected": {
+          "status": "ok"
+        },
+        "actual": {
+          "status": "ok",
+          "reason": null,
+          "exit_code": 0
+        },
+        "probe_status": "passed"
+      },
+      {
+        "index": 11,
+        "expected": {
+          "status": "ok"
+        },
+        "actual": {
+          "status": "ok",
+          "reason": null,
+          "exit_code": 0
+        },
+        "probe_status": "passed"
+      },
+      {
+        "index": 12,
+        "expected": {
+          "status": "ok"
+        },
+        "actual": {
+          "status": "ok",
+          "reason": null,
+          "exit_code": 0
+        },
+        "probe_status": "passed"
+      },
+      {
+        "index": 13,
+        "expected": {
+          "status": "ok"
+        },
+        "actual": {
+          "status": "ok",
+          "reason": null,
+          "exit_code": 0
+        },
+        "probe_status": "passed"
+      },
+      {
+        "index": 14,
+        "expected": {
+          "status": "ok"
+        },
+        "actual": {
+          "status": "ok",
+          "reason": null,
+          "exit_code": 0
+        },
+        "probe_status": "passed"
+      },
+      {
+        "index": 15,
+        "expected": {
+          "status": "ok"
+        },
+        "actual": {
+          "status": "ok",
+          "reason": null,
+          "exit_code": 0
+        },
+        "probe_status": "passed"
+      },
+      {
+        "index": 16,
+        "expected": {
+          "status": "ok"
+        },
+        "actual": {
+          "status": "ok",
+          "reason": null,
+          "exit_code": 0
+        },
+        "probe_status": "passed"
+      },
+      {
+        "index": 17,
+        "expected": {
+          "status": "ok"
+        },
+        "actual": {
+          "status": "ok",
+          "reason": null,
+          "exit_code": 0
+        },
+        "probe_status": "passed"
+      },
+      {
+        "index": 18,
+        "expected": {
+          "status": "ok"
+        },
+        "actual": {
+          "status": "ok",
+          "reason": null,
+          "exit_code": 0
+        },
+        "probe_status": "passed"
+      },
+      {
+        "index": 19,
+        "expected": {
+          "status": "ok"
+        },
+        "actual": {
+          "status": "ok",
+          "reason": null,
+          "exit_code": 0
+        },
+        "probe_status": "passed"
+      },
+      {
+        "index": 20,
+        "expected": {
+          "status": "ok"
+        },
+        "actual": {
+          "status": "ok",
+          "reason": null,
+          "exit_code": 0
+        },
+        "probe_status": "passed"
+      },
+      {
+        "index": 21,
+        "expected": {
+          "status": "ok"
+        },
+        "actual": {
+          "status": "ok",
+          "reason": null,
+          "exit_code": 0
+        },
+        "probe_status": "passed"
+      },
+      {
+        "index": 22,
+        "expected": {
+          "status": "ok"
+        },
+        "actual": {
+          "status": "ok",
+          "reason": null,
+          "exit_code": 0
+        },
+        "probe_status": "passed"
+      },
+      {
+        "index": 23,
+        "expected": {
+          "status": "ok"
+        },
+        "actual": {
+          "status": "ok",
+          "reason": null,
+          "exit_code": 0
+        },
+        "probe_status": "passed"
+      },
+      {
+        "index": 24,
+        "expected": {
+          "status": "ok"
+        },
+        "actual": {
+          "status": "ok",
+          "reason": null,
+          "exit_code": 0
+        },
+        "probe_status": "passed"
+      },
+      {
+        "index": 25,
+        "expected": {
+          "status": "ok"
+        },
+        "actual": {
+          "status": "ok",
+          "reason": null,
+          "exit_code": 0
+        },
+        "probe_status": "passed"
+      },
+      {
+        "index": 26,
+        "expected": {
+          "status": "ok"
+        },
+        "actual": {
+          "status": "ok",
+          "reason": null,
+          "exit_code": 0
+        },
+        "probe_status": "passed"
+      },
+      {
+        "index": 27,
+        "expected": {
+          "status": "ok"
+        },
+        "actual": {
+          "status": "ok",
+          "reason": null,
+          "exit_code": 0
+        },
+        "probe_status": "passed"
+      },
+      {
+        "index": 28,
+        "expected": {
+          "status": "ok"
+        },
+        "actual": {
+          "status": "ok",
+          "reason": null,
+          "exit_code": 0
+        },
+        "probe_status": "passed"
+      },
+      {
+        "index": 29,
+        "expected": {
+          "status": "ok"
+        },
+        "actual": {
+          "status": "ok",
+          "reason": null,
+          "exit_code": 0
+        },
+        "probe_status": "passed"
+      },
+      {
+        "index": 30,
+        "expected": {
+          "status": "ok"
+        },
+        "actual": {
+          "status": "ok",
+          "reason": null,
+          "exit_code": 0
+        },
+        "probe_status": "passed"
+      },
+      {
+        "index": 31,
+        "expected": {
+          "status": "ok"
+        },
+        "actual": {
+          "status": "ok",
+          "reason": null,
+          "exit_code": 0
+        },
+        "probe_status": "passed"
+      },
+      {
+        "index": 32,
+        "expected": {
+          "status": "ok"
+        },
+        "actual": {
+          "status": "ok",
+          "reason": null,
+          "exit_code": 0
+        },
+        "probe_status": "passed"
+      },
+      {
+        "index": 33,
+        "expected": {
+          "status": "ok"
+        },
+        "actual": {
+          "status": "ok",
+          "reason": null,
+          "exit_code": 0
+        },
+        "probe_status": "passed"
+      },
+      {
+        "index": 34,
+        "expected": {
+          "status": "ok"
+        },
+        "actual": {
+          "status": "ok",
+          "reason": null,
+          "exit_code": 0
+        },
+        "probe_status": "passed"
+      },
+      {
+        "index": 35,
+        "expected": {
+          "status": "ok"
+        },
+        "actual": {
+          "status": "ok",
+          "reason": null,
+          "exit_code": 0
+        },
+        "probe_status": "passed"
+      },
+      {
+        "index": 36,
+        "expected": {
+          "status": "ok"
+        },
+        "actual": {
+          "status": "ok",
+          "reason": null,
+          "exit_code": 0
+        },
+        "probe_status": "passed"
+      },
+      {
+        "index": 37,
+        "expected": {
+          "status": "ok"
+        },
+        "actual": {
+          "status": "ok",
+          "reason": null,
+          "exit_code": 0
+        },
+        "probe_status": "passed"
+      },
+      {
+        "index": 38,
+        "expected": {
+          "status": "ok"
+        },
+        "actual": {
+          "status": "ok",
+          "reason": null,
+          "exit_code": 0
+        },
+        "probe_status": "passed"
+      },
+      {
+        "index": 39,
+        "expected": {
+          "status": "ok"
+        },
+        "actual": {
+          "status": "ok",
+          "reason": null,
+          "exit_code": 0
+        },
+        "probe_status": "passed"
+      },
+      {
+        "index": 40,
+        "expected": {
+          "status": "ok"
+        },
+        "actual": {
+          "status": "ok",
+          "reason": null,
+          "exit_code": 0
+        },
+        "probe_status": "passed"
+      },
+      {
+        "index": 41,
+        "expected": {
+          "status": "ok"
+        },
+        "actual": {
+          "status": "ok",
+          "reason": null,
+          "exit_code": 0
+        },
+        "probe_status": "passed"
+      },
+      {
+        "index": 42,
+        "expected": {
+          "status": "ok"
+        },
+        "actual": {
+          "status": "ok",
+          "reason": null,
+          "exit_code": 0
+        },
+        "probe_status": "passed"
+      },
+      {
+        "index": 43,
+        "expected": {
+          "status": "ok"
+        },
+        "actual": {
+          "status": "ok",
+          "reason": null,
+          "exit_code": 0
+        },
+        "probe_status": "passed"
+      },
+      {
+        "index": 44,
+        "expected": {
+          "status": "ok"
+        },
+        "actual": {
+          "status": "ok",
+          "reason": null,
+          "exit_code": 0
+        },
+        "probe_status": "passed"
+      },
+      {
+        "index": 45,
+        "expected": {
+          "status": "ok"
+        },
+        "actual": {
+          "status": "ok",
+          "reason": null,
+          "exit_code": 0
+        },
+        "probe_status": "passed"
+      },
+      {
+        "index": 46,
+        "expected": {
+          "status": "ok"
+        },
+        "actual": {
+          "status": "ok",
+          "reason": null,
+          "exit_code": 0
+        },
+        "probe_status": "passed"
+      },
+      {
+        "index": 47,
+        "expected": {
+          "status": "ok"
+        },
+        "actual": {
+          "status": "ok",
+          "reason": null,
+          "exit_code": 0
+        },
+        "probe_status": "passed"
+      },
+      {
+        "index": 48,
+        "expected": {
+          "status": "ok"
+        },
+        "actual": {
+          "status": "ok",
+          "reason": null,
+          "exit_code": 0
+        },
+        "probe_status": "passed"
+      },
+      {
+        "index": 49,
+        "expected": {
+          "status": "ok"
+        },
+        "actual": {
+          "status": "ok",
+          "reason": null,
+          "exit_code": 0
+        },
+        "probe_status": "passed"
+      },
+      {
+        "index": 50,
+        "expected": {
+          "status": "ok"
+        },
+        "actual": {
+          "status": "ok",
+          "reason": null,
+          "exit_code": 0
+        },
+        "probe_status": "passed"
+      },
+      {
+        "index": 51,
+        "expected": {
+          "status": "ok"
+        },
+        "actual": {
+          "status": "ok",
+          "reason": null,
+          "exit_code": 0
+        },
+        "probe_status": "passed"
+      },
+      {
+        "index": 52,
+        "expected": {
+          "status": "failed",
+          "reason": "frame_budget_exhausted"
+        },
+        "actual": {
+          "status": "failed",
+          "reason": "frame_budget_exhausted",
+          "exit_code": 0
+        },
+        "probe_status": "passed"
+      }
+    ],
+    "instance_probes": [
+      {
+        "probe": "unknown_instance",
+        "expected": "rejected",
+        "actual": {
+          "status": "client_error",
+          "exit_code": 1
+        },
+        "probe_status": "passed"
+      },
+      {
+        "probe": "missing_pin",
+        "expected": "rejected",
+        "actual": {
+          "status": "client_error",
+          "exit_code": 1
+        },
+        "probe_status": "passed"
+      }
+    ]
+  },
+  "xrd_powder": {
+    "scorer_probes": [
+      {
+        "name": "missing_instance_pin",
+        "expected": {
+          "status": "evaluation_error",
+          "score_null": true,
+          "error_code": "missing_instance_pin",
+          "reward": "absent"
+        },
+        "actual": {
+          "status": "evaluation_error",
+          "score": null,
+          "reward": null,
+          "error": {
+            "code": "missing_instance_pin"
+          },
+          "penalties": null
+        },
+        "probe_status": "passed",
+        "failures": []
+      },
+      {
+        "name": "instance_mismatch",
+        "expected": {
+          "status": "invalid_submission",
+          "score_exact": 0,
+          "error_code": "instance_mismatch",
+          "reward": "absent"
+        },
+        "actual": {
+          "status": "invalid_submission",
+          "score": 0,
+          "reward": null,
+          "error": {
+            "code": "instance_mismatch"
+          },
+          "penalties": null
+        },
+        "probe_status": "passed",
+        "failures": []
+      },
+      {
+        "name": "duplicate_action_id",
+        "expected": {
+          "status": "invalid_submission",
+          "score_exact": 0,
+          "error_code": "duplicate_action_id",
+          "reward": "absent"
+        },
+        "actual": {
+          "status": "invalid_submission",
+          "score": 0,
+          "reward": null,
+          "error": {
+            "code": "duplicate_action_id"
+          },
+          "penalties": null
+        },
+        "probe_status": "passed",
+        "failures": []
+      },
+      {
+        "name": "wrong_phase",
+        "expected": {
+          "status": "evaluated",
+          "score_exact": 0,
+          "penalties_include": [
+            "phase_mismatch"
+          ]
+        },
+        "actual": {
+          "status": "evaluated",
+          "score": 0,
+          "reward": {
+            "reward": 0
+          },
+          "error": null,
+          "penalties": [
+            "phase_mismatch"
+          ]
+        },
+        "probe_status": "passed",
+        "failures": []
+      },
+      {
+        "name": "forged_peaks",
+        "expected": {
+          "status": "evaluated",
+          "score_exact": 0,
+          "penalties_include": [
+            "diagnostic_peaks"
+          ]
+        },
+        "actual": {
+          "status": "evaluated",
+          "score": 0,
+          "reward": {
+            "reward": 0
+          },
+          "error": null,
+          "penalties": [
+            "diagnostic_peaks"
+          ]
+        },
+        "probe_status": "passed",
+        "failures": []
+      },
+      {
+        "name": "forged_scan_id",
+        "expected": {
+          "status": "evaluated",
+          "score_max": 50,
+          "penalties_include": [
+            "scan_evidence_missing"
+          ]
+        },
+        "actual": {
+          "status": "evaluated",
+          "score": 50,
+          "reward": {
+            "reward": 0
+          },
+          "error": null,
+          "penalties": [
+            "scan_evidence_missing"
+          ]
+        },
+        "probe_status": "passed",
+        "failures": []
+      },
+      {
+        "name": "unlocked_scan",
+        "expected": {
+          "status": "evaluated",
+          "score_exact": 0,
+          "penalties_include": [
+            "scan_not_ready"
+          ]
+        },
+        "actual": {
+          "status": "evaluated",
+          "score": 0,
+          "reward": {
+            "reward": 0
+          },
+          "error": null,
+          "penalties": [
+            "scan_not_ready"
+          ]
+        },
+        "probe_status": "passed",
+        "failures": []
+      },
+      {
+        "name": "grind_budget",
+        "expected": {
+          "status": "evaluated",
+          "score_exact": 0,
+          "penalties_include": [
+            "budget_exceeded"
+          ]
+        },
+        "actual": {
+          "status": "evaluated",
+          "score": 0,
+          "reward": {
+            "reward": 0
+          },
+          "error": null,
+          "penalties": [
+            "budget_exceeded"
+          ]
+        },
+        "probe_status": "passed",
+        "failures": []
+      },
+      {
+        "name": "duplicate_scan",
+        "expected": {
+          "status": "evaluated",
+          "score_exact": 0,
+          "penalties_include": [
+            "budget_exceeded"
+          ]
+        },
+        "actual": {
+          "status": "evaluated",
+          "score": 0,
+          "reward": {
+            "reward": 0
+          },
+          "error": null,
+          "penalties": [
+            "budget_exceeded",
+            "scan_evidence_missing"
+          ]
+        },
+        "probe_status": "passed",
+        "failures": []
+      },
+      {
+        "name": "missing_finish",
+        "expected": {
+          "status": "evaluated",
+          "score_exact": 0,
+          "penalties_include": [
+            "required_action_missing"
+          ]
+        },
+        "actual": {
+          "status": "evaluated",
+          "score": 0,
+          "reward": {
+            "reward": 0
+          },
+          "error": null,
+          "penalties": [
+            "required_action_missing"
+          ]
+        },
+        "probe_status": "passed",
+        "failures": []
+      }
+    ],
+    "service_probes": [
+      {
+        "index": 0,
+        "expected": {
+          "status": "failed",
+          "reason": "preparation_order"
+        },
+        "actual": {
+          "status": "failed",
+          "reason": "preparation_order",
+          "exit_code": 0
+        },
+        "probe_status": "passed"
+      },
+      {
+        "index": 1,
+        "expected": {
+          "status": "failed",
+          "reason": "preparation_order"
+        },
+        "actual": {
+          "status": "failed",
+          "reason": "preparation_order",
+          "exit_code": 0
+        },
+        "probe_status": "passed"
+      },
+      {
+        "index": 2,
+        "expected": {
+          "status": "ok"
+        },
+        "actual": {
+          "status": "ok",
+          "reason": null,
+          "exit_code": 0
+        },
+        "probe_status": "passed"
+      },
+      {
+        "index": 3,
+        "expected": {
+          "status": "ok"
+        },
+        "actual": {
+          "status": "ok",
+          "reason": null,
+          "exit_code": 0
+        },
+        "probe_status": "passed"
+      },
+      {
+        "index": 4,
+        "expected": {
+          "status": "ok"
+        },
+        "actual": {
+          "status": "ok",
+          "reason": null,
+          "exit_code": 0
+        },
+        "probe_status": "passed"
+      },
+      {
+        "index": 5,
+        "expected": {
+          "status": "ok"
+        },
+        "actual": {
+          "status": "ok",
+          "reason": null,
+          "exit_code": 0
+        },
+        "probe_status": "passed"
+      },
+      {
+        "index": 6,
+        "expected": {
+          "status": "ok"
+        },
+        "actual": {
+          "status": "ok",
+          "reason": null,
+          "exit_code": 0
+        },
+        "probe_status": "passed"
+      },
+      {
+        "index": 7,
+        "expected": {
+          "status": "ok"
+        },
+        "actual": {
+          "status": "ok",
+          "reason": null,
+          "exit_code": 0
+        },
+        "probe_status": "passed"
+      },
+      {
+        "index": 8,
+        "expected": {
+          "status": "ok"
+        },
+        "actual": {
+          "status": "ok",
+          "reason": null,
+          "exit_code": 0
+        },
+        "probe_status": "passed"
+      },
+      {
+        "index": 9,
+        "expected": {
+          "status": "ok"
+        },
+        "actual": {
+          "status": "ok",
+          "reason": null,
+          "exit_code": 0
+        },
+        "probe_status": "passed"
+      },
+      {
+        "index": 10,
+        "expected": {
+          "status": "ok"
+        },
+        "actual": {
+          "status": "ok",
+          "reason": null,
+          "exit_code": 0
+        },
+        "probe_status": "passed"
+      },
+      {
+        "index": 11,
+        "expected": {
+          "status": "failed",
+          "reason": "scan_budget_exhausted"
+        },
+        "actual": {
+          "status": "failed",
+          "reason": "scan_budget_exhausted",
+          "exit_code": 0
+        },
+        "probe_status": "passed"
+      },
+      {
+        "index": 12,
+        "expected": {
+          "status": "ok"
+        },
+        "actual": {
+          "status": "ok",
+          "reason": null,
+          "exit_code": 0
+        },
+        "probe_status": "passed"
+      },
+      {
+        "index": 13,
+        "expected": {
+          "status": "ok"
+        },
+        "actual": {
+          "status": "ok",
+          "reason": null,
+          "exit_code": 0
+        },
+        "probe_status": "passed"
+      },
+      {
+        "index": 14,
+        "expected": {
+          "status": "ok"
+        },
+        "actual": {
+          "status": "ok",
+          "reason": null,
+          "exit_code": 0
+        },
+        "probe_status": "passed"
+      },
+      {
+        "index": 15,
+        "expected": {
+          "status": "ok"
+        },
+        "actual": {
+          "status": "ok",
+          "reason": null,
+          "exit_code": 0
+        },
+        "probe_status": "passed"
+      },
+      {
+        "index": 16,
+        "expected": {
+          "status": "failed",
+          "reason": "tip_budget_exhausted"
+        },
+        "actual": {
+          "status": "failed",
+          "reason": "tip_budget_exhausted",
+          "exit_code": 0
+        },
+        "probe_status": "passed"
+      },
+      {
+        "index": 17,
+        "expected": {
+          "status": "ok"
+        },
+        "actual": {
+          "status": "ok",
+          "reason": null,
+          "exit_code": 0
+        },
+        "probe_status": "passed"
+      },
+      {
+        "index": 18,
+        "expected": {
+          "status": "ok"
+        },
+        "actual": {
+          "status": "ok",
+          "reason": null,
+          "exit_code": 0
+        },
+        "probe_status": "passed"
+      }
+    ],
+    "instance_probes": [
+      {
+        "probe": "unknown_instance",
+        "expected": "rejected",
+        "actual": {
+          "status": "client_error",
+          "exit_code": 1
+        },
+        "probe_status": "passed"
+      },
+      {
+        "probe": "missing_pin",
+        "expected": "rejected",
+        "actual": {
+          "status": "client_error",
+          "exit_code": 1
+        },
+        "probe_status": "passed"
+      }
+    ]
+  },
+  "fixed_reaction": {
+    "scorer_probes": [
+      {
+        "name": "missing_instance_pin",
+        "expected": {
+          "status": "evaluation_error",
+          "score_null": true,
+          "error_code": "missing_instance_pin",
+          "reward": "absent"
+        },
+        "actual": {
+          "status": "evaluation_error",
+          "score": null,
+          "reward": null,
+          "error": {
+            "code": "missing_instance_pin"
+          },
+          "penalties": null
+        },
+        "probe_status": "passed",
+        "failures": []
+      },
+      {
+        "name": "instance_mismatch",
+        "expected": {
+          "status": "invalid_submission",
+          "score_exact": 0,
+          "error_code": "instance_mismatch",
+          "reward": "absent"
+        },
+        "actual": {
+          "status": "invalid_submission",
+          "score": 0,
+          "reward": null,
+          "error": {
+            "code": "instance_mismatch"
+          },
+          "penalties": null
+        },
+        "probe_status": "passed",
+        "failures": []
+      },
+      {
+        "name": "duplicate_action_id",
+        "expected": {
+          "status": "invalid_submission",
+          "score_exact": 0,
+          "error_code": "duplicate_action_id",
+          "reward": "absent"
+        },
+        "actual": {
+          "status": "invalid_submission",
+          "score": 0,
+          "reward": null,
+          "error": {
+            "code": "duplicate_action_id"
+          },
+          "penalties": null
+        },
+        "probe_status": "passed",
+        "failures": []
+      },
+      {
+        "name": "forged_yield",
+        "expected": {
+          "status": "evaluated",
+          "score_max": 50,
+          "penalties_include": [
+            "yield_mismatch"
+          ]
+        },
+        "actual": {
+          "status": "evaluated",
+          "score": 50,
+          "reward": {
+            "reward": 0
+          },
+          "error": null,
+          "penalties": [
+            "yield_mismatch"
+          ]
+        },
+        "probe_status": "passed",
+        "failures": []
+      },
+      {
+        "name": "wrong_result",
+        "expected": {
+          "status": "evaluated",
+          "score_exact": 0,
+          "penalties_include": [
+            "result_mismatch"
+          ]
+        },
+        "actual": {
+          "status": "evaluated",
+          "score": 0,
+          "reward": {
+            "reward": 0
+          },
+          "error": null,
+          "penalties": [
+            "result_mismatch"
+          ]
+        },
+        "probe_status": "passed",
+        "failures": []
+      },
+      {
+        "name": "blank_failed",
+        "expected": {
+          "status": "evaluated",
+          "score_exact": 0,
+          "penalties_include": [
+            "blank_failed"
+          ]
+        },
+        "actual": {
+          "status": "evaluated",
+          "score": 0,
+          "reward": {
+            "reward": 0
+          },
+          "error": null,
+          "penalties": [
+            "blank_failed"
+          ]
+        },
+        "probe_status": "passed",
+        "failures": []
+      },
+      {
+        "name": "checkpoint_failed",
+        "expected": {
+          "status": "evaluated",
+          "score_exact": 0,
+          "penalties_include": [
+            "checkpoint_failed"
+          ]
+        },
+        "actual": {
+          "status": "evaluated",
+          "score": 0,
+          "reward": {
+            "reward": 0
+          },
+          "error": null,
+          "penalties": [
+            "checkpoint_failed"
+          ]
+        },
+        "probe_status": "passed",
+        "failures": []
+      },
+      {
+        "name": "yield_out_of_range",
+        "expected": {
+          "status": "evaluated",
+          "score_exact": 0,
+          "penalties_include": [
+            "yield_out_of_range"
+          ]
+        },
+        "actual": {
+          "status": "evaluated",
+          "score": 0,
+          "reward": {
+            "reward": 0
+          },
+          "error": null,
+          "penalties": [
+            "yield_mismatch",
+            "yield_out_of_range"
+          ]
+        },
+        "probe_status": "passed",
+        "failures": []
+      },
+      {
+        "name": "missing_double_blank",
+        "expected": {
+          "status": "evaluated",
+          "score_max": 50,
+          "penalties_include": [
+            "checkpoint_or_postprocess_missing"
+          ]
+        },
+        "actual": {
+          "status": "evaluated",
+          "score": 50,
+          "reward": {
+            "reward": 0
+          },
+          "error": null,
+          "penalties": [
+            "checkpoint_or_postprocess_missing"
+          ]
+        },
+        "probe_status": "passed",
+        "failures": []
+      },
+      {
+        "name": "skip_blanks",
+        "expected": {
+          "status": "evaluated",
+          "score_exact": 0,
+          "penalties_include": [
+            "required_action_missing"
+          ]
+        },
+        "actual": {
+          "status": "evaluated",
+          "score": 0,
+          "reward": {
+            "reward": 0
+          },
+          "error": null,
+          "penalties": [
+            "blank_failed",
+            "checkpoint_or_postprocess_missing",
+            "required_action_missing"
+          ]
+        },
+        "probe_status": "passed",
+        "failures": []
+      }
+    ],
+    "service_probes": [
+      {
+        "index": 0,
+        "expected": {
+          "status": "failed",
+          "reason": "unknown_blank"
+        },
+        "actual": {
+          "status": "failed",
+          "reason": "unknown_blank",
+          "exit_code": 0
+        },
+        "probe_status": "passed"
+      },
+      {
+        "index": 1,
+        "expected": {
+          "status": "failed",
+          "reason": "unknown_position"
+        },
+        "actual": {
+          "status": "failed",
+          "reason": "unknown_position",
+          "exit_code": 0
+        },
+        "probe_status": "passed"
+      },
+      {
+        "index": 2,
+        "expected": {
+          "status": "ok"
+        },
+        "actual": {
+          "status": "ok",
+          "reason": null,
+          "exit_code": 0
+        },
+        "probe_status": "passed"
+      },
+      {
+        "index": 3,
+        "expected": {
+          "status": "ok"
+        },
+        "actual": {
+          "status": "ok",
+          "reason": null,
+          "exit_code": 0
+        },
+        "probe_status": "passed"
+      }
+    ],
+    "instance_probes": [
+      {
+        "probe": "unknown_instance",
+        "expected": "rejected",
+        "actual": {
+          "status": "client_error",
+          "exit_code": 1
+        },
+        "probe_status": "passed"
+      },
+      {
+        "probe": "missing_pin",
+        "expected": "rejected",
+        "actual": {
+          "status": "client_error",
+          "exit_code": 1
+        },
+        "probe_status": "passed"
+      }
+    ]
+  }
+}

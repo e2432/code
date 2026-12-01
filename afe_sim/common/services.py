@@ -36,6 +36,7 @@ class ServiceProcess:
         self.log_path = self.root / "service_logs" / f"{self.service_name}.log"
         self.log_path.parent.mkdir(parents=True, exist_ok=True)
         env = os.environ.copy()
+        env["PYTHONDONTWRITEBYTECODE"] = "1"
         env[self.info["state_env"]] = str(self.state_path)
         env["PYTHONPATH"] = str(REPO_ROOT) + (os.pathsep + env["PYTHONPATH"] if env.get("PYTHONPATH") else "")
         self._log_handle = self.log_path.open("wb")

@@ -1,0 +1,4 @@
+server_report/
+server_report_*.zip
+__pycache__/
+*.py[cod]

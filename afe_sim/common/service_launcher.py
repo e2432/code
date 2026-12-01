@@ -10,6 +10,8 @@ import importlib.util
 import sys
 from http.server import HTTPServer
 
+sys.dont_write_bytecode = True
+
 
 def main():
     parser = argparse.ArgumentParser()
