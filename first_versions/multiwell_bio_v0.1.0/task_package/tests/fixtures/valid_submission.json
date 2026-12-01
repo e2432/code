@@ -46,8 +46,8 @@
       },
       {
         "sample_id": "U3",
-        "estimated_um": 100,
-        "category": "indeterminate"
+        "estimated_um": 160,
+        "category": "above_threshold"
       },
       {
         "sample_id": "U4",
@@ -60,5 +60,6 @@
         "category": "above_threshold"
       }
     ]
-  }
+  },
+  "result": "completed"
 }

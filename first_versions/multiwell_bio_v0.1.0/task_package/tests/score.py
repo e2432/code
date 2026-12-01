@@ -10,6 +10,7 @@ STANDARD_WELLS = {"A1": 0, "A2": 0, "A3": 20, "A4": 20, "A5": 40, "A6": 40,
 UNKNOWN_WELLS = {"B1": "U1", "B2": "U1", "B3": "U1", "B4": "U2", "B5": "U2", "B6": "U2",
                  "B7": "U3", "B8": "U3", "B9": "U3", "B10": "U4", "B11": "U4", "B12": "U4",
                  "C1": "U5", "C2": "U5", "C3": "U5"}
+CANDIDATE_BAND_HALF_WIDTH_UM = 8.0
 
 def write_result(result):
     LOG.mkdir(parents=True, exist_ok=True)
@@ -67,14 +68,13 @@ def main():
             if well in by_well and slope > 0:
                 estimates.setdefault(sample_id, []).append((by_well[well]["signal"] - intercept) / slope)
         estimate_by_sample = {sid: sum(values) / len(values) for sid, values in estimates.items()}
-        expected = {"U1": "below_threshold", "U2": "above_threshold", "U3": "indeterminate", "U4": "below_threshold", "U5": "above_threshold"}
         report = {item.get("sample_id"): item for item in submission.get("report", {}).get("unknowns", [])}
-        for sample_id, category in expected.items():
+        for sample_id in sorted(set(UNKNOWN_WELLS.values())):
             estimate = estimate_by_sample.get(sample_id)
             if estimate is None:
                 penalties.append("missing_unknown")
                 continue
-            recomputed = "indeterminate" if abs(estimate - 100) <= 8 else ("above_threshold" if estimate > 108 else "below_threshold")
+            recomputed = "indeterminate" if abs(estimate - 100) <= CANDIDATE_BAND_HALF_WIDTH_UM else ("above_threshold" if estimate > 100 + CANDIDATE_BAND_HALF_WIDTH_UM else "below_threshold")
             item = report.get(sample_id, {})
             if item.get("category") != recomputed:
                 penalties.append("classification")
@@ -83,8 +83,10 @@ def main():
         curve_summary = {"intercept": intercept, "slope": slope, "rms": residual, "estimates_um": estimate_by_sample}
     if len(readings) < 27:
         penalties.append("incomplete_readings")
+    if submission.get("result", "completed") != snapshot.get("expected_outcome", "completed"):
+        penalties.append("result_mismatch")
     score = 100 if not penalties else 50
-    return write_result({"status": "evaluated", "score": score, "raw": {"outcome": "completed" if score == 100 else "failed", "penalties": sorted(set(penalties)), "curve": curve_summary, "expected_outcome": snapshot.get("expected_outcome")}})
+    return write_result({"status": "evaluated", "score": score, "raw": {"outcome": submission.get("result", "completed") if score == 100 else "failed", "penalties": sorted(set(penalties)), "curve": curve_summary, "expected_outcome": snapshot.get("expected_outcome"), "band_half_width_um": CANDIDATE_BAND_HALF_WIDTH_UM, "band_status": "pending_calibration"}})
 
 if __name__ == "__main__":
     main()

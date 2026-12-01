@@ -22,6 +22,8 @@ GitHub 仓库为 [e2432/code](https://github.com/e2432/code)。
 
 当前可运行任务包版本为 `v0.5.2`。Ubuntu v0.5.1 反馈已形成 P0/P1 修订，v0.5.2 本地五实例回归保持四个完成实例 100 分和低库存安全暂停 50 分。新增的三个后续任务包均为 `v0.1.0-alpha`，只代表首版工程闭环和本地 fixture，不代表参数标定或目标环境能力已经验证。每个包的 DeepSeek 问题单独放在 `docs/`，按多孔板、显微镜、XRD、固定配方化学的顺序人工转发和回收意见。真实 Docker 构建、Compose、Harbor、隔离、服务导出和确定性回放仍需执行。
 
+服务器首轮仿真入口见 [`docs/四个首版任务包-服务器仿真回放教程.md`](docs/四个首版任务包-服务器仿真回放教程.md)。建议在 Ubuntu 上按多孔板、显微镜、XRD、固定配方化学的顺序执行 Compose 配置检查、镜像构建、服务健康检查、最小动作调用、快照导出和评分器 fixture 回放。该轮结果标记为 alpha smoke test，用于发现工程和接口问题。
+
 ## 目录
 
 ```text
@@ -52,7 +54,8 @@ GitHub 仓库为 [e2432/code](https://github.com/e2432/code)。
 │   ├── 任务包工程经验总结.md               # 两个任务包的工程经验与剩余 L1 问题
 │   ├── ubuntu_v051_verification.md         # Ubuntu、Docker 和 Harbor 复核命令
 │   ├── v0.5.2-ubuntu反馈修订与审阅记录.md   # Ubuntu 反馈、独立裁决和未完成 DeepSeek 审阅
-│   └── 仿真实验室搭建教程-AutoBio参考.md  # AutoBio/MuJoCo 接入教程
+│   ├── 仿真实验室搭建教程-AutoBio参考.md  # AutoBio/MuJoCo 接入教程
+│   └── 四个首版任务包-服务器仿真回放教程.md # 四个 alpha 包的 Ubuntu/Compose 回放
 ├── first_versions/
 │   ├── multiwell_bio_v0.1.0/              # 多孔板生物实验 alpha 首版
 │   ├── microscopy_defect_scan_v0.1.0/    # 显微镜 alpha 首版
@@ -89,3 +92,5 @@ python3 task_package/tests/score.py
 标准接口结果写入 `afe_result.json` 和 `reward.json`。完整任务说明见 `task_package/instruction.md`。
 
 Ubuntu、Docker 构建、官方结构自查和 Harbor 结果收集命令见 [`docs/ubuntu_v051_verification.md`](docs/ubuntu_v051_verification.md)。
+
+四个首版任务包的服务器冒烟、服务调用、快照导出和 fixture 回放命令见 [`docs/四个首版任务包-服务器仿真回放教程.md`](docs/四个首版任务包-服务器仿真回放教程.md)。

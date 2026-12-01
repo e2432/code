@@ -3,7 +3,9 @@ import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 
-PRIVATE = {"default": {"expected_outcome": "completed", "unknowns": {"U1": 40, "U2": 160, "U3": 100, "U4": 40, "U5": 160}}}
+PRIVATE = {"default": {"expected_outcome": "completed", "unknowns": {"U1": 40, "U2": 160, "U3": 160, "U4": 40, "U5": 160}}}
+PUBLIC_CONCENTRATIONS = {"A1": 0, "A2": 0, "A3": 20, "A4": 20, "A5": 40, "A6": 40,
+                         "A7": 80, "A8": 80, "A9": 160, "A10": 160, "A11": 240, "A12": 240}
 STATE_PATH = Path(os.environ.get("READER_STATE_PATH", "/reader_snapshot/session.json"))
 
 def initial_state(instance_id):
@@ -70,7 +72,7 @@ class Handler(BaseHTTPRequestHandler):
                 rows = []
                 for well in action.get("wells", []):
                     sample_id = state["sample_wells"].get(well, well)
-                    concentration = state["unknowns"].get(sample_id, 0)
+                    concentration = PUBLIC_CONCENTRATIONS.get(well, state["unknowns"].get(sample_id, 0))
                     rows.append({"well_id": well, "signal": 100 + 10 * concentration, "saturated": False})
                 read_id = "read-" + str(state["read_count"])
                 state["readings"].append({"read_id": read_id, "readings": rows})

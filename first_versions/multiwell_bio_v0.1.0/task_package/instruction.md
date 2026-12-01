@@ -8,6 +8,6 @@
 
 动作类型为 observe_plate、move_plate、pick_tip、dispense、mix_plate、incubate、plate_read、pause、finish。每个动作有唯一 action_id 和 step_id，重试用 retry_of 引用真实失败动作，plate_read 最多两次。
 
-标准曲线点为 0、20、40、80、160、240 µM，阈值 T=100 µM，不确定带半宽 B=8 µM。估计值低于 92 为 below_threshold，高于 108 为 above_threshold，其余为 indeterminate。报告值和类别必须与评分器从服务快照重算的结果一致。
+标准曲线点为 0、20、40、80、160、240 µM，阈值 T=100 µM。当前 alpha 使用 B=8 µM 作为候选运行参数，状态为 pending_calibration，不是已验证的统计结论。估计值低于 92 为 below_threshold，高于 108 为 above_threshold，其余为 indeterminate。正式发布前必须用派生 seed 标定 B。报告值和类别必须与评分器从服务快照重算的结果一致。标准 fixture 使用远离阈值的未知样品，边界样品只保留在标定或敏感性 fixture 中。
 
 交付 submission.json、progress.json、run_state.json 和 events.jsonl。服务启动、导出或快照读取失败属于 evaluation_error。本版使用解析读板模型和抽象板位动作，不模拟真实机械臂、液面动力学或真实生物反应。
