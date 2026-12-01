@@ -1,5 +1,5 @@
 schema_version = "1.4"
-artifacts = ["/work/output", { source = "/microscope_snapshot/session.json", service = "microscope" }]
+artifacts = ["/work/output", { source = "/microscope_snapshot/verifier_session.json", service = "microscope" }]
 [task]
 name = "afe/microscopy-defect-scan"
 version = "0.1.0-alpha"

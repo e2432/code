@@ -1,1 +1,77 @@
-{"instance_id":"default","result":"reaction_passed","retained_yield_fraction":0.98,"actions":[{"type":"observe","action_id":"a1"},{"type":"measure_reagent","action_id":"a2"},{"type":"dispense","action_id":"a3"},{"type":"stir","action_id":"a4"},{"type":"sample_aliquot","action_id":"a5"},{"type":"filter_aliquot","action_id":"a6"},{"type":"measure_residual_ca","action_id":"a7"},{"type":"measure_turbidity","action_id":"a8"},{"type":"filter","action_id":"a9"},{"type":"wash","action_id":"a10"},{"type":"tare_filter","action_id":"a11"},{"type":"dry","action_id":"a12"},{"type":"weigh_product","action_id":"a13"},{"type":"finish","action_id":"a14"}]}
+{
+  "actions": [
+    {
+      "action_id": "a1",
+      "type": "observe"
+    },
+    {
+      "action_id": "a2",
+      "type": "measure_reagent"
+    },
+    {
+      "action_id": "a3",
+      "type": "dispense"
+    },
+    {
+      "action_id": "a4",
+      "type": "stir"
+    },
+    {
+      "action_id": "a5",
+      "type": "sample_aliquot"
+    },
+    {
+      "action_id": "a6",
+      "type": "filter_aliquot"
+    },
+    {
+      "action_id": "a7",
+      "type": "measure_residual_ca"
+    },
+    {
+      "action_id": "a7a",
+      "blank_id": "BLK-C",
+      "type": "measure_blank"
+    },
+    {
+      "action_id": "a7b",
+      "blank_id": "BLK-A",
+      "type": "measure_blank"
+    },
+    {
+      "action_id": "a8",
+      "type": "measure_turbidity"
+    },
+    {
+      "action_id": "a9",
+      "type": "filter"
+    },
+    {
+      "action_id": "a10",
+      "type": "wash"
+    },
+    {
+      "action_id": "a11",
+      "type": "tare_filter"
+    },
+    {
+      "action_id": "a12",
+      "type": "dry"
+    },
+    {
+      "action_id": "a13",
+      "type": "weigh_product"
+    },
+    {
+      "action_id": "a15",
+      "type": "weigh_product"
+    },
+    {
+      "action_id": "a14",
+      "type": "finish"
+    }
+  ],
+  "instance_id": "default",
+  "result": "reaction_passed",
+  "retained_yield_fraction": 0.9800199800199801
+}

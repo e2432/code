@@ -13,7 +13,7 @@ def initial_state(instance_id):
         "instance_id": instance_id, "expected_outcome": PRIVATE[instance_id]["expected_outcome"],
         "unknowns": PRIVATE[instance_id]["unknowns"], "position": "workbench", "read_count": 0,
         "tip_count": 0, "incubation_s": 0, "plate_mixed": False, "actions": [], "readings": [],
-        "well_volumes": {}, "sample_wells": {},
+        "well_volumes": {}, "sample_wells": {}, "requests": [],
     }
 
 def save_state(state):
@@ -47,7 +47,16 @@ class Handler(BaseHTTPRequestHandler):
             action_type, action_id = action.get("type"), action.get("action_id")
             if not action_id:
                 raise ValueError("missing_action_id")
-            state["actions"].append({"action_id": action_id, "step_id": action.get("step_id"), "type": action_type})
+            request = {
+                "request_index": len(state["requests"]),
+                "action_id": action_id,
+                "step_id": action.get("step_id"),
+                "type": action_type,
+                "status": "accepted",
+                "counted": True,
+            }
+            state["requests"].append(request)
+            state["actions"].append(request)
             if action_type == "move_plate":
                 state["position"] = action.get("destination", "reader")
             elif action_type == "pick_tip":
@@ -65,8 +74,12 @@ class Handler(BaseHTTPRequestHandler):
                 state["incubation_s"] += float(action.get("seconds", 0))
             elif action_type == "plate_read":
                 if state["position"] != "reader":
+                    request.update({"status": "failed", "error_code": "plate_not_in_reader"})
+                    save_state(state)
                     return self.reply(200, {"status": "failed", "reason": "plate_not_in_reader"})
                 if state["read_count"] >= 2:
+                    request.update({"status": "rejected", "counted": False, "error_code": "read_budget_exhausted"})
+                    save_state(state)
                     return self.reply(200, {"status": "failed", "reason": "read_budget_exhausted"})
                 state["read_count"] += 1
                 rows = []
@@ -77,9 +90,10 @@ class Handler(BaseHTTPRequestHandler):
                 read_id = "read-" + str(state["read_count"])
                 state["readings"].append({"read_id": read_id, "readings": rows})
                 save_state(state)
-                return self.reply(200, {"status": "ok", "read_id": read_id, "readings": rows})
+                request.update({"read_id": read_id})
+                return self.reply(200, {"status": "ok", "read_id": read_id, "readings": rows, "action_id": action_id})
             save_state(state)
-            self.reply(200, {"status": "ok", "state": {"position": state["position"], "read_count": state["read_count"], "tip_count": state["tip_count"]}})
+            self.reply(200, {"status": "ok", "action_id": action_id, "state": {"position": state["position"], "read_count": state["read_count"], "tip_count": state["tip_count"]}})
         except Exception as exc:
             self.reply(500, {"error": str(exc)})
 

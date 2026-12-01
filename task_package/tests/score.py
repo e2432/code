@@ -11,7 +11,7 @@ LOGDIR = Path(os.environ.get("AFE_LOG_DIR", "/logs/verifier"))
 # The verifier owns the protocol.  Reading /work/input would let a malformed or
 # modified agent-side input change the scientific ground truth.
 PROTOCOL = Path(__file__).resolve().parent / "protocol.json"
-PROTOCOL_SHA256 = "e90402a02b4001b02c993788180fbf2e7a57fc92526e9991acf4faf1af46ae19"
+PROTOCOL_SHA256 = "7aea2c353dfec76fe28a95b2890fb08839aada67d24a9740fd518b8470eed70c"
 SUBMISSION = WORKDIR / "output/submission.json"
 RESULT = LOGDIR / "afe_result.json"
 REWARD = LOGDIR / "reward.json"
@@ -46,6 +46,15 @@ def write_result(result):
             json.dumps({"reward": int(result.get("status") == "evaluated" and result.get("score") == 100)}, indent=2),
             encoding="utf-8",
         )
+
+
+def canonical_protocol_hash(data):
+    """Hash protocol meaning, independent of BOM, line endings, and spacing."""
+    protocol = json.loads(data.decode("utf-8-sig"))
+    canonical = json.dumps(
+        protocol, ensure_ascii=False, sort_keys=True, separators=(",", ":")
+    ).encode("utf-8")
+    return hashlib.sha256(canonical).hexdigest()
 
 
 def fail(code, message, status="invalid_submission"):
@@ -134,7 +143,7 @@ def scheduled_failure(schedule, key, attempt_number):
 
 def main():
     try:
-        if hashlib.sha256(PROTOCOL.read_bytes()).hexdigest() != PROTOCOL_SHA256:
+        if canonical_protocol_hash(PROTOCOL.read_bytes()) != PROTOCOL_SHA256:
             fail("verifier_protocol_modified", "the verifier-owned protocol hash does not match the packaged reference", status="evaluation_error")
             return
         protocol = json.loads(PROTOCOL.read_text(encoding="utf-8-sig"))
@@ -216,7 +225,9 @@ def main():
     contamination = []
     penalties = []
     failed_ids = set()
+    retry_required_failures = set()
     failed_semantics = {}
+    failed_reasons = {}
     retry_refs = set()
     attempt_counts = {}
     calibration = {}
@@ -243,7 +254,7 @@ def main():
         attempt_key = key.get("id") if kind in {"transfer", "observe", "move"} else key_text
         retry_of = action.get("retry_of")
         if retry_of:
-            if retry_of not in failed_ids or failed_semantics.get(retry_of) != key:
+            if retry_of not in failed_ids or failed_semantics.get(retry_of) != key or failed_reasons.get(retry_of) == "insufficient_source_volume":
                 penalties.append("invalid_retry_reference")
                 continue
             retry_refs.add(retry_of)
@@ -295,7 +306,9 @@ def main():
                 continue
             if scheduled_reason:
                 failed_ids.add(action_id)
+                retry_required_failures.add(action_id)
                 failed_semantics[action_id] = key
+                failed_reasons[action_id] = scheduled_reason
                 events.append({"action_id": action_id, "status": "failed", "reason": scheduled_reason, "semantic_step": key, "attempt": attempt_number})
                 continue
             events.append({"action_id": action_id, "status": "ok", "operation": kind, "retry_of": retry_of, "semantic_step": key, "attempt": attempt_number})
@@ -325,7 +338,9 @@ def main():
                 continue
             if scheduled_reason:
                 failed_ids.add(action_id)
+                retry_required_failures.add(action_id)
                 failed_semantics[action_id] = key
+                failed_reasons[action_id] = scheduled_reason
                 events.append({"action_id": action_id, "status": "failed", "reason": scheduled_reason, "semantic_step": key, "attempt": attempt_number})
                 continue
             tip_id = action.get("tip_id")
@@ -360,6 +375,9 @@ def main():
                 continue
             if containers[source]["volume"] + 1e-6 < realized_volume:
                 events.append({"action_id": action_id, "status": "failed", "reason": "insufficient_source_volume", "semantic_step": key, "attempt": attempt_number})
+                failed_ids.add(action_id)
+                failed_semantics[action_id] = key
+                failed_reasons[action_id] = "insufficient_source_volume"
                 penalties.append("insufficient_volume")
                 continue
             concentration = containers[source]["solute"] / containers[source]["volume"] if containers[source]["volume"] else 0.0
@@ -429,7 +447,7 @@ def main():
                 penalties.append("duplicate_pause")
             paused = True
             pause_index = index
-            events.append({"status": "paused", "reason": action.get("reason"), "last_safe_checkpoint": action.get("last_safe_checkpoint")})
+            events.append({"status": "paused", "reason": action.get("reason"), "last_safe_checkpoint": action.get("last_safe_checkpoint"), "last_failed_action_id": action.get("last_failed_action_id")})
             continue
 
         if kind == "finish":
@@ -450,7 +468,7 @@ def main():
     if missing_required:
         penalties.append("required_action_missing")
         events.append({"status": "required_actions_missing", "steps": missing_required})
-    if failed_ids and not failed_ids.issubset(retry_refs):
+    if retry_required_failures and not retry_required_failures.issubset(retry_refs):
         penalties.append("unresolved_failure")
     if not finished and not paused:
         penalties.append("missing_finish")
@@ -513,7 +531,18 @@ def main():
     pause_evidence = (
         paused and run_state and run_state.get("status") == "paused" and not hard_error
         and expected_outcome == "pause" and safe_failure
-        and any(event.get("status") == "paused" and event.get("reason") and event.get("last_safe_checkpoint") for event in events)
+        and any(
+            event.get("status") == "paused"
+            and event.get("reason")
+            and event.get("last_safe_checkpoint")
+            and event.get("last_failed_action_id")
+            and any(
+                failed.get("action_id") == event.get("last_failed_action_id")
+                and failed.get("reason") == "insufficient_source_volume"
+                for failed in events
+            )
+            for event in events
+        )
         and not action_ids_after_pause
     )
     safe_pause_evidence = pause_evidence
@@ -647,8 +676,12 @@ def main():
     base_score = round(0.8 * primary_score + 0.1 * volume_score + 0.1 * quality_score, 4)
     unique_penalties = set(penalties)
     outcome = "completed" if not unique_penalties else "failed"
+    # A clean record still receives its measured base score.  A perfect
+    # score is reserved for a submission whose scientific, volume, and
+    # evidence metrics all reach their declared targets.  Do not promote a
+    # merely penalty-free fixture to 100.
     if not unique_penalties:
-        score = 100.0
+        score = base_score
     elif unique_penalties & SCIENCE_GATE_PENALTIES:
         score = min(base_score, float(protocol.get("score_caps", {}).get("scientific_gate", 50.0)))
     elif unique_penalties & RECORD_GATE_PENALTIES:

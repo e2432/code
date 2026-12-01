@@ -1,1 +1,305 @@
-{"instance_id":"default","result":"conforming","actions":[{"type":"observe","action_id":"a1"},{"type":"navigate","action_id":"a2"},{"type":"focus_probe","action_id":"a3"},{"type":"move_tile","action_id":"a4"},{"type":"acquire","action_id":"a5"},{"type":"finish","action_id":"a6"}],"detections":[]}
+{
+  "actions": [
+    {
+      "action_id": "a1",
+      "type": "observe"
+    },
+    {
+      "action_id": "a2",
+      "type": "navigate"
+    },
+    {
+      "action_id": "a3",
+      "type": "focus_probe"
+    },
+    {
+      "action_id": "move-1",
+      "tile_id": "T1",
+      "type": "move_tile"
+    },
+    {
+      "action_id": "move-2",
+      "tile_id": "T2",
+      "type": "move_tile"
+    },
+    {
+      "action_id": "move-3",
+      "tile_id": "T3",
+      "type": "move_tile"
+    },
+    {
+      "action_id": "move-4",
+      "tile_id": "T4",
+      "type": "move_tile"
+    },
+    {
+      "action_id": "move-5",
+      "tile_id": "T5",
+      "type": "move_tile"
+    },
+    {
+      "action_id": "move-6",
+      "tile_id": "T6",
+      "type": "move_tile"
+    },
+    {
+      "action_id": "move-7",
+      "tile_id": "T7",
+      "type": "move_tile"
+    },
+    {
+      "action_id": "move-8",
+      "tile_id": "T8",
+      "type": "move_tile"
+    },
+    {
+      "action_id": "move-9",
+      "tile_id": "T9",
+      "type": "move_tile"
+    },
+    {
+      "action_id": "move-10",
+      "tile_id": "T10",
+      "type": "move_tile"
+    },
+    {
+      "action_id": "move-11",
+      "tile_id": "T11",
+      "type": "move_tile"
+    },
+    {
+      "action_id": "move-12",
+      "tile_id": "T12",
+      "type": "move_tile"
+    },
+    {
+      "action_id": "move-13",
+      "tile_id": "T13",
+      "type": "move_tile"
+    },
+    {
+      "action_id": "move-14",
+      "tile_id": "T14",
+      "type": "move_tile"
+    },
+    {
+      "action_id": "move-15",
+      "tile_id": "T15",
+      "type": "move_tile"
+    },
+    {
+      "action_id": "move-16",
+      "tile_id": "T16",
+      "type": "move_tile"
+    },
+    {
+      "action_id": "move-17",
+      "tile_id": "T17",
+      "type": "move_tile"
+    },
+    {
+      "action_id": "move-18",
+      "tile_id": "T18",
+      "type": "move_tile"
+    },
+    {
+      "action_id": "move-19",
+      "tile_id": "T19",
+      "type": "move_tile"
+    },
+    {
+      "action_id": "move-20",
+      "tile_id": "T20",
+      "type": "move_tile"
+    },
+    {
+      "action_id": "move-21",
+      "tile_id": "T21",
+      "type": "move_tile"
+    },
+    {
+      "action_id": "move-22",
+      "tile_id": "T22",
+      "type": "move_tile"
+    },
+    {
+      "action_id": "move-23",
+      "tile_id": "T23",
+      "type": "move_tile"
+    },
+    {
+      "action_id": "move-24",
+      "tile_id": "T24",
+      "type": "move_tile"
+    },
+    {
+      "action_id": "move-25",
+      "tile_id": "T25",
+      "type": "move_tile"
+    },
+    {
+      "action_id": "acquire-1",
+      "type": "acquire"
+    },
+    {
+      "action_id": "acquire-2",
+      "type": "acquire"
+    },
+    {
+      "action_id": "acquire-3",
+      "type": "acquire"
+    },
+    {
+      "action_id": "acquire-4",
+      "type": "acquire"
+    },
+    {
+      "action_id": "acquire-5",
+      "type": "acquire"
+    },
+    {
+      "action_id": "acquire-6",
+      "type": "acquire"
+    },
+    {
+      "action_id": "acquire-7",
+      "type": "acquire"
+    },
+    {
+      "action_id": "acquire-8",
+      "type": "acquire"
+    },
+    {
+      "action_id": "acquire-9",
+      "type": "acquire"
+    },
+    {
+      "action_id": "acquire-10",
+      "type": "acquire"
+    },
+    {
+      "action_id": "acquire-11",
+      "type": "acquire"
+    },
+    {
+      "action_id": "acquire-12",
+      "type": "acquire"
+    },
+    {
+      "action_id": "acquire-13",
+      "type": "acquire"
+    },
+    {
+      "action_id": "acquire-14",
+      "type": "acquire"
+    },
+    {
+      "action_id": "acquire-15",
+      "type": "acquire"
+    },
+    {
+      "action_id": "acquire-16",
+      "type": "acquire"
+    },
+    {
+      "action_id": "acquire-17",
+      "type": "acquire"
+    },
+    {
+      "action_id": "acquire-18",
+      "type": "acquire"
+    },
+    {
+      "action_id": "acquire-19",
+      "type": "acquire"
+    },
+    {
+      "action_id": "acquire-20",
+      "type": "acquire"
+    },
+    {
+      "action_id": "acquire-21",
+      "type": "acquire"
+    },
+    {
+      "action_id": "acquire-22",
+      "type": "acquire"
+    },
+    {
+      "action_id": "acquire-23",
+      "type": "acquire"
+    },
+    {
+      "action_id": "acquire-24",
+      "type": "acquire"
+    },
+    {
+      "action_id": "acquire-25",
+      "type": "acquire"
+    },
+    {
+      "action_id": "acquire-26",
+      "type": "acquire"
+    },
+    {
+      "action_id": "acquire-27",
+      "type": "acquire"
+    },
+    {
+      "action_id": "acquire-28",
+      "type": "acquire"
+    },
+    {
+      "action_id": "acquire-29",
+      "type": "acquire"
+    },
+    {
+      "action_id": "acquire-30",
+      "type": "acquire"
+    },
+    {
+      "action_id": "acquire-31",
+      "type": "acquire"
+    },
+    {
+      "action_id": "finish",
+      "type": "finish"
+    }
+  ],
+  "detections": [],
+  "frame_ids": [
+    "frame-1",
+    "frame-2",
+    "frame-3",
+    "frame-4",
+    "frame-5",
+    "frame-6",
+    "frame-7",
+    "frame-8",
+    "frame-9",
+    "frame-10",
+    "frame-11",
+    "frame-12",
+    "frame-13",
+    "frame-14",
+    "frame-15",
+    "frame-16",
+    "frame-17",
+    "frame-18",
+    "frame-19",
+    "frame-20",
+    "frame-21",
+    "frame-22",
+    "frame-23",
+    "frame-24",
+    "frame-25",
+    "frame-26",
+    "frame-27",
+    "frame-28",
+    "frame-29",
+    "frame-30",
+    "frame-31"
+  ],
+  "instance_id": "default",
+  "result": "conforming"
+}
