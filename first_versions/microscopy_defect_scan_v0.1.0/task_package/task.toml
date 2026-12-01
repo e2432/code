@@ -9,6 +9,7 @@ authors = [{ name = "AFE scientific embodied intelligence" }]
 protocol_version = "1.0"
 level = "L1"
 domains = ["材料"]
+supports_over_target = false
 [metadata.afe.score_mapping]
 url = "tests/score.py"
 description = "核验扫描覆盖、图像预算、对照和结果"
@@ -19,10 +20,20 @@ workdir = "/work"
 cpus = 2
 memory_mb = 2048
 storage_mb = 4096
+gpus = 0
+build_timeout_sec = 600
 network_mode = "no-network"
 [verifier]
 environment_mode = "separate"
 timeout_sec = 180
+[verifier.environment]
+workdir = "/tests"
+cpus = 1
+memory_mb = 1024
+storage_mb = 2048
+gpus = 0
+build_timeout_sec = 600
+network_mode = "no-network"
 [[verifier.collect]]
 service = "microscope"
 command = "python3 /service/export_state.py"

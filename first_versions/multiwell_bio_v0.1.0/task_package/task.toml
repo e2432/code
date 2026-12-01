@@ -8,7 +8,7 @@ authors = [{ name = "AFE scientific embodied intelligence" }]
 [metadata.afe]
 protocol_version = "1.0"
 level = "L1"
-domains = ["生物"]
+domains = ["生命"]
 supports_over_target = false
 [metadata.afe.score_mapping]
 url = "tests/score.py"
