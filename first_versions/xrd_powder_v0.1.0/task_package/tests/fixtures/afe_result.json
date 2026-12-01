@@ -1,0 +1,8 @@
+{
+  "status": "evaluated",
+  "score": 100,
+  "raw": {
+    "penalties": [],
+    "expected_outcome": "phase_identified"
+  }
+}

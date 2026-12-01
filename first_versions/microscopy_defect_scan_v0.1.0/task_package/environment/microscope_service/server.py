@@ -1,3 +1,4 @@
+import hashlib
 import json, os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
@@ -28,22 +29,34 @@ class Handler(BaseHTTPRequestHandler):
             if instance_id not in PRIVATE:
                 raise ValueError("unknown_instance")
             if not getattr(self.server, "state", None):
-                self.server.state = {"instance_id": instance_id, **PRIVATE[instance_id], "frames": 0, "tiles": [], "controls": [], "actions": []}
+                self.server.state = {"instance_id": instance_id, **PRIVATE[instance_id], "frames": 0, "tiles": [], "controls": [], "frame_records": [], "actions": [], "requests": [], "current_tile": None}
             state = self.server.state
             kind = action.get("type")
-            state["actions"].append({"action_id": action.get("action_id"), "type": kind})
+            action_id = action.get("action_id")
+            request = {"request_index": len(state["requests"]), "action_id": action_id, "type": kind, "status": "accepted", "counted": True}
+            state["requests"].append(request)
+            state["actions"].append(request)
             if kind == "move_tile":
-                state["tiles"].append(action.get("tile_id"))
+                state["current_tile"] = action.get("tile_id")
             if kind == "acquire":
                 if state["frames"] >= 52:
+                    request.update({"status": "rejected", "counted": False, "error_code": "frame_budget_exhausted"})
+                    save(state)
                     return self.reply(200, {"status": "failed", "reason": "frame_budget_exhausted"})
                 state["frames"] += 1
+                frame_id = "frame-" + str(state["frames"])
+                tile_id = state.get("current_tile")
+                pixels = [((state["frames"] * 17 + index * 13) % 256) for index in range(64)]
+                image_sha256 = hashlib.sha256(bytes(pixels)).hexdigest()
+                state["frame_records"].append({"frame_id": frame_id, "tile_id": tile_id, "control": action.get("control"), "image_sha256": image_sha256, "pixels": pixels, "action_id": action_id})
+                if tile_id and tile_id not in state["tiles"]:
+                    state["tiles"].append(tile_id)
                 if action.get("control"):
                     state["controls"].append(action["control"])
                 save(state)
-                return self.reply(200, {"status": "ok", "quality": {"focus": True, "saturated": False}})
+                return self.reply(200, {"status": "ok", "action_id": action_id, "frame_id": frame_id, "tile_id": tile_id, "image_sha256": image_sha256, "pixels": pixels, "quality": {"focus": True, "saturated": False}})
             save(state)
-            self.reply(200, {"status": "ok", "frames": state["frames"]})
+            self.reply(200, {"status": "ok", "action_id": action_id, "frames": state["frames"], "tile_id": state.get("current_tile")})
         except Exception as exc:
             self.reply(500, {"error": str(exc)})
 

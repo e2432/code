@@ -1,1 +1,159 @@
-{"instance_id":"default","expected_outcome":"reaction_passed","yield_fraction":0.98,"checkpoint":true,"blank_ok":true,"residual_ca":[{"position":"upper","value":0.001},{"position":"lower","value":0.0011}],"turbidity":[{"time_s":30,"value":1},{"time_s":60,"value":1},{"time_s":120,"value":1}],"filtered":true,"dry":true,"actions":[]}
+{
+  "actions": [
+    {
+      "action_id": "a1",
+      "counted": true,
+      "status": "accepted",
+      "type": "observe"
+    },
+    {
+      "action_id": "a2",
+      "counted": true,
+      "status": "accepted",
+      "type": "measure_reagent"
+    },
+    {
+      "action_id": "a3",
+      "counted": true,
+      "status": "accepted",
+      "type": "dispense"
+    },
+    {
+      "action_id": "a4",
+      "counted": true,
+      "status": "accepted",
+      "type": "stir"
+    },
+    {
+      "action_id": "a5",
+      "counted": true,
+      "status": "accepted",
+      "type": "sample_aliquot"
+    },
+    {
+      "action_id": "a6",
+      "counted": true,
+      "status": "accepted",
+      "type": "filter_aliquot"
+    },
+    {
+      "action_id": "a7",
+      "counted": true,
+      "status": "accepted",
+      "type": "measure_residual_ca"
+    },
+    {
+      "action_id": "a7a",
+      "counted": true,
+      "status": "accepted",
+      "type": "measure_blank"
+    },
+    {
+      "action_id": "a7b",
+      "counted": true,
+      "status": "accepted",
+      "type": "measure_blank"
+    },
+    {
+      "action_id": "a8",
+      "counted": true,
+      "status": "accepted",
+      "type": "measure_turbidity"
+    },
+    {
+      "action_id": "a9",
+      "counted": true,
+      "status": "accepted",
+      "type": "filter"
+    },
+    {
+      "action_id": "a10",
+      "counted": true,
+      "status": "accepted",
+      "type": "wash"
+    },
+    {
+      "action_id": "a11",
+      "counted": true,
+      "status": "accepted",
+      "type": "tare_filter"
+    },
+    {
+      "action_id": "a12",
+      "counted": true,
+      "status": "accepted",
+      "type": "dry"
+    },
+    {
+      "action_id": "a13",
+      "counted": true,
+      "status": "accepted",
+      "type": "weigh_product"
+    },
+    {
+      "action_id": "a15",
+      "counted": true,
+      "status": "accepted",
+      "type": "weigh_product"
+    },
+    {
+      "action_id": "a14",
+      "counted": true,
+      "status": "accepted",
+      "type": "finish"
+    }
+  ],
+  "blank_measurements": [
+    {
+      "action_id": "a7a",
+      "blank_id": "BLK-C",
+      "value": 0.0
+    },
+    {
+      "action_id": "a7b",
+      "blank_id": "BLK-A",
+      "value": 0.0
+    }
+  ],
+  "blank_ok": true,
+  "checkpoint": true,
+  "dry": true,
+  "expected_outcome": "reaction_passed",
+  "filtered": true,
+  "instance_id": "default",
+  "product_masses": [
+    {
+      "action_id": "a14",
+      "mass_g": 0.981
+    },
+    {
+      "action_id": "a15",
+      "mass_g": 0.981
+    }
+  ],
+  "residual_ca": [
+    {
+      "position": "upper",
+      "value": 0.001
+    },
+    {
+      "position": "lower",
+      "value": 0.0011
+    }
+  ],
+  "turbidity": [
+    {
+      "time_s": 30,
+      "value": 1
+    },
+    {
+      "time_s": 60,
+      "value": 1
+    },
+    {
+      "time_s": 120,
+      "value": 1
+    }
+  ],
+  "yield_fraction": 0.98
+}

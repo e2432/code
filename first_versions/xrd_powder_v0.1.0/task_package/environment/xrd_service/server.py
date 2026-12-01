@@ -1,26 +1,125 @@
-import json, os
+import hashlib
+import json
+import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
+
 PRIVATE = {"default": {"expected_outcome": "phase_identified", "phase": "calcite", "peaks": [29.4, 39.4, 43.1, 47.5]}}
 STATE = Path(os.environ.get("XRD_STATE_PATH", "/xrd_snapshot/session.json"))
+PREPARATION_ORDER = ["weigh", "grind", "sieve", "load_holder", "level", "inspect_mount", "lock_holder", "scan"]
+
+
 def save(state):
-    STATE.parent.mkdir(parents=True, exist_ok=True); STATE.write_text(json.dumps(state, sort_keys=True), encoding="utf-8")
+    STATE.parent.mkdir(parents=True, exist_ok=True)
+    STATE.write_text(json.dumps(state, sort_keys=True), encoding="utf-8")
+
+
+def synthetic_spectrum(peaks, points=128):
+    values = []
+    for index in range(points):
+        angle = 10.0 + index * (60.0 / (points - 1))
+        intensity = 0.02
+        for peak in peaks:
+            distance = (angle - peak) / 0.18
+            intensity += 0.9 * (2.718281828 ** (-(distance * distance)))
+        values.append(round(min(1.0, intensity), 6))
+    return values
+
+
 class Handler(BaseHTTPRequestHandler):
     def reply(self, code, body):
-        data=json.dumps(body).encode(); self.send_response(code); self.send_header("Content-Type","application/json"); self.send_header("Content-Length",str(len(data))); self.end_headers(); self.wfile.write(data)
-    def do_GET(self): self.reply(200,{"ready":True}) if self.path=="/health" else self.reply(404,{})
+        data = json.dumps(body).encode()
+        self.send_response(code)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(data)))
+        self.end_headers()
+        self.wfile.write(data)
+
+    def do_GET(self):
+        self.reply(200, {"ready": True}) if self.path == "/health" else self.reply(404, {})
+
     def do_POST(self):
         try:
-            query=json.loads(self.rfile.read(int(self.headers.get("Content-Length","0")))); instance_id=query["instance_id"]; action=query["action"]
-            if instance_id not in PRIVATE: raise ValueError("unknown_instance")
-            if not getattr(self.server,"state",None): self.server.state={"instance_id":instance_id,**PRIVATE[instance_id],"actions":[],"locked":False,"scanned":False}
-            state=self.server.state; kind=action.get("type"); state["actions"].append({"action_id":action.get("action_id"),"type":kind})
-            if kind=="lock_holder": state["locked"]=True
-            if kind=="scan":
-                if not state["locked"]: return self.reply(200,{"status":"failed","reason":"holder_not_locked"})
-                state["scanned"]=True; save(state); return self.reply(200,{"status":"ok","spectrum":{"peaks":state["peaks"],"background":0.1}})
-            save(state); self.reply(200,{"status":"ok"})
-        except Exception as exc: self.reply(500,{"error":str(exc)})
-    def log_message(self,*_args): return
-if __name__=="__main__":
-    server=HTTPServer(("0.0.0.0",8000),Handler); server.state=None; server.serve_forever()
+            query = json.loads(self.rfile.read(int(self.headers.get("Content-Length", "0"))))
+            instance_id, action = query["instance_id"], query["action"]
+            if instance_id not in PRIVATE:
+                raise ValueError("unknown_instance")
+            if not getattr(self.server, "state", None):
+                self.server.state = {
+                    "instance_id": instance_id,
+                    **PRIVATE[instance_id],
+                    "actions": [],
+                    "requests": [],
+                    "locked": False,
+                    "scanned": False,
+                    "prep_index": 0,
+                    "tip_count": 0,
+                    "grind_count": 0,
+                    "scan_count": 0,
+                    "scans": [],
+                }
+            state = self.server.state
+            kind = action.get("type")
+            action_id = action.get("action_id")
+            request = {"request_index": len(state["requests"]), "action_id": action_id, "type": kind, "status": "accepted", "counted": True}
+            state["requests"].append(request)
+            state["actions"].append(request)
+
+            if len([item for item in state["actions"] if item.get("counted")]) > 80:
+                request.update({"status": "rejected", "counted": False, "error_code": "max_actions_exceeded"})
+                save(state)
+                return self.reply(200, {"status": "failed", "reason": "max_actions_exceeded", "action_id": action_id})
+
+            if kind == "observe":
+                save(state)
+                return self.reply(200, {"status": "ok", "action_id": action_id})
+
+            if kind == "pick_tip":
+                state["tip_count"] += 1
+                if state["tip_count"] > 4:
+                    request.update({"status": "rejected", "counted": False, "error_code": "tip_budget_exhausted"})
+                    save(state)
+                    return self.reply(200, {"status": "failed", "reason": "tip_budget_exhausted", "action_id": action_id})
+
+            expected = PREPARATION_ORDER[state["prep_index"]] if state["prep_index"] < len(PREPARATION_ORDER) else None
+            if kind in PREPARATION_ORDER and kind != expected:
+                request.update({"status": "rejected", "counted": False, "error_code": "preparation_order"})
+                save(state)
+                return self.reply(200, {"status": "failed", "reason": "preparation_order", "action_id": action_id})
+
+            if kind == "grind":
+                state["grind_count"] += 1
+                if state["grind_count"] > 3:
+                    request.update({"status": "rejected", "counted": False, "error_code": "grind_budget_exhausted"})
+                    save(state)
+                    return self.reply(200, {"status": "failed", "reason": "grind_budget_exhausted", "action_id": action_id})
+            if kind == "scan":
+                if state["scan_count"] >= 1:
+                    request.update({"status": "rejected", "counted": False, "error_code": "scan_budget_exhausted"})
+                    save(state)
+                    return self.reply(200, {"status": "failed", "reason": "scan_budget_exhausted", "action_id": action_id})
+                state["scan_count"] += 1
+                state["scanned"] = True
+                scan_id = "scan-" + str(state["scan_count"])
+                intensities = synthetic_spectrum(state["peaks"])
+                spectrum_sha256 = hashlib.sha256(json.dumps(intensities, separators=(",", ":")).encode()).hexdigest()
+                state["scans"].append({"scan_id": scan_id, "spectrum_sha256": spectrum_sha256, "intensities": intensities, "action_id": action_id})
+                save(state)
+                return self.reply(200, {"status": "ok", "action_id": action_id, "scan_id": scan_id, "spectrum_sha256": spectrum_sha256, "intensities": intensities})
+            if kind in PREPARATION_ORDER:
+                state["prep_index"] += 1
+                if kind == "lock_holder":
+                    state["locked"] = True
+            save(state)
+            self.reply(200, {"status": "ok", "action_id": action_id, "locked": state["locked"], "scanned": state["scanned"]})
+        except Exception as exc:
+            self.reply(500, {"error": str(exc)})
+
+    def log_message(self, *_args):
+        return
+
+
+if __name__ == "__main__":
+    server = HTTPServer(("0.0.0.0", 8000), Handler)
+    server.state = None
+    server.serve_forever()

@@ -121,9 +121,14 @@ def main():
     key_text = json.dumps(key, sort_keys=True, ensure_ascii=False)
     attempt_key = key.get("id") if kind in {"transfer", "observe", "move"} else key_text
     retry_of = action.get("retry_of")
-    feedback = {"step": state["step"], "status": "ok"}
+    feedback = {"step": state["step"], "action_id": action_id, "status": "ok"}
     failed_semantics = state.setdefault("failed_semantics", {})
-    if retry_of and (retry_of not in state.get("failed_ids", []) or failed_semantics.get(retry_of) != key):
+    failed_reasons = state.setdefault("failed_reasons", {})
+    if retry_of and (
+        retry_of not in state.get("failed_ids", [])
+        or failed_semantics.get(retry_of) != key
+        or failed_reasons.get(retry_of) == "insufficient_source_volume"
+    ):
         feedback.update({"status": "failed", "reason": "invalid_retry_reference"})
     else:
         attempt_number = None
@@ -148,6 +153,7 @@ def main():
         elif scheduled_reason:
             state.setdefault("failed_ids", []).append(action_id)
             failed_semantics[action_id] = key
+            failed_reasons[action_id] = scheduled_reason
             feedback.update({"status": "failed", "reason": scheduled_reason, "retry_required": True, "semantic_step": key, "attempt": attempt_number})
         elif kind in {"observe", "move"}:
             feedback.update({"operation": kind, "semantic_step": key, "attempt": attempt_number})
@@ -160,7 +166,7 @@ def main():
                 measured = spec["reference_volume_ul"]
                 error = abs(measured - spec["reference_volume_ul"])
                 state["calibration"][pipette] = {"error_ul": error, "measured_volume_ul": measured}
-                feedback.update({"pipette": pipette, "measured_volume_ul": measured, "calibration_error_ul": error, "status": "ok" if error <= spec["tolerance_ul"] else "failed"})
+                feedback.update({"pipette": pipette, "measured_volume_ul": measured, "calibration_error_ul": error, "note": "calibration_record_only", "status": "ok" if error <= spec["tolerance_ul"] else "failed"})
         elif kind == "transfer":
             source, dest = action.get("source"), action.get("dest")
             volume = float(action.get("volume_ul", 0.0))
@@ -183,7 +189,17 @@ def main():
                 realized = volume + float(simulation.get("transfer_systematic_bias_ul", 0.0))
                 realized += clipped_error(simulation["seed"], simulation, "transfer", source, dest, route_occurrence)
                 if state["containers"][source]["volume"] + 1e-6 < realized:
-                    feedback.update({"status": "failed", "reason": "insufficient_source_volume", "retry_required": True, "semantic_step": key})
+                    feedback.update({
+                        "status": "failed",
+                        "reason": "insufficient_source_volume",
+                        "retry_required": False,
+                        "pause_required": True,
+                        "last_failed_action_id": action_id,
+                        "semantic_step": key,
+                    })
+                    state.setdefault("failed_ids", []).append(action_id)
+                    failed_semantics[action_id] = key
+                    failed_reasons[action_id] = "insufficient_source_volume"
                 else:
                     concentration = state["containers"][source]["solute"] / state["containers"][source]["volume"] if state["containers"][source]["volume"] else 0.0
                     state["containers"][source]["volume"] -= realized
@@ -211,7 +227,7 @@ def main():
                 feedback.update({"mixed_target": dest, "mix_quality": min(1.0, float(action.get("cycles", 0)) / 5.0)})
         elif kind == "pause":
             state["status"] = "paused"
-            feedback.update({"status": "paused", "reason": action.get("reason"), "last_safe_checkpoint": action.get("last_safe_checkpoint")})
+            feedback.update({"status": "paused", "reason": action.get("reason"), "last_safe_checkpoint": action.get("last_safe_checkpoint"), "pause_required": True})
         elif kind == "finish":
             state["status"] = "completed"
             feedback.update({"status": "finished"})

@@ -1,5 +1,5 @@
 schema_version = "1.4"
-artifacts = ["/work/output", { source = "/xrd_snapshot/session.json", service = "xrd" }]
+artifacts = ["/work/output", { source = "/xrd_snapshot/verifier_session.json", service = "xrd" }]
 [task]
 name = "afe/powder-xrd"
 version = "0.1.0-alpha"

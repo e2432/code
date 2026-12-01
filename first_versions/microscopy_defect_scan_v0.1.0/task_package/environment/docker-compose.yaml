@@ -1,9 +1,12 @@
+name: afe-microscopy
 services:
   main:
+    image: afe-microscopy-main:${AFE_BUILD_ID:-dev}
     build: {context: ., dockerfile: Dockerfile}
     command: ["sleep", "infinity"]
     depends_on: {microscope: {condition: service_healthy}}
   microscope:
+    image: afe-microscopy-microscope:${AFE_BUILD_ID:-dev}
     build: {context: ./microscope_service}
     command: ["python3", "/service/server.py"]
     expose: ["8000"]
@@ -13,3 +16,4 @@ services:
       - microscope_snapshot:/microscope_snapshot
 volumes:
   microscope_snapshot:
+    name: afe-microscopy_microscope_snapshot

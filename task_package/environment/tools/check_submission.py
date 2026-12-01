@@ -53,7 +53,7 @@ def main():
             if not action.get("action_id") or action.get("step_id") not in steps or not step_matches(steps[action.get("step_id")], action):
                 raise SystemExit(f"action {index}: observe/move requires a valid step_id and action_id")
         elif kind == "pause":
-            if paused or not action.get("reason") or not action.get("last_safe_checkpoint"):
+            if paused or not action.get("reason") or not action.get("last_safe_checkpoint") or not action.get("last_failed_action_id"):
                 raise SystemExit(f"action {index}: pause requires one reason and checkpoint")
             paused=True
         elif kind == "finish":

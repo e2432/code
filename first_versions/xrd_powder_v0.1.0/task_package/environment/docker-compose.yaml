@@ -1,9 +1,12 @@
+name: afe-xrd
 services:
   main:
+    image: afe-xrd-main:${AFE_BUILD_ID:-dev}
     build: {context: ., dockerfile: Dockerfile}
     command: ["sleep", "infinity"]
     depends_on: {xrd: {condition: service_healthy}}
   xrd:
+    image: afe-xrd-xrd:${AFE_BUILD_ID:-dev}
     build: {context: ./xrd_service}
     command: ["python3", "/service/server.py"]
     expose: ["8000"]
@@ -13,3 +16,4 @@ services:
       - xrd_snapshot:/xrd_snapshot
 volumes:
   xrd_snapshot:
+    name: afe-xrd_xrd_snapshot

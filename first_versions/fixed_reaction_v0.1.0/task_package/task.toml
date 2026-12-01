@@ -1,5 +1,5 @@
 schema_version = "1.4"
-artifacts = ["/work/output", { source = "/reaction_snapshot/session.json", service = "reaction" }]
+artifacts = ["/work/output", { source = "/reaction_snapshot/verifier_session.json", service = "reaction" }]
 [task]
 name = "afe/fixed-formula-reaction"
 version = "0.1.0-alpha"
