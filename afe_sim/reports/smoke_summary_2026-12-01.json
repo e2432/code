@@ -1,0 +1,111 @@
+{
+  "generated_at": "2026-12-01T15:12:41.152996+00:00",
+  "code_commit": "538e1fd",
+  "environment": {
+    "os": "Ubuntu 22.04",
+    "python": "3.11.18",
+    "mujoco": "3.3.0",
+    "gl": "EGL / NVIDIA RTX 4060",
+    "service_mode": "local processes"
+  },
+  "tasks": {
+    "multiwell": {
+      "actions": 22,
+      "verifier": {
+        "status": "evaluated",
+        "score": 100,
+        "reward": {
+          "reward": 1
+        },
+        "penalties": []
+      },
+      "replay_match": true,
+      "replay_mismatches": [],
+      "hashes": {
+        "initial_state_hash": "5b6fb58e61fa475939767d68a446f97f1bff02c0e5935a3ea8bb51e6515783d8",
+        "final_state_hash": "579f173cfa9c0f3457753dc8ab44ed6897e2dff39902b8946c980e7a1d48afa7",
+        "ledger_canonical_sha256": "12f2c63e84c34d5bc456b62c71502af2f387159b5ce116db4914bb6b5dc8cd5e",
+        "service_snapshot_canonical_sha256": "d965a7e6e85ca683feb56b9b9792cc266428f9c68740e95987a190a58d730b98",
+        "submission_sha256": "87fb7d5191e2c8a086281e5375636a91361dbc971bdfd7c2a36e9716221b0531"
+      },
+      "frames": {
+        "camera_main": 22,
+        "camera_wrist": 22
+      }
+    },
+    "microscopy": {
+      "actions": 54,
+      "verifier": {
+        "status": "evaluated",
+        "score": 100,
+        "reward": {
+          "reward": 1
+        },
+        "penalties": []
+      },
+      "replay_match": true,
+      "replay_mismatches": [],
+      "hashes": {
+        "initial_state_hash": "17b0761f87b081d5cf10757ccc89f12be355c70e2e29df288b65b30710dcbcd1",
+        "final_state_hash": "04fd1faacf87d01a57223bb335a42d17d2d00d41de240dbf0396ecc3f1f151da",
+        "ledger_canonical_sha256": "8a2f86f15f927562af1cf4d8f6ab04d35bf6734f0a966ee94aa587d512f35760",
+        "service_snapshot_canonical_sha256": "f6f10bf093ca85f1c952d5645626bef4b1f876085c0451731d81f280ea9b3660",
+        "submission_sha256": "055ec659d04cf5e6d930e19a6c3d48b1fd3141b932c165beb1c9e5d0e28d3891"
+      },
+      "frames": {
+        "camera_overview": 54,
+        "camera_objective": 54
+      }
+    },
+    "xrd": {
+      "actions": 10,
+      "verifier": {
+        "status": "evaluated",
+        "score": 100,
+        "reward": {
+          "reward": 1
+        },
+        "penalties": []
+      },
+      "replay_match": true,
+      "replay_mismatches": [],
+      "hashes": {
+        "initial_state_hash": "81c611f35bff79491538b2f7cf201c7597a661a5c549633541c62bdc8af1613f",
+        "final_state_hash": "6c7442a82ae6a4c543875fa4e7d3dd7d4aafbb00f39ecf46901fc5d5a01417d9",
+        "ledger_canonical_sha256": "c224aa9fedf590d4be97e793df7bdcf11a8513baca8d3a37cd8ebe186b72df65",
+        "service_snapshot_canonical_sha256": "818cbe408018510b79ca17dd5b1718cd5601826c604c32671b06acf3f2e4d68c",
+        "submission_sha256": "2cdd932c4187d7fadc90f96ad61eaf448fa82d15b38420c1762e1a78486681be"
+      },
+      "frames": {
+        "camera_main": 10,
+        "camera_wrist": 10
+      }
+    },
+    "fixed_reaction": {
+      "actions": 21,
+      "verifier": {
+        "status": "evaluated",
+        "score": 100,
+        "reward": {
+          "reward": 1
+        },
+        "penalties": []
+      },
+      "replay_match": true,
+      "replay_mismatches": [],
+      "hashes": {
+        "initial_state_hash": "5b6fb58e61fa475939767d68a446f97f1bff02c0e5935a3ea8bb51e6515783d8",
+        "final_state_hash": "f7ddaed3de1d1110929dfdb1f064508a5041fea0d6f2d16fda9942b1aac19c8e",
+        "ledger_canonical_sha256": "cb09662995b7fbf533c174a9096b20187f4406351f076755d67ae4b2b48f6da4",
+        "service_snapshot_canonical_sha256": "da8b61e8e5421174f5c67ba7e9000f04b5309e77bff989f8fd87329e5fa1e38e",
+        "submission_sha256": "c5e053027e2b2db79b8beb8be60ff0856d721f988cfe656a71221d4a6c5c9b35"
+      },
+      "frames": {
+        "camera_main": 21,
+        "camera_wrist": 21
+      }
+    }
+  },
+  "ok": true,
+  "note": "Verifier 100 is an interface/ bridge baseline for alpha packages, not E1-E7 scientific validation."
+}
