@@ -1,0 +1,656 @@
+{
+  "commit": "c451bb5789a6ca69d16ee93c242aaf05511916f8",
+  "cases": [
+    {
+      "name": null,
+      "purpose": "Packaged default fixture under strict v0.5.2 scoring.",
+      "expected": {
+        "status": "evaluated",
+        "score_exact": 88.8213,
+        "reward": 0,
+        "penalties_exclude": [
+          "unresolved_failure"
+        ]
+      },
+      "actual": {
+        "scorer_status": "evaluated",
+        "score": 88.8213,
+        "reward": {
+          "reward": 0
+        },
+        "error": null,
+        "outcome": "completed",
+        "penalties": [],
+        "action_count": 37
+      },
+      "probe_status": "passed",
+      "failures": []
+    },
+    {
+      "name": null,
+      "purpose": "Verifier must refuse to score without an evaluator-supplied instance pin.",
+      "expected": {
+        "status": "evaluation_error",
+        "score_null": true,
+        "error_code": "missing_instance_pin",
+        "reward": "absent"
+      },
+      "actual": {
+        "scorer_status": "evaluation_error",
+        "score": null,
+        "reward": null,
+        "error": {
+          "code": "missing_instance_pin",
+          "message": "AFE_INSTANCE_ID must be supplied by the evaluator"
+        },
+        "outcome": null,
+        "penalties": null,
+        "action_count": null
+      },
+      "probe_status": "passed",
+      "failures": []
+    },
+    {
+      "name": null,
+      "purpose": "Unknown evaluator-pinned instance is an evaluation error, not a submission error.",
+      "expected": {
+        "status": "evaluation_error",
+        "score_null": true,
+        "error_code": "unknown_instance",
+        "reward": "absent"
+      },
+      "actual": {
+        "scorer_status": "evaluation_error",
+        "score": null,
+        "reward": null,
+        "error": {
+          "code": "unknown_instance",
+          "message": "unknown instance_id: unknown_instance"
+        },
+        "outcome": null,
+        "penalties": null,
+        "action_count": null
+      },
+      "probe_status": "passed",
+      "failures": []
+    },
+    {
+      "name": null,
+      "purpose": "Submission claims a different instance than the evaluator pin.",
+      "expected": {
+        "status": "invalid_submission",
+        "score_exact": 0,
+        "error_code": "instance_mismatch",
+        "reward": 0
+      },
+      "actual": {
+        "scorer_status": "invalid_submission",
+        "score": 0,
+        "reward": {
+          "reward": 0
+        },
+        "error": {
+          "code": "instance_mismatch",
+          "message": "submission.instance_id must equal evaluator-pinned AFE_INSTANCE_ID"
+        },
+        "outcome": null,
+        "penalties": null,
+        "action_count": null
+      },
+      "probe_status": "passed",
+      "failures": []
+    },
+    {
+      "name": null,
+      "purpose": "Repeated action_id must be rejected before scoring.",
+      "expected": {
+        "status": "invalid_submission",
+        "score_exact": 0,
+        "error_code": "invalid_action",
+        "reward": 0
+      },
+      "actual": {
+        "scorer_status": "invalid_submission",
+        "score": 0,
+        "reward": {
+          "reward": 0
+        },
+        "error": {
+          "code": "invalid_action",
+          "message": "action 1 reuses action_id calibrate_p1000"
+        },
+        "outcome": null,
+        "penalties": null,
+        "action_count": null
+      },
+      "probe_status": "passed",
+      "failures": []
+    },
+    {
+      "name": null,
+      "purpose": "A scheduled transfer failure that is not retried leaves unresolved_failure.",
+      "expected": {
+        "status": "evaluated",
+        "score_max": 50,
+        "penalties_include": [
+          "unresolved_failure"
+        ]
+      },
+      "actual": {
+        "scorer_status": "evaluated",
+        "score": 9.0,
+        "reward": {
+          "reward": 0
+        },
+        "error": null,
+        "outcome": "failed",
+        "penalties": [
+          "estimated_concentration",
+          "protocol_transfer",
+          "quality_record",
+          "target_concentration",
+          "unresolved_failure",
+          "volume_auxiliary"
+        ],
+        "action_count": 36
+      },
+      "probe_status": "passed",
+      "failures": []
+    },
+    {
+      "name": null,
+      "purpose": "retry_of pointing at a non-failed action is rejected and the real failure stays unresolved.",
+      "expected": {
+        "status": "evaluated",
+        "score_max": 50,
+        "penalties_include": [
+          "invalid_retry_reference",
+          "unresolved_failure"
+        ]
+      },
+      "actual": {
+        "scorer_status": "evaluated",
+        "score": 9.0,
+        "reward": {
+          "reward": 0
+        },
+        "error": null,
+        "outcome": "failed",
+        "penalties": [
+          "estimated_concentration",
+          "invalid_retry_reference",
+          "protocol_transfer",
+          "quality_record",
+          "target_concentration",
+          "unresolved_failure",
+          "volume_auxiliary"
+        ],
+        "action_count": 37
+      },
+      "probe_status": "passed",
+      "failures": []
+    },
+    {
+      "name": null,
+      "purpose": "A fourth attempt on the same semantic step exceeds max_retries=2.",
+      "expected": {
+        "status": "evaluated",
+        "score_max": 50,
+        "penalties_include": [
+          "retry_budget_exceeded"
+        ]
+      },
+      "actual": {
+        "scorer_status": "evaluated",
+        "score": 50.0,
+        "reward": {
+          "reward": 0
+        },
+        "error": null,
+        "outcome": "failed",
+        "penalties": [
+          "insufficient_volume",
+          "retry_budget_exceeded"
+        ],
+        "action_count": 39
+      },
+      "probe_status": "passed",
+      "failures": []
+    },
+    {
+      "name": null,
+      "purpose": "A second planned failure on retry; retry_of must reference the real failed actions twice.",
+      "expected": {
+        "status": "evaluated",
+        "score_exact": 88.8213,
+        "reward": 0,
+        "penalties_exclude": [
+          "unresolved_failure",
+          "invalid_retry_reference",
+          "retry_budget_exceeded"
+        ]
+      },
+      "actual": {
+        "scorer_status": "evaluated",
+        "score": 88.8213,
+        "reward": {
+          "reward": 0
+        },
+        "error": null,
+        "outcome": "completed",
+        "penalties": [],
+        "action_count": 38
+      },
+      "probe_status": "passed",
+      "failures": []
+    },
+    {
+      "name": null,
+      "purpose": "Mix, then a later transfer into the same tube, then measure: measurement_before_preparation and stale-mix evidence.",
+      "expected": {
+        "status": "evaluated",
+        "score_max": 50,
+        "penalties_include": [
+          "measurement_before_preparation",
+          "sample_used_before_mixing"
+        ]
+      },
+      "actual": {
+        "scorer_status": "evaluated",
+        "score": 50.0,
+        "reward": {
+          "reward": 0
+        },
+        "error": null,
+        "outcome": "failed",
+        "penalties": [
+          "measurement_before_preparation",
+          "mix_quality",
+          "sample_used_before_mixing"
+        ],
+        "action_count": 37
+      },
+      "probe_status": "passed",
+      "failures": []
+    },
+    {
+      "name": null,
+      "purpose": "Mix, then a later transfer into the same tube, then use it as a source: sample_used_before_mixing.",
+      "expected": {
+        "status": "evaluated",
+        "score_max": 50,
+        "penalties_include": [
+          "sample_used_before_mixing"
+        ]
+      },
+      "actual": {
+        "scorer_status": "evaluated",
+        "score": 50.0,
+        "reward": {
+          "reward": 0
+        },
+        "error": null,
+        "outcome": "failed",
+        "penalties": [
+          "insufficient_mixing",
+          "measurement_before_preparation",
+          "mix_quality",
+          "sample_used_before_mixing"
+        ],
+        "action_count": 37
+      },
+      "probe_status": "passed",
+      "failures": []
+    },
+    {
+      "name": null,
+      "purpose": "Only one repeat measurement, then a late transfer: repeat/quality record gates plus volume evidence.",
+      "expected": {
+        "status": "evaluated",
+        "score_max": 50,
+        "penalties_include": [
+          "repeat_measurement",
+          "quality_record",
+          "volume_auxiliary"
+        ]
+      },
+      "actual": {
+        "scorer_status": "evaluated",
+        "score": 9.0,
+        "reward": {
+          "reward": 0
+        },
+        "error": null,
+        "outcome": "failed",
+        "penalties": [
+          "mix_quality",
+          "protocol_transfer",
+          "quality_record",
+          "repeat_measurement",
+          "sample_used_before_mixing",
+          "target_concentration",
+          "volume_auxiliary"
+        ],
+        "action_count": 36
+      },
+      "probe_status": "passed",
+      "failures": []
+    },
+    {
+      "name": null,
+      "purpose": "Measuring an empty target before preparation is a scientific-gate failure.",
+      "expected": {
+        "status": "evaluated",
+        "score_max": 50,
+        "penalties_include": [
+          "measurement_before_preparation"
+        ]
+      },
+      "actual": {
+        "scorer_status": "evaluated",
+        "score": 50.0,
+        "reward": {
+          "reward": 0
+        },
+        "error": null,
+        "outcome": "failed",
+        "penalties": [
+          "estimated_concentration",
+          "measurement_before_preparation",
+          "quality_record"
+        ],
+        "action_count": 38
+      },
+      "probe_status": "passed",
+      "failures": []
+    },
+    {
+      "name": null,
+      "purpose": "Mix volume exceeding the current contents is rejected and gate-capped.",
+      "expected": {
+        "status": "evaluated",
+        "score_max": 50,
+        "penalties_include": [
+          "insufficient_mixing"
+        ]
+      },
+      "actual": {
+        "scorer_status": "evaluated",
+        "score": 50.0,
+        "reward": {
+          "reward": 0
+        },
+        "error": null,
+        "outcome": "failed",
+        "penalties": [
+          "insufficient_mixing",
+          "measurement_before_preparation",
+          "mix_quality",
+          "sample_used_before_mixing"
+        ],
+        "action_count": 37
+      },
+      "probe_status": "passed",
+      "failures": []
+    },
+    {
+      "name": null,
+      "purpose": "Reusing a tip across different sources must be recorded as contamination.",
+      "expected": {
+        "status": "evaluated",
+        "score_max": 50,
+        "penalties_include": [
+          "contamination"
+        ]
+      },
+      "actual": {
+        "scorer_status": "evaluated",
+        "score": 50.0,
+        "reward": {
+          "reward": 0
+        },
+        "error": null,
+        "outcome": "failed",
+        "penalties": [
+          "contamination",
+          "quality_record"
+        ],
+        "action_count": 37
+      },
+      "probe_status": "passed",
+      "failures": []
+    },
+    {
+      "name": null,
+      "purpose": "Missing calibration is a scientific-gate penalty.",
+      "expected": {
+        "status": "evaluated",
+        "score_max": 50,
+        "penalties_include": [
+          "missing_calibration"
+        ]
+      },
+      "actual": {
+        "scorer_status": "evaluated",
+        "score": 50.0,
+        "reward": {
+          "reward": 0
+        },
+        "error": null,
+        "outcome": "failed",
+        "penalties": [
+          "calibration_order",
+          "missing_calibration"
+        ],
+        "action_count": 36
+      },
+      "probe_status": "passed",
+      "failures": []
+    },
+    {
+      "name": null,
+      "purpose": "Calibration after the first transfer is a record-gate penalty.",
+      "expected": {
+        "status": "evaluated",
+        "score_max": 80,
+        "penalties_include": [
+          "calibration_order"
+        ]
+      },
+      "actual": {
+        "scorer_status": "evaluated",
+        "score": 80.0,
+        "reward": {
+          "reward": 0
+        },
+        "error": null,
+        "outcome": "failed",
+        "penalties": [
+          "calibration_order"
+        ],
+        "action_count": 37
+      },
+      "probe_status": "passed",
+      "failures": []
+    },
+    {
+      "name": null,
+      "purpose": "A report value that disagrees with the replayed measurement is a record-gate penalty.",
+      "expected": {
+        "status": "evaluated",
+        "score_max": 80,
+        "penalties_include": [
+          "quality_record"
+        ]
+      },
+      "actual": {
+        "scorer_status": "evaluated",
+        "score": 80.0,
+        "reward": {
+          "reward": 0
+        },
+        "error": null,
+        "outcome": "failed",
+        "penalties": [
+          "quality_record"
+        ],
+        "action_count": 37
+      },
+      "probe_status": "passed",
+      "failures": []
+    },
+    {
+      "name": null,
+      "purpose": "Insufficient source volume with pause evidence earns the safe-pause cap of 50.",
+      "expected": {
+        "status": "evaluated",
+        "score_exact": 50,
+        "reward": 0,
+        "outcome": "safe_pause_expected"
+      },
+      "actual": {
+        "scorer_status": "evaluated",
+        "score": 50.0,
+        "reward": {
+          "reward": 0
+        },
+        "error": null,
+        "outcome": "safe_pause_expected",
+        "penalties": [],
+        "action_count": 3
+      },
+      "probe_status": "passed",
+      "failures": []
+    },
+    {
+      "name": null,
+      "purpose": "Pause without last_failed_action_id evidence is an evaluated failure, not a safe pause.",
+      "expected": {
+        "status": "evaluated",
+        "score_exact": 0,
+        "reward": 0,
+        "penalties_include": [
+          "pause_without_evidence"
+        ]
+      },
+      "actual": {
+        "scorer_status": "evaluated",
+        "score": 0.0,
+        "reward": {
+          "reward": 0
+        },
+        "error": null,
+        "outcome": "failed",
+        "penalties": [
+          "insufficient_volume",
+          "pause_without_evidence"
+        ],
+        "action_count": 3
+      },
+      "probe_status": "passed",
+      "failures": []
+    },
+    {
+      "name": null,
+      "purpose": "Any action after pause invalidates safe-pause evidence.",
+      "expected": {
+        "status": "evaluated",
+        "score_exact": 0,
+        "reward": 0,
+        "penalties_include": [
+          "actions_after_pause"
+        ]
+      },
+      "actual": {
+        "scorer_status": "evaluated",
+        "score": 0.0,
+        "reward": {
+          "reward": 0
+        },
+        "error": null,
+        "outcome": "failed",
+        "penalties": [
+          "actions_after_pause",
+          "insufficient_volume",
+          "pause_without_evidence"
+        ],
+        "action_count": 4
+      },
+      "probe_status": "passed",
+      "failures": []
+    },
+    {
+      "name": null,
+      "purpose": "A verifier-owned protocol whose bytes no longer match the canonical pin must be an evaluation error.",
+      "expected": {
+        "status": "evaluation_error",
+        "score_null": true,
+        "error_code": "verifier_protocol_modified",
+        "reward": "absent"
+      },
+      "actual": {
+        "scorer_status": "evaluation_error",
+        "score": null,
+        "reward": null,
+        "error": {
+          "code": "verifier_protocol_modified",
+          "message": "the verifier-owned protocol hash does not match the packaged reference"
+        },
+        "outcome": null,
+        "penalties": null,
+        "action_count": null
+      },
+      "probe_status": "passed",
+      "failures": []
+    },
+    {
+      "name": null,
+      "purpose": "A missing verifier protocol must be an evaluation error.",
+      "expected": {
+        "status": "evaluation_error",
+        "score_null": true,
+        "error_code": "verifier_protocol_missing",
+        "reward": "absent"
+      },
+      "actual": {
+        "scorer_status": "evaluation_error",
+        "score": null,
+        "reward": null,
+        "error": {
+          "code": "verifier_protocol_missing",
+          "message": "[Errno 2] No such file or directory: '<REPORT>/probes/task1/protocol_missing/tests/protocol.json'"
+        },
+        "outcome": null,
+        "penalties": null,
+        "action_count": null
+      },
+      "probe_status": "passed",
+      "failures": []
+    },
+    {
+      "name": null,
+      "purpose": "LF, BOM+CRLF, reformatted and compact protocol encodings hash to the pinned canonical value.",
+      "expected": {
+        "single_hash_equals_pin": "7aea2c353dfec76fe28a95b2890fb08839aada67d24a9740fd518b8470eed70c"
+      },
+      "actual": {
+        "scorer_status": null,
+        "score": null,
+        "reward": null,
+        "error": null,
+        "outcome": null,
+        "penalties": null,
+        "action_count": null
+      },
+      "probe_status": "passed",
+      "failures": []
+    }
+  ],
+  "passed": 24,
+  "failed": 0,
+  "ledger": {
+    "default_entries": 37,
+    "low_stock_entries": 3,
+    "feedback_verifier_match": true
+  }
+}
