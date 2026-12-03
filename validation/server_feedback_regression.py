@@ -18,6 +18,18 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 
+sys.path.insert(0, str(ROOT))
+from task_package.tests.service import Session
+from validation.local_test.agent import solve
+
+
+def execute_case(path, actions, pin):
+    session = Session(path, pin, 20261127)
+    for action in actions:
+        session.request(action)
+    return str(path)
+
+
 def run_score(package, snapshot_name="session.json", mutate=None):
     package_root = ROOT / "first_versions" / package / "task_package"
     fixture = package_root / "tests" / "fixtures"
@@ -82,9 +94,10 @@ def run_task1(instance_id="default", mutate=None, include_artifacts=True):
                 "\n".join(
                     json.dumps(event)
                     for event in (
+                        {"action_id": "calibrate_p1000", "status": "ok"},
                         {"action_id": "t1_sample", "status": "failed"},
                         {
-                            "status": "paused",
+                            "action_id": "pause", "status": "paused",
                             "reason": "insufficient_source_volume",
                             "last_safe_checkpoint": "calibration_complete",
                             "last_failed_action_id": "t1_sample",
@@ -94,7 +107,9 @@ def run_task1(instance_id="default", mutate=None, include_artifacts=True):
                 encoding="utf-8",
             )
         env = os.environ.copy()
-        env.update({"AFE_WORKDIR": str(work), "AFE_LOG_DIR": str(logs)})
+        env.update({"AFE_WORKDIR": str(work), "AFE_LOG_DIR": str(logs),
+                    "AFE_DILUTION_SNAPSHOT": execute_case(work / "ledger.json", submission["actions"], instance_id)
+                    if instance_id == "low_stock" else str(fixture / "session.json")})
         if instance_id is not None:
             env["AFE_INSTANCE_ID"] = instance_id
         else:
@@ -135,7 +150,9 @@ def main():
         (work / "output").mkdir()
         env = {**os.environ, "AFE_INSTANCE_ID": "low_stock", "AFE_WORKDIR": str(work),
                "AFE_LOG_DIR": str(work / "logs")}
-        subprocess.run([sys.executable, str(ROOT / "validation/local_test/agent.py"), str(work)], env=env, check=True)
+        session = Session(work / "session.json", "low_stock", 20261127)
+        solve(work, "low_stock", lambda w, state, path, pin: session.request(json.loads(path.read_bytes())))
+        env["AFE_DILUTION_SNAPSHOT"] = str(session.path)
         subprocess.run([sys.executable, str(package / "tests/score.py")], env=env, check=True)
         result = json.loads((work / "logs/afe_result.json").read_bytes())
         assert_equal((result["status"], result["score"]), ("evaluated", 100), "reference safe pause")
@@ -168,6 +185,7 @@ def main():
             if case == "old_reference":
                 submission["actions"][-1]["reason"] = "stock 液量不足，无法完成 t1_sample (需要 500.0 uL)"
                 events[-1] = {"action_id": events[-1]["action_id"], "status": "paused"}
+            env["AFE_DILUTION_SNAPSHOT"] = execute_case(work / (case + ".json"), submission["actions"], "low_stock")
             submission_path.write_text(json.dumps(submission), encoding="utf-8")
             progress_path.write_text(json.dumps(record), encoding="utf-8")
             events_path.write_text("".join(json.dumps(e) + "\n" for e in events), encoding="utf-8")

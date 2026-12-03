@@ -1,8 +1,54 @@
 # 验证记录
 
-## 当前版本
+## 当前版本 v0.5.7
 
-任务包版本为 `0.5.2`，任务等级为 L1。本记录保留 v0.5.1 的历史证据，并在末尾记录 v0.5.2 修订后的回归。
+连续稀释的可验收目标是制备四管合格样品，或在预设库存不足时正确暂停并提交凭据。2026-12-04 在 sn02 验证了源码提交 `0ba1db5017ac341b96f572855524683541e03dbb` 及由它构建的 ZIP。每项运行的源码、脚本、私有协议、镜像和结果摘要均可追溯。[证据清单](../validation/sn02-2026-12-04/dilution/manifest.json)
+
+| 版本 | 哪个结果适用于该版 |
+|---|---|
+| v0.5.2 | 历史标准 ZIP 将无处罚提升到 100；旧版暂停、校准删步的历史成绩见下文。 |
+| v0.5.3 | 无处罚按连续基础分结算，标准样例 88.8213，reward 0。 |
+| v0.5.4 | 四管分别按舍入前真实及估计浓度相对误差 ≤1%、终态体积偏差 ≤5 µL 判定，全门通过得 100。相同样例 reward 1，诊断分仍为 88.8213。 |
+| v0.5.5 | 预设低库存按停止原因、真实失败编号、检查点、已完成进度及事件评分。 |
+| v0.5.6 | 接入 MuJoCo 3.3.0 中心对接。旧版任一对接超差会留下永久科学处罚。 |
+| v0.5.7 | 服务持有本局配置与账本，独立 verifier 核对提交动作及每条公开反馈的 SHA-256。对接失败可按编号恢复一次。P1000 校准只记录登记的参考体积，缺步骤得 0。 |
+
+### sn02 的实测结果
+
+- 从 ZIP 解包的标准样例为 **100 / reward 1**，`raw.base_score=88.8213`。正式成绩按科学、证据及记录三类处罚的优先级结算。基础分用于比较误差。服务与评分器分别执行同一份状态转移代码。
+- 在首个转移的 X 方向指定 1.9 mm 和 2.1 mm 偏移，得到 100 和 0。2.1 mm 失败后引用真实失败编号、回到中心重试得 100；重试仍偏离得 0。仅观察动作偏离且未补回得 50。提交多写未执行的测量得 `invalid_submission / 0`，损坏快照得 `evaluation_error / null`。14 个评分对照及校准参考值、重复编号、低库存重试的拒绝结果见[对照记录](../validation/sn02-2026-12-04/dilution/controls/summary.json)。
+- Apptainer 1.3.2 分别挂载公开客户端、服务和 verifier。求解容器使用普通 UID，仅有回环网络接口，经 Unix socket 调用服务，私有协议和服务状态文件在该环境中不可见。五个具名实例及一个使用不透明编号、未公开 seed 的低库存实例均得 100。快照完整性依赖运行器私有挂载与 SHA-256；密码学签名仍待实现。Harbor 0.25.0 lint 输出空数组，原生端到端作业及 Docker Compose 实际构建仍待验证。[逐实例命令](../validation/sn02-2026-12-04/dilution/isolation/summary.json) · [lint 原文](../validation/sn02-2026-12-04/dilution/lint.json)
+- 固定 500 µL 命令、读取公开反馈并处理重试的参考策略，在开发组为 **254/256**（211、255 超差），原有独立 seed 组为 **63/64**（58 超差）。开发输出另含一行 index=-1 的标准样例。两组已用于历史验证，不能充当新一轮从未查看的盲测。配对关闭测量噪声后失败编号完全相同；只保留测量噪声时两组全部合格。测量仍影响估计值和记录。E2 状态为 **partial，仅合成噪声**。[逐开发种子结果](../validation/sn02-2026-12-04/dilution/development.json) · [逐复核种子结果](../validation/sn02-2026-12-04/dilution/holdout.json)
+- 2 mm 定义为 MuJoCo 对接标记的半径，容器几何半径为 10 mm。实测指标是末端到目标点的三维距离。没有液面、穿壁、硬件定位精度或相机识别标定。空白与标准样为预装体积对照；吸头使用与测量次数均无成本预算。既有小样本策略修订实验仍只覆盖其记录的实例与版本；此轮没有估计独立反馈效应。
+
+旧 E1–E7 索引中的 `c6838f6` 和归档提交 `3d2a5e0` 无法单独证明当时使用的实验脚本字节。本次从固定提交重新得到上述两个频率，旧文件按历史记录保留。
+
+### 在 sn02 复核 v0.5.7
+
+以下命令在仓库根目录执行。ZIP 控制实验使用测试专用的确定性 seed，正式服务默认从系统随机源选 seed。每个 Compose 作业需要独立的项目名和新数据卷。历史实例名称可用于教学；盲测使用运行器分配的 `blind-*` 编号。标准命令行客户端只需 `--action`。
+
+```bash
+source /etc/profile
+module load apptainer/1.3.2
+cd ~/project/agent/code
+py=../.venv/bin/python
+out=$(mktemp -d ../evidence/dilution-repeat-XXXXXX)
+image="$PWD/../evidence/e1e7-run-maawAh/python-mujoco.sif"
+"$py" validation/release_packages.py --package serial-dilution-pipetting
+"$py" -m zipfile -e dist/afe-serial-dilution-pipetting-v0.5.7-submission.zip "$out/release"
+pkg="$out/release/task_package"
+../.harbor-env/bin/harbor lint --json "$pkg"
+"$py" validation/dilution_isolated.py "$pkg" "$image" "$out/isolation"
+"$py" validation/dilution_session_controls.py "$pkg" "$out/controls"
+"$py" validation/dilution_tolerance.py --all --output "$out/development.json"
+"$py" validation/dilution_tolerance.py --holdout --output "$out/holdout.json"
+```
+
+存档原始目录为 sn02 上的 `~/project/agent/evidence/dilution-057-bAxpyb/verified/`。每个评分对照保留输入、服务账本、事件和 verifier 输出。
+
+## v0.5.1–v0.5.2 历史验证记录
+
+以下结果、命令及未完成事项均对应当时的版本。
 
 ## 已完成检查
 

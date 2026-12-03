@@ -2,13 +2,15 @@
 
 本仓库包含五个独立的 AFE L1 合成仿真任务。当前发行包见下表。四个服务型任务处于 alpha 阶段，科学参数仍待标定。
 
-sn02 已运行五包 E1–E7 分项验证。连续稀释 v0.5.6 从 MuJoCo 实际末端位姿核验每次到位，固定反应 v0.1.4-alpha 从服务账本核对取样前搅拌时长。[实验范围、未通过项与服务器复核命令](docs/sn02-E1-E7.md)
+连续稀释 v0.5.7 已在 sn02 验证私有服务账本、逐动作反馈重放及对接失败恢复。E2 仅覆盖合成噪声。[当前验证记录及复核命令](docs/validation_record.md)
 
-五个任务现均附有可独立解包复核的 Agent 自主修订记录，包含各轮公开输入、模型代码、提交、评分和冻结策略复验。下载入口、实验范围和服务器复核命令见[五包 Agent 自主修订实证](docs/五包Agent自主修订实证.md)。
+上一轮五包 E1–E7 分项验证中，连续稀释 v0.5.6 从 MuJoCo 实际末端位姿核验每次到位，固定反应 v0.1.4-alpha 从服务账本核对取样前搅拌时长。[实验范围、未通过项与服务器复核命令](docs/sn02-E1-E7.md)
+
+五个任务均附有当时发行版本的小样本 Agent 自主修订记录，包含各轮公开输入、模型代码、提交、评分和冻结策略复验。对照覆盖 20 例，反馈的独立因果效应及对新实例的泛化仍待验证。下载入口、实验范围和服务器复核命令见[五包 Agent 自主修订实证](docs/五包Agent自主修订实证.md)。
 
 | 任务 | 当前发行包 | 本版评分关注点 |
 |---|---|---|
-| 连续稀释与定量移液 | [v0.5.6](dist/afe-serial-dilution-pipetting-v0.5.6-submission.zip) | 标准样例 100 分、reward 1，连续基础分 88.8213。预设低库存正确暂停且证据齐全得 100 |
+| 连续稀释与定量移液 | [v0.5.7](dist/afe-serial-dilution-pipetting-v0.5.7-submission.zip) | 标准样例 100 分、reward 1，仅作诊断的连续基础分 88.8213。预设低库存正确暂停且证据齐全得 100 |
 | 多孔板 | [v0.1.3-alpha](dist/afe-multiwell-bio-v0.1.3-alpha.zip) | 按公开标准曲线复算估计量，区分提交缺失和服务账本缺失 |
 | 显微镜 | [v0.1.1-alpha](dist/afe-microscopy-defect-scan-v0.1.1-alpha.zip) | 8×8 合成像素、逐帧哈希、候选位置、干净与带标记样品配对 |
 | 粉末制样与 XRD | [v0.1.3-alpha](dist/afe-xrd-powder-v0.1.3-alpha.zip) | 诊断峰一一匹配，记录匹配峰位残差 |
@@ -31,7 +33,7 @@ python3 validation/server_feedback_regression.py
 python3 validation/service_evidence_regression.py
 ```
 
-sn02 已用普通账号和 Apptainer 1.3.2 对五个发行 ZIP 执行 53 个评分用例，全部符合预期。Harbor 0.25.0 lint 通过。原生作业受 Singularity 后端网络能力限制，E1–E7 科学标定仍待完成。环境、前后对照、原始结果位置与复核命令见 [sn02 服务器实验记录](docs/sn02-Apptainer验证记录.md)。
+历史发行回归中，sn02 用普通账号和 Apptainer 1.3.2 对五个发行 ZIP 执行 53 个评分用例，全部符合预期。Harbor 0.25.0 lint 通过。原生作业受 Singularity 后端网络能力限制，E1–E7 科学标定仍待完成。环境、前后对照、原始结果位置与复核命令见 [sn02 服务器实验记录](docs/sn02-Apptainer验证记录.md)。
 
 服务器首轮仿真入口见 [`docs/四个首版任务包-服务器仿真回放教程.md`](docs/四个首版任务包-服务器仿真回放教程.md)。建议在 Ubuntu 上按多孔板、显微镜、XRD、固定配方化学的顺序执行 Compose 配置检查、镜像构建、服务健康检查、最小动作调用、快照导出和评分器 fixture 回放。该轮结果标记为 alpha smoke test，用于发现工程和接口问题。
 
@@ -91,7 +93,7 @@ sn02 已用普通账号和 Apptainer 1.3.2 对五个发行 ZIP 执行 53 个评�
 │   ├── xrd_powder_v0.1.0/                # 粉末 XRD alpha 首版
 │   └── fixed_reaction_v0.1.0/             # 固定配方化学 alpha 首版
 └── dist/
-    ├── afe-serial-dilution-pipetting-v0.5.6-submission.zip
+    ├── afe-serial-dilution-pipetting-v0.5.7-submission.zip
     ├── afe-serial-dilution-pipetting-v0.5.1-submission.zip
     ├── afe-serial-dilution-pipetting-v0.5.1-teacher-review.zip
     ├── afe-multiwell-bio-v0.1.3-alpha.zip
@@ -114,7 +116,7 @@ sn02 已用普通账号和 Apptainer 1.3.2 对五个发行 ZIP 执行 53 个评�
 - 评分器重建液体体积和溶质浓度
 - 评分器检查体积守恒、浓度误差、样品来源、混匀、吸头复用和动作合法性
 
-当前抽象仿真器通过文件状态和反馈工具重放动作。下一阶段会将这些接口接入 AutoBio 的 MuJoCo 场景、机械臂控制、相机观测和多 seed episode 评测。
+连续稀释使用 MuJoCo 三轴台核验中心对接；体积和溶质量由独立服务记录。动作反馈包含实际末端坐标。图像识别、液流和硬件误差标定仍待验证。
 
 ## 本地运行评分器
 
@@ -122,6 +124,7 @@ sn02 已用普通账号和 Apptainer 1.3.2 对五个发行 ZIP 执行 53 个评�
 
 ```bash
 AFE_INSTANCE_ID=default \
+AFE_DILUTION_SNAPSHOT=/path/to/evaluator/export.json \
 AFE_WORKDIR=/path/to/work \
 AFE_LOG_DIR=/path/to/logs \
 python3 task_package/tests/score.py
