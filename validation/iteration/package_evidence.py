@@ -47,6 +47,35 @@ def main():
                         "snapshot_env": None if task == "dilution" else TASK_INFO[task]["snapshot_env"],
                         "runs": runs}
             bundle.writestr(prefix + "index.json", json.dumps(manifest, indent=2))
+            trace = " → ".join(str(r["score"]) for r in runs if r["path"].startswith("train/"))
+            new_cases = [r for r in runs if r["path"].startswith("new-") and r["path"].endswith("/frozen")]
+            passed = sum(r["score"] == 100 for r in new_cases)
+            guide = f"""# {meta["name"]} 独立复核
+
+原包版本为 {version}。评审附件保存运行时的公开输入、策略、完整提交、评测快照和原始评分。
+模型收到题面、公开数据结构、当前策略与各轮分数和处罚类别，自行写出下一版策略。
+第零轮沿用历史草稿。前置操作已有账本，本实验验证报告或暂停证据的修订。
+
+修订实例各轮分数为 {trace}。冻结策略在本包 {len(new_cases)} 个附加检查中有 {passed} 个得到 100。
+附加检查使用合成观测；连续稀释限于低库存暂停，其他任务限于合成样品判读。
+查看 index.json 定位每一次评分。train 下有完整修订过程，check 和 new-* 保存冻结策略复验。
+model-* 下的 prompt.txt 和 model.jsonl 可以核对当轮提示和实际模型回答。
+
+在解压目录运行：
+
+```bash
+python3 supplementary/agent_iteration/verify_evidence.py
+```
+
+在已安装 Apptainer 的 Linux 服务器上指定 Python 3.11 SIF，可同时断网重执行各轮策略并核对其决策输出：
+
+```bash
+python3 supplementary/agent_iteration/verify_evidence.py --image /absolute/path/python-ecr.sif
+```
+
+评审附件含私有评分材料，运行 Agent 时仅提供该轮公开输入。不同模型重新生成策略可能得到不同轨迹。
+"""
+            bundle.writestr(prefix + "README.zh.md", guide)
         print(result.name, len(runs), flush=True)
 
 

@@ -24,13 +24,21 @@ def main():
     for row in index["runs"]:
         attempt = root / row["path"]
         case = attempt.parent
+        decision = read(attempt / "decision.json")
+        submission = read(attempt / "output/submission.json")
+        if index["task"] == "dilution":
+            assert submission["actions"][-1] == decision["pause"], row["path"]
+            assert read(attempt / "output/progress.json")["steps"] == decision["progress_steps"], row["path"]
+            assert json.loads((attempt / "output/events.jsonl").read_bytes().splitlines()[-1]) == decision["pause_event"], row["path"]
+        else:
+            assert all(submission[field] == value for field, value in decision.items()), row["path"]
         if args.image:
             cmd = ["apptainer", "exec", "--containall", "--cleanenv", "--net", "--network", "none",
                    "--no-mount", "hostfs,cwd,bind-paths", "--pwd", "/tmp",
                    "-B", f"{attempt / 'policy.py'}:/policy.py:ro", str(args.image.resolve()), "python3", "-I",
                    "-c", "import json,runpy,sys;print(json.dumps(runpy.run_path('/policy.py')['decide'](json.load(sys.stdin))))"]
-            decision = json.loads(subprocess.check_output(cmd, input=(case / "input.json").read_bytes(), timeout=60))
-            assert decision == read(attempt / "decision.json"), row["path"]
+            replayed = json.loads(subprocess.check_output(cmd, input=(case / "input.json").read_bytes(), timeout=60))
+            assert replayed == decision, row["path"]
         with tempfile.TemporaryDirectory() as tmp:
             env = {**os.environ, "AFE_INSTANCE_ID": read(case / "pin.json"), "AFE_WORKDIR": str(attempt),
                    "AFE_LOG_DIR": tmp}
