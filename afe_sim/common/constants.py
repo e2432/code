@@ -7,6 +7,20 @@ REPO_ROOT = SIM_ROOT.parent
 DEFAULT_INSTANCE = "default"
 
 TASK_INFO = {
+    "dilution": {
+        "package_dir": "task_package",
+        "service_dir": "dilution_service",
+        "service": "dilution",
+        "state_env": "DILUTION_STATE_PATH",
+        "snapshot_env": "AFE_DILUTION_SNAPSHOT",
+        "scene_module": "scene",
+        "required_names": [
+            "stock_reservoir", "diluent_reservoir", "plate_96",
+            "tip_rack", "pipette", "reader_slot",
+            "camera_main", "camera_wrist",
+        ],
+        "well_prefix": None,
+    },
     "multiwell": {
         "package_dir": "multiwell_bio_v0.1.0",
         "service_dir": "reader_service",
@@ -66,10 +80,14 @@ TASK_INFO = {
 
 
 def task_package(task: str) -> Path:
+    if task == "dilution":
+        return REPO_ROOT / "task_package"
     return REPO_ROOT / "first_versions" / TASK_INFO[task]["package_dir"] / "task_package"
 
 
 def service_server(task: str) -> Path:
+    if task == "dilution":
+        raise ValueError("dilution uses the feedback-backed local service")
     return task_package(task) / "environment" / TASK_INFO[task]["service_dir"] / "server.py"
 
 

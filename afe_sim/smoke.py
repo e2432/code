@@ -4,13 +4,14 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 from pathlib import Path
 
 from .common.episode import write_json
 from .common.replay import replay_episode
 from .common.runner import run_task
 
-TASKS = ["multiwell", "microscopy", "xrd", "fixed_reaction"]
+TASKS = ["dilution", "multiwell", "microscopy", "xrd", "fixed_reaction"]
 
 
 def main():
@@ -20,6 +21,8 @@ def main():
     parser.add_argument("--no-render", action="store_true")
     parser.add_argument("--skip-replay", action="store_true")
     args = parser.parse_args()
+    if args.no_render:
+        os.environ.setdefault("MUJOCO_GL", "glfw")
     output = Path(args.output)
     output.mkdir(parents=True, exist_ok=True)
     results = {}

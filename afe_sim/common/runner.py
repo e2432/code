@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import importlib
 import json
+import os
 import shutil
 from pathlib import Path
 
@@ -13,6 +14,10 @@ from .episode import write_json
 
 def run_task(task: str, output: Path, seed: int = 0, episodes: int = 1,
              service_mode: str = "http", render: bool = True):
+    if not render:
+        # glfw loads without an X/EGL display and is sufficient when no frames
+        # are requested.  This must happen before importing mujoco.
+        os.environ.setdefault("MUJOCO_GL", "glfw")
     module = importlib.import_module(f"afe_sim.tasks.{task}.bridge")
     output = Path(output)
     output.mkdir(parents=True, exist_ok=True)
