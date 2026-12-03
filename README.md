@@ -27,7 +27,7 @@ python3 validation/server_feedback_regression.py
 python3 validation/service_evidence_regression.py
 ```
 
-本次发行的 Ubuntu/Harbor 实测与 E1–E7 结果待回传。显微镜配对样品用于检验算法能否读取像素。反应服务若生成一个浊度动作对应三条观测，评测返回 `evaluation_error`、空分数并移除 reward；有效账本中 Agent 缺做步骤才进入评分。
+sn02 已用普通账号和 Apptainer 1.3.2 对五个发行 ZIP 执行 53 个评分用例，全部符合预期。Harbor 0.25.0 lint 通过。原生作业受 Singularity 后端网络能力限制，E1–E7 科学标定仍待完成。环境、前后对照、原始结果位置与复核命令见 [sn02 服务器实验记录](docs/sn02-Apptainer验证记录.md)。
 
 服务器首轮仿真入口见 [`docs/四个首版任务包-服务器仿真回放教程.md`](docs/四个首版任务包-服务器仿真回放教程.md)。建议在 Ubuntu 上按多孔板、显微镜、XRD、固定配方化学的顺序执行 Compose 配置检查、镜像构建、服务健康检查、最小动作调用、快照导出和评分器 fixture 回放。该轮结果标记为 alpha smoke test，用于发现工程和接口问题。
 
