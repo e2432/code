@@ -14,6 +14,8 @@ def main():
     parser.add_argument("server_evidence", type=Path)
     parser.add_argument("model_evidence", type=Path)
     parser.add_argument("destination", type=Path)
+    parser.add_argument("--reaction-study", type=Path, help="replacement trial under the clarified result vocabulary")
+    parser.add_argument("--reaction-model-evidence", type=Path)
     args = parser.parse_args()
     args.destination.mkdir(parents=True, exist_ok=True)
     for task in ("dilution", *FIELDS):
@@ -27,13 +29,15 @@ def main():
         result = args.destination / f"{task}-iteration-review.zip"
         prefix = "supplementary/agent_iteration/"
         runs = []
-        src = args.server_evidence / task
+        use_new = task == "fixed_reaction" and args.reaction_study is not None
+        src = (args.reaction_study if use_new else args.server_evidence) / task
+        model_root = (args.reaction_model_evidence if use_new else args.model_evidence) / task
         with ZipFile(release) as original, ZipFile(result, "w", compression=ZIP_DEFLATED) as bundle:
             for info in original.infolist():
                 bundle.writestr(info, original.read(info))
             bundle.write(Path(__file__).with_name("verify_evidence.py"), prefix + "verify_evidence.py")
-            for path in sorted((args.model_evidence / task).glob("model-*/*")):
-                bundle.write(path, prefix + str(path.relative_to(args.model_evidence / task)).replace("\\", "/"))
+            for path in sorted(model_root.glob("model-*/*")):
+                bundle.write(path, prefix + path.relative_to(model_root).as_posix())
             for case in sorted(p for p in src.iterdir() if p.is_dir() and (p / "input.json").exists()):
                 for path in sorted(case.rglob("*")):
                     if path.is_file():

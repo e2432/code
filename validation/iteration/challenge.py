@@ -68,7 +68,7 @@ def make_case(study, task, index):
                 raise ValueError((action["type"], obs))
             kind = action["type"]
             if kind in keys:
-                history.append({"type": kind, **{k: obs[k] for k in sorted(keys[k])}})
+                history.append({"type": kind, **{k: obs[k] for k in sorted(keys[kind])}})
             if kind == "acquire":
                 sub["frame_hashes"][obs["frame_id"]] = obs["image_sha256"]
     finally:
