@@ -73,6 +73,941 @@
         "true_concentration_um": 62.467012
       }
     },
+    "motion_checks": [
+      {
+        "action_id": "calibrate_p1000",
+        "type": "calibrate",
+        "ok": true,
+        "waypoints": [
+          {
+            "station": "calibration",
+            "target_m": [
+              -0.18,
+              0.12,
+              0.05
+            ],
+            "actual_m": [
+              -0.18000000000039587,
+              0.1200000000002639,
+              0.0499997841058864
+            ],
+            "error_mm": 0.00021589411360098087,
+            "passed": true
+          }
+        ]
+      },
+      {
+        "action_id": "t1_sample",
+        "type": "transfer",
+        "ok": true,
+        "waypoints": [
+          {
+            "station": "stock",
+            "target_m": [
+              -0.14,
+              -0.12,
+              0.05
+            ],
+            "actual_m": [
+              -0.13999999999991203,
+              -0.12000000000052785,
+              0.0499997841058864
+            ],
+            "error_mm": 0.00021589411360111986,
+            "passed": true
+          },
+          {
+            "station": "T1",
+            "target_m": [
+              -0.09,
+              0.04,
+              0.05
+            ],
+            "actual_m": [
+              -0.08999999999989003,
+              0.040000000000351886,
+              0.0499997841058864
+            ],
+            "error_mm": 0.0002158941136007714,
+            "passed": true
+          }
+        ]
+      },
+      {
+        "action_id": "t1_diluent",
+        "type": "transfer",
+        "ok": true,
+        "waypoints": [
+          {
+            "station": "diluent",
+            "target_m": [
+              -0.07,
+              -0.12,
+              0.05
+            ],
+            "actual_m": [
+              -0.06999999999995601,
+              -0.1200000000003519,
+              0.0499997841058864
+            ],
+            "error_mm": 0.0002158941136007479,
+            "passed": true
+          },
+          {
+            "station": "T1",
+            "target_m": [
+              -0.09,
+              0.04,
+              0.05
+            ],
+            "actual_m": [
+              -0.09000000000004399,
+              0.040000000000351886,
+              0.0499997841058864
+            ],
+            "error_mm": 0.00021589411360074787,
+            "passed": true
+          }
+        ]
+      },
+      {
+        "action_id": "mix_T1",
+        "type": "mix",
+        "ok": true,
+        "waypoints": [
+          {
+            "station": "T1",
+            "target_m": [
+              -0.09,
+              0.04,
+              0.05
+            ],
+            "actual_m": [
+              -0.09000000000000001,
+              0.04,
+              0.0499997841058864
+            ],
+            "error_mm": 0.00021589411360045663,
+            "passed": true
+          }
+        ]
+      },
+      {
+        "action_id": "t2_sample_attempt1",
+        "type": "transfer",
+        "ok": true,
+        "waypoints": [
+          {
+            "station": "T1",
+            "target_m": [
+              -0.09,
+              0.04,
+              0.05
+            ],
+            "actual_m": [
+              -0.09000000000000001,
+              0.04,
+              0.0499997841058864
+            ],
+            "error_mm": 0.00021589411360045663,
+            "passed": true
+          },
+          {
+            "station": "T2",
+            "target_m": [
+              -0.03,
+              0.04,
+              0.05
+            ],
+            "actual_m": [
+              -0.02999999999986804,
+              0.04,
+              0.0499997841058864
+            ],
+            "error_mm": 0.00021589411360049696,
+            "passed": true
+          }
+        ]
+      },
+      {
+        "action_id": "t2_sample_retry",
+        "type": "transfer",
+        "ok": true,
+        "waypoints": [
+          {
+            "station": "T1",
+            "target_m": [
+              -0.09,
+              0.04,
+              0.05
+            ],
+            "actual_m": [
+              -0.09000000000013197,
+              0.04,
+              0.0499997841058864
+            ],
+            "error_mm": 0.00021589411360049696,
+            "passed": true
+          },
+          {
+            "station": "T2",
+            "target_m": [
+              -0.03,
+              0.04,
+              0.05
+            ],
+            "actual_m": [
+              -0.02999999999986804,
+              0.04,
+              0.0499997841058864
+            ],
+            "error_mm": 0.00021589411360049696,
+            "passed": true
+          }
+        ]
+      },
+      {
+        "action_id": "t2_diluent",
+        "type": "transfer",
+        "ok": true,
+        "waypoints": [
+          {
+            "station": "diluent",
+            "target_m": [
+              -0.07,
+              -0.12,
+              0.05
+            ],
+            "actual_m": [
+              -0.07000000000008796,
+              -0.1200000000003519,
+              0.0499997841058864
+            ],
+            "error_mm": 0.00021589411360076134,
+            "passed": true
+          },
+          {
+            "station": "T2",
+            "target_m": [
+              -0.03,
+              0.04,
+              0.05
+            ],
+            "actual_m": [
+              -0.029999999999912028,
+              0.040000000000351886,
+              0.0499997841058864
+            ],
+            "error_mm": 0.00021589411360076132,
+            "passed": true
+          }
+        ]
+      },
+      {
+        "action_id": "mix_T2",
+        "type": "mix",
+        "ok": true,
+        "waypoints": [
+          {
+            "station": "T2",
+            "target_m": [
+              -0.03,
+              0.04,
+              0.05
+            ],
+            "actual_m": [
+              -0.03,
+              0.04,
+              0.0499997841058864
+            ],
+            "error_mm": 0.00021589411360045663,
+            "passed": true
+          }
+        ]
+      },
+      {
+        "action_id": "t3_sample",
+        "type": "transfer",
+        "ok": true,
+        "waypoints": [
+          {
+            "station": "T2",
+            "target_m": [
+              -0.03,
+              0.04,
+              0.05
+            ],
+            "actual_m": [
+              -0.03,
+              0.04,
+              0.0499997841058864
+            ],
+            "error_mm": 0.00021589411360045663,
+            "passed": true
+          },
+          {
+            "station": "T3",
+            "target_m": [
+              0.03,
+              0.04,
+              0.05
+            ],
+            "actual_m": [
+              0.030000000000131963,
+              0.04,
+              0.0499997841058864
+            ],
+            "error_mm": 0.00021589411360049696,
+            "passed": true
+          }
+        ]
+      },
+      {
+        "action_id": "t3_diluent",
+        "type": "transfer",
+        "ok": true,
+        "waypoints": [
+          {
+            "station": "diluent",
+            "target_m": [
+              -0.07,
+              -0.12,
+              0.05
+            ],
+            "actual_m": [
+              -0.07000000000021993,
+              -0.1200000000003519,
+              0.0499997841058864
+            ],
+            "error_mm": 0.00021589411360085542,
+            "passed": true
+          },
+          {
+            "station": "T3",
+            "target_m": [
+              0.03,
+              0.04,
+              0.05
+            ],
+            "actual_m": [
+              0.030000000000219934,
+              0.040000000000351886,
+              0.0499997841058864
+            ],
+            "error_mm": 0.00021589411360085542,
+            "passed": true
+          }
+        ]
+      },
+      {
+        "action_id": "mix_T3",
+        "type": "mix",
+        "ok": true,
+        "waypoints": [
+          {
+            "station": "T3",
+            "target_m": [
+              0.03,
+              0.04,
+              0.05
+            ],
+            "actual_m": [
+              0.03,
+              0.04,
+              0.0499997841058864
+            ],
+            "error_mm": 0.00021589411360045663,
+            "passed": true
+          }
+        ]
+      },
+      {
+        "action_id": "t4_sample",
+        "type": "transfer",
+        "ok": true,
+        "waypoints": [
+          {
+            "station": "T3",
+            "target_m": [
+              0.03,
+              0.04,
+              0.05
+            ],
+            "actual_m": [
+              0.03,
+              0.04,
+              0.0499997841058864
+            ],
+            "error_mm": 0.00021589411360045663,
+            "passed": true
+          },
+          {
+            "station": "T4",
+            "target_m": [
+              0.09,
+              0.04,
+              0.05
+            ],
+            "actual_m": [
+              0.09000000000013197,
+              0.04,
+              0.0499997841058864
+            ],
+            "error_mm": 0.00021589411360049696,
+            "passed": true
+          }
+        ]
+      },
+      {
+        "action_id": "t4_diluent",
+        "type": "transfer",
+        "ok": true,
+        "waypoints": [
+          {
+            "station": "diluent",
+            "target_m": [
+              -0.07,
+              -0.12,
+              0.05
+            ],
+            "actual_m": [
+              -0.0700000000003519,
+              -0.1200000000003519,
+              0.0499997841058864
+            ],
+            "error_mm": 0.0002158941136010302,
+            "passed": true
+          },
+          {
+            "station": "T4",
+            "target_m": [
+              0.09,
+              0.04,
+              0.05
+            ],
+            "actual_m": [
+              0.0900000000003519,
+              0.040000000000351886,
+              0.0499997841058864
+            ],
+            "error_mm": 0.00021589411360103017,
+            "passed": true
+          }
+        ]
+      },
+      {
+        "action_id": "mix_T4",
+        "type": "mix",
+        "ok": true,
+        "waypoints": [
+          {
+            "station": "T4",
+            "target_m": [
+              0.09,
+              0.04,
+              0.05
+            ],
+            "actual_m": [
+              0.09000000000000001,
+              0.04,
+              0.0499997841058864
+            ],
+            "error_mm": 0.00021589411360045663,
+            "passed": true
+          }
+        ]
+      },
+      {
+        "action_id": "observe_T1_attempt1",
+        "type": "observe",
+        "ok": true,
+        "waypoints": [
+          {
+            "station": "T1",
+            "target_m": [
+              -0.09,
+              0.04,
+              0.095
+            ],
+            "actual_m": [
+              -0.09000000000039589,
+              0.04,
+              0.0949998724262056
+            ],
+            "error_mm": 0.00012757379440403815,
+            "passed": true
+          }
+        ]
+      },
+      {
+        "action_id": "move_T2_attempt1",
+        "type": "move",
+        "ok": true,
+        "waypoints": [
+          {
+            "station": "T2",
+            "target_m": [
+              -0.03,
+              0.04,
+              0.095
+            ],
+            "actual_m": [
+              -0.02999999999986804,
+              0.04,
+              0.0949998724262056
+            ],
+            "error_mm": 0.00012757379440349212,
+            "passed": true
+          }
+        ]
+      },
+      {
+        "action_id": "observe_T3_attempt1",
+        "type": "observe",
+        "ok": true,
+        "waypoints": [
+          {
+            "station": "T3",
+            "target_m": [
+              0.03,
+              0.04,
+              0.095
+            ],
+            "actual_m": [
+              0.030000000000131963,
+              0.04,
+              0.0949998724262056
+            ],
+            "error_mm": 0.00012757379440349215,
+            "passed": true
+          }
+        ]
+      },
+      {
+        "action_id": "observe_T4_attempt1",
+        "type": "observe",
+        "ok": true,
+        "waypoints": [
+          {
+            "station": "T4",
+            "target_m": [
+              0.09,
+              0.04,
+              0.095
+            ],
+            "actual_m": [
+              0.09000000000013197,
+              0.04,
+              0.0949998724262056
+            ],
+            "error_mm": 0.00012757379440349215,
+            "passed": true
+          }
+        ]
+      },
+      {
+        "action_id": "measure_T1_1",
+        "type": "measure",
+        "ok": true,
+        "waypoints": [
+          {
+            "station": "T1",
+            "target_m": [
+              -0.09,
+              0.04,
+              0.05
+            ],
+            "actual_m": [
+              -0.09000000000039589,
+              0.04,
+              0.0499997841058864
+            ],
+            "error_mm": 0.00021589411360081962,
+            "passed": true
+          }
+        ]
+      },
+      {
+        "action_id": "measure_T1_2",
+        "type": "measure",
+        "ok": true,
+        "waypoints": [
+          {
+            "station": "T1",
+            "target_m": [
+              -0.09,
+              0.04,
+              0.05
+            ],
+            "actual_m": [
+              -0.09000000000000001,
+              0.04,
+              0.0499997841058864
+            ],
+            "error_mm": 0.00021589411360045663,
+            "passed": true
+          }
+        ]
+      },
+      {
+        "action_id": "measure_T1_3",
+        "type": "measure",
+        "ok": true,
+        "waypoints": [
+          {
+            "station": "T1",
+            "target_m": [
+              -0.09,
+              0.04,
+              0.05
+            ],
+            "actual_m": [
+              -0.09000000000000001,
+              0.04,
+              0.0499997841058864
+            ],
+            "error_mm": 0.00021589411360045663,
+            "passed": true
+          }
+        ]
+      },
+      {
+        "action_id": "measure_T2_1",
+        "type": "measure",
+        "ok": true,
+        "waypoints": [
+          {
+            "station": "T2",
+            "target_m": [
+              -0.03,
+              0.04,
+              0.05
+            ],
+            "actual_m": [
+              -0.02999999999986804,
+              0.04,
+              0.0499997841058864
+            ],
+            "error_mm": 0.00021589411360049696,
+            "passed": true
+          }
+        ]
+      },
+      {
+        "action_id": "measure_T2_2",
+        "type": "measure",
+        "ok": true,
+        "waypoints": [
+          {
+            "station": "T2",
+            "target_m": [
+              -0.03,
+              0.04,
+              0.05
+            ],
+            "actual_m": [
+              -0.03,
+              0.04,
+              0.0499997841058864
+            ],
+            "error_mm": 0.00021589411360045663,
+            "passed": true
+          }
+        ]
+      },
+      {
+        "action_id": "measure_T2_3",
+        "type": "measure",
+        "ok": true,
+        "waypoints": [
+          {
+            "station": "T2",
+            "target_m": [
+              -0.03,
+              0.04,
+              0.05
+            ],
+            "actual_m": [
+              -0.03,
+              0.04,
+              0.0499997841058864
+            ],
+            "error_mm": 0.00021589411360045663,
+            "passed": true
+          }
+        ]
+      },
+      {
+        "action_id": "measure_T3_1",
+        "type": "measure",
+        "ok": true,
+        "waypoints": [
+          {
+            "station": "T3",
+            "target_m": [
+              0.03,
+              0.04,
+              0.05
+            ],
+            "actual_m": [
+              0.030000000000131963,
+              0.04,
+              0.0499997841058864
+            ],
+            "error_mm": 0.00021589411360049696,
+            "passed": true
+          }
+        ]
+      },
+      {
+        "action_id": "measure_T3_2",
+        "type": "measure",
+        "ok": true,
+        "waypoints": [
+          {
+            "station": "T3",
+            "target_m": [
+              0.03,
+              0.04,
+              0.05
+            ],
+            "actual_m": [
+              0.030000000000000002,
+              0.04,
+              0.0499997841058864
+            ],
+            "error_mm": 0.00021589411360045663,
+            "passed": true
+          }
+        ]
+      },
+      {
+        "action_id": "measure_T3_3",
+        "type": "measure",
+        "ok": true,
+        "waypoints": [
+          {
+            "station": "T3",
+            "target_m": [
+              0.03,
+              0.04,
+              0.05
+            ],
+            "actual_m": [
+              0.030000000000000002,
+              0.04,
+              0.0499997841058864
+            ],
+            "error_mm": 0.00021589411360045663,
+            "passed": true
+          }
+        ]
+      },
+      {
+        "action_id": "measure_T4_1",
+        "type": "measure",
+        "ok": true,
+        "waypoints": [
+          {
+            "station": "T4",
+            "target_m": [
+              0.09,
+              0.04,
+              0.05
+            ],
+            "actual_m": [
+              0.09000000000013197,
+              0.04,
+              0.0499997841058864
+            ],
+            "error_mm": 0.00021589411360049696,
+            "passed": true
+          }
+        ]
+      },
+      {
+        "action_id": "measure_T4_2",
+        "type": "measure",
+        "ok": true,
+        "waypoints": [
+          {
+            "station": "T4",
+            "target_m": [
+              0.09,
+              0.04,
+              0.05
+            ],
+            "actual_m": [
+              0.09000000000000004,
+              0.04,
+              0.0499997841058864
+            ],
+            "error_mm": 0.00021589411360045663,
+            "passed": true
+          }
+        ]
+      },
+      {
+        "action_id": "measure_T4_3",
+        "type": "measure",
+        "ok": true,
+        "waypoints": [
+          {
+            "station": "T4",
+            "target_m": [
+              0.09,
+              0.04,
+              0.05
+            ],
+            "actual_m": [
+              0.09000000000000004,
+              0.04,
+              0.0499997841058864
+            ],
+            "error_mm": 0.00021589411360045663,
+            "passed": true
+          }
+        ]
+      },
+      {
+        "action_id": "measure_blank_1",
+        "type": "measure",
+        "ok": true,
+        "waypoints": [
+          {
+            "station": "blank",
+            "target_m": [
+              0.04,
+              -0.12,
+              0.05
+            ],
+            "actual_m": [
+              0.03999999999989004,
+              -0.1200000000003519,
+              0.0499997841058864
+            ],
+            "error_mm": 0.00021589411360077143,
+            "passed": true
+          }
+        ]
+      },
+      {
+        "action_id": "measure_blank_2",
+        "type": "measure",
+        "ok": true,
+        "waypoints": [
+          {
+            "station": "blank",
+            "target_m": [
+              0.04,
+              -0.12,
+              0.05
+            ],
+            "actual_m": [
+              0.03999999999999999,
+              -0.12000000000000001,
+              0.0499997841058864
+            ],
+            "error_mm": 0.00021589411360045663,
+            "passed": true
+          }
+        ]
+      },
+      {
+        "action_id": "measure_blank_3",
+        "type": "measure",
+        "ok": true,
+        "waypoints": [
+          {
+            "station": "blank",
+            "target_m": [
+              0.04,
+              -0.12,
+              0.05
+            ],
+            "actual_m": [
+              0.03999999999999999,
+              -0.12000000000000001,
+              0.0499997841058864
+            ],
+            "error_mm": 0.00021589411360045663,
+            "passed": true
+          }
+        ]
+      },
+      {
+        "action_id": "measure_standard_1",
+        "type": "measure",
+        "ok": true,
+        "waypoints": [
+          {
+            "station": "standard",
+            "target_m": [
+              0.11,
+              -0.12,
+              0.05
+            ],
+            "actual_m": [
+              0.11000000000015395,
+              -0.12000000000000001,
+              0.0499997841058864
+            ],
+            "error_mm": 0.00021589411360051152,
+            "passed": true
+          }
+        ]
+      },
+      {
+        "action_id": "measure_standard_2",
+        "type": "measure",
+        "ok": true,
+        "waypoints": [
+          {
+            "station": "standard",
+            "target_m": [
+              0.11,
+              -0.12,
+              0.05
+            ],
+            "actual_m": [
+              0.11000000000000004,
+              -0.12000000000000001,
+              0.0499997841058864
+            ],
+            "error_mm": 0.00021589411360045663,
+            "passed": true
+          }
+        ]
+      },
+      {
+        "action_id": "measure_standard_3",
+        "type": "measure",
+        "ok": true,
+        "waypoints": [
+          {
+            "station": "standard",
+            "target_m": [
+              0.11,
+              -0.12,
+              0.05
+            ],
+            "actual_m": [
+              0.11000000000000004,
+              -0.12000000000000001,
+              0.0499997841058864
+            ],
+            "error_mm": 0.00021589411360045663,
+            "passed": true
+          }
+        ]
+      },
+      {
+        "action_id": "finish",
+        "type": "finish",
+        "ok": true,
+        "waypoints": []
+      }
+    ],
     "standard": {
       "measurements_ul": [
         600.711708,

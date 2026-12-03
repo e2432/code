@@ -25,6 +25,7 @@
       "action_id": "fr-stir",
       "counted": true,
       "request_index": 3,
+      "seconds": 120,
       "status": "accepted",
       "type": "stir"
     },
@@ -216,6 +217,7 @@
       "action_id": "fr-stir",
       "counted": true,
       "request_index": 3,
+      "seconds": 120,
       "status": "accepted",
       "type": "stir"
     },
@@ -363,6 +365,7 @@
       "value": 0.0011
     }
   ],
+  "retained_mass_g": 0.981,
   "stir_s": 120,
   "tares": [
     {
