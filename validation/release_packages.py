@@ -64,9 +64,12 @@ def metadata(commit, version, files):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--build", action="store_true", help="write archives using HEAD")
+    parser.add_argument("--package", choices=PACKAGES, help="limit to a single package")
     args = parser.parse_args()
     head = git("rev-parse", "HEAD").decode().strip()
     for slug, prefix in PACKAGES.items():
+        if args.package and slug != args.package:
+            continue
         files = package_files(head, prefix)
         version = tomllib.loads(files["task_package/task.toml"][1].decode())["task"]["version"]
         suffix = "" if prefix else "-submission"

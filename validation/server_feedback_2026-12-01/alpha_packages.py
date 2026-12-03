@@ -24,6 +24,21 @@ def append_forged_action(submission, snapshot):
 
 
 # ---------------------------------------------------------------- multiwell
+def mw_no_acquisition(submission, snapshot):
+    for data in (submission, snapshot):
+        data["actions"] = [a for a in data["actions"] if a["type"] != "plate_read"]
+    snapshot.update(readings=[], read_count=0)
+
+
+def mw_repeat_well(submission, snapshot):
+    rows = snapshot["readings"][-1]["readings"]
+    rows[-1] = rows[-2].copy()
+
+
+def mw_null_report(submission, snapshot):
+    submission["report"] = None
+
+
 def mw_forged_category(submission, snapshot):
     submission["report"]["unknowns"][0]["category"] = "above_threshold"
 
@@ -222,6 +237,12 @@ MULTIWELL = {
      "expected": {"status": "evaluated", "score_exact": 0, "penalties_include": ["result_mismatch"]}},
     {"name": "self_reported_qc_rejection", "mutate": mw_self_qc,
      "expected": {"status": "evaluated", "score_exact": 0, "penalties_include": ["result_mismatch"]}},
+    {"name": "no_acquisition", "mutate": mw_no_acquisition,
+     "expected": {"status": "evaluated", "score_exact": 0, "penalties_include": ["required_action_missing"]}},
+    {"name": "missing_well", "mutate": mw_repeat_well,
+     "expected": {"status": "evaluated", "score_exact": 50, "penalties_include": ["incomplete_readings"]}},
+    {"name": "null_report", "mutate": mw_null_report,
+     "expected": {"status": "invalid_submission", "score_exact": 0, "error_code": "invalid_report", "reward": 0}},
 ]
 }
 

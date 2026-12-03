@@ -5,7 +5,7 @@
 | 任务 | 当前发行包 | 本版评分关注点 |
 |---|---|---|
 | 连续稀释与定量移液 | [v0.5.3](dist/afe-serial-dilution-pipetting-v0.5.3-submission.zip) | 标准样例的预期分数 88.8213、reward 0。低库存正确暂停现为 50 |
-| 多孔板 | [v0.1.1-alpha](dist/afe-multiwell-bio-v0.1.1-alpha.zip) | 按公开标准曲线复算估计量，区分提交缺失和服务账本缺失 |
+| 多孔板 | [v0.1.2-alpha](dist/afe-multiwell-bio-v0.1.2-alpha.zip) | 按公开标准曲线复算估计量，区分提交缺失和服务账本缺失 |
 | 显微镜 | [v0.1.1-alpha](dist/afe-microscopy-defect-scan-v0.1.1-alpha.zip) | 8×8 合成像素、逐帧哈希、候选位置、干净与带标记样品配对 |
 | 粉末制样与 XRD | [v0.1.1-alpha](dist/afe-xrd-powder-v0.1.1-alpha.zip) | 诊断峰一一匹配，记录匹配峰位残差 |
 | 固定配方化学反应 | [v0.1.1-alpha](dist/afe-fixed-reaction-v0.1.1-alpha.zip) | 浊度时刻、空白身份、上下部位置、测量 ID、皮重、恒重和保留产率 |
@@ -90,7 +90,7 @@ python3 validation/service_evidence_regression.py
     ├── afe-serial-dilution-pipetting-v0.5.3-submission.zip
     ├── afe-serial-dilution-pipetting-v0.5.1-submission.zip
     ├── afe-serial-dilution-pipetting-v0.5.1-teacher-review.zip
-    ├── afe-multiwell-bio-v0.1.1-alpha.zip
+    ├── afe-multiwell-bio-v0.1.2-alpha.zip
     ├── afe-microscopy-defect-scan-v0.1.1-alpha.zip
     ├── afe-xrd-powder-v0.1.1-alpha.zip
     └── afe-fixed-reaction-v0.1.1-alpha.zip

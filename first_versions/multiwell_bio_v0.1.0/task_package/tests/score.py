@@ -103,7 +103,7 @@ def main():
     if submitted_ledger != recorded_ledger:
         return write_result({"status": "invalid_submission", "score": 0, "error": {"code": "action_ledger_mismatch", "message": "Action ledger mismatch."}})
     penalties = []
-    types = {a.get("type") for a in actions}
+    types = {a.get("type") for a in recorded_actions if a.get("status") == "accepted"}
     for required in ("observe_plate", "mix_plate", "incubate", "move_plate", "plate_read", "finish"):
         if required not in types:
             penalties.append("required_action_missing")
@@ -111,7 +111,30 @@ def main():
         penalties.append("plate_not_in_reader")
     if snapshot.get("read_count", 0) > 2 or snapshot.get("tip_count", 0) > 24:
         penalties.append("budget_exceeded")
-    readings = snapshot.get("readings", [{}])[-1].get("readings", [])
+    reads = snapshot.get("readings")
+    if not isinstance(reads, list):
+        return error("evaluation_error", "snapshot_invalid", "Missing reader acquisition ledger.")
+    readings = []
+    if reads:
+        if not isinstance(reads[-1], dict) or not isinstance(reads[-1].get("readings"), list):
+            return error("evaluation_error", "snapshot_invalid", "Malformed reader acquisition.")
+        readings = reads[-1]["readings"]
+    if any(not isinstance(row, dict) or not isinstance(row.get("well_id"), str)
+           or type(row.get("signal")) not in (int, float) or not math.isfinite(row["signal"])
+           for row in readings):
+        return error("evaluation_error", "snapshot_invalid", "Malformed well signal.")
+    well_ids = [row["well_id"] for row in readings]
+    required_wells = set(standard_wells) | set(unknown_wells)
+    if not required_wells.issubset(well_ids) or len(set(well_ids)) != len(well_ids):
+        penalties.append("incomplete_readings")
+    report_data = submission.get("report", {})
+    if not isinstance(report_data, dict) or not isinstance(report_data.get("unknowns", []), list):
+        return error("invalid_submission", "invalid_report", "Expected an object with an unknowns list.")
+    report = {}
+    for item in report_data.get("unknowns", []):
+        if not isinstance(item, dict) or not isinstance(item.get("sample_id"), str) or item["sample_id"] in report:
+            return error("invalid_submission", "invalid_report", "Expected unique, named unknown records.")
+        report[item["sample_id"]] = item
     curve = fit_curve(readings, standard_wells)
     if curve is None:
         penalties.append("curve_incomplete")
@@ -125,7 +148,6 @@ def main():
             if well in by_well and slope > 0:
                 estimates.setdefault(sample_id, []).append((by_well[well]["signal"] - intercept) / slope)
         estimate_by_sample = {sid: sum(values) / len(values) for sid, values in estimates.items()}
-        report = {item.get("sample_id"): item for item in submission.get("report", {}).get("unknowns", [])}
         for sample_id in sorted(set(unknown_wells.values())):
             estimate = estimate_by_sample.get(sample_id)
             if estimate is None:
@@ -148,8 +170,6 @@ def main():
                 elif reported_estimate is not None and abs(reported_estimate - estimate) > 1.0:
                     penalties.append("estimate_mismatch")
         curve_summary = {"intercept": intercept, "slope": slope, "rms": residual, "estimates_um": estimate_by_sample}
-    if len(readings) < 27:
-        penalties.append("incomplete_readings")
     if submission.get("result", "completed") != snapshot.get("expected_outcome", "completed"):
         penalties.append("result_mismatch")
     score = score_for_penalties(penalties)
