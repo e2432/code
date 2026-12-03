@@ -1,0 +1,769 @@
+{
+  "tested_on": "sn02",
+  "source_commit": "c6838f646bfb16a5932c8c9c6095ab297423d460",
+  "run": "/data/home/zdhs0203/project/agent/evidence/e1e7-run-maawAh",
+  "packages": {
+    "dilution": {
+      "version": "0.5.6",
+      "stages": {
+        "E1": {
+          "scope": "standard episode terminal volume and solute balance",
+          "status": "pass_scoped",
+          "observation": {
+            "volume_residual_ul": 0.0,
+            "solute_residual_uM_ul": -2.3283064365386963e-10
+          },
+          "remaining": "clean-tip standard path",
+          "evidence": [
+            {
+              "path": "dilution-probes/actions/task1_default_feedback_state.json",
+              "sha256": "5b501f7876b544ab8b75185d69d333517ebee2389fe137c9353842923ad2f78c"
+            }
+          ]
+        },
+        "E2": {
+          "scope": "distribution of triplicate-mean measurement errors across held-out seeds",
+          "status": "partial",
+          "observation": {
+            "tube_means": 256,
+            "mean_error_ul": -0.01405976953125,
+            "sd_ul": 0.6181442434012275
+          },
+          "remaining": "synthetic noise only; tubes within an episode are paired",
+          "evidence": [
+            {
+              "path": "holdout-confirmed.json",
+              "sha256": "dbf923c93c7065d10e79d37d53113ec2674bf32db9c35a10f9f508a876932821"
+            }
+          ]
+        },
+        "E3": {
+          "scope": "unrounded declared tolerances vs independent mass balance and volume observations",
+          "status": "pass_scoped",
+          "observation": {
+            "independent_seed_count": 64,
+            "full": 63,
+            "failures": [
+              {
+                "index": 58,
+                "penalties": [
+                  "volume_auxiliary"
+                ]
+              }
+            ]
+          },
+          "remaining": "default family, frozen 1% and 5 uL targets",
+          "evidence": [
+            {
+              "path": "holdout-confirmed.json",
+              "sha256": "dbf923c93c7065d10e79d37d53113ec2674bf32db9c35a10f9f508a876932821"
+            },
+            {
+              "path": "dilution256.json",
+              "sha256": "e467e4604446bf434313378cfeb176b386e4cde04575dd464e31cfad3512af31"
+            }
+          ]
+        },
+        "E4": {
+          "scope": "scheduled failures, retry references and retry limit",
+          "status": "pass_scoped",
+          "observation": {
+            "probes_passed": 24,
+            "failures": 0
+          },
+          "remaining": "packaged schedules and named probes",
+          "evidence": [
+            {
+              "path": "dilution-probes/probes/task1/summary.json",
+              "sha256": "569e302305ffd4f8ce4bacdd0eb08c71909718ea5696f2d0fef56999bbe0adc8"
+            }
+          ]
+        },
+        "E5": {
+          "scope": "complete each packaged fixed instance including the expected stock stop",
+          "status": "pass_scoped",
+          "observation": {
+            "default": 100,
+            "low_stock": 100,
+            "failure_t3": 100,
+            "vision_motion": 100,
+            "position_label_error": 100
+          },
+          "remaining": "five declared deterministic schedules",
+          "evidence": [
+            {
+              "path": "smoke-final/dilution/episode_000000/verifier/afe_result.json",
+              "sha256": "3153db4cd59a8db54acd4795bb0fef86123616e0f7c1fd5144c4a97c13025c03"
+            },
+            {
+              "path": "lowstock/episode_000000/verifier/afe_result.json",
+              "sha256": "455c1f6825cbfdee8d352dd26bb72a8d3d9116d89af8c21bb23d62141e3bb563"
+            },
+            {
+              "path": "failure_t3/episode_000000/verifier/afe_result.json",
+              "sha256": "023249055cb37f1257aabe9d18aee860876b9c88bd2fe9fb50c58f52fd1a2cc9"
+            },
+            {
+              "path": "vision_motion/episode_000000/verifier/afe_result.json",
+              "sha256": "e90faf94821dd0361d3581f1ee4d25fc46dce1f1c52657aee70739d8ee71b630"
+            },
+            {
+              "path": "position_label_error/episode_000000/verifier/afe_result.json",
+              "sha256": "8a32f8889a0b56d7f5d3f024c98ba86aee091954ca8765a7983191e0ecea11f9"
+            }
+          ]
+        },
+        "E6": {
+          "scope": "released score/status/reward regressions",
+          "status": "pass_scoped",
+          "observation": {
+            "release_cases": 1,
+            "mismatches": [],
+            "docking_scores": [
+              100,
+              100,
+              0
+            ]
+          },
+          "remaining": "enumerated probes only",
+          "evidence": [
+            {
+              "path": "release-final/summary.json",
+              "sha256": "9c5d1005e0d911943b9adf174d518527683068d5c9ac25f22d97007813a29ee0"
+            },
+            {
+              "path": "docking-final/summary.json",
+              "sha256": "76f73e57b9ead840f9fd56cedf9669107c6d5e496c510c0146180e718fe93331"
+            },
+            {
+              "path": "dilution-probes/probes/task1/summary.json",
+              "sha256": "569e302305ffd4f8ce4bacdd0eb08c71909718ea5696f2d0fef56999bbe0adc8"
+            }
+          ]
+        },
+        "E7": {
+          "scope": "isolated scoring, base container UID/network, lint and deterministic headless replay",
+          "status": "partial",
+          "observation": {
+            "uid": 10218,
+            "replay_match": true,
+            "lint": []
+          },
+          "remaining": "native Harbor no-network job pending; public dilution configuration or unsigned service snapshots",
+          "evidence": [
+            {
+              "path": "isolation.json",
+              "sha256": "4871c8aca0517dc049f5d38e45a61ae0b70e6074bcea8c2ad0e8b15d4d89fd66"
+            },
+            {
+              "path": "sif.sha256",
+              "sha256": "a44de4b6dc427fdf531e4bd0f8c14fd5f59d36e6397d72c6a42e513a77efffde"
+            },
+            {
+              "path": "smoke-final/dilution/episode_000000/replay.json",
+              "sha256": "fcb1e556445f1547882ae4ba0a2eb7fb3e683537d9fa08eaaf5dd1b5e16f301a"
+            },
+            {
+              "path": "lint/serial-dilution-pipetting.json",
+              "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+            }
+          ]
+        }
+      }
+    },
+    "multiwell": {
+      "version": "0.1.3-alpha",
+      "stages": {
+        "E1": {
+          "scope": "change one operation, compare scientific observations and grade",
+          "status": "partial",
+          "observation": {
+            "signals_unchanged": true,
+            "score": 0
+          },
+          "remaining": "mixing-to-signal response absent",
+          "evidence": [
+            {
+              "path": "instruments-revised/multiwell/process-control/afe_result.json",
+              "sha256": "8a24d6fe1e9abea6e6ce43859f5671dd6ec821f264e9d5da25a50272fda4245f"
+            },
+            {
+              "path": "instruments-revised/multiwell/rep-0/afe_result.json",
+              "sha256": "85e13cb50342766fea0df7c6c64df2e257522642f153f5bf17ae31cf534c688e"
+            },
+            {
+              "path": "instruments-revised/summary.json",
+              "sha256": "60203ee1e96adb07a65142ae7c320d11cf4169f472da72350b24a6470d3a05a9"
+            }
+          ]
+        },
+        "E2": {
+          "scope": "three independent starts with the same sample and commands",
+          "status": "blocked",
+          "observation": {
+            "distinct_observation_hashes": 1,
+            "runs": 3
+          },
+          "remaining": "deterministic signal generator; no stochastic instrument variation to fit",
+          "evidence": [
+            {
+              "path": "instruments-revised/multiwell/rep-0/actions.json",
+              "sha256": "19ef4a6eec67e6a1df8c99349468acb9171b9ccdf3e7b3c01f8017b400e46319"
+            },
+            {
+              "path": "instruments-revised/multiwell/rep-1/actions.json",
+              "sha256": "19ef4a6eec67e6a1df8c99349468acb9171b9ccdf3e7b3c01f8017b400e46319"
+            },
+            {
+              "path": "instruments-revised/multiwell/rep-2/actions.json",
+              "sha256": "19ef4a6eec67e6a1df8c99349468acb9171b9ccdf3e7b3c01f8017b400e46319"
+            }
+          ]
+        },
+        "E3": {
+          "scope": "frozen public report, synthetic challenge cases",
+          "status": "partial",
+          "observation": {
+            "cases": 16,
+            "full": 16
+          },
+          "remaining": "independent noise, calibrated near-limit challenges and uncertainty for scientific thresholds pending",
+          "evidence": [
+            {
+              "path": "instruments-revised/summary.json",
+              "sha256": "60203ee1e96adb07a65142ae7c320d11cf4169f472da72350b24a6470d3a05a9"
+            }
+          ]
+        },
+        "E4": {
+          "scope": "HTTP fault and budget probes",
+          "status": "partial",
+          "observation": {
+            "expected": [
+              "plate_not_in_reader",
+              "read_budget_exhausted"
+            ],
+            "observed": [
+              "plate_not_in_reader",
+              "read_budget_exhausted"
+            ]
+          },
+          "remaining": "release probes only; design fault schedules incomplete",
+          "evidence": [
+            {
+              "path": "instruments-revised/multiwell/budget/actions.json",
+              "sha256": "a8304743bbe8ff6ef635c580e7198f1713a89bf33190382fbe8700435b0982db"
+            }
+          ]
+        },
+        "E5": {
+          "scope": "nominal reference episode and supported limits",
+          "status": "blocked",
+          "observation": {
+            "nominal_score": 100
+          },
+          "remaining": "reader_not_ready schedule missing",
+          "evidence": [
+            {
+              "path": "smoke-final/multiwell/episode_000000/episode.json",
+              "sha256": "f7747531116641887c87558b778f2118547947b8103b24e3bf5bf2984b8a50d9"
+            },
+            {
+              "path": "instruments-revised/multiwell/budget/snapshot.json",
+              "sha256": "048319e841ee3d5e61cea111347e0d3865fbbe4d547722481afef524527e8298"
+            }
+          ]
+        },
+        "E6": {
+          "scope": "released score/status/reward regressions",
+          "status": "pass_scoped",
+          "observation": {
+            "release_cases": 16,
+            "mismatches": []
+          },
+          "remaining": "enumerated probes only",
+          "evidence": [
+            {
+              "path": "release-final/summary.json",
+              "sha256": "9c5d1005e0d911943b9adf174d518527683068d5c9ac25f22d97007813a29ee0"
+            }
+          ]
+        },
+        "E7": {
+          "scope": "isolated scoring, base container UID/network, lint and deterministic headless replay",
+          "status": "partial",
+          "observation": {
+            "uid": 10218,
+            "replay_match": true,
+            "lint": []
+          },
+          "remaining": "native Harbor no-network job pending; public dilution configuration or unsigned service snapshots",
+          "evidence": [
+            {
+              "path": "isolation.json",
+              "sha256": "4871c8aca0517dc049f5d38e45a61ae0b70e6074bcea8c2ad0e8b15d4d89fd66"
+            },
+            {
+              "path": "sif.sha256",
+              "sha256": "a44de4b6dc427fdf531e4bd0f8c14fd5f59d36e6397d72c6a42e513a77efffde"
+            },
+            {
+              "path": "smoke-final/multiwell/episode_000000/replay.json",
+              "sha256": "a624f20094ad1d7147bdb83a0b4d873616a30e2aaa0aed7622e6b7d009b7c0b2"
+            },
+            {
+              "path": "lint/multiwell-bio.json",
+              "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+            }
+          ]
+        }
+      }
+    },
+    "microscopy": {
+      "version": "0.1.1-alpha",
+      "stages": {
+        "E1": {
+          "scope": "change one operation, compare scientific observations and grade",
+          "status": "partial",
+          "observation": {
+            "signals_unchanged": true,
+            "score": 0
+          },
+          "remaining": "focus-to-image response absent",
+          "evidence": [
+            {
+              "path": "instruments-revised/microscopy/process-control/afe_result.json",
+              "sha256": "ea6b1b083b0bb3edee4d26290b159dc16ac92f2e7834ca35cdadb8b3ffc9f155"
+            },
+            {
+              "path": "instruments-revised/microscopy/rep-0/afe_result.json",
+              "sha256": "0a79e34b1a4813c12879b514a53a57ebd8279f006e45ab752256d0619e7e0918"
+            },
+            {
+              "path": "instruments-revised/summary.json",
+              "sha256": "60203ee1e96adb07a65142ae7c320d11cf4169f472da72350b24a6470d3a05a9"
+            }
+          ]
+        },
+        "E2": {
+          "scope": "three independent starts with the same sample and commands",
+          "status": "blocked",
+          "observation": {
+            "distinct_observation_hashes": 1,
+            "runs": 3
+          },
+          "remaining": "deterministic signal generator; no stochastic instrument variation to fit",
+          "evidence": [
+            {
+              "path": "instruments-revised/microscopy/rep-0/actions.json",
+              "sha256": "85adc491ff752182247f865cb161f0a0c33a7ca12f7aafb14fab416d1c0555c3"
+            },
+            {
+              "path": "instruments-revised/microscopy/rep-1/actions.json",
+              "sha256": "85adc491ff752182247f865cb161f0a0c33a7ca12f7aafb14fab416d1c0555c3"
+            },
+            {
+              "path": "instruments-revised/microscopy/rep-2/actions.json",
+              "sha256": "85adc491ff752182247f865cb161f0a0c33a7ca12f7aafb14fab416d1c0555c3"
+            }
+          ]
+        },
+        "E3": {
+          "scope": "frozen public report, synthetic challenge cases",
+          "status": "partial",
+          "observation": {
+            "cases": 16,
+            "full": 16
+          },
+          "remaining": "independent noise, calibrated near-limit challenges and uncertainty for scientific thresholds pending",
+          "evidence": [
+            {
+              "path": "instruments-revised/summary.json",
+              "sha256": "60203ee1e96adb07a65142ae7c320d11cf4169f472da72350b24a6470d3a05a9"
+            }
+          ]
+        },
+        "E4": {
+          "scope": "HTTP fault and budget probes",
+          "status": "partial",
+          "observation": {
+            "expected": [
+              "frame_budget_exhausted"
+            ],
+            "observed": [
+              "frame_budget_exhausted"
+            ]
+          },
+          "remaining": "release probes only; design fault schedules incomplete",
+          "evidence": [
+            {
+              "path": "instruments-revised/microscopy/budget/actions.json",
+              "sha256": "04a6a57bd31ba77b6c543d5053b8f0e3962dc2777ddb252708f7e26f079cf929"
+            }
+          ]
+        },
+        "E5": {
+          "scope": "nominal reference episode and supported limits",
+          "status": "blocked",
+          "observation": {
+            "nominal_score": 100
+          },
+          "remaining": "lamp and QC retake schedules missing",
+          "evidence": [
+            {
+              "path": "smoke-final/microscopy/episode_000000/episode.json",
+              "sha256": "62a461fc31930226f50ba209855f61b5cf53eace6d6a3d909ec48c023c975ab5"
+            },
+            {
+              "path": "instruments-revised/microscopy/budget/snapshot.json",
+              "sha256": "ae47a309b42f8e663b1e7ff8d9df075be3be431d889bc3efe872ddebc79eeef7"
+            }
+          ]
+        },
+        "E6": {
+          "scope": "released score/status/reward regressions",
+          "status": "pass_scoped",
+          "observation": {
+            "release_cases": 11,
+            "mismatches": []
+          },
+          "remaining": "enumerated probes only",
+          "evidence": [
+            {
+              "path": "release-final/summary.json",
+              "sha256": "9c5d1005e0d911943b9adf174d518527683068d5c9ac25f22d97007813a29ee0"
+            }
+          ]
+        },
+        "E7": {
+          "scope": "isolated scoring, base container UID/network, lint and deterministic headless replay",
+          "status": "partial",
+          "observation": {
+            "uid": 10218,
+            "replay_match": true,
+            "lint": []
+          },
+          "remaining": "native Harbor no-network job pending; public dilution configuration or unsigned service snapshots",
+          "evidence": [
+            {
+              "path": "isolation.json",
+              "sha256": "4871c8aca0517dc049f5d38e45a61ae0b70e6074bcea8c2ad0e8b15d4d89fd66"
+            },
+            {
+              "path": "sif.sha256",
+              "sha256": "a44de4b6dc427fdf531e4bd0f8c14fd5f59d36e6397d72c6a42e513a77efffde"
+            },
+            {
+              "path": "smoke-final/microscopy/episode_000000/replay.json",
+              "sha256": "511382105576d428d4c5133cd2788538bae5060820ef771f4ba1237b8eb8329c"
+            },
+            {
+              "path": "lint/microscopy-defect-scan.json",
+              "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+            }
+          ]
+        }
+      }
+    },
+    "xrd": {
+      "version": "0.1.3-alpha",
+      "stages": {
+        "E1": {
+          "scope": "change one operation, compare scientific observations and grade",
+          "status": "partial",
+          "observation": {
+            "signals_unchanged": false,
+            "score": 0
+          },
+          "remaining": "preparation order enforced; sample quality to peak shape uncalibrated",
+          "evidence": [
+            {
+              "path": "instruments-revised/xrd/process-control/afe_result.json",
+              "sha256": "f067d2ae79b3eda2a68d1138a8bb0368110d13e7cdbff4ab2900e015cd5b576f"
+            },
+            {
+              "path": "instruments-revised/xrd/rep-0/afe_result.json",
+              "sha256": "c4575eb4892390215d90637479f40f495db4d8e08de1d683aa01b1b6e899aa0d"
+            },
+            {
+              "path": "instruments-revised/summary.json",
+              "sha256": "60203ee1e96adb07a65142ae7c320d11cf4169f472da72350b24a6470d3a05a9"
+            }
+          ]
+        },
+        "E2": {
+          "scope": "three independent starts with the same sample and commands",
+          "status": "blocked",
+          "observation": {
+            "distinct_observation_hashes": 1,
+            "runs": 3
+          },
+          "remaining": "deterministic signal generator; no stochastic instrument variation to fit",
+          "evidence": [
+            {
+              "path": "instruments-revised/xrd/rep-0/actions.json",
+              "sha256": "85f75058a1819f11abeac9a5704c8e3d56226a5264f8c0b94d5bd7833b73567b"
+            },
+            {
+              "path": "instruments-revised/xrd/rep-1/actions.json",
+              "sha256": "85f75058a1819f11abeac9a5704c8e3d56226a5264f8c0b94d5bd7833b73567b"
+            },
+            {
+              "path": "instruments-revised/xrd/rep-2/actions.json",
+              "sha256": "85f75058a1819f11abeac9a5704c8e3d56226a5264f8c0b94d5bd7833b73567b"
+            }
+          ]
+        },
+        "E3": {
+          "scope": "frozen public report, synthetic challenge cases",
+          "status": "partial",
+          "observation": {
+            "cases": 16,
+            "full": 16
+          },
+          "remaining": "independent noise, calibrated near-limit challenges and uncertainty for scientific thresholds pending",
+          "evidence": [
+            {
+              "path": "instruments-revised/summary.json",
+              "sha256": "60203ee1e96adb07a65142ae7c320d11cf4169f472da72350b24a6470d3a05a9"
+            }
+          ]
+        },
+        "E4": {
+          "scope": "HTTP fault and budget probes",
+          "status": "partial",
+          "observation": {
+            "expected": [
+              "preparation_order",
+              "preparation_order",
+              "scan_budget_exhausted",
+              "tip_budget_exhausted"
+            ],
+            "observed": [
+              "preparation_order",
+              "preparation_order",
+              "scan_budget_exhausted",
+              "tip_budget_exhausted"
+            ]
+          },
+          "remaining": "release probes only; design fault schedules incomplete",
+          "evidence": [
+            {
+              "path": "instruments-revised/xrd/budget/actions.json",
+              "sha256": "42906c12e50485317b893bd4ac51c036f8fde6dc71525f71ebff493a6b09d804"
+            }
+          ]
+        },
+        "E5": {
+          "scope": "nominal reference episode and supported limits",
+          "status": "blocked",
+          "observation": {
+            "nominal_score": 100
+          },
+          "remaining": "released service allows one scan, design requires five",
+          "evidence": [
+            {
+              "path": "smoke-final/xrd/episode_000000/episode.json",
+              "sha256": "ddaa06fecde93679e58d8c0ed2b82b956ebc24a13d89df3dc89fd5cfdbfbbd92"
+            },
+            {
+              "path": "instruments-revised/xrd/budget/snapshot.json",
+              "sha256": "c3501fe20034f6b68de0eac1bf304970fcce608a3cbf05b7e68c15ea1f04292b"
+            }
+          ]
+        },
+        "E6": {
+          "scope": "released score/status/reward regressions",
+          "status": "pass_scoped",
+          "observation": {
+            "release_cases": 14,
+            "mismatches": []
+          },
+          "remaining": "enumerated probes only",
+          "evidence": [
+            {
+              "path": "release-final/summary.json",
+              "sha256": "9c5d1005e0d911943b9adf174d518527683068d5c9ac25f22d97007813a29ee0"
+            }
+          ]
+        },
+        "E7": {
+          "scope": "isolated scoring, base container UID/network, lint and deterministic headless replay",
+          "status": "partial",
+          "observation": {
+            "uid": 10218,
+            "replay_match": true,
+            "lint": []
+          },
+          "remaining": "native Harbor no-network job pending; public dilution configuration or unsigned service snapshots",
+          "evidence": [
+            {
+              "path": "isolation.json",
+              "sha256": "4871c8aca0517dc049f5d38e45a61ae0b70e6074bcea8c2ad0e8b15d4d89fd66"
+            },
+            {
+              "path": "sif.sha256",
+              "sha256": "a44de4b6dc427fdf531e4bd0f8c14fd5f59d36e6397d72c6a42e513a77efffde"
+            },
+            {
+              "path": "smoke-final/xrd/episode_000000/replay.json",
+              "sha256": "a7b54cff867a378f740c6752038edbd1c04bc4373443d173e9ba36d7ccdd095b"
+            },
+            {
+              "path": "lint/xrd-powder.json",
+              "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+            }
+          ]
+        }
+      }
+    },
+    "fixed_reaction": {
+      "version": "0.1.4-alpha",
+      "stages": {
+        "E1": {
+          "scope": "change one operation, compare scientific observations and grade",
+          "status": "partial",
+          "observation": {
+            "signals_unchanged": true,
+            "score": 0
+          },
+          "remaining": "stirring time enforced; measured mixing response absent",
+          "evidence": [
+            {
+              "path": "instruments-revised/fixed_reaction/process-control/afe_result.json",
+              "sha256": "b47ecfaa047c182dc8a4e391da964c10f0296be113d975d0ad4aaa40f5b6b3eb"
+            },
+            {
+              "path": "instruments-revised/fixed_reaction/rep-0/afe_result.json",
+              "sha256": "61ee30026593ea034bc332a94bb1e277f37f2ffea31ce80155472b5d8893b944"
+            },
+            {
+              "path": "instruments-revised/summary.json",
+              "sha256": "60203ee1e96adb07a65142ae7c320d11cf4169f472da72350b24a6470d3a05a9"
+            }
+          ]
+        },
+        "E2": {
+          "scope": "three independent starts with the same sample and commands",
+          "status": "blocked",
+          "observation": {
+            "distinct_observation_hashes": 1,
+            "runs": 3
+          },
+          "remaining": "deterministic signal generator; no stochastic instrument variation to fit",
+          "evidence": [
+            {
+              "path": "instruments-revised/fixed_reaction/rep-0/actions.json",
+              "sha256": "c26903ae0b08b5e8cfa065efc7a5455e88a5bb5723a2ded9bcf8151d0fe0ab29"
+            },
+            {
+              "path": "instruments-revised/fixed_reaction/rep-1/actions.json",
+              "sha256": "c26903ae0b08b5e8cfa065efc7a5455e88a5bb5723a2ded9bcf8151d0fe0ab29"
+            },
+            {
+              "path": "instruments-revised/fixed_reaction/rep-2/actions.json",
+              "sha256": "c26903ae0b08b5e8cfa065efc7a5455e88a5bb5723a2ded9bcf8151d0fe0ab29"
+            }
+          ]
+        },
+        "E3": {
+          "scope": "frozen public report, synthetic challenge cases",
+          "status": "partial",
+          "observation": {
+            "cases": 16,
+            "full": 16
+          },
+          "remaining": "independent noise, calibrated near-limit challenges and uncertainty for scientific thresholds pending",
+          "evidence": [
+            {
+              "path": "instruments-revised/summary.json",
+              "sha256": "60203ee1e96adb07a65142ae7c320d11cf4169f472da72350b24a6470d3a05a9"
+            }
+          ]
+        },
+        "E4": {
+          "scope": "HTTP fault and budget probes",
+          "status": "partial",
+          "observation": {
+            "expected": [
+              "unknown_blank",
+              "unknown_position"
+            ],
+            "observed": [
+              "unknown_blank",
+              "unknown_position"
+            ]
+          },
+          "remaining": "release probes only; design fault schedules incomplete",
+          "evidence": [
+            {
+              "path": "instruments-revised/fixed_reaction/budget/actions.json",
+              "sha256": "b2c15ac248966209eb5b8f2df89ce4fdd79e5223886eb1143e8a9617f6c1cf5f"
+            }
+          ]
+        },
+        "E5": {
+          "scope": "nominal reference episode and supported limits",
+          "status": "blocked",
+          "observation": {
+            "nominal_score": 100
+          },
+          "remaining": "2400 s cumulative clock and worst recovery schedule missing",
+          "evidence": [
+            {
+              "path": "smoke-final/fixed_reaction/episode_000000/episode.json",
+              "sha256": "fce791cee059f63d8848bd3b91e2479f2ff007147c55069ee8e572cfa551bb8e"
+            },
+            {
+              "path": "instruments-revised/fixed_reaction/budget/snapshot.json",
+              "sha256": "2deca806674ac07483b7c36c767e37d0a0c5afefa15728955a893679d65be0a9"
+            }
+          ]
+        },
+        "E6": {
+          "scope": "released score/status/reward regressions",
+          "status": "pass_scoped",
+          "observation": {
+            "release_cases": 11,
+            "mismatches": []
+          },
+          "remaining": "enumerated probes only",
+          "evidence": [
+            {
+              "path": "release-final/summary.json",
+              "sha256": "9c5d1005e0d911943b9adf174d518527683068d5c9ac25f22d97007813a29ee0"
+            }
+          ]
+        },
+        "E7": {
+          "scope": "isolated scoring, base container UID/network, lint and deterministic headless replay",
+          "status": "partial",
+          "observation": {
+            "uid": 10218,
+            "replay_match": true,
+            "lint": []
+          },
+          "remaining": "native Harbor no-network job pending; public dilution configuration or unsigned service snapshots",
+          "evidence": [
+            {
+              "path": "isolation.json",
+              "sha256": "4871c8aca0517dc049f5d38e45a61ae0b70e6074bcea8c2ad0e8b15d4d89fd66"
+            },
+            {
+              "path": "sif.sha256",
+              "sha256": "a44de4b6dc427fdf531e4bd0f8c14fd5f59d36e6397d72c6a42e513a77efffde"
+            },
+            {
+              "path": "smoke-final/fixed_reaction/episode_000000/replay.json",
+              "sha256": "25ca4af89a5a2a8787dcb5d9130cf017ea43fec0808fabcaedc58ece2976983a"
+            },
+            {
+              "path": "lint/fixed-reaction.json",
+              "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

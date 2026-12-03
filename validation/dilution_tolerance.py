@@ -37,11 +37,42 @@ def true_state_margin(protocol, error, seed):
                for row in protocol["targets"])
 
 
+def holdout_compliant(protocol, error, seed):
+    # Independent balance using the reference's fixed commands and all three observations.
+    stock = protocol["stock"]
+    volume = {"stock": stock["volume_ul"], "diluent": protocol["diluent"]["volume_ul"]}
+    solute = {"stock": stock["volume_ul"] * stock["concentration_um"], "diluent": 0.}
+    for row in protocol["targets"]:
+        dest = row["name"]
+        volume[dest] = solute[dest] = 0.
+        for src in (row["sample_source"], "diluent"):
+            amount = 500 + protocol["simulation"]["transfer_systematic_bias_ul"] + error(seed, protocol["simulation"], "transfer", src, dest, 0)
+            carried = amount * solute[src] / volume[src]
+            volume[src] -= amount
+            solute[src] -= carried
+            volume[dest] += amount
+            solute[dest] += carried
+    for row in protocol["targets"]:
+        name = row["name"]
+        v = volume[name]
+        n = protocol["required_measurement_repeats"]
+        mean = sum(v + error(seed, protocol["simulation"], "measurement", name, i) for i in range(n)) / n
+        c = row["concentration_um"]
+        if abs(v - row["final_volume_ul"]) > protocol["transfer_tolerance_ul"]:
+            return False
+        if any(abs(solute[name] / denom - c) / c > protocol["concentration_tolerance_fraction"] for denom in (v, mean)):
+            return False
+    return True
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--all", action="store_true", help="include all 256 development seeds")
+    parser.add_argument("--holdout", action="store_true", help="64 disjoint seeds, fixed before observing scores")
     args = parser.parse_args()
+    if args.all and args.holdout:
+        parser.error("select one seed set")
     reference = load_module("reference", ROOT / "validation/local_test/agent.py")
     feedback = load_module("feedback", PACKAGE / "environment/tools/feedback.py")
     verifier = load_module("verifier", PACKAGE / "tests/score.py")
@@ -63,9 +94,11 @@ def main():
 
     reference.call_feedback = call_feedback
     rows = []
-    for index in ([-1, *range(256)] if args.all else [-1, 211, 255]):
+    indices = range(64) if args.holdout else ([-1, *range(256)] if args.all else [-1, 211, 255])
+    namespace = "e1e7-docking-holdout-v1" if args.holdout else "sn02-nominal-flow-v1"
+    for index in indices:
         seed = 20261125 if index == -1 else int.from_bytes(
-            hashlib.sha256(f"sn02-nominal-flow-v1/{index}".encode()).digest()[:8], "big")
+            hashlib.sha256(f"{namespace}/{index}".encode()).digest()[:8], "big")
         with tempfile.TemporaryDirectory() as tmp:
             work = Path(tmp)
             (work / "input").mkdir()
@@ -88,14 +121,17 @@ def main():
             fixed_margin = true_state_margin(protocol, verifier.clipped_error, seed)
             assert abs(raw["worst_tube_margin_ul"] - fixed_margin) < 1e-9
             expected = 0 if index in (211, 255) else 100
+            if args.holdout:
+                expected = 100 if holdout_compliant(protocol, verifier.clipped_error, seed) else 0
             assert result["status"] == "evaluated" and result["score"] == expected, (index, result)
             assert json.loads(verifier.REWARD.read_bytes())["reward"] == int(expected == 100)
-            assert raw["base_score"] == (88.8213 if index == -1 else prior["rows"][index]["nominal_base"])
-            rows.append({"index": index, "score": expected, "base": raw["base_score"],
+            if not args.holdout:
+                assert raw["base_score"] == (88.8213 if index == -1 else prior["rows"][index]["nominal_base"])
+            rows.append({"index": index, "seed": seed, "metrics": raw["metrics"], "score": expected, "base": raw["base_score"],
                          "worst_tube_margin_ul": raw["worst_tube_margin_ul"], "O_fixed_margin_ul": fixed_margin,
                          "recovery_success_rate": raw["recovery_success_rate"], "penalties": raw["penalties"]})
     args.output.write_text(json.dumps(rows, indent=2) + "\n", encoding="utf-8")
-    print(f"{len(rows)} complete verifier runs passed; default base {rows[0]['base']}")
+    print(f"{len(rows)} verifier runs, {sum(r['score'] == 100 for r in rows)} full scores")
 
 
 if __name__ == "__main__":

@@ -1,4 +1,6 @@
-# afe_sim：四任务 MuJoCo 混合仿真操作层（alpha smoke）
+# afe_sim：五任务 MuJoCo 仿真操作层（alpha smoke）
+
+连续稀释 v0.5.6 可用 `python -m afe_sim.tasks.dilution.run --no-render --instance default --output runs/dilution` 执行。其独立 verifier 使用发行包自带的三轴台模型重放各动作并按到位距离评分。五包无渲染回放与位姿对照见[服务器实验](../docs/sn02-E1-E7.md)。下文四项为原有的 HTTP 服务任务。
 
 本工程按 `docs/AutoBio-MuJoCo混合仿真平台通用搭建教程.md` 和四份
 `docs/仿真搭建教程-*.md`，为四个 alpha 任务提供 MuJoCo 操作层：
