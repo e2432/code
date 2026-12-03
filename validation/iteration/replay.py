@@ -1,6 +1,5 @@
 """Trusted sn02 side of the report-policy experiment. Model code runs in an isolated SIF."""
 import argparse
-import hashlib
 import json
 import os
 from pathlib import Path
@@ -54,7 +53,7 @@ def prepare(study, evidence, task, check):
                 save(act, action)
                 response = subprocess.check_output([sys.executable, str(package(task) / "environment/tools/feedback.py"),
                     "--protocol", str(package(task) / "environment/input/protocol.json"), "--state", str(state),
-                    "--action", str(act), "--instance-id", "low_stock"])
+                    "--action", str(act), "--instance-id", "low_stock"], env={**os.environ, "AFE_INSTANCE_ID": "low_stock"})
                 history.append({"action": action, "response": json.loads(response)})
         draft = {"pause": sub["actions"][-1], "progress_steps": read(original / "progress.json")["steps"],
                  "pause_event": events[-1]}
