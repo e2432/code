@@ -112,6 +112,16 @@ def main():
         rows.append({"case": name, "score": expected, "status": status, "reward": reward,
                      "base": raw.get("base_score"), "penalties": raw.get("penalties"), "error": result.get("error"),
                      "rejected": rejected, "max_distance_mm": max(w["error_mm"] for e in events for w in e["motion"]["waypoints"])})
+    session = Session(output / "low-stock-ledger.json", "low_stock", 20261127)
+    commands = read(fixtures / "valid_submission.json")["actions"]
+    calibration, transfer = commands[:2]
+    assert session.request({**calibration, "reference_volume_ul": 501})["reason"] == "calibration_reference"
+    assert session.request(calibration)["note"] == "calibration_record_only"
+    assert session.request(calibration)["status"] == "invalid"
+    failure = session.request(transfer)
+    assert failure["pause_required"] and not failure["retry_required"]
+    retry = session.request({**transfer, "action_id": "retry", "retry_of": transfer["action_id"]})
+    assert retry["status"] == "invalid" and len(session.actions) == 2
     protocol = read(tests / "protocol.json")
     ablation = {}
     for namespace, size in (("sn02-nominal-flow-v1", 256), ("e1e7-docking-holdout-v1", 64)):
@@ -125,7 +135,8 @@ def main():
                 if not holdout_compliant(protocol, noise, seed):
                     failures.append(index)
             ablation[namespace][setting] = {"passed": size - len(failures), "failed_indices": failures}
-    write(output / "summary.json", {"controls": rows, "fixed_flow_noise_ablation": ablation})
+    write(output / "summary.json", {"controls": rows, "invalid_reference_volume_rejected": True, "duplicate_id_rejected": True,
+                                   "low_stock_retry": retry, "fixed_flow_noise_ablation": ablation})
 
 
 if __name__ == "__main__":

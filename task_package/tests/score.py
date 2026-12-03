@@ -23,7 +23,7 @@ SCIENCE_GATE_PENALTIES = {
     "target_concentration", "contamination", "mujoco_target_missed",
     "protocol_transfer", "mix_quality", "missing_calibration", "unresolved_failure",
     "insufficient_volume", "required_action_missing", "unresolved_pause",
-    "calibration_reference", "sample_used_before_mixing", "volume_auxiliary",
+    "sample_used_before_mixing", "volume_auxiliary",
     "insufficient_mixing", "nonpositive_realized_volume", "pause_without_evidence",
     "measurement_before_preparation", "retry_budget_exceeded", "estimated_concentration",
 }
@@ -183,6 +183,7 @@ def main():
 
     try:
         submission = json.loads(SUBMISSION.read_text(encoding="utf-8-sig"))
+        canonical(submission)  # Reject nonfinite values anywhere in the submitted JSON.
     except FileNotFoundError as exc:
         fail("missing_output", str(exc))
         return
@@ -322,6 +323,8 @@ def replay(protocol, instance, actions, report=None):
     measurement_ids = set()
     for index, action in enumerate(actions):
         kind = action.get("type")
+        if "insufficient_source_volume" in failed_reasons.values() and kind != "pause":
+            raise ValueError("insufficient_source_volume requires pause")
         for field in ("type", "source", "dest", "target", "step_id", "tip_id", "pipette", "measurement_id"):
             if field in action and not isinstance(action[field], str):
                 raise ValueError(f"action {index}: {field} must be a string")
@@ -628,16 +631,10 @@ def replay(protocol, instance, actions, report=None):
         and (expected_pause_step is None or step_matches(expected_pause_step, event.get("semantic_step", {})))
         for event in events
     )
-    eligible_steps = {failed_semantics[aid]["id"] for aid in retry_required_failures}
-    recovered_steps = {event["semantic_step"]["id"] for event in events
-                       if event.get("status") == "ok" and event.get("retry_of") in retry_required_failures}
-    eligible_steps |= {aid for aid, reason in failed_reasons.items() if reason == "mujoco_target_missed"
-                       and failed_semantics[aid].get("id") is None}
-    for event in events:
-        if event.get("reason") == "mujoco_target_missed" and event["semantic_step"].get("id"):
-            eligible_steps.add(event["semantic_step"]["id"])
-        if event.get("status") == "ok" and failed_reasons.get(event.get("retry_of")) == "mujoco_target_missed":
-            recovered_steps.add(failed_semantics[event["retry_of"]].get("id") or event["retry_of"])
+    eligible = {e["action_id"]: canonical(e["semantic_step"]) for e in events if e.get("retry_required")}
+    eligible_steps = set(eligible.values())
+    recovered_steps = {eligible[e["retry_of"]] for e in events
+                       if e.get("status") == "ok" and e.get("retry_of") in eligible}
     recovery = {"recoverable_steps": len(eligible_steps), "recovered_steps": len(recovered_steps),
                 "recovery_success_rate": len(recovered_steps) / len(eligible_steps) if eligible_steps else None}
     if paused or expected_outcome == "pause":
