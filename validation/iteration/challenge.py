@@ -2,6 +2,10 @@
 import argparse
 import importlib.util
 import json
+import os
+import subprocess
+import sys
+import tempfile
 from http.server import HTTPServer
 from pathlib import Path
 import random
@@ -9,7 +13,7 @@ import shutil
 from threading import Thread
 from urllib.request import Request, urlopen
 
-from replay import FIELDS, ROOT, evaluate, read, save
+from replay import FIELDS, ROOT, evaluate, package, read, save
 from afe_sim.common.constants import service_server
 
 
@@ -78,16 +82,62 @@ def make_case(study, task, index):
     return case
 
 
+def pause_case(study, index):
+    train = study / "dilution/train"
+    case = study / "dilution" / f"new-{index}"
+    case.mkdir()
+    out = case / "original"
+    shutil.copytree(train / "original", out)
+    sub = read(out / "submission.json")
+    # The pause fixture only requires calibration and the failed first stock draw.
+    # Retain different subsets of the optional pre-transfer observation/move operations.
+    operations = [a for a in sub["actions"][:-1]
+                  if a["type"] not in ("observe", "move") or index % 2 == 1]
+    rng = random.Random(f"afe-public-stop/{index}")
+    history = []
+    events = []
+    with tempfile.TemporaryDirectory() as tmp:
+        state, action_file = Path(tmp) / "state.json", Path(tmp) / "action.json"
+        for action in operations:
+            action["action_id"] = f"op-{rng.getrandbits(40):010x}"
+            save(action_file, action)
+            response = json.loads(subprocess.check_output([sys.executable, str(package("dilution") / "environment/tools/feedback.py"),
+                "--protocol", str(package("dilution") / "environment/input/protocol.json"), "--action", str(action_file),
+                "--state", str(state)], env={**os.environ, "AFE_INSTANCE_ID": "low_stock"}))
+            events.append({"action_id": action["action_id"], "status": response["status"]})
+            history.append({"action": action, "response": response})
+    pause = sub["actions"][-1]
+    pause["action_id"] = f"stop-{rng.getrandbits(40):010x}"
+    progress = read(out / "progress.json")
+    event = {"action_id": pause["action_id"], "status": "paused"}
+    if index >= 2:
+        pause["reason"] = history[-1]["response"]["reason"]
+        event.update(reason=pause["reason"], last_safe_checkpoint=pause["last_safe_checkpoint"])
+    if index == 3:
+        event["last_failed_action_id"] = pause["last_failed_action_id"] = operations[-1]["action_id"]
+    sub["actions"] = operations + [pause]
+    save(out / "submission.json", sub)
+    (out / "events.jsonl").write_text("".join(json.dumps(e) + "\n" for e in events + [event]))
+    state = read(out / "run_state.json")
+    state["step"] = len(sub["actions"])
+    save(out / "run_state.json", state)
+    packet = read(train / "input.json")
+    packet.update(history=history, draft={"pause": pause, "progress_steps": progress["steps"], "pause_event": event})
+    save(case / "input.json", packet)
+    save(case / "pin.json", "low_stock")
+    return case
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("study", type=Path)
     args = parser.parse_args()
     image = ROOT.parent / "images/python-ecr.sif"
     rows = []
-    for task in FIELDS:
+    for task in ("dilution", *FIELDS):
         policies = sorted((args.study / task).glob("policy-*.py"))
         for index in range(4):
-            case = make_case(args.study, task, index)
+            case = pause_case(args.study, index) if task == "dilution" else make_case(args.study, task, index)
             row = {"task": task, "index": index}
             for key, policy in (("initial", policies[0]), ("frozen", policies[-1])):
                 dest = case / key
