@@ -17,12 +17,18 @@ DEFAULT_STATE = "/run/afe-verifier/session.json"
 
 
 class Session:
-    def __init__(self, path, instance_id, seed=None):
+    def __init__(self, path, instance_id, seed=None, profile=None):
         self.path = Path(path)
         self.protocol = json.loads(score.PROTOCOL.read_bytes())
         if score.canonical_protocol_hash(score.PROTOCOL.read_bytes()) != score.PROTOCOL_SHA256:
             raise ValueError("private protocol checksum mismatch")
-        self.instance = next(i for i in self.protocol["instances"] if i["id"] == instance_id)
+        profiles = {row["id"]: row for row in self.protocol["instances"]}
+        if instance_id.startswith("blind-"):
+            profile = profile or secrets.choice(tuple(profiles))
+        elif profile and profile != instance_id:
+            raise ValueError("named fixture must use its declared profile")
+        self.profile = profile or instance_id
+        self.instance = {**profiles[self.profile], "id": instance_id}
         self.seed = secrets.randbits(63) if seed is None else seed
         self.actions = []
         self.responses = []
@@ -43,6 +49,8 @@ class Session:
         session = {"instance_id": self.instance["id"], "seed": self.seed,
                    "protocol_sha256": score.PROTOCOL_SHA256, "actions": self.actions,
                    "response_sha256": self.responses}
+        if self.instance["id"] != self.profile:
+            session["profile"] = self.profile
         packet = {"session": session, "sha256": hashlib.sha256(score.canonical(session)).hexdigest()}
         tmp = self.path.with_suffix(".tmp")
         tmp.write_bytes(score.canonical(packet))
@@ -91,8 +99,9 @@ def main():
     parser.add_argument("--socket", default=DEFAULT_SOCKET)
     parser.add_argument("--state", default=DEFAULT_STATE)
     parser.add_argument("--seed", type=int, help="evaluator-only deterministic replay")
+    parser.add_argument("--profile", help="private profile override for a blind instance")
     args = parser.parse_args()
-    session = Session(args.state, os.environ["AFE_INSTANCE_ID"], args.seed)
+    session = Session(args.state, os.environ["AFE_INSTANCE_ID"], args.seed, args.profile)
     with socketserver.UnixStreamServer(args.socket, Handler) as server:
         os.chmod(args.socket, 0o666)
         server.session = session

@@ -19,6 +19,7 @@ def main():
     agent = Path(__file__).resolve().parent / "local_test/agent.py"
     rows = []
     instances = json.loads((pkg / "tests/protocol.json").read_bytes())["instances"]
+    instances.append({"id": "blind-01", "profile": "low_stock"})
     for instance in instances:
         pin = instance["id"]
         case = root / pin
@@ -32,8 +33,9 @@ def main():
         state = f"{case}/state:/run/afe-verifier"
         solver = [f"{case}/endpoint:/run/dilution:ro", f"{pkg}/environment/tools:/work/tools:ro",
                   f"{pkg}/environment/input:/work/input:ro", f"{case}/output:/work/output", f"{agent}:/driver.py:ro"]
+        options = ["--profile", instance["profile"]] if "profile" in instance else ["--seed", str(instance["seed"])]
         server_command = cmd([tests, state, f"{case}/endpoint:/run/dilution"], "python3", "/tests/service.py",
-                             "--seed", str(instance["seed"]))
+                             *options)
         with (case / "service.log").open("w") as log:
             proc = subprocess.Popen(server_command, stdout=log, stderr=log)
             try:

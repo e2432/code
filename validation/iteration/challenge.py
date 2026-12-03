@@ -13,7 +13,7 @@ import shutil
 from threading import Thread
 from urllib.request import Request, urlopen
 
-from replay import FIELDS, ROOT, evaluate, package, read, save
+from replay import Session, FIELDS, ROOT, evaluate, package, read, save
 from afe_sim.common.constants import service_server
 
 
@@ -97,13 +97,10 @@ def pause_case(study, index):
     history = []
     events = []
     with tempfile.TemporaryDirectory() as tmp:
-        state, action_file = Path(tmp) / "state.json", Path(tmp) / "action.json"
+        session = Session(Path(tmp) / "session.json", "low_stock", 20261127)
         for action in operations:
             action["action_id"] = f"op-{rng.getrandbits(40):010x}"
-            save(action_file, action)
-            response = json.loads(subprocess.check_output([sys.executable, str(package("dilution") / "environment/tools/feedback.py"),
-                "--protocol", str(package("dilution") / "environment/input/protocol.json"), "--action", str(action_file),
-                "--state", str(state)], env={**os.environ, "AFE_INSTANCE_ID": "low_stock"}))
+            response = session.request(action)
             events.append({"action_id": action["action_id"], "status": response["status"]})
             history.append({"action": action, "response": response})
     pause = sub["actions"][-1]

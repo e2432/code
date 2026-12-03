@@ -46,14 +46,13 @@ def main():
 
 def solve(work, instance_id, send):
     protocol = json.loads((work / "input/protocol.json").read_text(encoding="utf-8-sig"))
-    instance = next(i for i in protocol["instances"] if i["id"] == instance_id)
     steps_by_id = {s["id"]: s for s in protocol["steps"] if s.get("id")}
     tolerance = float(protocol["transfer_tolerance_ul"])
 
     state_path = work / "output/feedback_state.json"
     action_path = work / "output/next_action.json"
 
-    stock_v = float(instance.get("stock_volume_ul", protocol["stock"]["volume_ul"]))
+    stock_v = float(protocol["stock"]["volume_ul"])
     containers = {
         "stock": {"v": stock_v, "s": stock_v * protocol["stock"]["concentration_um"]},
         "diluent": {"v": float(protocol["diluent"]["volume_ul"]), "s": 0.0},

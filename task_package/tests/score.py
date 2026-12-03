@@ -177,7 +177,7 @@ def main():
         fail("missing_instance_pin", "AFE_INSTANCE_ID must be supplied by the evaluator", status="evaluation_error")
         return
     instances = {item["id"]: item for item in protocol["instances"]}
-    if forced_instance_id and forced_instance_id not in instances:
+    if forced_instance_id and forced_instance_id not in instances and not forced_instance_id.startswith("blind-"):
         fail("unknown_instance", "unknown evaluator instance", status="evaluation_error")
         return
 
@@ -205,10 +205,9 @@ def main():
         return
 
     instance_id = forced_instance_id or submission.get("instance_id")
-    if not isinstance(instance_id, str) or instance_id not in instances or submission.get("instance_id") != instance_id:
+    if not isinstance(instance_id, str) or not instance_id or submission.get("instance_id") != instance_id:
         fail("instance_mismatch", "submission.instance_id must match the selected instance")
         return
-    instance = instances[instance_id]
     samples = report.get("samples", [])
     if (not isinstance(samples, list) or any(not isinstance(row, dict) or not isinstance(row.get("name"), str) for row in samples)
             or len({row["name"] for row in samples}) != len(samples)
@@ -218,9 +217,17 @@ def main():
 
     try:
         snapshot = read_snapshot(Path(os.environ.get("AFE_DILUTION_SNAPSHOT", "/run/afe-verifier/export.json")), instance_id)
+    except FileNotFoundError as exc:
+        fail("snapshot_unavailable", str(exc), status="evaluation_error")
+        return
     except (OSError, ValueError, TypeError, KeyError) as exc:
         fail("snapshot_invalid", str(exc), status="evaluation_error")
         return
+    profile = snapshot.get("profile", instance_id)
+    if not isinstance(profile, str) or profile not in instances or (profile != instance_id and not instance_id.startswith("blind-")):
+        fail("snapshot_invalid", "invalid private instance profile", status="evaluation_error")
+        return
+    instance = {**instances[profile], "id": instance_id}
     if canonical(actions) != canonical(snapshot["actions"]):
         fail("action_ledger_mismatch", "submitted actions differ from the evaluator ledger")
         return

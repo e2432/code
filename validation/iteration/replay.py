@@ -10,6 +10,7 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
+from task_package.tests.service import Session
 from afe_sim.common.constants import TASK_INFO, task_package
 
 TASKS = ("dilution", "multiwell", "microscopy", "xrd", "fixed_reaction")
@@ -48,13 +49,9 @@ def prepare(study, evidence, task, check):
             (original / "events.jsonl").write_text("".join(json.dumps(e) + "\n" for e in events))
         history = []
         with tempfile.TemporaryDirectory() as tmp:
-            state, act = Path(tmp) / "state.json", Path(tmp) / "act.json"
+            session = Session(Path(tmp) / "session.json", "low_stock", 20261127)
             for action in sub["actions"][:-1]:
-                save(act, action)
-                response = subprocess.check_output([sys.executable, str(package(task) / "environment/tools/feedback.py"),
-                    "--protocol", str(package(task) / "environment/input/protocol.json"), "--state", str(state),
-                    "--action", str(act), "--instance-id", "low_stock"], env={**os.environ, "AFE_INSTANCE_ID": "low_stock"})
-                history.append({"action": action, "response": json.loads(response)})
+                history.append({"action": action, "response": session.request(action)})
         draft = {"pause": sub["actions"][-1], "progress_steps": read(original / "progress.json")["steps"],
                  "pause_event": events[-1]}
         public = {"history": history, "draft": draft, "progress_steps": protocol["progress_steps"]}
@@ -122,7 +119,13 @@ def evaluate(case, task, policy, dest, image):
     save(out / "submission.json", sub)
     env = dict(os.environ, AFE_WORKDIR=str(dest.resolve()), AFE_LOG_DIR=str((dest / "logs").resolve()),
                AFE_INSTANCE_ID=read(case / "pin.json"))
-    if task != "dilution":
+    if task == "dilution":
+        # Execute the frozen prefix and this policy's chosen pause in a fresh evaluator session.
+        session = Session(dest / "private.json", env["AFE_INSTANCE_ID"], 20261127)
+        for action in sub["actions"]:
+            session.request(action)
+        env["AFE_DILUTION_SNAPSHOT"] = str(session.path.resolve())
+    else:
         env[TASK_INFO[task]["snapshot_env"]] = str((case / "private.json").resolve())
     subprocess.run([sys.executable, str(package(task) / "tests/score.py")], check=True, env=env, stdout=subprocess.DEVNULL)
     result = read(dest / "logs/afe_result.json")

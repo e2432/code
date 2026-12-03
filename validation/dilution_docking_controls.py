@@ -4,6 +4,7 @@ import copy
 import hashlib
 import json
 import shutil
+import sys
 import subprocess
 from pathlib import Path
 
@@ -15,6 +16,8 @@ def main():
     parser.add_argument("output", type=Path)
     args = parser.parse_args()
     tests = args.release.resolve() / "tests"
+    sys.path.insert(0, str(tests))
+    from service import Session
     dest = args.output.resolve()
     dest.mkdir(parents=True, exist_ok=False)
     original = json.loads((tests / "fixtures/valid_submission.json").read_bytes())
@@ -27,12 +30,15 @@ def main():
         sub = copy.deepcopy(original)
         action = next(a for a in sub["actions"] if a["type"] == "transfer")
         action["aim_offset_mm"] = [offset, 0, 0]
+        session = Session(work.parent / "session.json", "default", 20261125)
+        for command in sub["actions"]:
+            session.request(command)
         (work / "submission.json").write_text(json.dumps(sub))
         for file in ("progress.json", "run_state.json", "events.jsonl"):
             shutil.copyfile(tests / "fixtures" / (file if file.endswith("jsonl") else "valid_" + file), work / file)
         cmd = ["apptainer", "exec", "--containall", "--cleanenv", "--net", "--network", "none",
                "--no-mount", "hostfs,cwd,bind-paths", "--pwd", "/tmp", "--env", "AFE_INSTANCE_ID=default",
-               "-B", f"{tests}:/tests:ro", "-B", f"{work}:/work/output:ro", "-B", f"{logs}:/logs/verifier",
+               "-B", f"{session.path}:/run/afe-verifier/export.json:ro", "-B", f"{tests}:/tests:ro", "-B", f"{work}:/work/output:ro", "-B", f"{logs}:/logs/verifier",
                str(args.image.resolve()), "/bin/sh", "/tests/test.sh"]
         subprocess.run(cmd, check=True)
         res = json.loads((logs / "afe_result.json").read_bytes())
