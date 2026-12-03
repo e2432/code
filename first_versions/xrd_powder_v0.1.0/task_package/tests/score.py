@@ -1,4 +1,5 @@
 import math
+import hashlib
 import json, os
 from pathlib import Path
 WORK=Path(os.environ.get("AFE_WORKDIR","/work")); LOG=Path(os.environ.get("AFE_LOG_DIR","/logs/verifier")); SNAP=Path(os.environ.get("AFE_XRD_SNAPSHOT","/xrd_snapshot/session.json"))
@@ -102,6 +103,18 @@ def main():
     scans = snap.get("scans", [])
     if len(scans) != 1 or not sub.get("scan_id") or sub.get("scan_id") != scans[-1].get("scan_id"):
         penalties.append("scan_evidence_missing")
+    if len(scans) == 1:
+        scan = scans[0]
+        signal = scan.get("intensities")
+        if not valid_peak_list(signal) or len(signal) != 3001:
+            return error("evaluation_error", "spectrum_grid", "Expected 3001 finite intensities on the declared grid.")
+        digest = hashlib.sha256(json.dumps(signal, separators=(",", ":")).encode()).hexdigest()
+        if scan.get("spectrum_sha256") != digest:
+            return error("evaluation_error", "spectrum_digest", "Intensity data disagree with the service digest.")
+        observed = [10 + i * 0.02 for i in range(1, len(signal) - 1)
+                    if signal[i] >= 0.3 and signal[i] > signal[i-1] and signal[i] >= signal[i+1]]
+        if len(match_peaks(peaks, observed)) < 3:
+            penalties.append("diagnostic_peaks")
     if snap.get("scan_count", len(scans)) > 1 or snap.get("grind_count", 0) > 3 or snap.get("tip_count", 0) > 4:
         penalties.append("budget_exceeded")
     score=score_for_penalties(penalties)

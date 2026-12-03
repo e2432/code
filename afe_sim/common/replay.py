@@ -76,7 +76,9 @@ def replay_episode(episode_dir: Path, output: Path | None = None, strict: bool =
     replay_dir = episode_dir / "replay_run"
     if replay_dir.exists():
         shutil.rmtree(replay_dir)
-    bridge = module.Bridge(replay_dir, seed=seed, service_mode=service_mode, render=True)
+    render = meta.get("render_enabled", bool(meta.get("frames", {})))
+    bridge = module.Bridge(replay_dir, seed=seed, service_mode=service_mode,
+                           render=render, instance=meta.get("instance_id", "default"))
     try:
         actions = load_actions(episode_dir)
         bridge.run(actions)

@@ -1,4 +1,6 @@
 """Package definitions for alpha_validate.py."""
+import hashlib
+import json
 
 ALL_WELLS = [f"A{i}" for i in range(1, 13)] + [f"B{i}" for i in range(1, 13)] + ["C1", "C2", "C3"]
 
@@ -128,6 +130,20 @@ def xr_unlocked(submission, snapshot):
 
 def xr_grind_budget(submission, snapshot):
     snapshot["grind_count"] = 4
+
+
+def xr_flat_spectrum(submission, snapshot):
+    scan = snapshot["scans"][0]
+    scan["intensities"] = [0.02] * 3001
+    scan["spectrum_sha256"] = hashlib.sha256(json.dumps(scan["intensities"], separators=(",", ":")).encode()).hexdigest()
+
+
+def xr_short_grid(submission, snapshot):
+    snapshot["scans"][0]["intensities"] = snapshot["scans"][0]["intensities"][:128]
+
+
+def xr_bad_digest(submission, snapshot):
+    snapshot["scans"][0]["spectrum_sha256"] = "0" * 64
 
 
 def xr_duplicate_scan(submission, snapshot):
@@ -374,6 +390,12 @@ XRD = {
          "expected": {"status": "evaluated", "score_exact": 0, "penalties_include": ["phase_mismatch"]}},
         {"name": "forged_peaks", "mutate": xr_forged_peaks,
          "expected": {"status": "evaluated", "score_exact": 0, "penalties_include": ["diagnostic_peaks"]}},
+        {"name": "flat_spectrum", "mutate": xr_flat_spectrum,
+         "expected": {"status": "evaluated", "score_exact": 0, "penalties_include": ["diagnostic_peaks"]}},
+        {"name": "short_grid", "mutate": xr_short_grid,
+         "expected": {"status": "evaluation_error", "score_null": True, "error_code": "spectrum_grid", "reward": "absent"}},
+        {"name": "bad_spectrum_digest", "mutate": xr_bad_digest,
+         "expected": {"status": "evaluation_error", "score_null": True, "error_code": "spectrum_digest", "reward": "absent"}},
         {"name": "forged_scan_id", "mutate": xr_forged_scan_id,
          "expected": {"status": "evaluated", "score_max": 50, "penalties_include": ["scan_evidence_missing"]}},
         {"name": "unlocked_scan", "mutate": xr_unlocked,

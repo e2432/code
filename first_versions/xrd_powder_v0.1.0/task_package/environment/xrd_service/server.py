@@ -14,7 +14,9 @@ def save(state):
     STATE.write_text(json.dumps(state, sort_keys=True), encoding="utf-8")
 
 
-def synthetic_spectrum(peaks, points=128):
+def synthetic_spectrum(peaks):
+    # Inclusive public 10–70 degree grid, with a 0.02 degree step.
+    points = 3001
     values = []
     for index in range(points):
         angle = 10.0 + index * (60.0 / (points - 1))

@@ -198,6 +198,7 @@ class BaseTaskBridge:
             "task": self.task,
             "seed": self.seed,
             "service_mode": self.service_mode,
+            "render_enabled": self.render,
             "instance_id": self.instance,
             "action_count": len(self.ledger),
             "files": {
