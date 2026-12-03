@@ -201,6 +201,12 @@ def main():
     )
     assert_equal(wrong_xrd_phase["score"], 0, "xrd wrong phase")
 
+    repeated_peak = run_score(
+        "xrd_powder_v0.1.0",
+        mutate=lambda submission: submission.update(reported_peaks=[submission["reported_peaks"][0]] * 3),
+    )
+    assert_equal(repeated_peak["score"], 0, "xrd repeated reference window")
+
     def change_yield(submission):
         submission["retained_yield_fraction"] = 0.5
 

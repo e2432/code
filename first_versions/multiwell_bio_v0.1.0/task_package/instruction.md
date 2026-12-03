@@ -1,6 +1,6 @@
 # 多孔板生物实验任务
 
-版本 v0.1.0-alpha，等级 AFE L1。第一版的标定、Compose 联调和 Harbor 回放尚未完成。
+版本 v0.1.1-alpha，等级 AFE L1。第一版的标定、Compose 联调和 Harbor 回放尚未完成。
 
 目标是按公开终点荧光 SOP 完成 96 孔板的加样、混匀、孵育和读板，使用标准曲线、阳性 QC、基质阴性和试剂空白，对五个未知样品输出 below_threshold、above_threshold 或 indeterminate。结果只适用于本任务合成模型和有限实例族。
 

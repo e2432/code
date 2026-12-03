@@ -2,7 +2,7 @@ schema_version = "1.4"
 artifacts = ["/work/output", { source = "/microscope_snapshot/verifier_session.json", service = "microscope" }]
 [task]
 name = "afe/microscopy-defect-scan"
-version = "0.1.0-alpha"
+version = "0.1.1-alpha"
 description = "显微镜导航与缺陷扫描的 L1 合成首版任务包"
 authors = [{ name = "AFE scientific embodied intelligence" }]
 [metadata.afe]

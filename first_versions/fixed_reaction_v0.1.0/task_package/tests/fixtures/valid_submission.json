@@ -1,77 +1,98 @@
 {
+  "instance_id": "default",
   "actions": [
     {
-      "action_id": "a1",
-      "type": "observe"
+      "type": "observe",
+      "action_id": "fr-observe"
     },
     {
-      "action_id": "a2",
-      "type": "measure_reagent"
+      "type": "measure_reagent",
+      "action_id": "fr-reagent"
     },
     {
-      "action_id": "a3",
-      "type": "dispense"
+      "type": "dispense",
+      "action_id": "fr-dispense"
     },
     {
-      "action_id": "a4",
-      "type": "stir"
+      "type": "stir",
+      "action_id": "fr-stir",
+      "seconds": 120
     },
     {
-      "action_id": "a5",
-      "type": "sample_aliquot"
+      "type": "sample_aliquot",
+      "action_id": "fr-aliquot"
     },
     {
-      "action_id": "a6",
-      "type": "filter_aliquot"
+      "type": "filter_aliquot",
+      "action_id": "fr-filter-aliquot"
     },
     {
-      "action_id": "a7",
-      "type": "measure_residual_ca"
+      "type": "measure_residual_ca",
+      "action_id": "fr-ca-upper",
+      "position": "upper"
     },
     {
-      "action_id": "a7a",
-      "blank_id": "BLK-C",
-      "type": "measure_blank"
+      "type": "measure_residual_ca",
+      "action_id": "fr-ca-lower",
+      "position": "lower"
     },
     {
-      "action_id": "a7b",
-      "blank_id": "BLK-A",
-      "type": "measure_blank"
+      "type": "measure_blank",
+      "action_id": "fr-blank-c",
+      "blank_id": "BLK-C"
     },
     {
-      "action_id": "a8",
-      "type": "measure_turbidity"
+      "type": "measure_blank",
+      "action_id": "fr-blank-a",
+      "blank_id": "BLK-A"
     },
     {
-      "action_id": "a9",
-      "type": "filter"
+      "type": "measure_turbidity",
+      "action_id": "fr-turb-30",
+      "step_id": "turbidity_30s",
+      "time_s": 30
     },
     {
-      "action_id": "a10",
-      "type": "wash"
+      "type": "measure_turbidity",
+      "action_id": "fr-turb-60",
+      "step_id": "turbidity_60s",
+      "time_s": 60
     },
     {
-      "action_id": "a11",
-      "type": "tare_filter"
+      "type": "measure_turbidity",
+      "action_id": "fr-turb-120",
+      "step_id": "turbidity_120s",
+      "time_s": 120
     },
     {
-      "action_id": "a12",
-      "type": "dry"
+      "type": "filter",
+      "action_id": "fr-filter"
     },
     {
-      "action_id": "a13",
-      "type": "weigh_product"
+      "type": "wash",
+      "action_id": "fr-wash"
     },
     {
-      "action_id": "a15",
-      "type": "weigh_product"
+      "type": "tare_filter",
+      "action_id": "fr-tare"
     },
     {
-      "action_id": "a14",
-      "type": "finish"
+      "type": "dry",
+      "action_id": "fr-dry"
+    },
+    {
+      "type": "weigh_product",
+      "action_id": "fr-weigh-1"
+    },
+    {
+      "type": "weigh_product",
+      "action_id": "fr-weigh-2"
+    },
+    {
+      "type": "finish",
+      "action_id": "fr-finish"
     }
   ],
-  "instance_id": "default",
   "result": "reaction_passed",
   "retained_yield_fraction": 0.9800199800199801
 }

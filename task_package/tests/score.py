@@ -11,7 +11,7 @@ LOGDIR = Path(os.environ.get("AFE_LOG_DIR", "/logs/verifier"))
 # The verifier owns the protocol.  Reading /work/input would let a malformed or
 # modified agent-side input change the scientific ground truth.
 PROTOCOL = Path(__file__).resolve().parent / "protocol.json"
-PROTOCOL_SHA256 = "7aea2c353dfec76fe28a95b2890fb08839aada67d24a9740fd518b8470eed70c"
+PROTOCOL_SHA256 = "d80331cbb6ed225c05a71340a00041a84f77086a8fee12eee674311cb18f0914"
 SUBMISSION = WORKDIR / "output/submission.json"
 RESULT = LOGDIR / "afe_result.json"
 REWARD = LOGDIR / "reward.json"
@@ -674,6 +674,8 @@ def main():
     volume_score = max(0.0, 100.0 * (1.0 - mean_volume_error / protocol["transfer_tolerance_ul"]))
     quality_score = max(0.0, 100.0 - 10.0 * len(set(quality_penalties)))
     base_score = round(0.8 * primary_score + 0.1 * volume_score + 0.1 * quality_score, 4)
+    if primary_error > 0 or mean_volume_error > 0 or quality_score < 100:
+        base_score = min(base_score, 99.9999)
     unique_penalties = set(penalties)
     outcome = "completed" if not unique_penalties else "failed"
     # A clean record still receives its measured base score.  A perfect

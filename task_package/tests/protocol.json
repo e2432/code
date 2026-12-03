@@ -161,7 +161,7 @@
       ]
     }
   ],
-  "version": "0.5.2",
+  "version": "0.5.3",
   "score_caps": {
     "scientific_gate": 50.0,
     "record_gate": 80.0,

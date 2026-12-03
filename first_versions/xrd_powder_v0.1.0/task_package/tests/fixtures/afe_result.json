@@ -3,6 +3,11 @@
   "score": 100,
   "raw": {
     "penalties": [],
-    "expected_outcome": "phase_identified"
+    "expected_outcome": "phase_identified",
+    "peak_residuals_deg": [
+      0.0,
+      0.0,
+      0.0
+    ]
   }
 }

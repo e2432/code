@@ -258,6 +258,8 @@ def check_expected(expected, result, reward):
         failures.append(f"score {score!r} is not null")
     if "error_code" in expected and (result.get("error") or {}).get("code") != expected["error_code"]:
         failures.append(f"error_code {(result.get('error') or {}).get('code')!r} != {expected['error_code']!r}")
+    if expected.get("reward") == 0 and reward != {"reward": 0}:
+        failures.append(f"expected reward 0, got {reward!r}")
     if expected.get("reward") == "absent" and reward is not None:
         failures.append(f"reward present: {reward!r}")
     if expected.get("reward") == 100 and (result.get("score") != 100 or (reward or {}).get("reward") != 1):

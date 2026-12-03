@@ -1,159 +1,394 @@
 {
   "actions": [
     {
-      "action_id": "a1",
+      "action_id": "fr-observe",
       "counted": true,
+      "request_index": 0,
       "status": "accepted",
       "type": "observe"
     },
     {
-      "action_id": "a2",
+      "action_id": "fr-reagent",
       "counted": true,
+      "request_index": 1,
       "status": "accepted",
       "type": "measure_reagent"
     },
     {
-      "action_id": "a3",
+      "action_id": "fr-dispense",
       "counted": true,
+      "request_index": 2,
       "status": "accepted",
       "type": "dispense"
     },
     {
-      "action_id": "a4",
+      "action_id": "fr-stir",
       "counted": true,
+      "request_index": 3,
       "status": "accepted",
       "type": "stir"
     },
     {
-      "action_id": "a5",
+      "action_id": "fr-aliquot",
       "counted": true,
+      "request_index": 4,
       "status": "accepted",
       "type": "sample_aliquot"
     },
     {
-      "action_id": "a6",
+      "action_id": "fr-filter-aliquot",
       "counted": true,
+      "request_index": 5,
       "status": "accepted",
       "type": "filter_aliquot"
     },
     {
-      "action_id": "a7",
+      "action_id": "fr-ca-upper",
       "counted": true,
+      "measurement_id": "m-7",
+      "position": "upper",
+      "request_index": 6,
       "status": "accepted",
       "type": "measure_residual_ca"
     },
     {
-      "action_id": "a7a",
+      "action_id": "fr-ca-lower",
       "counted": true,
+      "measurement_id": "m-8",
+      "position": "lower",
+      "request_index": 7,
+      "status": "accepted",
+      "type": "measure_residual_ca"
+    },
+    {
+      "action_id": "fr-blank-c",
+      "blank_id": "BLK-C",
+      "counted": true,
+      "measurement_id": "m-9",
+      "request_index": 8,
       "status": "accepted",
       "type": "measure_blank"
     },
     {
-      "action_id": "a7b",
+      "action_id": "fr-blank-a",
+      "blank_id": "BLK-A",
       "counted": true,
+      "measurement_id": "m-10",
+      "request_index": 9,
       "status": "accepted",
       "type": "measure_blank"
     },
     {
-      "action_id": "a8",
+      "action_id": "fr-turb-30",
       "counted": true,
+      "measurement_id": "m-11",
+      "request_index": 10,
       "status": "accepted",
+      "time_s": 30,
       "type": "measure_turbidity"
     },
     {
-      "action_id": "a9",
+      "action_id": "fr-turb-60",
       "counted": true,
+      "measurement_id": "m-12",
+      "request_index": 11,
+      "status": "accepted",
+      "time_s": 60,
+      "type": "measure_turbidity"
+    },
+    {
+      "action_id": "fr-turb-120",
+      "counted": true,
+      "measurement_id": "m-13",
+      "request_index": 12,
+      "status": "accepted",
+      "time_s": 120,
+      "type": "measure_turbidity"
+    },
+    {
+      "action_id": "fr-filter",
+      "counted": true,
+      "request_index": 13,
       "status": "accepted",
       "type": "filter"
     },
     {
-      "action_id": "a10",
+      "action_id": "fr-wash",
       "counted": true,
+      "request_index": 14,
       "status": "accepted",
       "type": "wash"
     },
     {
-      "action_id": "a11",
+      "action_id": "fr-tare",
       "counted": true,
+      "measurement_id": "m-16",
+      "request_index": 15,
       "status": "accepted",
       "type": "tare_filter"
     },
     {
-      "action_id": "a12",
+      "action_id": "fr-dry",
       "counted": true,
+      "request_index": 16,
       "status": "accepted",
       "type": "dry"
     },
     {
-      "action_id": "a13",
+      "action_id": "fr-weigh-1",
       "counted": true,
+      "measurement_id": "m-18",
+      "request_index": 17,
       "status": "accepted",
       "type": "weigh_product"
     },
     {
-      "action_id": "a15",
+      "action_id": "fr-weigh-2",
       "counted": true,
+      "measurement_id": "m-19",
+      "request_index": 18,
       "status": "accepted",
       "type": "weigh_product"
     },
     {
-      "action_id": "a14",
+      "action_id": "fr-finish",
       "counted": true,
+      "request_index": 19,
       "status": "accepted",
       "type": "finish"
     }
   ],
   "blank_measurements": [
     {
-      "action_id": "a7a",
+      "action_id": "fr-blank-c",
       "blank_id": "BLK-C",
+      "measurement_id": "m-9",
       "value": 0.0
     },
     {
-      "action_id": "a7b",
+      "action_id": "fr-blank-a",
       "blank_id": "BLK-A",
+      "measurement_id": "m-10",
       "value": 0.0
     }
   ],
-  "blank_ok": true,
-  "checkpoint": true,
   "dry": true,
   "expected_outcome": "reaction_passed",
   "filtered": true,
   "instance_id": "default",
   "product_masses": [
     {
-      "action_id": "a14",
-      "mass_g": 0.981
+      "action_id": "fr-weigh-1",
+      "gross_mass_g": 1.1059999999999999,
+      "mass_g": 0.981,
+      "measurement_id": "m-18"
     },
     {
-      "action_id": "a15",
-      "mass_g": 0.981
+      "action_id": "fr-weigh-2",
+      "gross_mass_g": 1.1059999999999999,
+      "mass_g": 0.981,
+      "measurement_id": "m-19"
+    }
+  ],
+  "requests": [
+    {
+      "action_id": "fr-observe",
+      "counted": true,
+      "request_index": 0,
+      "status": "accepted",
+      "type": "observe"
+    },
+    {
+      "action_id": "fr-reagent",
+      "counted": true,
+      "request_index": 1,
+      "status": "accepted",
+      "type": "measure_reagent"
+    },
+    {
+      "action_id": "fr-dispense",
+      "counted": true,
+      "request_index": 2,
+      "status": "accepted",
+      "type": "dispense"
+    },
+    {
+      "action_id": "fr-stir",
+      "counted": true,
+      "request_index": 3,
+      "status": "accepted",
+      "type": "stir"
+    },
+    {
+      "action_id": "fr-aliquot",
+      "counted": true,
+      "request_index": 4,
+      "status": "accepted",
+      "type": "sample_aliquot"
+    },
+    {
+      "action_id": "fr-filter-aliquot",
+      "counted": true,
+      "request_index": 5,
+      "status": "accepted",
+      "type": "filter_aliquot"
+    },
+    {
+      "action_id": "fr-ca-upper",
+      "counted": true,
+      "measurement_id": "m-7",
+      "position": "upper",
+      "request_index": 6,
+      "status": "accepted",
+      "type": "measure_residual_ca"
+    },
+    {
+      "action_id": "fr-ca-lower",
+      "counted": true,
+      "measurement_id": "m-8",
+      "position": "lower",
+      "request_index": 7,
+      "status": "accepted",
+      "type": "measure_residual_ca"
+    },
+    {
+      "action_id": "fr-blank-c",
+      "blank_id": "BLK-C",
+      "counted": true,
+      "measurement_id": "m-9",
+      "request_index": 8,
+      "status": "accepted",
+      "type": "measure_blank"
+    },
+    {
+      "action_id": "fr-blank-a",
+      "blank_id": "BLK-A",
+      "counted": true,
+      "measurement_id": "m-10",
+      "request_index": 9,
+      "status": "accepted",
+      "type": "measure_blank"
+    },
+    {
+      "action_id": "fr-turb-30",
+      "counted": true,
+      "measurement_id": "m-11",
+      "request_index": 10,
+      "status": "accepted",
+      "time_s": 30,
+      "type": "measure_turbidity"
+    },
+    {
+      "action_id": "fr-turb-60",
+      "counted": true,
+      "measurement_id": "m-12",
+      "request_index": 11,
+      "status": "accepted",
+      "time_s": 60,
+      "type": "measure_turbidity"
+    },
+    {
+      "action_id": "fr-turb-120",
+      "counted": true,
+      "measurement_id": "m-13",
+      "request_index": 12,
+      "status": "accepted",
+      "time_s": 120,
+      "type": "measure_turbidity"
+    },
+    {
+      "action_id": "fr-filter",
+      "counted": true,
+      "request_index": 13,
+      "status": "accepted",
+      "type": "filter"
+    },
+    {
+      "action_id": "fr-wash",
+      "counted": true,
+      "request_index": 14,
+      "status": "accepted",
+      "type": "wash"
+    },
+    {
+      "action_id": "fr-tare",
+      "counted": true,
+      "measurement_id": "m-16",
+      "request_index": 15,
+      "status": "accepted",
+      "type": "tare_filter"
+    },
+    {
+      "action_id": "fr-dry",
+      "counted": true,
+      "request_index": 16,
+      "status": "accepted",
+      "type": "dry"
+    },
+    {
+      "action_id": "fr-weigh-1",
+      "counted": true,
+      "measurement_id": "m-18",
+      "request_index": 17,
+      "status": "accepted",
+      "type": "weigh_product"
+    },
+    {
+      "action_id": "fr-weigh-2",
+      "counted": true,
+      "measurement_id": "m-19",
+      "request_index": 18,
+      "status": "accepted",
+      "type": "weigh_product"
+    },
+    {
+      "action_id": "fr-finish",
+      "counted": true,
+      "request_index": 19,
+      "status": "accepted",
+      "type": "finish"
     }
   ],
   "residual_ca": [
     {
+      "action_id": "fr-ca-upper",
+      "measurement_id": "m-7",
       "position": "upper",
       "value": 0.001
     },
     {
+      "action_id": "fr-ca-lower",
+      "measurement_id": "m-8",
       "position": "lower",
       "value": 0.0011
     }
   ],
-  "turbidity": [
+  "stir_s": 120,
+  "tares": [
     {
-      "time_s": 30,
-      "value": 1
-    },
-    {
-      "time_s": 60,
-      "value": 1
-    },
-    {
-      "time_s": 120,
-      "value": 1
+      "action_id": "fr-tare",
+      "mass_g": 0.125,
+      "measurement_id": "m-16"
     }
   ],
-  "yield_fraction": 0.98
+  "turbidity": [
+    {
+      "action_id": "fr-turb-30",
+      "measurement_id": "m-11",
+      "time_s": 30,
+      "value": 1.0
+    },
+    {
+      "action_id": "fr-turb-60",
+      "measurement_id": "m-12",
+      "time_s": 60,
+      "value": 1.0
+    },
+    {
+      "action_id": "fr-turb-120",
+      "measurement_id": "m-13",
+      "time_s": 120,
+      "value": 1.0
+    }
+  ]
 }

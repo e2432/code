@@ -41,6 +41,7 @@ class Handler(BaseHTTPRequestHandler):
                     "residual_ca": [],
                     "blank_measurements": [],
                     "product_masses": [],
+                    "tares": [],
                     "filtered": False,
                     "dry": False,
                     "stir_s": 0,
@@ -55,6 +56,16 @@ class Handler(BaseHTTPRequestHandler):
                 request.update({"status": "rejected", "counted": False, "error_code": "max_actions_exceeded"})
                 save(state)
                 return self.reply(200, {"status": "failed", "reason": "max_actions_exceeded", "action_id": action_id})
+            def measure(collection, fields):
+                record = dict(fields, action_id=action_id, measurement_id=f"m-{len(state['requests'])}")
+                state[collection].append(record)
+                request["measurement_id"] = record["measurement_id"]
+                for field in ("time_s", "position", "blank_id"):
+                    if field in fields:
+                        request[field] = fields[field]
+                save(state)
+                return self.reply(200, dict(record, status="ok"))
+
             if kind == "measure_blank":
                 blank_id = action.get("blank_id")
                 if blank_id not in {"BLK-C", "BLK-A"}:
@@ -62,9 +73,7 @@ class Handler(BaseHTTPRequestHandler):
                     save(state)
                     return self.reply(200, {"status": "failed", "reason": "unknown_blank", "action_id": action_id})
                 value = 0.0
-                state["blank_measurements"].append({"blank_id": blank_id, "value": value, "action_id": action_id})
-                save(state)
-                return self.reply(200, {"status": "ok", "action_id": action_id, "blank_id": blank_id, "value": value})
+                return measure("blank_measurements", {"blank_id": blank_id, "value": value})
             if kind == "measure_residual_ca":
                 position = action.get("position")
                 value = 0.001 if position == "upper" else 0.0011 if position == "lower" else None
@@ -72,25 +81,21 @@ class Handler(BaseHTTPRequestHandler):
                     request.update({"status": "rejected", "counted": False, "error_code": "unknown_position"})
                     save(state)
                     return self.reply(200, {"status": "failed", "reason": "unknown_position", "action_id": action_id})
-                state["residual_ca"].append({"position": position, "value": value, "action_id": action_id})
-                save(state)
-                return self.reply(200, {"status": "ok", "action_id": action_id, "position": position, "value": value})
+                return measure("residual_ca", {"position": position, "value": value})
             if kind == "measure_turbidity":
                 value = 1.0
-                state["turbidity"].append({"time_s": action.get("time_s"), "value": value, "action_id": action_id})
-                save(state)
-                return self.reply(200, {"status": "ok", "action_id": action_id, "value": value})
+                return measure("turbidity", {"time_s": action.get("time_s"), "value": value})
             if kind == "stir":
                 state["stir_s"] += int(action.get("seconds", 0))
             if kind == "filter":
                 state["filtered"] = True
             if kind == "dry":
                 state["dry"] = True
+            if kind == "tare_filter":
+                return measure("tares", {"mass_g": 0.125})
             if kind == "weigh_product":
                 mass = 0.981
-                state["product_masses"].append({"mass_g": mass, "action_id": action_id})
-                save(state)
-                return self.reply(200, {"status": "ok", "action_id": action_id, "mass_g": mass})
+                return measure("product_masses", {"gross_mass_g": 0.125 + mass, "mass_g": mass})
             save(state)
             self.reply(200, {"status": "ok", "action_id": action_id})
         except Exception as exc:
