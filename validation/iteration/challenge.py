@@ -131,10 +131,13 @@ def pause_case(study, index):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("study", type=Path)
+    parser.add_argument("--task", choices=("dilution", *FIELDS))
     args = parser.parse_args()
     image = ROOT.parent / "images/python-ecr.sif"
     rows = []
     for task in ("dilution", *FIELDS):
+        if args.task and args.task != task:
+            continue
         policies = sorted((args.study / task).glob("policy-*.py"))
         for index in range(4):
             case = pause_case(args.study, index) if task == "dilution" else make_case(args.study, task, index)

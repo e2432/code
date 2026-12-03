@@ -75,8 +75,8 @@ def prepare(study, evidence, task, check):
         allowed = {"multiwell": {"plate_read": ["readings"]}, "microscopy": {"acquire": ["frame_id", "pixels"]},
                    "xrd": {"scan": ["intensities"]}, "fixed_reaction": {
                        "weigh_product": ["gross_mass_g"], "tare_filter": ["mass_g"],
-                       "measure_residual_ca": ["position", "residual_ca_mol_l"],
-                       "measure_turbidity": ["time_s", "turbidity"], "measure_blank": ["blank_id", "turbidity"]}}[task]
+                       "measure_residual_ca": ["position", "value"],
+                       "measure_turbidity": ["time_s", "value"], "measure_blank": ["blank_id", "value"]}}[task]
         history = []
         for line in (episode / "service_requests.jsonl").read_bytes().splitlines():
             row = json.loads(line)

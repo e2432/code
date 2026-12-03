@@ -57,6 +57,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("study", help="new study directory name under sn02 project/agent/evidence")
     parser.add_argument("output", type=Path)
+    parser.add_argument("--task", choices=TASKS, help="run one package independently")
     args = parser.parse_args()
     if not re.fullmatch("[a-zA-Z0-9_-]+", args.study):
         parser.error("invalid study name")
@@ -66,6 +67,8 @@ def main():
     worker = "source /etc/profile && module load apptainer/1.3.2 && ../.venv/bin/python validation/iteration/replay.py "
     summary = []
     for task, folder in TASKS.items():
+        if args.task and args.task != task:
+            continue
         print(f"Starting {task}", flush=True)
         local = args.output / task
         local.mkdir()
