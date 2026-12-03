@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import importlib
 import json
+import os
 import shutil
 import sys
 from pathlib import Path
@@ -72,11 +73,14 @@ def replay_episode(episode_dir: Path, output: Path | None = None, strict: bool =
     task = meta["task"]
     seed = int(meta["seed"])
     service_mode = meta["service_mode"]
-    module = importlib.import_module(f"afe_sim.tasks.{task}.bridge")
+
     replay_dir = episode_dir / "replay_run"
     if replay_dir.exists():
         shutil.rmtree(replay_dir)
     render = meta.get("render_enabled", bool(meta.get("frames", {})))
+    if not render:
+        os.environ["MUJOCO_GL"] = "disable"
+    module = importlib.import_module(f"afe_sim.tasks.{task}.bridge")
     bridge = module.Bridge(replay_dir, seed=seed, service_mode=service_mode,
                            render=render, instance=meta.get("instance_id", "default"))
     try:

@@ -3,6 +3,7 @@ import hashlib
 import json
 import os
 import random
+import sys
 from pathlib import Path
 
 
@@ -124,7 +125,26 @@ def main():
     feedback = {"step": state["step"], "action_id": action_id, "status": "ok"}
     failed_semantics = state.setdefault("failed_semantics", {})
     failed_reasons = state.setdefault("failed_reasons", {})
-    if retry_of and (
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    try:
+        from dilution_motion import Bench
+        bench = Bench()
+    finally:
+        sys.path.pop(0)
+    if "motion_state" in state:
+        bench.data.qpos[:] = state["motion_state"]["qpos"]
+        bench.data.qvel[:] = state["motion_state"]["qvel"]
+        bench.engine.mj_forward(bench.model, bench.data)
+    try:
+        motion = bench.run(action)
+    except ValueError as exc:
+        print(json.dumps({**feedback, "status": "invalid", "reason": str(exc)}))
+        return
+    state["motion_state"] = {"qpos": bench.data.qpos.tolist(), "qvel": bench.data.qvel.tolist()}
+    feedback["motion"] = motion
+    if not motion["ok"]:
+        feedback.update(status="failed", reason="mujoco_target_missed")
+    elif retry_of and (
         retry_of not in state.get("failed_ids", [])
         or failed_semantics.get(retry_of) != key
         or failed_reasons.get(retry_of) == "insufficient_source_volume"

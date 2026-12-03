@@ -22,7 +22,7 @@ def main():
     parser.add_argument("--skip-replay", action="store_true")
     args = parser.parse_args()
     if args.no_render:
-        os.environ.setdefault("MUJOCO_GL", "glfw")
+        os.environ["MUJOCO_GL"] = "disable"
     output = Path(args.output)
     output.mkdir(parents=True, exist_ok=True)
     results = {}

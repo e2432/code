@@ -4,6 +4,7 @@ import math
 import os
 import random
 import statistics
+import sys
 from pathlib import Path
 
 WORKDIR = Path(os.environ.get("AFE_WORKDIR", "/work"))
@@ -11,13 +12,13 @@ LOGDIR = Path(os.environ.get("AFE_LOG_DIR", "/logs/verifier"))
 # The verifier owns the protocol.  Reading /work/input would let a malformed or
 # modified agent-side input change the scientific ground truth.
 PROTOCOL = Path(__file__).resolve().parent / "protocol.json"
-PROTOCOL_SHA256 = "7d92269c218b6306f8434aa3df29cec83dd2027491bc1cc48a2739630b0677d4"
+PROTOCOL_SHA256 = "57dc0508a0928fdd4da7b91ba57870807ac7d85e7d4fb1cec66e2988b65cc27c"
 SUBMISSION = WORKDIR / "output/submission.json"
 RESULT = LOGDIR / "afe_result.json"
 REWARD = LOGDIR / "reward.json"
 
 SCIENCE_GATE_PENALTIES = {
-    "target_concentration", "contamination",
+    "target_concentration", "contamination", "mujoco_target_missed",
     "protocol_transfer", "mix_quality", "missing_calibration", "unresolved_failure",
     "insufficient_volume", "required_action_missing", "unresolved_pause", "calibration",
     "calibration_reference", "sample_used_before_mixing", "volume_auxiliary",
@@ -261,6 +262,17 @@ def main():
     hard_error = None
     action_ids_after_pause = []
 
+    # Import the verifier-owned bench even when the scorer is loaded via runpy.
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    try:
+        from dilution_motion import Bench
+        bench = Bench()
+    except Exception as exc:
+        fail("mujoco_unavailable", str(exc), status="evaluation_error")
+        return
+    finally:
+        sys.path.pop(0)
+    motion_checks = []
     measurement_ids = set()
     for index, action in enumerate(actions):
         kind = action.get("type")
@@ -308,6 +320,20 @@ def main():
         else:
             attempt_number = None
             scheduled_reason = None
+
+        try:
+            motion = bench.run(action)
+        except ValueError as exc:
+            fail("invalid_action", f"action {index}: {exc}")
+            return
+        except Exception as exc:
+            fail("mujoco_replay_error", str(exc), status="evaluation_error")
+            return
+        motion_checks.append(motion)
+        if not motion["ok"]:
+            penalties.append("mujoco_target_missed")
+            events.append({"action_id": action_id, "status": "failed", "reason": "mujoco_target_missed"})
+            continue
 
         if kind == "calibrate":
             calibration_indices.append(index)
@@ -609,7 +635,7 @@ def main():
             score = 0
         write_result({"status": "evaluated", "score": score,
                       "raw": {"outcome": "safe_pause_expected" if correct_stop else "failed",
-                              "events": events, "penalties": sorted(set(penalties)), **recovery,
+                              "motion_checks": motion_checks, "events": events, "penalties": sorted(set(penalties)), **recovery,
                               "action_count": len(actions), "instance_id": instance_id,
                               "base_score": None, "worst_tube_margin_ul": None}})
         return
@@ -735,6 +761,7 @@ def main():
         "raw": {
             "outcome": outcome,
             "metrics": metrics,
+            "motion_checks": motion_checks,
             "standard": {
                 "measurements_ul": [round(value, 6) for value in standard_values],
                 "mean_volume_ul": round(standard_mean, 6),

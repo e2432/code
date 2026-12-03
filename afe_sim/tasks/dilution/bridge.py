@@ -8,7 +8,8 @@ The verifier still scores the resulting submission independently.
 from __future__ import annotations
 
 import json
-import math
+import shutil
+import tempfile
 import os
 import statistics
 import subprocess
@@ -17,10 +18,10 @@ from pathlib import Path
 
 from afe_sim.common.bridge import BaseTaskBridge
 from afe_sim.common.constants import REPO_ROOT, task_package
-from afe_sim.common.scene_builder import tool_ctrl
+from task_package.tests.dilution_motion import execute, scene
 from afe_sim.common.episode import load_json
 
-from .scene import build_scene, well_position
+
 
 
 class DilutionService:
@@ -32,11 +33,13 @@ class DilutionService:
         self.state_dir = self.root / "private_services" / "dilution"
         self.state_dir.mkdir(parents=True, exist_ok=True)
         self.state_path = self.state_dir / "session.json"
+        self.count = 0
         self.feedback = task_package("dilution") / "environment" / "tools" / "feedback.py"
         self.protocol = task_package("dilution") / "environment" / "input" / "protocol.json"
 
     def request(self, action: dict, instance: str | None = None) -> dict:
-        action_path = self.root / "service_requests" / f"{len(self._responses()) :04d}.json"
+        action_path = self.root / "service_requests" / f"{self.count:04d}.json"
+        self.count += 1
         action_path.parent.mkdir(parents=True, exist_ok=True)
         action_path.write_text(json.dumps(action, ensure_ascii=False), encoding="utf-8")
         env = os.environ.copy()
@@ -51,14 +54,10 @@ class DilutionService:
             return {"status": "failed", "reason": "feedback_service_error",
                     "detail": (proc.stdout + proc.stderr)[-2000:]}
         try:
-            return json.loads(proc.stdout.strip().splitlines()[-1])
+            return json.loads(proc.stdout)
         except (json.JSONDecodeError, IndexError):
             return {"status": "failed", "reason": "feedback_service_invalid_response",
                     "detail": proc.stdout[-2000:]}
-
-    def _responses(self):
-        directory = self.root / "service_requests"
-        return list(directory.glob("*.json")) if directory.exists() else []
 
     def snapshot(self):
         return load_json(self.state_path) if self.state_path.exists() else None
@@ -75,52 +74,39 @@ class Bridge(BaseTaskBridge):
         return DilutionService(self.episode.root, self.instance)
 
     def build_scene(self) -> str:
-        return build_scene()
+        return scene()
 
-    def _move(self, x: float, y: float, z: float = 0.14, steps: int = 160):
-        return self.sim.move(tool_ctrl(x, y, z), steps=steps)
+    def motion(self, action):
+        return execute(self.sim.model, self.sim.data, action, self.sim.step)
 
-    def _target_xy(self, target: str):
-        positions = {
-            "stock": (-0.14, -0.14), "diluent": (-0.07, -0.14),
-            "blank": (0.03, -0.14), "standard": (0.10, -0.14),
-            "T1": well_position("well_A1"), "T2": well_position("well_A2"),
-            "T3": well_position("well_A3"), "T4": well_position("well_A4"),
-        }
-        return positions.get(target, (0.05, 0.0))
-
-    def motion(self, action: dict) -> dict:
-        kind = action.get("type")
-        if kind == "calibrate":
-            self._move(-0.20, 0.14, 0.12)
-        elif kind in {"transfer", "measure", "observe", "move"}:
-            target = action.get("dest") or action.get("target") or action.get("source")
-            x, y = self._target_xy(target)
-            self._move(x, y, 0.09 if kind == "transfer" else 0.14)
-            if kind in {"measure", "observe"}:
-                self.sim.hold(30)
-        elif kind == "mix":
-            x, y = self._target_xy(action.get("dest"))
-            for index in range(3):
-                angle = index * 2.0 * math.pi / 3.0
-                self._move(x + 0.004 * math.cos(angle), y + 0.004 * math.sin(angle), 0.10, steps=45)
-        else:
-            self.sim.home(100)
-        return {"operation": kind, "target": action.get("target") or action.get("dest")}
-
-    def reference_plan(self) -> list[dict]:
-        fixture = task_package("dilution") / "tests" / "fixtures" / "valid_submission.json"
-        actions = load_json(fixture)["actions"]
-        if self.instance == "low_stock":
-            actions = actions[:2] + [{
-                "type": "pause", "action_id": "pause_low_stock", "reason": "insufficient_source_volume",
-                "last_failed_action_id": "t1_sample", "last_safe_checkpoint": "calibrate",
-            }]
-        return actions
+    def reference_plan(self):
+        # The existing reference driver reacts to public responses for every instance.
+        with tempfile.TemporaryDirectory() as tmp:
+            work = Path(tmp)
+            for name in ("tools", "input"):
+                shutil.copytree(task_package("dilution") / "environment" / name, work / name)
+            (work / "output").mkdir()
+            subprocess.run([sys.executable, str(REPO_ROOT / "validation/local_test/agent.py"), str(work)],
+                           env={**os.environ, "AFE_INSTANCE_ID": self.instance}, check=True,
+                           stdout=subprocess.DEVNULL)
+            return load_json(work / "output/submission.json")["actions"]
 
     def _submission(self, snapshot: dict) -> dict:
         actions = [entry["logical_action"] for entry in self.ledger]
-        state = snapshot or {}
+        # Reconstruct from public realized transfers. The private snapshot is verifier evidence.
+        containers = {name: [0., 0.] for name in ("stock", "diluent", "T1", "T2", "T3", "T4")}
+        for name in ("stock", "diluent"):
+            spec = self.protocol[name]
+            containers[name] = [spec["volume_ul"], spec["volume_ul"] * spec["concentration_um"]]
+        for action, response in zip(actions, self.responses):
+            if "realized_volume_ul" in response:
+                source, dest = containers[action["source"]], containers[action["dest"]]
+                amount = response["realized_volume_ul"]
+                solute = amount * source[1] / source[0]
+                source[0] -= amount
+                source[1] -= solute
+                dest[0] += amount
+                dest[1] += solute
         response_by_target: dict[str, list[float]] = {}
         for response in self.responses:
             if response.get("status") == "ok" and response.get("target") and "measured_volume_ul" in response:
@@ -129,12 +115,10 @@ class Bridge(BaseTaskBridge):
         targets = {item["name"]: item for item in protocol["targets"]}
         samples = []
         for name, target in targets.items():
-            container = state.get("containers", {}).get(name, {})
+            true_volume, solute = containers[name]
             values = response_by_target.get(name, [])
             mean = statistics.mean(values) if values else 0.0
             sd = statistics.pstdev(values) if len(values) > 1 else 0.0
-            true_volume = float(container.get("volume", 0.0))
-            solute = float(container.get("solute", 0.0))
             estimated = solute / mean if mean else 0.0
             samples.append({
                 "name": name,
@@ -179,12 +163,11 @@ class Bridge(BaseTaskBridge):
                 event["semantic_step"] = response["semantic_step"]
             if response.get("retry_required") is not None:
                 event["retry_required"] = response["retry_required"]
+            if status == "paused":
+                event["last_failed_action_id"] = entry["logical_action"].get("last_failed_action_id")
             if response.get("last_failed_action_id"):
                 event["last_failed_action_id"] = response["last_failed_action_id"]
             if response.get("last_safe_checkpoint"):
                 event["last_safe_checkpoint"] = response["last_safe_checkpoint"]
             events.append(event)
-        return self._write_dilution_artifacts(submission, progress, run_state, events)
-
-    def _write_dilution_artifacts(self, submission, progress, run_state, events):
         return self.episode.write_state_artifacts(submission, progress, run_state, events)

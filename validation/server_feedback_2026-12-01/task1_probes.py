@@ -333,6 +333,7 @@ def run_retry_double():
         shutil.rmtree(case_dir)
     tests = case_dir / "tests"
     tests.mkdir(parents=True)
+    shutil.copyfile(TESTS / "dilution_motion.py", tests / "dilution_motion.py")
     (tests / "score.py").write_text(SCORE.read_text(encoding="utf-8"), encoding="utf-8")
     protocol = load_json(TESTS / "protocol.json")
     base_seed = protocol["instances"][0].get("seed", 0)
@@ -395,6 +396,7 @@ def run_protocol_integrity_case(name, purpose, mutate_protocol, expected):
         shutil.rmtree(case_dir)
     tests = case_dir / "tests"
     tests.mkdir(parents=True)
+    shutil.copyfile(TESTS / "dilution_motion.py", tests / "dilution_motion.py")
     (tests / "score.py").write_text(SCORE.read_text(encoding="utf-8"), encoding="utf-8")
     if mutate_protocol:
         protocol = load_json(TESTS / "protocol.json")

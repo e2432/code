@@ -15,8 +15,7 @@ TASK_INFO = {
         "snapshot_env": "AFE_DILUTION_SNAPSHOT",
         "scene_module": "scene",
         "required_names": [
-            "stock_reservoir", "diluent_reservoir", "plate_96",
-            "tip_rack", "pipette", "reader_slot",
+            "stock", "diluent", "T1", "T2", "T3", "T4", "pipette",
             "camera_main", "camera_wrist",
         ],
         "well_prefix": None,
