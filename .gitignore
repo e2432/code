@@ -10,3 +10,8 @@ slurm-*.out
 .DS_Store
 first_versions/**/_local_logs/
 first_versions/**/_local_run/
+
+# Raw server evidence retained locally
+/afe_local_artifacts_*.zip
+/afe_local_artifacts_*.zip.sha256
+/server_report_*.zip

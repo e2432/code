@@ -14,6 +14,7 @@ public = {
     "blank_measurements": state.get("blank_measurements", []),
     "filtered": state.get("filtered", False),
     "dry": state.get("dry", False),
+    "tares": state.get("tares", []),
     "product_masses": state.get("product_masses", []),
 }
 Path("/reaction_snapshot/exported_session.json").write_text(json.dumps(public,sort_keys=True))

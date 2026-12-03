@@ -1,7 +1,9 @@
-# 显微镜导航与缺陷扫描任务
+# 显微镜导航与缺陷扫描
 
-版本 v0.1.0-alpha，AFE L1。Agent 在合成反射明场模型中扫描 10×10 mm 样品中心的 3×3 mm 声明区域。任务只支持有限缺陷库的区域合格判定，不宣称真实显微镜或全片结构地图。
+版本 v0.1.1-alpha，AFE L1。本版用 25 个编号瓦片和每帧 8×8 灰度像素验证采集、定位与证据提交。协议的 10× 物镜、3×3 mm 区域和相机参数供后续光学标定使用。
 
-动作包括 `observe`、`navigate`、`focus_probe`、`move_tile`、`acquire`、`pause`、`finish`。25 个瓦片、导航、对焦和对照帧共用 52 帧候选预算。每个瓦片必须先 `move_tile`，再由一次成功的 `acquire` 产生唯一 `frame_id` 才计入覆盖，移动本身不计覆盖。成功采集返回合成像素数组、`image_sha256`、tile 和质量摘要。服务端隐藏缺陷真值、seed、参考检测和故障计划。
+动作包括 `observe`、`navigate`、`focus_probe`、`move_tile`、`acquire`、`pause`、`finish`。扫描 T1 至 T25，移动后采集，记录阳性和阴性对照。帧预算为 52。每次成功采集返回 `frame_id`、64 个按行排列的像素和这些像素字节的 `image_sha256`。当前两种工程样品使用相同的背景生成规则，标记像素可用灰度 ≥160 检出。
 
-提交 `submission.json`、`progress.json`、`run_state.json` 和 `events.jsonl`，其中 `submission.frame_ids` 必须覆盖服务账本中的成功采集帧。覆盖、逐帧质量、阳性/阴性对照和检测证据通过后才能报告 `conforming`。当前像素模型只证明接口可观测性，不代表缺陷检测能力已经完成。参数标定、Compose、隔离、Harbor 和确定性回放尚未完成。
+交付 `submission.json`、`progress.json`、`run_state.json` 和 `events.jsonl`。提交中列出 `instance_id`、按顺序的 `actions`、所有成功采集的 `frame_ids`、从帧 ID 到 SHA-256 的 `frame_hashes`，以及 `detections`。每处检出写成 `{"frame_id":"…","pixel_index":29}`，序号从 0 至 63；无检出提交空数组。正常扫描完成后，按观测填写 `result` 为 `conforming` 或 `nonconforming`。
+
+工程验收按瓦片和像素位置匹配，记录漏报数及误报数。真实位姿覆盖、对照识别、逐帧光学 QC 和 POD 仍待实现与标定。

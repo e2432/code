@@ -1,34 +1,39 @@
 # AFE 科学具身智能任务
 
-本仓库保存一个面向科学具身智能的 AFE L1 任务包。任务主题是连续稀释与定量移液，Agent 需要在含测量误差和可恢复故障反馈的模拟环境中完成四级连续稀释，并提交可审计的实验质量记录。
+本仓库包含五个独立的 AFE L1 合成仿真任务。当前发行包见下表。四个服务型任务处于 alpha 阶段，科学参数仍待标定。
 
-GitHub 仓库为 [e2432/code](https://github.com/e2432/code)。
-
-## 当前进度
-
-| 阶段 | 状态 | 说明 |
+| 任务 | 当前发行包 | 本版评分关注点 |
 |---|---|---|
-| AFE L1 任务定义 | 已完成 | 目标、输入、输出、资源约束和验收标准已写入任务包 |
-| 抽象仿真器和评分器 | v0.5.2 修订 | 评分器使用评分镜像内固定协议和 canonical JSON 哈希校验，区分 `evaluation_error`，强制实例钉扎，校准、混匀、测量时机、重复 `action_id` 和重试预算均由评分器重算；无门控失败时保留实际 base score，不把普通 fixture 自动提升为 100 |
-| 远程服务器验证 | v0.4.0 已完成 | v0.4.0 在 `ailogin001.ihep.ac.cn` 得到 `score=100`、`reward=1`；v0.5.1 已本地回归，远程待重跑 |
-| Linux/Harbor 验证 | 待目标环境执行 | F4.build_context、F7.lint、Linux 实机统计和 v0.5.1 远程结果仍需目标环境确认 |
-| 教师审阅材料 | 已完成 | 已提供任务说明、来源说明、验证记录和审阅版压缩包 |
-| AutoBio/MuJoCo 场景接入 | 规划中 | 已完成搭建教程，尚未接入真实 MuJoCo 场景和机械臂观测 |
-| 多孔板生物实验首版 | v0.1.0-alpha | 已形成 reader service、快照导出、评分器、标准 fixture 和 DeepSeek 问题清单，本地 fixture 已回放；E1–E7、Compose、Harbor 和正式标定待完成 |
-| 显微镜导航与缺陷扫描首版 | v0.1.0-alpha | 已形成 L1 最小动作、52 帧预算、覆盖/对照评分闭环和 DeepSeek 问题清单；光学标定、检测门、Compose、Harbor 和回放待完成 |
-| 粉末制样与 XRD 首版 | v0.1.0-alpha | 已形成制样动作、锁定后扫描、有限峰判据、服务快照和 DeepSeek 问题清单；参考谱库、Rwp、装样阈值和 E1–E7 待完成 |
-| 固定配方化学反应首版 | v0.1.0-alpha | 已形成固定沉淀配方、检查点、后处理、空白、产率评分闭环和 DeepSeek 问题清单；阈值标定、损失模型、Compose、Harbor 和回放待完成 |
-| 工程经验总结 | 已完成 | 已合并第一个任务包 v0.5.1 的验证经验和多孔板任务的设计约束 |
+| 连续稀释与定量移液 | [v0.5.3](dist/afe-serial-dilution-pipetting-v0.5.3-submission.zip) | 标准样例的预期分数 88.8213、reward 0。低库存正确暂停现为 50 |
+| 多孔板 | [v0.1.1-alpha](dist/afe-multiwell-bio-v0.1.1-alpha.zip) | 按公开标准曲线复算估计量，区分提交缺失和服务账本缺失 |
+| 显微镜 | [v0.1.1-alpha](dist/afe-microscopy-defect-scan-v0.1.1-alpha.zip) | 8×8 合成像素、逐帧哈希、候选位置、干净与带标记样品配对 |
+| 粉末制样与 XRD | [v0.1.1-alpha](dist/afe-xrd-powder-v0.1.1-alpha.zip) | 诊断峰一一匹配，记录匹配峰位残差 |
+| 固定配方化学反应 | [v0.1.1-alpha](dist/afe-fixed-reaction-v0.1.1-alpha.zip) | 浊度时刻、空白身份、上下部位置、测量 ID、皮重、恒重和保留产率 |
 
-当前可运行任务包版本为 `v0.5.2`。本轮服务器反馈修订已加入代码和本地回归。任务包 1 的标准 fixture 在严格评分逻辑下得到 `base_score=88.8213`、`reward=0`，低库存安全暂停得到 `50`，这证明评分器不再把无惩罚记录自动提升为 100。四个后续包的干净 fixture 仍为接口回放结果 `100`，不代表科学标定或目标环境能力已经验证。任务包 1 的 seed、故障计划和低库存配置仍随反馈工具进入 Agent 镜像，私有隔离尚未完成。四个后续任务包均为 `v0.1.0-alpha`，科学阈值、真实服务隔离、Harbor 构建和目标环境回放仍待完成。每个包的 DeepSeek 问题单独放在 `docs/`，按多孔板、显微镜、XRD、固定配方化学的顺序人工转发和回收意见。
+连续稀释 v0.5.2 ZIP 已弃用。它会把基础分 88.8213 提升至 100，保留作历史评分差异的原始证据。四个后续任务的源码目录沿用 `first_versions/*_v0.1.0/`，包版本以 `task.toml` 为准。旧服务器教程中的 ZIP 文件名请替换为上表对应版本。
 
-本轮本地回归入口是 `python validation/server_feedback_regression.py`。它覆盖任务包 1 的 canonical 哈希格式稳定性、实例钉扎、低库存暂停和严格 base score，以及四个 alpha 包的公开证据缺失探针。当前机器没有 Docker 命令，Compose 构建、容器权限、镜像层隔离和 Harbor 回放仍需在 Ubuntu 服务器完成。
+## 发行包校验与服务器复核
+
+在仓库根目录使用 Python 3.11+。每个 ZIP 的 `supplementary/BUILD_INFO.json` 记录源码提交、版本、提交时间、评分器及标准提交样例的 SHA-256。以下命令只比较 Git 对象、包内文件和权限，无需 Docker。
+
+```bash
+python3 validation/release_packages.py
+```
+
+服务器评分复核入口如下。第一条覆盖连续稀释实例钉扎、低库存及各包证据缺失，第二条通过本机 HTTP 服务产生显微镜和反应账本。两条命令均在仓库根目录执行，Compose、Harbor 和科学标定单独留存原始结果。
+
+```bash
+python3 validation/server_feedback_regression.py
+python3 validation/service_evidence_regression.py
+```
+
+本次发行的 Ubuntu/Harbor 实测与 E1–E7 结果待回传。显微镜配对样品用于检验算法能否读取像素。反应服务若生成一个浊度动作对应三条观测，评测返回 `evaluation_error`、空分数并移除 reward；有效账本中 Agent 缺做步骤才进入评分。
 
 服务器首轮仿真入口见 [`docs/四个首版任务包-服务器仿真回放教程.md`](docs/四个首版任务包-服务器仿真回放教程.md)。建议在 Ubuntu 上按多孔板、显微镜、XRD、固定配方化学的顺序执行 Compose 配置检查、镜像构建、服务健康检查、最小动作调用、快照导出和评分器 fixture 回放。该轮结果标记为 alpha smoke test，用于发现工程和接口问题。
 
 下一轮服务器验证必须按 [`docs/服务器验证回传数据清单.md`](docs/服务器验证回传数据清单.md) 回传原始证据。清单覆盖运行环境、Compose 构建、F4 构建上下文、Harbor lint、隔离、快照签名、非 root 权限、动作账本、评分结果、四个任务包专属数据和 E1–E7 标定。只回传最终分数或截图不足以支持方案改进，未执行项目必须标记为 `not_executed`，不能按通过处理。
 
-四个任务包的独立服务器教程如下。它们都针对 Ubuntu Docker Compose 合成服务，目标 Harbor 版本为 0.25.0。当前四个 alpha 包尚未接入 AutoBio 或 MuJoCo，新增的混合仿真教程规定后续接入路径。独立服务器教程会分别记录 Docker Compose 构建与运行、F4 构建上下文、F7 Harbor lint、服务隔离、快照签名、非 root 权限、fixture 回放和 E1–E7 标定证据。
+四个任务包的独立服务器教程如下。它们都针对 Ubuntu Docker Compose 合成服务，目标 Harbor 版本为 0.25.0。仓库中的 `afe_sim/` 提供 MuJoCo 桥接代码，本版发行包的轨迹与评分仍需在服务器复核。独立服务器教程会分别记录 Docker Compose 构建与运行、F4 构建上下文、F7 Harbor lint、服务隔离、快照签名、非 root 权限、fixture 回放和 E1–E7 标定证据。
 
 - [`服务器验证教程-多孔板生物实验v0.1.0.md`](docs/服务器验证教程-多孔板生物实验v0.1.0.md)
 - [`服务器验证教程-显微镜导航与缺陷扫描v0.1.0.md`](docs/服务器验证教程-显微镜导航与缺陷扫描v0.1.0.md)
@@ -82,13 +87,13 @@ GitHub 仓库为 [e2432/code](https://github.com/e2432/code)。
 │   ├── xrd_powder_v0.1.0/                # 粉末 XRD alpha 首版
 │   └── fixed_reaction_v0.1.0/             # 固定配方化学 alpha 首版
 └── dist/
-    ├── afe-serial-dilution-pipetting-v0.5.2-submission.zip
+    ├── afe-serial-dilution-pipetting-v0.5.3-submission.zip
     ├── afe-serial-dilution-pipetting-v0.5.1-submission.zip
     ├── afe-serial-dilution-pipetting-v0.5.1-teacher-review.zip
-    ├── afe-multiwell-bio-v0.1.0-alpha.zip
-    ├── afe-microscopy-defect-scan-v0.1.0-alpha.zip
-    ├── afe-xrd-powder-v0.1.0-alpha.zip
-    └── afe-fixed-reaction-v0.1.0-alpha.zip
+    ├── afe-multiwell-bio-v0.1.1-alpha.zip
+    ├── afe-microscopy-defect-scan-v0.1.1-alpha.zip
+    ├── afe-xrd-powder-v0.1.1-alpha.zip
+    └── afe-fixed-reaction-v0.1.1-alpha.zip
 ```
 
 四个后续任务包可以分别提交。每个 alpha ZIP 的根部只包含 `task_package/` 和 `supplementary/`，结构与第一个任务包一致。服务型任务包在 `task_package/environment/docker-compose.yaml` 中定义主容器、服务容器和快照导出，评分入口统一为 `task_package/tests/test.sh`。
@@ -112,6 +117,7 @@ GitHub 仓库为 [e2432/code](https://github.com/e2432/code)。
 任务包遵循 AFE 1.0 目录结构。直接运行评分器时，可以用环境变量把工作目录和日志目录映射到用户可写路径：
 
 ```bash
+AFE_INSTANCE_ID=default \
 AFE_WORKDIR=/path/to/work \
 AFE_LOG_DIR=/path/to/logs \
 python3 task_package/tests/score.py

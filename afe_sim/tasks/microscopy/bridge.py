@@ -75,16 +75,18 @@ class Bridge(BaseTaskBridge):
         return actions
 
     def build_submission(self, snapshot: dict) -> dict:
-        frame_ids = [
-            entry.get("service", {}).get("frame_id")
-            for entry in self.ledger
-            if entry.get("type") == "acquire" and entry.get("service", {}).get("frame_id")
+        frames = [entry["service"] for entry in self.ledger
+                  if entry.get("type") == "acquire" and entry.get("service", {}).get("frame_id")]
+        detections = [
+            {"frame_id": frame["frame_id"], "pixel_index": index}
+            for frame in frames for index, value in enumerate(frame["pixels"]) if value >= 160
         ]
         return {
             "instance_id": self.instance,
-            "frame_ids": frame_ids,
-            "detections": [],
-            "result": "conforming",
+            "frame_ids": [frame["frame_id"] for frame in frames],
+            "frame_hashes": {frame["frame_id"]: frame["image_sha256"] for frame in frames},
+            "detections": detections,
+            "result": "nonconforming" if detections else "conforming",
         }
 
     def stub_result(self) -> str:

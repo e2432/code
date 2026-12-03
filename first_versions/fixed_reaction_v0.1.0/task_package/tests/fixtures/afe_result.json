@@ -3,6 +3,10 @@
   "score": 100,
   "raw": {
     "penalties": [],
-    "expected_outcome": "reaction_passed"
+    "expected_outcome": "reaction_passed",
+    "constant_mass_delta_g": 0.0,
+    "checkpoint": true,
+    "blank_ok": true,
+    "retained_yield_fraction": 0.98001998001998
   }
 }

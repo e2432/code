@@ -19,9 +19,19 @@ RECORD_PENALTIES = {"quality_record", "read_id_missing"}
 
 def write_result(result):
     LOG.mkdir(parents=True, exist_ok=True)
-    (LOG / "afe_result.json").write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
-    if result.get("status") == "evaluated":
-        (LOG / "reward.json").write_text(json.dumps({"reward": int(result.get("score") == 100)}), encoding="utf-8")
+    (LOG / "afe_result.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
+    reward = LOG / "reward.json"
+    if result["status"] in {"evaluated", "invalid_submission"}:
+        value = int(result["status"] == "evaluated" and result["score"] == 100)
+        reward.write_text(json.dumps({"reward": value}), encoding="utf-8")
+    else:
+        reward.unlink(missing_ok=True)
+
+
+def error(status, code, message):
+    write_result({"status": status, "score": None if status == "evaluation_error" else 0,
+           "error": {"code": code, "message": message}})
+
 
 def fit_curve(readings, standard_wells):
     by_well = {row.get("well_id"): row for row in readings}
@@ -52,29 +62,46 @@ def score_for_penalties(penalties):
 def main():
     pin = os.environ.get("AFE_INSTANCE_ID")
     if not pin:
-        return write_result({"status": "evaluation_error", "score": None, "error": {"code": "missing_instance_pin"}})
+        return write_result({"status": "evaluation_error", "score": None, "error": {"code": "missing_instance_pin", "message": "Missing instance pin."}})
+    try:
+        submission = json.loads((WORK / "output/submission.json").read_text(encoding="utf-8"))
+    except FileNotFoundError as exc:
+        return error("invalid_submission", "missing_submission", str(exc))
+    except (ValueError, UnicodeError) as exc:
+        return error("invalid_submission", "invalid_submission_json", str(exc))
+    except OSError as exc:
+        return error("evaluation_error", "submission_unreadable", str(exc))
+    if not isinstance(submission, dict):
+        return error("invalid_submission", "invalid_submission_json", "Expected a JSON object.")
+    try:
+        snapshot = json.loads(SNAPSHOT.read_text(encoding="utf-8"))
+    except (ValueError, OSError) as exc:
+        return error("evaluation_error", "snapshot_unavailable", str(exc))
+    if not isinstance(snapshot, dict) or snapshot.get("instance_id") != pin or not isinstance(snapshot.get("actions"), list) or not snapshot["actions"]:
+        return error("evaluation_error", "snapshot_invalid", "Missing service ledger or wrong snapshot instance.")
     try:
         protocol = json.loads(PROTOCOL.read_text(encoding="utf-8"))
-        submission = json.loads((WORK / "output" / "submission.json").read_text(encoding="utf-8"))
-        snapshot = json.loads(SNAPSHOT.read_text(encoding="utf-8"))
-    except Exception as exc:
-        return write_result({"status": "evaluation_error", "score": None, "error": {"code": "snapshot_unavailable", "message": str(exc)}})
+    except (ValueError, OSError) as exc:
+        return error("evaluation_error", "protocol_unavailable", str(exc))
     if submission.get("instance_id") != pin:
-        return write_result({"status": "invalid_submission", "score": 0, "error": {"code": "instance_mismatch"}})
+        return write_result({"status": "invalid_submission", "score": 0, "error": {"code": "instance_mismatch", "message": "Instance mismatch."}})
     plate_map = protocol.get("plate_map", {})
     standard_wells = plate_map.get("standard_wells", {})
     unknown_wells = plate_map.get("unknown_wells", {})
     if not standard_wells or not unknown_wells:
-        return write_result({"status": "evaluation_error", "score": None, "error": {"code": "protocol_plate_map_missing"}})
+        return write_result({"status": "evaluation_error", "score": None, "error": {"code": "protocol_plate_map_missing", "message": "Protocol plate map missing."}})
     actions = submission.get("actions", [])
+    if not isinstance(actions, list) or any(not isinstance(a, dict) or not isinstance(a.get("action_id"), str) or not a["action_id"] for a in actions):
+        return error("invalid_submission", "invalid_actions", "Actions require nonempty string IDs.")
     if len({a.get("action_id") for a in actions}) != len(actions):
-        return write_result({"status": "invalid_submission", "score": 0, "error": {"code": "duplicate_action_id"}})
+        return write_result({"status": "invalid_submission", "score": 0, "error": {"code": "duplicate_action_id", "message": "Duplicate action id."}})
     recorded_actions = snapshot.get("actions", [])
-    if recorded_actions:
-        submitted_ledger = [(a.get("action_id"), a.get("type")) for a in actions]
-        recorded_ledger = [(a.get("action_id"), a.get("type")) for a in recorded_actions]
-        if submitted_ledger != recorded_ledger:
-            return write_result({"status": "invalid_submission", "score": 0, "error": {"code": "action_ledger_mismatch"}})
+    if any(not isinstance(a, dict) for a in recorded_actions):
+        return error("evaluation_error", "snapshot_invalid", "Malformed service action.")
+    submitted_ledger = [(a.get("action_id"), a.get("type")) for a in actions]
+    recorded_ledger = [(a.get("action_id"), a.get("type")) for a in recorded_actions]
+    if submitted_ledger != recorded_ledger:
+        return write_result({"status": "invalid_submission", "score": 0, "error": {"code": "action_ledger_mismatch", "message": "Action ledger mismatch."}})
     penalties = []
     types = {a.get("type") for a in actions}
     for required in ("observe_plate", "mix_plate", "incubate", "move_plate", "plate_read", "finish"):

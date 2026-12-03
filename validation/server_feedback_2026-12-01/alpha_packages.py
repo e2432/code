@@ -66,11 +66,15 @@ def mi_missing_frame(submission, snapshot):
 
 
 def mi_coverage_gap(submission, snapshot):
-    snapshot["frame_records"] = [frame for frame in snapshot["frame_records"] if frame.get("tile_id") != "T25"]
+    for frame in snapshot["frame_records"]:
+        if frame.get("tile_id") == "T25":
+            frame["tile_id"] = "T24"
 
 
 def mi_missing_control(submission, snapshot):
-    snapshot["frame_records"] = [frame for frame in snapshot["frame_records"] if frame.get("control") != "positive"]
+    for frame in snapshot["frame_records"]:
+        if frame.get("control") == "positive":
+            frame["control"] = None
 
 
 def mi_over_budget(submission, snapshot):
@@ -141,12 +145,13 @@ def fr_checkpoint_failed(submission, snapshot):
 
 
 def fr_yield_out_of_range(submission, snapshot):
-    snapshot["product_masses"][-1]["mass_g"] = 0.5
+    for row in snapshot["product_masses"]:
+        row["gross_mass_g"] = 0.5
 
 
 def fr_missing_double_blank(submission, snapshot):
-    submission["actions"] = [item for item in submission["actions"] if item.get("action_id") != "a7b"]
-    snapshot["actions"] = [item for item in snapshot["actions"] if item.get("action_id") != "a7b"]
+    submission["actions"] = [item for item in submission["actions"] if item.get("action_id") != "fr-blank-a"]
+    snapshot["actions"] = [item for item in snapshot["actions"] if item.get("action_id") != "fr-blank-a"]
     snapshot["blank_measurements"] = [item for item in snapshot["blank_measurements"] if item.get("blank_id") != "BLK-A"]
 
 
@@ -196,11 +201,11 @@ MULTIWELL = {
     {"name": "missing_instance_pin", "mutate": noop, "pin": None,
      "expected": {"status": "evaluation_error", "score_null": True, "error_code": "missing_instance_pin", "reward": "absent"}},
     {"name": "instance_mismatch", "mutate": set_instance_mismatch,
-     "expected": {"status": "invalid_submission", "score_exact": 0, "error_code": "instance_mismatch", "reward": "absent"}},
+     "expected": {"status": "invalid_submission", "score_exact": 0, "error_code": "instance_mismatch", "reward": 0}},
     {"name": "duplicate_action_id", "mutate": duplicate_action_id,
-     "expected": {"status": "invalid_submission", "score_exact": 0, "error_code": "duplicate_action_id", "reward": "absent"}},
+     "expected": {"status": "invalid_submission", "score_exact": 0, "error_code": "duplicate_action_id", "reward": 0}},
     {"name": "forged_action_ledger", "mutate": append_forged_action,
-     "expected": {"status": "invalid_submission", "score_exact": 0, "error_code": "action_ledger_mismatch", "reward": "absent"}},
+     "expected": {"status": "invalid_submission", "score_exact": 0, "error_code": "action_ledger_mismatch", "reward": 0}},
     {"name": "forged_category", "mutate": mw_forged_category,
      "expected": {"status": "evaluated", "score_exact": 0, "penalties_include": ["classification"]}},
     {"name": "forged_estimate", "mutate": mw_forged_estimate,
@@ -254,9 +259,9 @@ MICROSCOPY = {
         {"name": "missing_instance_pin", "mutate": noop, "pin": None,
          "expected": {"status": "evaluation_error", "score_null": True, "error_code": "missing_instance_pin", "reward": "absent"}},
         {"name": "instance_mismatch", "mutate": set_instance_mismatch,
-         "expected": {"status": "invalid_submission", "score_exact": 0, "error_code": "instance_mismatch", "reward": "absent"}},
+         "expected": {"status": "invalid_submission", "score_exact": 0, "error_code": "instance_mismatch", "reward": 0}},
         {"name": "duplicate_action_id", "mutate": duplicate_action_id,
-         "expected": {"status": "invalid_submission", "score_exact": 0, "error_code": "duplicate_action_id", "reward": "absent"}},
+         "expected": {"status": "invalid_submission", "score_exact": 0, "error_code": "duplicate_action_id", "reward": 0}},
         {"name": "missing_frame_id", "mutate": mi_missing_frame,
          "expected": {"status": "evaluated", "score_max": 50, "penalties_include": ["frame_evidence_missing"]}},
         {"name": "coverage_gap", "mutate": mi_coverage_gap,
@@ -268,7 +273,7 @@ MICROSCOPY = {
         {"name": "wrong_result", "mutate": mi_wrong_result,
          "expected": {"status": "evaluated", "score_exact": 0, "penalties_include": ["result_mismatch"]}},
         {"name": "forged_frame_hash", "mutate": mi_forged_hash,
-         "expected": {"status": "evaluated", "score_max": 50, "penalties_include": ["frame_hash_mismatch"]}},
+         "expected": {"status": "evaluation_error", "score_null": True, "error_code": "frame_hash_mismatch", "reward": "absent"}},
         {"name": "missing_finish", "mutate": mi_missing_finish,
          "expected": {"status": "evaluated", "score_exact": 0, "penalties_include": ["required_action_missing"]}},
     ],
@@ -341,9 +346,9 @@ XRD = {
         {"name": "missing_instance_pin", "mutate": noop, "pin": None,
          "expected": {"status": "evaluation_error", "score_null": True, "error_code": "missing_instance_pin", "reward": "absent"}},
         {"name": "instance_mismatch", "mutate": set_instance_mismatch,
-         "expected": {"status": "invalid_submission", "score_exact": 0, "error_code": "instance_mismatch", "reward": "absent"}},
+         "expected": {"status": "invalid_submission", "score_exact": 0, "error_code": "instance_mismatch", "reward": 0}},
         {"name": "duplicate_action_id", "mutate": duplicate_action_id,
-         "expected": {"status": "invalid_submission", "score_exact": 0, "error_code": "duplicate_action_id", "reward": "absent"}},
+         "expected": {"status": "invalid_submission", "score_exact": 0, "error_code": "duplicate_action_id", "reward": 0}},
         {"name": "wrong_phase", "mutate": xr_wrong_phase,
          "expected": {"status": "evaluated", "score_exact": 0, "penalties_include": ["phase_mismatch"]}},
         {"name": "forged_peaks", "mutate": xr_forged_peaks,
@@ -408,9 +413,9 @@ FIXED = {
         {"name": "missing_instance_pin", "mutate": noop, "pin": None,
          "expected": {"status": "evaluation_error", "score_null": True, "error_code": "missing_instance_pin", "reward": "absent"}},
         {"name": "instance_mismatch", "mutate": set_instance_mismatch,
-         "expected": {"status": "invalid_submission", "score_exact": 0, "error_code": "instance_mismatch", "reward": "absent"}},
+         "expected": {"status": "invalid_submission", "score_exact": 0, "error_code": "instance_mismatch", "reward": 0}},
         {"name": "duplicate_action_id", "mutate": duplicate_action_id,
-         "expected": {"status": "invalid_submission", "score_exact": 0, "error_code": "duplicate_action_id", "reward": "absent"}},
+         "expected": {"status": "invalid_submission", "score_exact": 0, "error_code": "duplicate_action_id", "reward": 0}},
         {"name": "forged_yield", "mutate": fr_forged_yield,
          "expected": {"status": "evaluated", "score_max": 50, "penalties_include": ["yield_mismatch"]}},
         {"name": "wrong_result", "mutate": fr_wrong_result,

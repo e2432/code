@@ -3,6 +3,8 @@
   "score": 100,
   "raw": {
     "penalties": [],
+    "missed_defects": 0,
+    "false_positives": 0,
     "expected_outcome": "conforming"
   }
 }

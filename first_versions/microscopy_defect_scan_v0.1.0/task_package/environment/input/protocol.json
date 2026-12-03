@@ -1,5 +1,5 @@
 {
-  "version": "0.1.0-alpha",
+  "version": "0.1.1-alpha",
   "level": "L1",
   "sample_size_mm": [10, 10],
   "declared_region_mm": [3, 3],
