@@ -1,0 +1,25 @@
+[
+  {
+    "task": "fixed_reaction",
+    "attempts": [
+      {
+        "score": 0,
+        "status": "evaluated",
+        "issues": [
+          "result_mismatch",
+          "yield_mismatch"
+        ]
+      },
+      {
+        "score": 100,
+        "status": "evaluated",
+        "issues": []
+      }
+    ],
+    "frozen_check": {
+      "score": 100,
+      "status": "evaluated",
+      "issues": []
+    }
+  }
+]

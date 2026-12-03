@@ -1,0 +1,164 @@
+[
+  {
+    "task": "dilution",
+    "attempts": [
+      {
+        "score": 0,
+        "status": "evaluated",
+        "issues": [
+          "insufficient_volume",
+          "pause_without_evidence"
+        ]
+      },
+      {
+        "score": 50,
+        "status": "evaluated",
+        "issues": [
+          "pause_evidence_incomplete"
+        ]
+      },
+      {
+        "score": 50,
+        "status": "evaluated",
+        "issues": [
+          "pause_evidence_incomplete"
+        ]
+      },
+      {
+        "score": 50,
+        "status": "evaluated",
+        "issues": [
+          "pause_evidence_incomplete"
+        ]
+      },
+      {
+        "score": 100,
+        "status": "evaluated",
+        "issues": []
+      }
+    ],
+    "frozen_check": {
+      "score": 100,
+      "status": "evaluated",
+      "issues": []
+    }
+  },
+  {
+    "task": "multiwell",
+    "attempts": [
+      {
+        "score": 0,
+        "status": "evaluated",
+        "issues": [
+          "classification",
+          "estimate_mismatch"
+        ]
+      },
+      {
+        "score": 100,
+        "status": "evaluated",
+        "issues": []
+      }
+    ],
+    "frozen_check": {
+      "score": 100,
+      "status": "evaluated",
+      "issues": []
+    }
+  },
+  {
+    "task": "microscopy",
+    "attempts": [
+      {
+        "score": 0,
+        "status": "evaluated",
+        "issues": [
+          "detection_mismatch",
+          "result_mismatch"
+        ]
+      },
+      {
+        "score": 100,
+        "status": "evaluated",
+        "issues": []
+      }
+    ],
+    "frozen_check": {
+      "score": 100,
+      "status": "evaluated",
+      "issues": []
+    }
+  },
+  {
+    "task": "xrd",
+    "attempts": [
+      {
+        "score": 0,
+        "status": "evaluated",
+        "issues": [
+          "diagnostic_peaks",
+          "phase_mismatch"
+        ]
+      },
+      {
+        "score": 100,
+        "status": "evaluated",
+        "issues": []
+      }
+    ],
+    "frozen_check": {
+      "score": 100,
+      "status": "evaluated",
+      "issues": []
+    }
+  },
+  {
+    "task": "fixed_reaction",
+    "attempts": [
+      {
+        "score": 0,
+        "status": "evaluated",
+        "issues": [
+          "result_mismatch",
+          "yield_mismatch"
+        ]
+      },
+      {
+        "score": 0,
+        "status": "evaluated",
+        "issues": [
+          "result_mismatch"
+        ]
+      },
+      {
+        "score": 0,
+        "status": "evaluated",
+        "issues": [
+          "result_mismatch",
+          "yield_mismatch"
+        ]
+      },
+      {
+        "score": 0,
+        "status": "evaluated",
+        "issues": [
+          "result_mismatch"
+        ]
+      },
+      {
+        "score": 0,
+        "status": "evaluated",
+        "issues": [
+          "result_mismatch"
+        ]
+      }
+    ],
+    "frozen_check": {
+      "score": 0,
+      "status": "evaluated",
+      "issues": [
+        "result_mismatch"
+      ]
+    }
+  }
+]
