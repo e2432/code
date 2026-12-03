@@ -1,0 +1,58 @@
+[
+  {
+    "task": "multiwell",
+    "instance": "default",
+    "fixed": 100,
+    "observed": 100,
+    "passed": true
+  },
+  {
+    "task": "multiwell",
+    "instance": "sample_b",
+    "fixed": 0,
+    "observed": 100,
+    "passed": true
+  },
+  {
+    "task": "xrd",
+    "instance": "default",
+    "fixed": 100,
+    "observed": 100,
+    "passed": true
+  },
+  {
+    "task": "xrd",
+    "instance": "sample_b",
+    "fixed": 0,
+    "observed": 100,
+    "passed": true
+  },
+  {
+    "task": "microscopy",
+    "instance": "default",
+    "fixed": 100,
+    "observed": 100,
+    "passed": true
+  },
+  {
+    "task": "microscopy",
+    "instance": "sample_b",
+    "fixed": 0,
+    "observed": 100,
+    "passed": true
+  },
+  {
+    "task": "fixed_reaction",
+    "instance": "default",
+    "fixed": 100,
+    "observed": 100,
+    "passed": true
+  },
+  {
+    "task": "fixed_reaction",
+    "instance": "sample_b",
+    "fixed": 0,
+    "observed": 100,
+    "passed": true
+  }
+]
