@@ -9,7 +9,7 @@ import shutil
 from threading import Thread
 from urllib.request import Request, urlopen
 
-from replay import FIELDS, ROOT, TASK_INFO, evaluate, package, read, save
+from replay import FIELDS, ROOT, evaluate, read, save
 from afe_sim.common.constants import service_server
 
 
@@ -43,7 +43,7 @@ def make_case(study, task, index):
     instrument = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(instrument)
     instrument.PRIVATE[pin] = config
-    instrument.STATE = case / "private.json"
+    setattr(instrument, "STATE_PATH" if task == "multiwell" else "STATE", case / "private.json")
     source = ROOT.parent / "evidence/paired-release" / task / "sample_b/actions.jsonl"
     keys = {r["type"]: set(r) - {"type"} for r in public["history"]}
     history = []
