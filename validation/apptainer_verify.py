@@ -43,6 +43,7 @@ def run_case(package, service, case, case_dir, image):
         cmd += ["-B", f"{snapshot}:/snapshot/session.json:ro",
                 "--env", service["snapshot_env"] + "=/snapshot/session.json"]
     else:
+        cmd += ["-B", f"{fixture}/session.json:/run/afe-verifier/export.json:ro"]
         for dest in ["progress.json", "run_state.json", "events.jsonl"]:
             src = dest if dest == "events.jsonl" else "valid_" + dest
             shutil.copyfile(fixture / src, output / dest)

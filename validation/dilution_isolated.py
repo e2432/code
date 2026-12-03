@@ -48,8 +48,8 @@ def main():
                 probe = ("import os,socket; from pathlib import Path; "
                          "assert os.getuid()!=0 and Path('/run/dilution/action.sock').is_socket(); "
                          "assert not any(Path(p).exists() for p in ('/tests/score.py','/run/afe-verifier/session.json')); "
-                         "assert set(os.listdir('/sys/class/net'))=={'lo'}; "
-                         "print('uid',os.getuid(),'interfaces',os.listdir('/sys/class/net'))")
+                         "assert socket.if_nameindex()==[(1,'lo')]; "
+                         "print('uid',os.getuid(),'interfaces',socket.if_nameindex())")
                 checks = subprocess.check_output(cmd(solver, "python3", "-c", probe), text=True).strip()
                 subprocess.run(cmd(solver, "python3", "/driver.py", "/work"), check=True)
                 assert not (case / "output/feedback_state.json").exists()

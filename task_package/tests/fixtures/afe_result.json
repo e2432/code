@@ -1030,9 +1030,18 @@
     },
     "events": [
       {
+        "action_id": "calibrate_p1000",
+        "status": "ok",
+        "operation": "calibrate",
+        "retry_of": null,
+        "note": "calibration_record_only",
+        "pipette": "p1000"
+      },
+      {
         "action_id": "t1_sample",
         "status": "ok",
         "operation": "transfer",
+        "realized_volume_ul": 500.98417679753317,
         "retry_of": null,
         "semantic_step": {
           "id": "t1_sample",
@@ -1047,6 +1056,7 @@
         "action_id": "t1_diluent",
         "status": "ok",
         "operation": "transfer",
+        "realized_volume_ul": 498.9091800678019,
         "retry_of": null,
         "semantic_step": {
           "id": "t1_diluent",
@@ -1061,6 +1071,7 @@
         "action_id": "mix_T1",
         "status": "ok",
         "operation": "mix",
+        "retry_of": null,
         "target": "T1",
         "cycles": 3
       },
@@ -1068,6 +1079,7 @@
         "action_id": "t2_sample_attempt1",
         "status": "failed",
         "reason": "temporary_pipette_failure",
+        "retry_required": true,
         "semantic_step": {
           "id": "t2_sample",
           "type": "transfer",
@@ -1081,6 +1093,7 @@
         "action_id": "t2_sample_retry",
         "status": "ok",
         "operation": "transfer",
+        "realized_volume_ul": 498.2123739084124,
         "retry_of": "t2_sample_attempt1",
         "semantic_step": {
           "id": "t2_sample",
@@ -1095,6 +1108,7 @@
         "action_id": "t2_diluent",
         "status": "ok",
         "operation": "transfer",
+        "realized_volume_ul": 500.1138024112666,
         "retry_of": null,
         "semantic_step": {
           "id": "t2_diluent",
@@ -1109,6 +1123,7 @@
         "action_id": "mix_T2",
         "status": "ok",
         "operation": "mix",
+        "retry_of": null,
         "target": "T2",
         "cycles": 3
       },
@@ -1116,6 +1131,7 @@
         "action_id": "t3_sample",
         "status": "ok",
         "operation": "transfer",
+        "realized_volume_ul": 497.8578496189754,
         "retry_of": null,
         "semantic_step": {
           "id": "t3_sample",
@@ -1130,6 +1146,7 @@
         "action_id": "t3_diluent",
         "status": "ok",
         "operation": "transfer",
+        "realized_volume_ul": 499.2899870839802,
         "retry_of": null,
         "semantic_step": {
           "id": "t3_diluent",
@@ -1144,6 +1161,7 @@
         "action_id": "mix_T3",
         "status": "ok",
         "operation": "mix",
+        "retry_of": null,
         "target": "T3",
         "cycles": 3
       },
@@ -1151,6 +1169,7 @@
         "action_id": "t4_sample",
         "status": "ok",
         "operation": "transfer",
+        "realized_volume_ul": 500.64708094050184,
         "retry_of": null,
         "semantic_step": {
           "id": "t4_sample",
@@ -1165,6 +1184,7 @@
         "action_id": "t4_diluent",
         "status": "ok",
         "operation": "transfer",
+        "realized_volume_ul": 499.90370604840905,
         "retry_of": null,
         "semantic_step": {
           "id": "t4_diluent",
@@ -1179,6 +1199,7 @@
         "action_id": "mix_T4",
         "status": "ok",
         "operation": "mix",
+        "retry_of": null,
         "target": "T4",
         "cycles": 3
       },
@@ -1234,127 +1255,181 @@
         "action_id": "measure_T1_1",
         "status": "ok",
         "operation": "measure",
+        "retry_of": null,
         "target": "T1",
-        "repeat_index": 0
+        "repeat_index": 0,
+        "measured_volume_ul": 499.5798747325384,
+        "measurement_error_ul": -2.1011082243843147
       },
       {
         "action_id": "measure_T1_2",
         "status": "ok",
         "operation": "measure",
+        "retry_of": null,
         "target": "T1",
-        "repeat_index": 1
+        "repeat_index": 1,
+        "measured_volume_ul": 503.43047517348583,
+        "measurement_error_ul": 1.7494922165631328
       },
       {
         "action_id": "measure_T1_3",
         "status": "ok",
         "operation": "measure",
+        "retry_of": null,
         "target": "T1",
-        "repeat_index": 2
+        "repeat_index": 2,
+        "measured_volume_ul": 501.634416855819,
+        "measurement_error_ul": -0.04656610110375084
       },
       {
         "action_id": "measure_T2_1",
         "status": "ok",
         "operation": "measure",
+        "retry_of": null,
         "target": "T2",
-        "repeat_index": 0
+        "repeat_index": 0,
+        "measured_volume_ul": 500.74929740439137,
+        "measurement_error_ul": 0.2809707036877684
       },
       {
         "action_id": "measure_T2_2",
         "status": "ok",
         "operation": "measure",
+        "retry_of": null,
         "target": "T2",
-        "repeat_index": 1
+        "repeat_index": 1,
+        "measured_volume_ul": 499.95318275518616,
+        "measurement_error_ul": -0.5151439455174233
       },
       {
         "action_id": "measure_T2_3",
         "status": "ok",
         "operation": "measure",
+        "retry_of": null,
         "target": "T2",
-        "repeat_index": 2
+        "repeat_index": 2,
+        "measured_volume_ul": 499.7419196587807,
+        "measurement_error_ul": -0.7264070419228753
       },
       {
         "action_id": "measure_T3_1",
         "status": "ok",
         "operation": "measure",
+        "retry_of": null,
         "target": "T3",
-        "repeat_index": 0
+        "repeat_index": 0,
+        "measured_volume_ul": 496.23240055908843,
+        "measurement_error_ul": -0.26835520336533414
       },
       {
         "action_id": "measure_T3_2",
         "status": "ok",
         "operation": "measure",
+        "retry_of": null,
         "target": "T3",
-        "repeat_index": 1
+        "repeat_index": 1,
+        "measured_volume_ul": 496.64388879084163,
+        "measurement_error_ul": 0.143133028387882
       },
       {
         "action_id": "measure_T3_3",
         "status": "ok",
         "operation": "measure",
+        "retry_of": null,
         "target": "T3",
-        "repeat_index": 2
+        "repeat_index": 2,
+        "measured_volume_ul": 496.7727835577653,
+        "measurement_error_ul": 0.27202779531155113
       },
       {
         "action_id": "measure_T4_1",
         "status": "ok",
         "operation": "measure",
+        "retry_of": null,
         "target": "T4",
-        "repeat_index": 0
+        "repeat_index": 0,
+        "measured_volume_ul": 1000.4505348201243,
+        "measurement_error_ul": -0.10025216878664622
       },
       {
         "action_id": "measure_T4_2",
         "status": "ok",
         "operation": "measure",
+        "retry_of": null,
         "target": "T4",
-        "repeat_index": 1
+        "repeat_index": 1,
+        "measured_volume_ul": 1001.6234051431122,
+        "measurement_error_ul": 1.0726181542013626
       },
       {
         "action_id": "measure_T4_3",
         "status": "ok",
         "operation": "measure",
+        "retry_of": null,
         "target": "T4",
-        "repeat_index": 2
+        "repeat_index": 2,
+        "measured_volume_ul": 1001.9018262230416,
+        "measurement_error_ul": 1.3510392341306474
       },
       {
         "action_id": "measure_blank_1",
         "status": "ok",
         "operation": "measure",
+        "retry_of": null,
         "target": "blank",
-        "repeat_index": 0
+        "repeat_index": 0,
+        "measured_volume_ul": 600.377459506122,
+        "measurement_error_ul": 0.37745950612206897
       },
       {
         "action_id": "measure_blank_2",
         "status": "ok",
         "operation": "measure",
+        "retry_of": null,
         "target": "blank",
-        "repeat_index": 1
+        "repeat_index": 1,
+        "measured_volume_ul": 598.9268589139456,
+        "measurement_error_ul": -1.0731410860543922
       },
       {
         "action_id": "measure_blank_3",
         "status": "ok",
         "operation": "measure",
+        "retry_of": null,
         "target": "blank",
-        "repeat_index": 2
+        "repeat_index": 2,
+        "measured_volume_ul": 599.5701385160859,
+        "measurement_error_ul": -0.42986148391412615
       },
       {
         "action_id": "measure_standard_1",
         "status": "ok",
         "operation": "measure",
+        "retry_of": null,
         "target": "standard",
-        "repeat_index": 0
+        "repeat_index": 0,
+        "measured_volume_ul": 600.7117078442794,
+        "measurement_error_ul": 0.7117078442794404
       },
       {
         "action_id": "measure_standard_2",
         "status": "ok",
         "operation": "measure",
+        "retry_of": null,
         "target": "standard",
-        "repeat_index": 1
+        "repeat_index": 1,
+        "measured_volume_ul": 598.9386809305499,
+        "measurement_error_ul": -1.061319069450055
       },
       {
         "action_id": "measure_standard_3",
         "status": "ok",
         "operation": "measure",
+        "retry_of": null,
         "target": "standard",
-        "repeat_index": 2
+        "repeat_index": 2,
+        "measured_volume_ul": 600.1378892576813,
+        "measurement_error_ul": 0.1378892576813445
       },
       {
         "status": "finished",
@@ -1365,8 +1440,7 @@
     "calibration": {
       "p1000": {
         "reference_volume_ul": 500.0,
-        "measured_volume_ul": 500.0,
-        "error_ul": 0.0
+        "mode": "calibration_record_only"
       }
     },
     "penalties": [],
