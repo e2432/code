@@ -1,0 +1,116 @@
+{
+  "0.5.4": {
+    "directory": "evidence/pause-single-factor-z1jotp2s",
+    "cases": {
+      "empty_progress": {
+        "score": 100,
+        "status": "evaluated",
+        "penalties": [],
+        "reward": 1
+      },
+      "incorrect_progress": {
+        "score": 100,
+        "status": "evaluated",
+        "penalties": [],
+        "reward": 1
+      },
+      "missing_id": {
+        "score": 50,
+        "status": "evaluated",
+        "penalties": [
+          "pause_evidence_incomplete"
+        ],
+        "reward": 0
+      },
+      "old_all": {
+        "score": 0,
+        "status": "evaluated",
+        "penalties": [
+          "insufficient_volume",
+          "pause_without_evidence"
+        ],
+        "reward": 0
+      },
+      "pending_steps": {
+        "score": 100,
+        "status": "evaluated",
+        "penalties": [],
+        "reward": 1
+      },
+      "reason_only": {
+        "score": 0,
+        "status": "evaluated",
+        "penalties": [
+          "insufficient_volume",
+          "pause_without_evidence"
+        ],
+        "reward": 0
+      },
+      "reference": {
+        "score": 100,
+        "status": "evaluated",
+        "penalties": [],
+        "reward": 1
+      }
+    }
+  },
+  "0.5.5": {
+    "directory": "evidence/pause-single-factor-7mrq1zmo",
+    "cases": {
+      "empty_progress": {
+        "score": 50,
+        "status": "evaluated",
+        "penalties": [
+          "pause_progress_mismatch"
+        ],
+        "reward": 0
+      },
+      "incorrect_progress": {
+        "score": 50,
+        "status": "evaluated",
+        "penalties": [
+          "pause_progress_mismatch"
+        ],
+        "reward": 0
+      },
+      "missing_id": {
+        "score": 50,
+        "status": "evaluated",
+        "penalties": [
+          "pause_evidence_incomplete"
+        ],
+        "reward": 0
+      },
+      "old_all": {
+        "score": 0,
+        "status": "evaluated",
+        "penalties": [
+          "insufficient_volume",
+          "pause_without_evidence"
+        ],
+        "reward": 0
+      },
+      "pending_steps": {
+        "score": 100,
+        "status": "evaluated",
+        "penalties": [],
+        "reward": 1
+      },
+      "reason_only": {
+        "score": 0,
+        "status": "evaluated",
+        "penalties": [
+          "insufficient_volume",
+          "pause_without_evidence"
+        ],
+        "reward": 0
+      },
+      "reference": {
+        "score": 100,
+        "status": "evaluated",
+        "penalties": [],
+        "reward": 1
+      }
+    }
+  }
+}
