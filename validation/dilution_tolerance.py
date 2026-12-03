@@ -74,7 +74,8 @@ def main():
     if args.all and args.holdout:
         parser.error("select one seed set")
     reference = load_module("reference", ROOT / "validation/local_test/agent.py")
-    feedback = load_module("feedback", PACKAGE / "environment/tools/feedback.py")
+    sys.path.insert(0, str(PACKAGE / "tests"))
+    from service import Session
     verifier = load_module("verifier", PACKAGE / "tests/score.py")
     protocol = json.loads(verifier.PROTOCOL.read_bytes())
     instance = next(row for row in protocol["instances"] if row["id"] == "default")
@@ -82,15 +83,7 @@ def main():
     os.environ["AFE_INSTANCE_ID"] = "default"
 
     def call_feedback(work, state, action, pin):
-        saved = sys.argv
-        sys.argv = ["feedback", "--protocol", str(work / "input/protocol.json"), "--state", str(state),
-                    "--action", str(action), "--instance-id", pin]
-        try:
-            with contextlib.redirect_stdout(io.StringIO()) as result:
-                feedback.main()
-            return json.loads(result.getvalue())
-        finally:
-            sys.argv = saved
+        return session.request(json.loads(action.read_bytes()))
 
     reference.call_feedback = call_feedback
     rows = []
@@ -104,10 +97,8 @@ def main():
             (work / "input").mkdir()
             (work / "output").mkdir()
             shutil.copyfile(PACKAGE / "environment/input/protocol.json", work / "input/protocol.json")
-            instance["seed"] = feedback.PRIVATE_INSTANCE_CONFIG["default"]["seed"] = seed
-            verifier.PROTOCOL = work / "private.json"
-            verifier.PROTOCOL.write_text(json.dumps(protocol))
-            verifier.PROTOCOL_SHA256 = verifier.canonical_protocol_hash(verifier.PROTOCOL.read_bytes())
+            session = Session(work / "private.json", "default", seed)
+            os.environ["AFE_DILUTION_SNAPSHOT"] = str(session.path)
             verifier.WORKDIR = work
             verifier.SUBMISSION = work / "output/submission.json"
             verifier.RESULT = work / "logs/afe_result.json"

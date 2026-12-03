@@ -12,7 +12,7 @@
 4. 记录动作、观测、反馈、进度和终态质量报告。
 5. 在满足验收条件后执行 `finish` 收口。
 
-当前任务采用 MuJoCo 仿真，Agent 通过统一接口获取图像和状态，并调用机械臂动作工具。真实机械臂驱动、真实液体和湿实验设备不属于本版本的运行边界。
+以下是扩展场景的搭建设计。发行接口提供三轴台末端位姿和合成液体读数。图像输入、抓取和标签识别属于扩展设计。真实机械臂驱动、真实液体和湿实验设备不属于本版本的运行边界。
 
 ## 2. AutoBio 可以提供什么
 
@@ -255,7 +255,7 @@ volume_after = volume_before - transferred_volume
 
 ```json
 {
-  "seed": 20261125,
+  "seed": "<由评测器生成>",
   "measurement_error_distribution": "uniform",
   "measurement_error_range_ul": [-1.0, 1.0]
 }

@@ -1,10 +1,10 @@
 schema_version = "1.4"
-artifacts = ["/work/output"]
+artifacts = ["/work/output", { source = "/run/afe-verifier/export.json", service = "dilution" }]
 
 [task]
 name = "afe/serial-dilution-pipetting"
-version = "0.5.6"
-description = "在含可复现移液误差、三次重复测量、标准样、校准、视觉和运动故障反馈及污染状态模型的模拟移液环境中完成四级连续稀释并提交实验质量记录"
+version = "0.5.7"
+description = "在含可复现移液误差、三次重复测量、预装体积对照、校准流程记录、合成标签和对接反馈及污染状态模型的模拟移液环境中完成四级连续稀释并提交实验质量记录"
 authors = [{ name = "AFE scientific embodied intelligence" }]
 
 [metadata.afe]
@@ -41,3 +41,8 @@ storage_mb = 2048
 gpus = 0
 build_timeout_sec = 300
 network_mode = "no-network"
+
+[[verifier.collect]]
+service = "dilution"
+command = "python3 /tests/export_state.py"
+timeout_sec = 30

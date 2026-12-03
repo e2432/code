@@ -41,6 +41,10 @@ def call_feedback(work, state_path, action_path, instance_id):
 def main():
     work = Path(sys.argv[1]).resolve()
     instance_id = os.environ.get("AFE_INSTANCE_ID", "default")
+    solve(work, instance_id, call_feedback)
+
+
+def solve(work, instance_id, send):
     protocol = json.loads((work / "input/protocol.json").read_text(encoding="utf-8-sig"))
     instance = next(i for i in protocol["instances"] if i["id"] == instance_id)
     steps_by_id = {s["id"]: s for s in protocol["steps"] if s.get("id")}
@@ -70,7 +74,7 @@ def main():
         action = dict(action)
         action.setdefault("action_id", f"a{len(actions):03d}-{action.get('type')}")
         action_path.write_text(json.dumps(action, ensure_ascii=False), encoding="utf-8")
-        feedback = call_feedback(work, state_path, action_path, instance_id)
+        feedback = send(work, state_path, action_path, instance_id)
         actions.append(action)
         event = {"action_id": action["action_id"],
                  "status": status_map.get(feedback.get("status"), feedback.get("status"))}
@@ -91,7 +95,7 @@ def main():
 
     # 1) 先校准，保证 calibration 在任何转移之前
     feedback, _ = act({"type": "calibrate", "pipette": "p1000",
-                       "reference_volume_ul": 500.0, "measured_volume_ul": 500.0})
+                       "reference_volume_ul": 500.0})
     if feedback.get("status") != "ok":
         raise SystemExit(f"calibration failed: {feedback}")
 

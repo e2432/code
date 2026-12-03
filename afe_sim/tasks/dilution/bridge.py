@@ -10,14 +10,11 @@ from __future__ import annotations
 import json
 import shutil
 import tempfile
-import os
 import statistics
-import subprocess
-import sys
 from pathlib import Path
 
 from afe_sim.common.bridge import BaseTaskBridge
-from afe_sim.common.constants import REPO_ROOT, task_package
+from afe_sim.common.constants import task_package
 from task_package.tests.dilution_motion import execute, scene
 from afe_sim.common.episode import load_json
 
@@ -25,45 +22,23 @@ from afe_sim.common.episode import load_json
 
 
 class DilutionService:
-    """Small HTTP-equivalent adapter around the packaged feedback tool."""
+    """Evaluator-side adapter to the same engine used by the isolated service."""
 
-    def __init__(self, episode_root: Path, instance: str):
-        self.instance = instance
-        self.root = Path(episode_root)
-        self.state_dir = self.root / "private_services" / "dilution"
-        self.state_dir.mkdir(parents=True, exist_ok=True)
-        self.state_path = self.state_dir / "session.json"
-        self.count = 0
-        self.feedback = task_package("dilution") / "environment" / "tools" / "feedback.py"
-        self.protocol = task_package("dilution") / "environment" / "input" / "protocol.json"
+    def __init__(self, episode_root, instance, seed):
+        from task_package.tests.service import Session
+        self.path = Path(episode_root) / "private_services/dilution/session.json"
+        self.session = Session(self.path, instance, seed)
 
-    def request(self, action: dict, instance: str | None = None) -> dict:
-        action_path = self.root / "service_requests" / f"{self.count:04d}.json"
-        self.count += 1
-        action_path.parent.mkdir(parents=True, exist_ok=True)
-        action_path.write_text(json.dumps(action, ensure_ascii=False), encoding="utf-8")
-        env = os.environ.copy()
-        env["AFE_INSTANCE_ID"] = instance or self.instance
-        env["PYTHONDONTWRITEBYTECODE"] = "1"
-        command = [sys.executable, str(self.feedback), "--protocol", str(self.protocol),
-                   "--state", str(self.state_path), "--action", str(action_path),
-                   "--instance-id", instance or self.instance]
-        proc = subprocess.run(command, cwd=str(REPO_ROOT), env=env,
-                              capture_output=True, text=True, check=False)
-        if proc.returncode != 0:
-            return {"status": "failed", "reason": "feedback_service_error",
-                    "detail": (proc.stdout + proc.stderr)[-2000:]}
-        try:
-            return json.loads(proc.stdout)
-        except (json.JSONDecodeError, IndexError):
-            return {"status": "failed", "reason": "feedback_service_invalid_response",
-                    "detail": proc.stdout[-2000:]}
+    def request(self, action, instance=None):
+        if instance is not None and instance != self.session.instance["id"]:
+            raise ValueError("instance mismatch")
+        return self.session.request(action)
 
     def snapshot(self):
-        return load_json(self.state_path) if self.state_path.exists() else None
+        return load_json(self.path)
 
     def stop(self):
-        return None
+        pass
 
 
 class Bridge(BaseTaskBridge):
@@ -71,7 +46,7 @@ class Bridge(BaseTaskBridge):
     cameras = ["camera_main", "camera_wrist"]
 
     def make_service(self):
-        return DilutionService(self.episode.root, self.instance)
+        return DilutionService(self.episode.root, self.instance, self.seed)
 
     def build_scene(self) -> str:
         return scene()
@@ -86,9 +61,9 @@ class Bridge(BaseTaskBridge):
             for name in ("tools", "input"):
                 shutil.copytree(task_package("dilution") / "environment" / name, work / name)
             (work / "output").mkdir()
-            subprocess.run([sys.executable, str(REPO_ROOT / "validation/local_test/agent.py"), str(work)],
-                           env={**os.environ, "AFE_INSTANCE_ID": self.instance}, check=True,
-                           stdout=subprocess.DEVNULL)
+            from validation.local_test import agent
+            planning = DilutionService(work, self.instance, self.seed)
+            agent.solve(work, self.instance, lambda _, __, path, pin: planning.request(load_json(path), pin))
             return load_json(work / "output/submission.json")["actions"]
 
     def _submission(self, snapshot: dict) -> dict:

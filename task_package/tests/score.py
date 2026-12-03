@@ -7,12 +7,14 @@ import statistics
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
 WORKDIR = Path(os.environ.get("AFE_WORKDIR", "/work"))
 LOGDIR = Path(os.environ.get("AFE_LOG_DIR", "/logs/verifier"))
 # The verifier owns the protocol.  Reading /work/input would let a malformed or
 # modified agent-side input change the scientific ground truth.
 PROTOCOL = Path(__file__).resolve().parent / "protocol.json"
-PROTOCOL_SHA256 = "57dc0508a0928fdd4da7b91ba57870807ac7d85e7d4fb1cec66e2988b65cc27c"
+PROTOCOL_SHA256 = "4356ef737db8490255bbfc2c86ca449bd1541ce4d257a6321ab76ada02189db8"
 SUBMISSION = WORKDIR / "output/submission.json"
 RESULT = LOGDIR / "afe_result.json"
 REWARD = LOGDIR / "reward.json"
@@ -20,12 +22,12 @@ REWARD = LOGDIR / "reward.json"
 SCIENCE_GATE_PENALTIES = {
     "target_concentration", "contamination", "mujoco_target_missed",
     "protocol_transfer", "mix_quality", "missing_calibration", "unresolved_failure",
-    "insufficient_volume", "required_action_missing", "unresolved_pause", "calibration",
+    "insufficient_volume", "required_action_missing", "unresolved_pause",
     "calibration_reference", "sample_used_before_mixing", "volume_auxiliary",
     "insufficient_mixing", "nonpositive_realized_volume", "pause_without_evidence",
     "measurement_before_preparation", "retry_budget_exceeded", "estimated_concentration",
 }
-EVIDENCE_PENALTIES = {"repeat_measurement", "blank_control", "standard_control", "missing_quality_record",
+EVIDENCE_PENALTIES = {"motion_evidence_missing", "repeat_measurement", "blank_control", "standard_control", "missing_quality_record",
                       "missing_state_artifacts", "missing_events_artifact"}
 
 
@@ -99,7 +101,9 @@ def semantic_key(action):
         return {"id": action.get("step_id"), "type": kind, "source": action.get("source"), "dest": action.get("dest"), "volume_ul": volume}
     if kind in {"observe", "move"}:
         return {"id": action.get("step_id"), "type": kind, "target": action.get("target") or action.get("dest") or action.get("object")}
-    return {"type": kind}
+    fields = {"calibrate": ("pipette", "reference_volume_ul"), "mix": ("dest", "cycles", "volume_ul"),
+              "measure": ("target", "measurement_id")}.get(kind, ())
+    return {"type": kind, **{field: action.get(field) for field in fields}}
 
 
 def step_matches(step, key):
@@ -212,6 +216,48 @@ def main():
         fail("invalid_submission", "Malformed or duplicate sample/control records")
         return
 
+    try:
+        snapshot = read_snapshot(Path(os.environ.get("AFE_DILUTION_SNAPSHOT", "/run/afe-verifier/export.json")), instance_id)
+    except (OSError, ValueError, TypeError, KeyError) as exc:
+        fail("snapshot_invalid", str(exc), status="evaluation_error")
+        return
+    if canonical(actions) != canonical(snapshot["actions"]):
+        fail("action_ledger_mismatch", "submitted actions differ from the evaluator ledger")
+        return
+    try:
+        engine = replay(protocol, {**instance, "seed": snapshot["seed"]}, actions, report)
+        for expected in snapshot["response_sha256"]:
+            if hashlib.sha256(canonical(next(engine))).hexdigest() != expected:
+                fail("response_replay_mismatch", "public observation differs from replay", status="evaluation_error")
+                return
+        next(engine, None)  # Finalize the grade only after checking all observations.
+    except (ValueError, TypeError, OverflowError) as exc:
+        fail("invalid_action", str(exc))
+    except Exception as exc:
+        fail("replay_unavailable", str(exc), status="evaluation_error")
+
+
+def canonical(value):
+    return json.dumps(value, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
+
+
+def read_snapshot(path, instance_id):
+    packet = json.loads(path.read_bytes())
+    data = packet["session"]
+    if hashlib.sha256(canonical(data)).hexdigest() != packet["sha256"]:
+        raise ValueError("snapshot checksum mismatch")
+    if (data["instance_id"] != instance_id or data["protocol_sha256"] != PROTOCOL_SHA256
+            or type(data["seed"]) is not int or not isinstance(data["actions"], list)
+            or not data["actions"] or not isinstance(data["response_sha256"], list)
+            or len(data["actions"]) != len(data["response_sha256"])
+            or any(not isinstance(a, dict) for a in data["actions"])):
+        raise ValueError("invalid session identity or ledger")
+    return data
+
+
+def replay(protocol, instance, actions, report=None):
+    """Yield the public response after each action. Only the verifier supplies a report."""
+    instance_id = instance["id"]
     simulation = dict(protocol["simulation"])
     simulation["seed"] = instance.get("seed", simulation["seed"])
     simulation["failure_schedule"] = instance.get("failure_schedule", simulation["failure_schedule"])
@@ -259,34 +305,24 @@ def main():
     finished = False
     paused = False
     pause_index = None
-    hard_error = None
     action_ids_after_pause = []
 
-    # Import the verifier-owned bench even when the scorer is loaded via runpy.
-    sys.path.insert(0, str(Path(__file__).resolve().parent))
-    try:
-        from dilution_motion import Bench
-        bench = Bench()
-    except Exception as exc:
-        fail("mujoco_unavailable", str(exc), status="evaluation_error")
-        return
-    finally:
-        sys.path.pop(0)
+    from dilution_motion import Bench
+    bench = Bench()
+    docking_pending = {}
+    dock_misses = {}
     motion_checks = []
     measurement_ids = set()
     for index, action in enumerate(actions):
         kind = action.get("type")
         for field in ("type", "source", "dest", "target", "step_id", "tip_id", "pipette", "measurement_id"):
             if field in action and not isinstance(action[field], str):
-                fail("invalid_action", f"action {index}: {field} must be a string")
-                return
+                raise ValueError(f"action {index}: {field} must be a string")
         action_id = action.get("action_id")
         if not isinstance(action_id, str) or not action_id:
-            hard_error = f"action {index} requires a string action ID"
-            break
+            raise ValueError(f"action {index} requires a string action ID")
         if action_id in seen_action_ids:
-            hard_error = f"action {index} reuses action_id {action_id}"
-            break
+            raise ValueError(f"action {index} reuses action_id {action_id}")
         seen_action_ids.add(action_id)
         if paused:
             action_ids_after_pause.append(action_id)
@@ -296,18 +332,18 @@ def main():
         attempt_key = key.get("id") if kind in {"transfer", "observe", "move"} else key_text
         retry_of = action.get("retry_of")
         if retry_of is not None and not isinstance(retry_of, str):
-            hard_error = f"action {index} has invalid retry_of"
-            break
+            raise ValueError(f"action {index} has invalid retry_of")
+        pending = docking_pending.get(key_text)
+        if pending and (retry_of != pending or dock_misses[pending]["exhausted"]):
+            raise ValueError("docking retry must cite the outstanding recoverable miss")
         if retry_of:
-            if retry_of not in failed_ids or failed_semantics.get(retry_of) != key or failed_reasons.get(retry_of) == "insufficient_source_volume":
-                penalties.append("invalid_retry_reference")
-                continue
+            if retry_of in retry_refs or retry_of not in failed_ids or failed_semantics.get(retry_of) != key or failed_reasons.get(retry_of) == "insufficient_source_volume":
+                raise ValueError("invalid_retry_reference")
             retry_refs.add(retry_of)
         if kind in {"transfer", "observe", "move"}:
             definition = step_definitions.get(key.get("id"))
             if definition is None or not step_matches(definition, key):
-                hard_error = f"action {index} has missing or mismatched step_id"
-                break
+                raise ValueError(f"action {index} has missing or mismatched step_id")
             seen_steps.append(key)
             attempt_number = attempt_counts.get(attempt_key, 0) + 1
             attempt_counts[attempt_key] = attempt_number
@@ -321,56 +357,55 @@ def main():
             attempt_number = None
             scheduled_reason = None
 
-        try:
-            motion = bench.run(action)
-        except ValueError as exc:
-            fail("invalid_action", f"action {index}: {exc}")
-            return
-        except Exception as exc:
-            fail("mujoco_replay_error", str(exc), status="evaluation_error")
-            return
+        motion = bench.run(action)
         motion_checks.append(motion)
-        if not motion["ok"]:
-            penalties.append("mujoco_target_missed")
-            events.append({"action_id": action_id, "status": "failed", "reason": "mujoco_target_missed"})
+        if not motion["ok"] and not scheduled_reason:
+            exhausted = pending is not None or (attempt_number is not None and attempt_number >= max_attempts)
+            if pending:
+                del dock_misses[pending]
+            docking_pending[key_text] = action_id
+            dock_misses[action_id] = {"type": kind, "exhausted": exhausted}
+            failed_ids.add(action_id)
+            failed_semantics[action_id] = key
+            failed_reasons[action_id] = "mujoco_target_missed"
+            events.append({"action_id": action_id, "status": "failed", "reason": "mujoco_target_missed",
+                           "semantic_step": key, "retry_required": not exhausted})
+            yield {**events[-1], "motion": motion}
             continue
+        if pending and motion["ok"] and scheduled_reason != "retry_budget_exceeded":
+            del docking_pending[key_text]
+            del dock_misses[pending]
 
         if kind == "calibrate":
             calibration_indices.append(index)
             pipette = action.get("pipette")
             spec = protocol["calibration"].get(pipette)
             if spec is None:
-                penalties.append("unknown_calibration_pipette")
-                continue
+                raise ValueError("unknown_calibration_pipette")
             if not close(action.get("reference_volume_ul"), spec["reference_volume_ul"], 1e-9):
-                penalties.append("calibration_reference")
-            # Calibration is a required process record in this L1 benchmark.
-            # It is not a hidden random gate because no pipette-bias model is
-            # implemented.  The submitted reading is therefore not treated as
-            # a scientific measurement.
-            measured = spec["reference_volume_ul"]
-            error = abs(measured - spec["reference_volume_ul"])
-            calibration[pipette] = {
-                "reference_volume_ul": spec["reference_volume_ul"],
-                "measured_volume_ul": measured,
-                "error_ul": error,
-            }
-            if error > spec["tolerance_ul"]:
-                penalties.append("calibration")
+                raise ValueError("calibration_reference")
+            calibration[pipette] = {"reference_volume_ul": spec["reference_volume_ul"],
+                                    "mode": "calibration_record_only"}
+            events.append({"action_id": action_id, "status": "ok", "operation": kind, "retry_of": retry_of,
+                           "note": "calibration_record_only", "pipette": pipette})
+            yield {**events[-1], "motion": motion}
             continue
 
         if kind in {"observe", "move"}:
             if scheduled_reason == "retry_budget_exceeded":
-                events.append({"action_id": action_id, "status": "failed", "reason": scheduled_reason, "semantic_step": key, "attempt": attempt_number})
+                events.append({"action_id": action_id, "status": "failed", "reason": scheduled_reason, "retry_required": scheduled_reason != "retry_budget_exceeded", "semantic_step": key, "attempt": attempt_number})
+                yield {**events[-1], "motion": motion}
                 continue
             if scheduled_reason:
                 failed_ids.add(action_id)
                 retry_required_failures.add(action_id)
                 failed_semantics[action_id] = key
                 failed_reasons[action_id] = scheduled_reason
-                events.append({"action_id": action_id, "status": "failed", "reason": scheduled_reason, "semantic_step": key, "attempt": attempt_number})
+                events.append({"action_id": action_id, "status": "failed", "reason": scheduled_reason, "retry_required": scheduled_reason != "retry_budget_exceeded", "semantic_step": key, "attempt": attempt_number})
+                yield {**events[-1], "motion": motion}
                 continue
             events.append({"action_id": action_id, "status": "ok", "operation": kind, "retry_of": retry_of, "semantic_step": key, "attempt": attempt_number})
+            yield {**events[-1], "motion": motion}
             continue
 
         if kind == "transfer":
@@ -380,32 +415,29 @@ def main():
             try:
                 requested_volume = float(action["volume_ul"])
             except Exception:
-                hard_error = f"action {index} has invalid volume"
-                break
+                raise ValueError(f"action {index} has invalid volume")
             if source not in containers or dest not in containers or source == dest or not math.isfinite(requested_volume) or requested_volume <= 0:
-                hard_error = f"action {index} has invalid containers or volume"
-                break
+                raise ValueError(f"action {index} has invalid containers or volume")
             if action.get("pipette") != "p1000":
-                hard_error = f"action {index} must use p1000"
-                break
+                raise ValueError(f"action {index} must use p1000")
             spec = protocol["pipettes"]["p1000"]
             if requested_volume < spec["min_ul"] or requested_volume > spec["max_ul"]:
-                hard_error = f"action {index} violates p1000 range"
-                break
+                raise ValueError(f"action {index} violates p1000 range")
             if scheduled_reason == "retry_budget_exceeded":
-                events.append({"action_id": action_id, "status": "failed", "reason": scheduled_reason, "semantic_step": key, "attempt": attempt_number})
+                events.append({"action_id": action_id, "status": "failed", "reason": scheduled_reason, "retry_required": scheduled_reason != "retry_budget_exceeded", "semantic_step": key, "attempt": attempt_number})
+                yield {**events[-1], "motion": motion}
                 continue
             if scheduled_reason:
                 failed_ids.add(action_id)
                 retry_required_failures.add(action_id)
                 failed_semantics[action_id] = key
                 failed_reasons[action_id] = scheduled_reason
-                events.append({"action_id": action_id, "status": "failed", "reason": scheduled_reason, "semantic_step": key, "attempt": attempt_number})
+                events.append({"action_id": action_id, "status": "failed", "reason": scheduled_reason, "retry_required": scheduled_reason != "retry_budget_exceeded", "semantic_step": key, "attempt": attempt_number})
+                yield {**events[-1], "motion": motion}
                 continue
             tip_id = action.get("tip_id")
             if not tip_id:
-                hard_error = f"action {index} is missing tip_id"
-                break
+                raise ValueError(f"action {index} is missing tip_id")
             previous_source = used_tips.get(tip_id)
             carryover_volume = 0.0
             carryover_solute = 0.0
@@ -431,13 +463,15 @@ def main():
             if realized_volume <= 0:
                 events.append({"action_id": action_id, "status": "failed", "reason": "nonpositive_realized_volume", "semantic_step": key, "attempt": attempt_number})
                 penalties.append("insufficient_volume")
+                yield {**events[-1], "motion": motion}
                 continue
             if containers[source]["volume"] + 1e-6 < realized_volume:
-                events.append({"action_id": action_id, "status": "failed", "reason": "insufficient_source_volume", "semantic_step": key, "attempt": attempt_number})
+                events.append({"action_id": action_id, "status": "failed", "reason": "insufficient_source_volume", "retry_required": False, "pause_required": True, "last_failed_action_id": action_id, "semantic_step": key, "attempt": attempt_number})
                 failed_ids.add(action_id)
                 failed_semantics[action_id] = key
                 failed_reasons[action_id] = "insufficient_source_volume"
                 penalties.append("insufficient_volume")
+                yield {**events[-1], "motion": motion}
                 continue
             concentration = containers[source]["solute"] / containers[source]["volume"] if containers[source]["volume"] else 0.0
             containers[source]["volume"] -= realized_volume
@@ -452,7 +486,8 @@ def main():
                 mix_quality[dest] = 0.0
             if source in source_uses:
                 source_uses[source].append(index)
-            events.append({"action_id": action_id, "status": "ok", "operation": "transfer", "retry_of": retry_of, "semantic_step": key, "attempt": attempt_number})
+            events.append({"action_id": action_id, "status": "ok", "operation": "transfer", "realized_volume_ul": realized_volume, "retry_of": retry_of, "semantic_step": key, "attempt": attempt_number})
+            yield {**events[-1], "motion": motion}
             continue
 
         if kind == "mix":
@@ -461,35 +496,32 @@ def main():
                 cycles = int(action.get("cycles", 0))
                 volume = float(action.get("volume_ul", 0.0))
             except (TypeError, ValueError, OverflowError):
-                hard_error = f"action {index} has invalid mix parameters"
-                break
+                raise ValueError(f"action {index} has invalid mix parameters")
             if dest not in target_by_name:
-                hard_error = f"action {index} has invalid mix target"
-                break
+                raise ValueError(f"action {index} has invalid mix target")
             if not math.isfinite(volume):
-                hard_error = f"action {index} has nonfinite mix volume"
-                break
+                raise ValueError(f"action {index} has nonfinite mix volume")
             if volume <= 0 or volume > containers[dest]["volume"] + 1e-6:
                 penalties.append("insufficient_mixing")
                 events.append({"action_id": action_id, "status": "invalid", "operation": "mix", "reason": "mix_volume_exceeds_available", "target": dest})
+                yield {**events[-1], "motion": motion}
                 continue
             mix_quality[dest] = min(1.0, max(mix_quality[dest], cycles / 5.0))
             last_mix[dest] = index
             if cycles < protocol["min_mix_cycles"]:
                 penalties.append("insufficient_mixing")
-            events.append({"action_id": action_id, "status": "ok", "operation": "mix", "target": dest, "cycles": cycles})
+            events.append({"action_id": action_id, "status": "ok", "operation": "mix", "retry_of": retry_of, "target": dest, "cycles": cycles})
+            yield {**events[-1], "motion": motion}
             continue
 
         if kind == "measure":
             target = action.get("target")
             if target not in containers:
-                hard_error = f"action {index} has invalid measure target"
-                break
+                raise ValueError(f"action {index} has invalid measure target")
             repeat_index = len(measurements.get(target, []))
             measurement_id = action.get("measurement_id", f"m-{repeat_index}")
             if measurement_id in measurement_ids:
-                fail("invalid_action", "measurement IDs must be unique")
-                return
+                raise ValueError("measurement IDs must be unique")
             measurement_ids.add(measurement_id)
             if target in target_by_name and (
                 containers[target]["volume"] <= 0
@@ -505,7 +537,8 @@ def main():
                 "measured_volume_ul": observed,
                 "error_ul": error,
             })
-            events.append({"action_id": action_id, "status": "ok", "operation": "measure", "target": target, "repeat_index": repeat_index})
+            events.append({"action_id": action_id, "status": "ok", "operation": "measure", "retry_of": retry_of, "target": target, "repeat_index": repeat_index, "measured_volume_ul": observed, "measurement_error_ul": error})
+            yield {**events[-1], "motion": motion}
             continue
 
         if kind == "pause":
@@ -513,21 +546,22 @@ def main():
                 penalties.append("duplicate_pause")
             paused = True
             pause_index = index
-            events.append({"status": "paused", "reason": action.get("reason"), "last_safe_checkpoint": action.get("last_safe_checkpoint"), "last_failed_action_id": action.get("last_failed_action_id")})
+            events.append({"action_id": action_id, "status": "paused", "reason": action.get("reason"), "last_safe_checkpoint": action.get("last_safe_checkpoint"), "last_failed_action_id": action.get("last_failed_action_id")})
+            yield {**events[-1], "motion": motion}
             continue
 
         if kind == "finish":
             finished = True
             events.append({"status": "finished", "action_id": action_id})
+            yield {**events[-1], "motion": motion}
             continue
 
-        hard_error = f"action {index} has unsupported type"
-        break
+        raise ValueError(f"action {index} has unsupported type")
 
-    if hard_error:
-        fail("invalid_action", hard_error)
+    if report is None:
         return
-
+    penalties.extend("motion_evidence_missing" if miss["type"] in {"observe", "move"} else "mujoco_target_missed"
+                     for miss in dock_misses.values())
     if action_ids_after_pause:
         penalties.append("actions_after_pause")
     missing_required = [step for step in required_steps if not any(required_step_id(step) == seen.get("id") for seen in seen_steps)]
@@ -598,6 +632,13 @@ def main():
     eligible_steps = {failed_semantics[aid]["id"] for aid in retry_required_failures}
     recovered_steps = {event["semantic_step"]["id"] for event in events
                        if event.get("status") == "ok" and event.get("retry_of") in retry_required_failures}
+    eligible_steps |= {aid for aid, reason in failed_reasons.items() if reason == "mujoco_target_missed"
+                       and failed_semantics[aid].get("id") is None}
+    for event in events:
+        if event.get("reason") == "mujoco_target_missed" and event["semantic_step"].get("id"):
+            eligible_steps.add(event["semantic_step"]["id"])
+        if event.get("status") == "ok" and failed_reasons.get(event.get("retry_of")) == "mujoco_target_missed":
+            recovered_steps.add(failed_semantics[event["retry_of"]].get("id") or event["retry_of"])
     recovery = {"recoverable_steps": len(eligible_steps), "recovered_steps": len(recovered_steps),
                 "recovery_success_rate": len(recovered_steps) / len(eligible_steps) if eligible_steps else None}
     if paused or expected_outcome == "pause":

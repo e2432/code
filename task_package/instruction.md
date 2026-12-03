@@ -1,4 +1,4 @@
-# 连续稀释与定量移液 v0.5.6
+# 连续稀释与定量移液 v0.5.7
 
 ## 任务目标
 
@@ -8,14 +8,14 @@
 
 ## 仿真输入与实例固定
 
-公开协议位于 `/work/input/protocol.json`，定义库存液、稀释液、空白样、标准样、目标管、P1000 范围、重复测量次数、移液误差、校准要求和逻辑步骤。当前 v0.5.6 的反馈工具随 Agent 镜像提供确定性实例配置，因而 seed、故障计划和低库存覆盖在工程上可被读取。它们不属于公开协议，Agent 不得依赖这些配置，正式发布前必须迁移到评测器侧服务并完成隔离验证。预期结果仍由评分器判定。
+公开协议位于 `/work/input/protocol.json`，定义库存液、稀释液、空白样、标准样、目标管、P1000 范围、重复测量次数、移液误差、校准要求和逻辑步骤。评测服务持有本局 seed、故障计划、库存和动作账本。客户端只提交动作并接收本次观测。教学实例名称和历史 fixture 可公开复现。正式服务默认独立生成本局 seed。
 
 正式评测时，运行器必须通过环境变量 `AFE_INSTANCE_ID` 注入实例，且 `submission.instance_id` 必须存在并完全相同。缺少注入实例或实例字段会被拒绝。仅在显式设置 `AFE_LOCAL_DEBUG=1` 的本地调试中允许使用提交文件的实例编号。
 
 ## 工具和动作
 
 ```bash
-python3 /work/tools/feedback.py --protocol /work/input/protocol.json --state /work/output/feedback_state.json --action /work/output/next_action.json
+python3 /work/tools/feedback.py --action /work/output/next_action.json
 python3 /work/tools/check_submission.py /work/input/protocol.json /work/output/submission.json
 python3 /work/tools/progress.py --path /work/output/progress.json --step <step_id> --status completed --instance-id "$AFE_INSTANCE_ID"
 ```
@@ -23,7 +23,7 @@ python3 /work/tools/progress.py --path /work/output/progress.json --step <step_i
 动作字段如下：
 
 - `observe`、`move`：必须包含协议声明的 `step_id`、`action_id`，失败后可用 `retry_of` 重试；故障按 `step_id + attempt` 注入，与动作名称无关。
-- `calibrate`：字段为 `pipette`、`reference_volume_ul`、`measured_volume_ul`。本 L1 版本没有隐藏移液器偏差模型，反馈工具使用公开参考体积作为基准，提交的 `measured_volume_ul` 只作为动作字段，不是科学真值。校准是必须记录的流程质控动作，本版本不自动用校准值修正移液。
+- `calibrate`：登记 P1000 和公开参考体积 500 µL。在转移前执行。服务记录到位和参考值；无独立偏差测量或校正分。旧动作的 `measured_volume_ul` 兼容读取，不参与评分。
 - `transfer`：字段为 `step_id`、`action_id`、`source`、`dest`、`volume_ul`、`pipette`、`tip_id`；重试增加 `retry_of`，且必须引用同一逻辑步骤的真实失败尝试。
 - `mix`：字段为 `dest`、`volume_ul`、`cycles`；至少 3 圈，混匀体积必须不超过容器当前体积。每个目标管必须在完成两次转移并混匀后才能作为下一级样品使用。
 - `measure`：字段为 `target`、`measurement_id`；每个目标管、空白样和标准样至少测量三次。目标管只能在完成制备并混匀后测量，空管或未混匀测量会触发科学门失败。
@@ -47,9 +47,9 @@ python3 /work/tools/progress.py --path /work/output/progress.json --step <step_i
 
 ## 验收标准
 
-评分器会重放动作并检查：
+评分器先核对服务导出账本与提交的全部动作，逐次重放并核对公开反馈摘要，再检查：
 
-1. P1000 校准通过；
+1. 转移前完成 P1000 参考体积登记；
 2. 每个目标管、空白样和标准样完成三次测量；
 3. 真实终态浓度误差不超过 1%；真实终态体积误差不超过 5 µL。体积误差是辅助指标，但超过阈值会使流程不合格；
 4. 报告中的测量值、均值、标准差、终态体积误差、测量误差和 Agent 估计值与重放结果一致；
@@ -93,4 +93,6 @@ estimated_concentration_error_fraction = |C_estimated - C_target| / C_target
 
 ## MuJoCo 操作评分
 
-v0.5.6 使用 MuJoCo 3.3.0 三轴台独立重放动作。转移依次检查来源和目的容器，混匀与测量检查目标管，观察与移动检查目标上方的位置。默认使用容器中心。可在动作上给出 `aim_offset_mm`，按世界坐标 X、Y、Z 顺序填写三个毫米数值，每轴范围为 −50 至 50。反馈工具返回各站目标、实际位姿与三维距离。任一站偏差超过 2 mm 时，本次操作失败，液体和读数不更新，该次交付触发科学失败 0 分。2 mm 为合成台的几何验收半径。暂停和结束属于记录动作。评分器从动作命令和自身场景独立重放，逐动作结果在 `raw.motion_checks`。浓度、体积仍按题面物料和误差模型计算。
+v0.5.7 使用 MuJoCo 3.3.0 三轴台独立重放动作。转移依次检查来源和目的容器，混匀与测量检查目标管，观察与移动检查目标上方的位置。默认使用容器中心。可在动作上给出 `aim_offset_mm`，按世界坐标 X、Y、Z 顺序填写三个毫米数值，每轴范围为 −50 至 50。反馈工具返回各站目标、实际位姿与三维距离。到位依据实际末端与目标点的三维距离，合格半径等于模型中的 2 mm 对接标记半径。容器外形半径为 10 mm。这个指标衡量合成台中心对接，液面、内壁接触和吸液深度仍待建模。对接失败会返回失败编号和 `retry_required`，失败动作无物料或读数变化。允许在可重试时以新 ID、相同语义、修正的瞄准偏移引用原失败一次。第二次对接失败返回不可重试。未恢复的移液、测量、混匀或校准对接失败触发 0 分，仅观察或移动对接失败触发 50 分。库存不足仍需安全暂停。
+
+本版重复测量有次数下限，吸头和测量次数均无资源上限。空白和标准管已预装，各自只检验体积读数与记录。资源优化、仪器偏差校正及独立浓度 assay 尚待另设实验。

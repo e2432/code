@@ -1,3 +1,4 @@
+{"action_id":"calibrate_p1000","status":"ok","operation":"calibrate"}
 {"action_id": "t1_sample", "status": "ok", "operation": "transfer", "semantic_step": {"id": "t1_sample", "type": "transfer", "source": "stock", "dest": "T1", "volume_ul": 500.0}, "attempt": 1}
 {"action_id": "t1_diluent", "status": "ok", "operation": "transfer", "semantic_step": {"id": "t1_diluent", "type": "transfer", "source": "diluent", "dest": "T1", "volume_ul": 500.0}, "attempt": 1}
 {"action_id": "mix_T1", "status": "ok", "operation": "mix", "target": "T1", "cycles": 3}

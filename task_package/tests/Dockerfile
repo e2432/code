@@ -5,6 +5,6 @@ WORKDIR /tests
 COPY . /tests/
 RUN chmod +x /tests/test.sh
 RUN useradd --create-home --uid 10002 afe \
-    && mkdir -p /logs/verifier \
-    && chown -R afe:afe /logs
+    && mkdir -p /logs/verifier /run/dilution /run/afe-verifier \
+    && chown -R afe:afe /logs /run/dilution /run/afe-verifier
 USER afe

@@ -1,0 +1,25 @@
+services:
+  main:
+    build: {context: ., dockerfile: Dockerfile}
+    command: ["sleep", "infinity"]
+    network_mode: none
+    environment:
+      AFE_INSTANCE_ID: ${AFE_INSTANCE_ID:?set instance for this job}
+    volumes: ["endpoint:/run/dilution:ro"]
+    depends_on:
+      dilution: {condition: service_healthy}
+  dilution:
+    build: {context: ../tests, dockerfile: Dockerfile}
+    network_mode: none
+    environment:
+      AFE_INSTANCE_ID: ${AFE_INSTANCE_ID:?set instance for this job}
+    command: ["python3", "/tests/service.py"]
+    volumes: ["endpoint:/run/dilution", "snapshot:/run/afe-verifier"]
+    healthcheck:
+      test: ["CMD", "test", "-S", "/run/dilution/action.sock"]
+      interval: 2s
+      timeout: 2s
+      retries: 30
+volumes:
+  endpoint: {}
+  snapshot: {}

@@ -5,14 +5,15 @@ from functools import lru_cache
 POSITIONS = {"stock": (-.14, -.12), "diluent": (-.07, -.12),
              "T1": (-.09, .04), "T2": (-.03, .04), "T3": (.03, .04), "T4": (.09, .04),
              "blank": (.04, -.12), "standard": (.11, -.12), "calibration": (-.18, .12)}
-TOLERANCE_MM = 2.0
+DOCK_SITE_RADIUS_M = .002
+TOLERANCE_MM = DOCK_SITE_RADIUS_M * 1000
 
 
 def scene():
     stations = []
     for name, (x, y) in POSITIONS.items():
         stations.append(f'<geom name="{name}" type="cylinder" size=".01 .025" pos="{x} {y} .025"/>'
-                        f'<site name="dock_{name}" pos="{x} {y} .05" size=".002"/>')
+                        f'<site name="dock_{name}" pos="{x} {y} .05" size="{DOCK_SITE_RADIUS_M}"/>')
     return ('<mujoco model="serial_dilution"><option gravity="0 0 0" timestep=".002"/>'
             '<default><geom contype="0" conaffinity="0"/><joint damping="5"/></default>'
             '<worldbody><light pos="0 0 .6"/><camera name="camera_main" pos="0 0 .6"/>'
