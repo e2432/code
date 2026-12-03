@@ -2,7 +2,7 @@ schema_version = "1.4"
 artifacts = ["/work/output", { source = "/reaction_snapshot/verifier_session.json", service = "reaction" }]
 [task]
 name = "afe/fixed-formula-reaction"
-version = "0.1.1-alpha"
+version = "0.1.2-alpha"
 description = "固定配方沉淀反应的 L1 合成首版任务包"
 authors = [{ name = "AFE scientific embodied intelligence" }]
 [metadata.afe]

@@ -128,11 +128,15 @@ class Bridge(BaseTaskBridge):
 
     def build_submission(self, snapshot: dict) -> dict:
         theoretical = float(self.protocol.get("nominal", {}).get("theoretical_product_g", 1.001))
-        masses = snapshot.get("product_masses", [])
-        retained = float(masses[-1]["mass_g"]) / theoretical if masses else 0.0
+        tares = [a["service"]["mass_g"] for a in self.ledger
+                 if a["type"] == "tare_filter" and "mass_g" in a.get("service", {})]
+        gross = [a["service"]["gross_mass_g"] for a in self.ledger
+                 if a["type"] == "weigh_product" and "gross_mass_g" in a.get("service", {})]
+        retained = (gross[-1] - tares[-1]) / theoretical if gross and tares else 0.0
+        low, high = self.protocol["yield_fraction"]
         return {
             "instance_id": self.instance,
-            "result": "reaction_passed",
+            "result": "reaction_passed" if low <= retained <= high else "postprocess_failed",
             "retained_yield_fraction": retained,
         }
 

@@ -4,7 +4,10 @@ import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 
-PRIVATE = {"default": {"expected_outcome": "phase_identified", "phase": "calcite", "peaks": [29.4, 39.4, 43.1, 47.5]}}
+PRIVATE = {
+    "default": {"expected_outcome": "phase_identified", "phase": "calcite", "peaks": [29.4, 39.4, 43.1, 47.5]},
+    "sample_b": {"expected_outcome": "phase_identified", "phase": "quartz", "peaks": [20.9, 26.6, 36.5, 50.1]},
+}
 STATE = Path(os.environ.get("XRD_STATE_PATH", "/xrd_snapshot/session.json"))
 PREPARATION_ORDER = ["weigh", "grind", "sieve", "load_holder", "level", "inspect_mount", "lock_holder", "scan"]
 
@@ -61,6 +64,8 @@ class Handler(BaseHTTPRequestHandler):
                     "scans": [],
                 }
             state = self.server.state
+            if instance_id != state["instance_id"]:
+                return self.reply(409, {"error": "instance_mismatch"})
             kind = action.get("type")
             action_id = action.get("action_id")
             request = {"request_index": len(state["requests"]), "action_id": action_id, "type": kind, "status": "accepted", "counted": True}

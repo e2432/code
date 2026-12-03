@@ -100,8 +100,9 @@ class Bridge(BaseTaskBridge):
         threshold = float(self.protocol.get("threshold_um", 100.0))
         half_width = float(self.protocol.get("indeterminate_half_width_um", 8.0))
         readings = []
-        if snapshot.get("readings"):
-            readings = snapshot["readings"][-1].get("readings", [])
+        for entry in self.ledger:
+            if entry["type"] == "plate_read" and "readings" in entry.get("service", {}):
+                readings = entry["service"]["readings"]
         curve = fit_curve(readings, plate_map["standard_wells"])
         estimates: dict[str, list[float]] = {}
         if curve:

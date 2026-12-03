@@ -5,10 +5,10 @@
 | 任务 | 当前发行包 | 本版评分关注点 |
 |---|---|---|
 | 连续稀释与定量移液 | [v0.5.3](dist/afe-serial-dilution-pipetting-v0.5.3-submission.zip) | 标准样例的预期分数 88.8213、reward 0。低库存正确暂停现为 50 |
-| 多孔板 | [v0.1.2-alpha](dist/afe-multiwell-bio-v0.1.2-alpha.zip) | 按公开标准曲线复算估计量，区分提交缺失和服务账本缺失 |
+| 多孔板 | [v0.1.3-alpha](dist/afe-multiwell-bio-v0.1.3-alpha.zip) | 按公开标准曲线复算估计量，区分提交缺失和服务账本缺失 |
 | 显微镜 | [v0.1.1-alpha](dist/afe-microscopy-defect-scan-v0.1.1-alpha.zip) | 8×8 合成像素、逐帧哈希、候选位置、干净与带标记样品配对 |
-| 粉末制样与 XRD | [v0.1.2-alpha](dist/afe-xrd-powder-v0.1.2-alpha.zip) | 诊断峰一一匹配，记录匹配峰位残差 |
-| 固定配方化学反应 | [v0.1.1-alpha](dist/afe-fixed-reaction-v0.1.1-alpha.zip) | 浊度时刻、空白身份、上下部位置、测量 ID、皮重、恒重和保留产率 |
+| 粉末制样与 XRD | [v0.1.3-alpha](dist/afe-xrd-powder-v0.1.3-alpha.zip) | 诊断峰一一匹配，记录匹配峰位残差 |
+| 固定配方化学反应 | [v0.1.2-alpha](dist/afe-fixed-reaction-v0.1.2-alpha.zip) | 浊度时刻、空白身份、上下部位置、测量 ID、皮重、恒重和保留产率 |
 
 连续稀释 v0.5.2 ZIP 已弃用。它会把基础分 88.8213 提升至 100，保留作历史评分差异的原始证据。四个后续任务的源码目录沿用 `first_versions/*_v0.1.0/`，包版本以 `task.toml` 为准。旧服务器教程中的 ZIP 文件名请替换为上表对应版本。
 
@@ -90,10 +90,10 @@ sn02 已用普通账号和 Apptainer 1.3.2 对五个发行 ZIP 执行 53 个评�
     ├── afe-serial-dilution-pipetting-v0.5.3-submission.zip
     ├── afe-serial-dilution-pipetting-v0.5.1-submission.zip
     ├── afe-serial-dilution-pipetting-v0.5.1-teacher-review.zip
-    ├── afe-multiwell-bio-v0.1.2-alpha.zip
+    ├── afe-multiwell-bio-v0.1.3-alpha.zip
     ├── afe-microscopy-defect-scan-v0.1.1-alpha.zip
-    ├── afe-xrd-powder-v0.1.2-alpha.zip
-    └── afe-fixed-reaction-v0.1.1-alpha.zip
+    ├── afe-xrd-powder-v0.1.3-alpha.zip
+    └── afe-fixed-reaction-v0.1.2-alpha.zip
 ```
 
 四个后续任务包可以分别提交。每个 alpha ZIP 的根部只包含 `task_package/` 和 `supplementary/`，结构与第一个任务包一致。服务型任务包在 `task_package/environment/docker-compose.yaml` 中定义主容器、服务容器和快照导出，评分入口统一为 `task_package/tests/test.sh`。

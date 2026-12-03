@@ -119,7 +119,12 @@ def main():
         retained_yield = (products[-1]["gross_mass_g"] - snap["tares"][-1]["mass_g"]) / 1.001
     else:
         retained_yield = 0.0
-    if not 0.92<=retained_yield<=1.02: penalties.append("yield_out_of_range")
+    yield_in_range = 0.92 <= retained_yield <= 1.02
+    if snap.get("expected_outcome") == "postprocess_failed":
+        if yield_in_range:
+            return error("evaluation_error", "instance_expectation", "Designed recovery loss is absent from the measurements.")
+    elif not yield_in_range:
+        penalties.append("yield_out_of_range")
     try:
         if not math.isclose(float(sub.get("retained_yield_fraction")), retained_yield, rel_tol=0, abs_tol=1e-6):
             penalties.append("yield_mismatch")

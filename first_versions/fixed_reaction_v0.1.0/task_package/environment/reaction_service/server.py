@@ -3,7 +3,10 @@ import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 
-PRIVATE = {"default": {"expected_outcome": "reaction_passed"}}
+PRIVATE = {
+    "default": {"expected_outcome": "reaction_passed", "retained_mass_g": 0.981},
+    "sample_b": {"expected_outcome": "postprocess_failed", "retained_mass_g": 0.850},
+}
 STATE = Path(os.environ.get("REACTION_STATE_PATH", "/reaction_snapshot/session.json"))
 THEORETICAL_PRODUCT_G = 1.001
 
@@ -47,6 +50,8 @@ class Handler(BaseHTTPRequestHandler):
                     "stir_s": 0,
                 }
             state = self.server.state
+            if instance_id != state["instance_id"]:
+                return self.reply(409, {"error": "instance_mismatch"})
             kind = action.get("type")
             action_id = action.get("action_id")
             request = {"request_index": len(state["requests"]), "action_id": action_id, "type": kind, "status": "accepted", "counted": True}
@@ -94,7 +99,7 @@ class Handler(BaseHTTPRequestHandler):
             if kind == "tare_filter":
                 return measure("tares", {"mass_g": 0.125})
             if kind == "weigh_product":
-                mass = 0.981
+                mass = state["retained_mass_g"]
                 return measure("product_masses", {"gross_mass_g": 0.125 + mass, "mass_g": mass})
             save(state)
             self.reply(200, {"status": "ok", "action_id": action_id})

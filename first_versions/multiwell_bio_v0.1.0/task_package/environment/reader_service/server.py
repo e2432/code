@@ -3,7 +3,10 @@ import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 
-PRIVATE = {"default": {"expected_outcome": "completed", "unknowns": {"U1": 40, "U2": 160, "U3": 160, "U4": 40, "U5": 160}}}
+PRIVATE = {
+    "default": {"expected_outcome": "completed", "unknowns": {"U1": 40, "U2": 160, "U3": 160, "U4": 40, "U5": 160}},
+    "sample_b": {"expected_outcome": "completed", "unknowns": {"U1": 160, "U2": 40, "U3": 40, "U4": 160, "U5": 40}},
+}
 PUBLIC_CONCENTRATIONS = {"A1": 0, "A2": 0, "A3": 20, "A4": 20, "A5": 40, "A6": 40,
                          "A7": 80, "A8": 80, "A9": 160, "A10": 160, "A11": 240, "A12": 240}
 STATE_PATH = Path(os.environ.get("READER_STATE_PATH", "/reader_snapshot/session.json"))
@@ -44,6 +47,8 @@ class Handler(BaseHTTPRequestHandler):
             if not getattr(self.server, "state", None):
                 self.server.state = initial_state(instance_id)
             state = self.server.state
+            if instance_id != state["instance_id"]:
+                return self.reply(409, {"error": "instance_mismatch"})
             action_type, action_id = action.get("type"), action.get("action_id")
             if not action_id:
                 raise ValueError("missing_action_id")

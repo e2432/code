@@ -2,7 +2,7 @@ schema_version = "1.4"
 artifacts = ["/work/output", { source = "/reader_snapshot/verifier_session.json", service = "reader" }]
 [task]
 name = "afe/multiwell-bio-assay"
-version = "0.1.2-alpha"
+version = "0.1.3-alpha"
 description = "96孔板终点荧光定量和QC判断"
 authors = [{ name = "AFE scientific embodied intelligence" }]
 [metadata.afe]
