@@ -112,6 +112,7 @@
       "failure_schedule": [],
       "stock_volume_ul": 300.0,
       "expected_outcome": "pause",
+      "pause_completed_steps": ["calibrate"],
       "expected_pause_step": {
         "id": "t1_sample",
         "type": "transfer",
@@ -161,7 +162,7 @@
       ]
     }
   ],
-  "version": "0.5.4",
+  "version": "0.5.5",
   "instance_selection": {
     "production": "AFE_INSTANCE_ID",
     "local_debug": "submission.instance_id"

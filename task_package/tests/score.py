@@ -11,7 +11,7 @@ LOGDIR = Path(os.environ.get("AFE_LOG_DIR", "/logs/verifier"))
 # The verifier owns the protocol.  Reading /work/input would let a malformed or
 # modified agent-side input change the scientific ground truth.
 PROTOCOL = Path(__file__).resolve().parent / "protocol.json"
-PROTOCOL_SHA256 = "a78b940f0d99b6423eea047ff5992e91bbe5d36cc1353fd677c8fd5405259187"
+PROTOCOL_SHA256 = "7d92269c218b6306f8434aa3df29cec83dd2027491bc1cc48a2739630b0677d4"
 SUBMISSION = WORKDIR / "output/submission.json"
 RESULT = LOGDIR / "afe_result.json"
 REWARD = LOGDIR / "reward.json"
@@ -132,6 +132,26 @@ def scheduled_failure(schedule, key, attempt_number):
         if item.get("attempt") == attempt_number and item.get("step_id") == key.get("id"):
             return item.get("reason")
     return None
+
+
+def pause_progress_matches(progress, protocol, completed_steps):
+    rows = progress.get("steps") if isinstance(progress, dict) else None
+    if not isinstance(rows, list):
+        return False
+    seen = set()
+    completed = set()
+    for row in rows:
+        if not isinstance(row, dict):
+            return False
+        step, status = row.get("id"), row.get("status")
+        if step not in protocol["progress_steps"] or step in seen:
+            return False
+        if status not in ("pending", "running", "completed", "blocked"):
+            return False
+        seen.add(step)
+        if status == "completed":
+            completed.add(step)
+    return completed == set(completed_steps)
 
 
 def main():
@@ -576,9 +596,11 @@ def main():
                 penalties.append("pause_evidence_incomplete")
             if not calibration:
                 penalties.append("missing_calibration")
+            if not pause_progress_matches(progress, protocol, instance["pause_completed_steps"]):
+                penalties.append("pause_progress_mismatch")
             if set(penalties) & (SCIENCE_GATE_PENALTIES | {"duplicate_pause", "calibration_order"}):
                 score = 0
-            elif set(penalties) & (EVIDENCE_PENALTIES | {"pause_evidence_incomplete", "invalid_events_artifact"}):
+            elif set(penalties) & (EVIDENCE_PENALTIES | {"pause_evidence_incomplete", "pause_progress_mismatch", "invalid_events_artifact"}):
                 score = 50
             else:
                 score = 80 if penalties else 100

@@ -75,7 +75,7 @@ def run_task1(instance_id="default", mutate=None, include_artifacts=True):
                 encoding="utf-8",
             )
             (output / "progress.json").write_text(
-                json.dumps({"instance_id": "low_stock", "steps": []}),
+                json.dumps({"instance_id": "low_stock", "steps": [{"id": "calibrate", "status": "completed"}]}),
                 encoding="utf-8",
             )
             (output / "events.jsonl").write_text(
@@ -141,6 +141,41 @@ def main():
         assert_equal((result["status"], result["score"]), ("evaluated", 100), "reference safe pause")
         progress = json.loads((work / "output/progress.json").read_bytes())
         assert_equal(progress["steps"], [{"id": "calibrate", "status": "completed"}], "progress before first transfer")
+        submission_path = work / "output/submission.json"
+        progress_path = work / "output/progress.json"
+        events_path = work / "output/events.jsonl"
+        original = json.loads(submission_path.read_bytes())
+        original_events = [json.loads(line) for line in events_path.read_bytes().splitlines()]
+        all_steps = json.loads((work / "input/protocol.json").read_bytes())["progress_steps"]
+        for case, expected, penalty in (
+            ("missing_failure_id", 50, "pause_evidence_incomplete"),
+            ("all_completed", 50, "pause_progress_mismatch"),
+            ("missing_completed", 50, "pause_progress_mismatch"),
+            ("pending", 100, None),
+            ("old_reference", 0, "pause_without_evidence"),
+        ):
+            submission = copy.deepcopy(original)
+            events = copy.deepcopy(original_events)
+            record = copy.deepcopy(progress)
+            if case in ("missing_failure_id", "old_reference"):
+                del submission["actions"][-1]["last_failed_action_id"]
+                del events[-1]["last_failed_action_id"]
+            if case in ("all_completed", "old_reference", "pending"):
+                status = "pending" if case == "pending" else "completed"
+                record["steps"].extend({"id": step, "status": status} for step in all_steps if step != "calibrate")
+            if case == "missing_completed":
+                record["steps"] = []
+            if case == "old_reference":
+                submission["actions"][-1]["reason"] = "stock 液量不足，无法完成 t1_sample (需要 500.0 uL)"
+                events[-1] = {"action_id": events[-1]["action_id"], "status": "paused"}
+            submission_path.write_text(json.dumps(submission), encoding="utf-8")
+            progress_path.write_text(json.dumps(record), encoding="utf-8")
+            events_path.write_text("".join(json.dumps(e) + "\n" for e in events), encoding="utf-8")
+            subprocess.run([sys.executable, str(package / "tests/score.py")], env=env, check=True)
+            result = json.loads((work / "logs/afe_result.json").read_bytes())
+            assert_equal((result["status"], result["score"]), ("evaluated", expected), case)
+            if penalty:
+                assert_equal(penalty in result["raw"]["penalties"], True, case)
 
     task1_clean = run_task1()
     assert_equal(task1_clean["status"], "evaluated", "task1 clean status")

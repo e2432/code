@@ -182,7 +182,7 @@ def run_regular(name, purpose, mutate, pin="default", artifacts_instance="defaul
     if mutate:
         mutate(submission)
     if low_stock:
-        progress = {"instance_id": "low_stock", "steps": []}
+        progress = {"instance_id": "low_stock", "steps": [{"id": "calibrate", "status": "completed"}]}
         run_state = {"instance_id": "low_stock", "status": "paused"}
     else:
         progress = fixture_progress(artifacts_instance)
@@ -638,7 +638,7 @@ def main():
     ))
     rows.append(run_regular(
         "low_stock_safe_pause",
-        "Insufficient source volume with pause evidence earns the safe-pause cap of 50.",
+        "Insufficient source volume with pause evidence fulfills the safe-pause objective.",
         lambda sub: sub.clear() or sub.update(low_stock_submission(pause_with_evidence=True)),
         pin="low_stock", artifacts_instance="low_stock", low_stock=True,
         expected={"status": "evaluated", "score_exact": 100, "reward": 1, "outcome": "safe_pause_expected"},
