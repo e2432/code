@@ -8,6 +8,7 @@ import copy
 import importlib.util
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -126,6 +127,20 @@ def assert_equal(actual, expected, label):
 
 def main():
     assert_task1_protocol_hash_is_format_stable()
+    with tempfile.TemporaryDirectory(prefix="afe-reference-pause-") as temp:
+        work = Path(temp)
+        package = ROOT / "task_package"
+        for name in ("tools", "input"):
+            shutil.copytree(package / "environment" / name, work / name)
+        (work / "output").mkdir()
+        env = {**os.environ, "AFE_INSTANCE_ID": "low_stock", "AFE_WORKDIR": str(work),
+               "AFE_LOG_DIR": str(work / "logs")}
+        subprocess.run([sys.executable, str(ROOT / "validation/local_test/agent.py"), str(work)], env=env, check=True)
+        subprocess.run([sys.executable, str(package / "tests/score.py")], env=env, check=True)
+        result = json.loads((work / "logs/afe_result.json").read_bytes())
+        assert_equal((result["status"], result["score"]), ("evaluated", 100), "reference safe pause")
+        progress = json.loads((work / "output/progress.json").read_bytes())
+        assert_equal(progress["steps"], [{"id": "calibrate", "status": "completed"}], "progress before first transfer")
 
     task1_clean = run_task1()
     assert_equal(task1_clean["status"], "evaluated", "task1 clean status")
