@@ -79,7 +79,7 @@ def main():
         with zipfile.ZipFile(archive) as bundle:
             bundle.extractall(path / "release")
         service = next((p for p in SERVICES.values() if prefix == f"first_versions/{p['dir']}/"), None)
-        cases = [{"name": "clean", "expected": {"status": "evaluated", "score_exact": 100 if service else 88.8213}}]
+        cases = [{"name": "clean", "expected": {"status": "evaluated", "score_exact": 100}}]
         if service:
             cases.extend(service["probes"])
         for case in cases:

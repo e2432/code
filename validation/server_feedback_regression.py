@@ -129,7 +129,8 @@ def main():
 
     task1_clean = run_task1()
     assert_equal(task1_clean["status"], "evaluated", "task1 clean status")
-    assert_equal(task1_clean["score"], 88.8213, "task1 clean base score")
+    assert_equal(task1_clean["score"], 100, "task1 completed objective")
+    assert_equal(task1_clean["raw"]["base_score"], 88.8213, "task1 clean base score")
 
     missing_pin = run_task1(instance_id=None)
     assert_equal(missing_pin["status"], "evaluation_error", "missing instance pin status")
@@ -160,7 +161,7 @@ def main():
 
     low_stock = run_task1(instance_id="low_stock", mutate=low_stock_submission, include_artifacts=False)
     assert_equal(low_stock["status"], "evaluated", "low-stock pause status")
-    assert_equal(low_stock["score"], 50.0, "low-stock safe pause score")
+    assert_equal(low_stock["score"], 100, "low-stock safe pause score")
 
     clean = run_score("multiwell_bio_v0.1.0")
     assert_equal(clean["score"], 100, "multiwell clean fixture")

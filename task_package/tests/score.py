@@ -11,7 +11,7 @@ LOGDIR = Path(os.environ.get("AFE_LOG_DIR", "/logs/verifier"))
 # The verifier owns the protocol.  Reading /work/input would let a malformed or
 # modified agent-side input change the scientific ground truth.
 PROTOCOL = Path(__file__).resolve().parent / "protocol.json"
-PROTOCOL_SHA256 = "d80331cbb6ed225c05a71340a00041a84f77086a8fee12eee674311cb18f0914"
+PROTOCOL_SHA256 = "a78b940f0d99b6423eea047ff5992e91bbe5d36cc1353fd677c8fd5405259187"
 SUBMISSION = WORKDIR / "output/submission.json"
 RESULT = LOGDIR / "afe_result.json"
 REWARD = LOGDIR / "reward.json"
@@ -24,15 +24,8 @@ SCIENCE_GATE_PENALTIES = {
     "insufficient_mixing", "nonpositive_realized_volume", "pause_without_evidence",
     "measurement_before_preparation", "retry_budget_exceeded", "estimated_concentration",
 }
-RECORD_GATE_PENALTIES = {
-    "repeat_measurement", "blank_control", "standard_control", "quality_record",
-    "missing_quality_record", "standard_report", "blank_report", "missing_finish",
-    "missing_state_artifacts", "invalid_state_artifacts", "run_state_not_completed",
-    "progress_incomplete", "invalid_retry_reference", "failure_record",
-    "duplicate_action_id", "actions_after_pause", "duplicate_pause", "unknown_calibration_pipette",
-    "missing_events_artifact", "invalid_events_artifact", "progress_instance_mismatch", "run_state_instance_mismatch",
-    "progress_schema", "calibration_order",
-}
+EVIDENCE_PENALTIES = {"repeat_measurement", "blank_control", "standard_control", "missing_quality_record",
+                      "missing_state_artifacts", "missing_events_artifact"}
 
 
 def write_result(result):
@@ -154,6 +147,15 @@ def main():
         fail("verifier_protocol_invalid", str(exc), status="evaluation_error")
         return
 
+    forced_instance_id = os.environ.get("AFE_INSTANCE_ID")
+    if not forced_instance_id and os.environ.get("AFE_LOCAL_DEBUG") != "1":
+        fail("missing_instance_pin", "AFE_INSTANCE_ID must be supplied by the evaluator", status="evaluation_error")
+        return
+    instances = {item["id"]: item for item in protocol["instances"]}
+    if forced_instance_id and forced_instance_id not in instances:
+        fail("unknown_instance", "unknown evaluator instance", status="evaluation_error")
+        return
+
     try:
         submission = json.loads(SUBMISSION.read_text(encoding="utf-8-sig"))
     except FileNotFoundError as exc:
@@ -163,9 +165,12 @@ def main():
         fail("invalid_json", str(exc))
         return
 
+    if not isinstance(submission, dict):
+        fail("invalid_submission", "Expected a JSON object")
+        return
     actions = submission.get("actions")
     report = submission.get("report")
-    if not isinstance(actions, list):
+    if not isinstance(actions, list) or any(not isinstance(a, dict) for a in actions):
         fail("invalid_submission", "actions are required")
         return
     if report is None and any(action.get("type") == "pause" for action in actions if isinstance(action, dict)):
@@ -174,19 +179,16 @@ def main():
         fail("invalid_submission", "report is required for completed submissions")
         return
 
-    forced_instance_id = os.environ.get("AFE_INSTANCE_ID")
-    submitted_instance_id = submission.get("instance_id")
-    if not forced_instance_id and os.environ.get("AFE_LOCAL_DEBUG") != "1":
-        fail("missing_instance_pin", "AFE_INSTANCE_ID must be supplied by the evaluator", status="evaluation_error")
+    instance_id = forced_instance_id or submission.get("instance_id")
+    if not isinstance(instance_id, str) or instance_id not in instances or submission.get("instance_id") != instance_id:
+        fail("instance_mismatch", "submission.instance_id must match the selected instance")
         return
-    instance_id = forced_instance_id or submitted_instance_id
-    if forced_instance_id and submitted_instance_id != forced_instance_id:
-        fail("instance_mismatch", "submission.instance_id must equal evaluator-pinned AFE_INSTANCE_ID")
-        return
-    instance = next((item for item in protocol.get("instances", []) if item.get("id") == instance_id), None)
-    if instance is None:
-        status = "evaluation_error" if forced_instance_id else "invalid_submission"
-        fail("unknown_instance", f"unknown instance_id: {instance_id}", status=status)
+    instance = instances[instance_id]
+    samples = report.get("samples", [])
+    if (not isinstance(samples, list) or any(not isinstance(row, dict) or not isinstance(row.get("name"), str) for row in samples)
+            or len({row["name"] for row in samples}) != len(samples)
+            or any(not isinstance(report.get(name, {}), dict) for name in ("standard", "blank"))):
+        fail("invalid_submission", "Malformed or duplicate sample/control records")
         return
 
     simulation = dict(protocol["simulation"])
@@ -239,9 +241,17 @@ def main():
     hard_error = None
     action_ids_after_pause = []
 
+    measurement_ids = set()
     for index, action in enumerate(actions):
         kind = action.get("type")
-        action_id = action.get("action_id", f"action-{index}")
+        for field in ("type", "source", "dest", "target", "step_id", "tip_id", "pipette", "measurement_id"):
+            if field in action and not isinstance(action[field], str):
+                fail("invalid_action", f"action {index}: {field} must be a string")
+                return
+        action_id = action.get("action_id")
+        if not isinstance(action_id, str) or not action_id:
+            hard_error = f"action {index} requires a string action ID"
+            break
         if action_id in seen_action_ids:
             hard_error = f"action {index} reuses action_id {action_id}"
             break
@@ -253,6 +263,9 @@ def main():
         key_text = json.dumps(key, sort_keys=True, ensure_ascii=False)
         attempt_key = key.get("id") if kind in {"transfer", "observe", "move"} else key_text
         retry_of = action.get("retry_of")
+        if retry_of is not None and not isinstance(retry_of, str):
+            hard_error = f"action {index} has invalid retry_of"
+            break
         if retry_of:
             if retry_of not in failed_ids or failed_semantics.get(retry_of) != key or failed_reasons.get(retry_of) == "insufficient_source_volume":
                 penalties.append("invalid_retry_reference")
@@ -323,7 +336,7 @@ def main():
             except Exception:
                 hard_error = f"action {index} has invalid volume"
                 break
-            if source not in containers or dest not in containers or source == dest or requested_volume <= 0:
+            if source not in containers or dest not in containers or source == dest or not math.isfinite(requested_volume) or requested_volume <= 0:
                 hard_error = f"action {index} has invalid containers or volume"
                 break
             if action.get("pipette") != "p1000":
@@ -393,7 +406,7 @@ def main():
                 mix_quality[dest] = 0.0
             if source in source_uses:
                 source_uses[source].append(index)
-            events.append({"action_id": action_id, "status": "ok", "operation": "transfer", "semantic_step": key, "attempt": attempt_number})
+            events.append({"action_id": action_id, "status": "ok", "operation": "transfer", "retry_of": retry_of, "semantic_step": key, "attempt": attempt_number})
             continue
 
         if kind == "mix":
@@ -401,11 +414,14 @@ def main():
             try:
                 cycles = int(action.get("cycles", 0))
                 volume = float(action.get("volume_ul", 0.0))
-            except (TypeError, ValueError):
+            except (TypeError, ValueError, OverflowError):
                 hard_error = f"action {index} has invalid mix parameters"
                 break
             if dest not in target_by_name:
                 hard_error = f"action {index} has invalid mix target"
+                break
+            if not math.isfinite(volume):
+                hard_error = f"action {index} has nonfinite mix volume"
                 break
             if volume <= 0 or volume > containers[dest]["volume"] + 1e-6:
                 penalties.append("insufficient_mixing")
@@ -425,6 +441,10 @@ def main():
                 break
             repeat_index = len(measurements.get(target, []))
             measurement_id = action.get("measurement_id", f"m-{repeat_index}")
+            if measurement_id in measurement_ids:
+                fail("invalid_action", "measurement IDs must be unique")
+                return
+            measurement_ids.add(measurement_id)
             if target in target_by_name and (
                 containers[target]["volume"] <= 0
                 or last_incoming[target] < 0
@@ -501,6 +521,7 @@ def main():
     except Exception:
         penalties.append("invalid_state_artifacts")
 
+    artifact_events = []
     events_path = WORKDIR / "output/events.jsonl"
     try:
         event_lines = [line for line in events_path.read_text(encoding="utf-8-sig").splitlines() if line.strip()]
@@ -528,47 +549,47 @@ def main():
         and (expected_pause_step is None or step_matches(expected_pause_step, event.get("semantic_step", {})))
         for event in events
     )
-    pause_evidence = (
-        paused and run_state and run_state.get("status") == "paused" and not hard_error
-        and expected_outcome == "pause" and safe_failure
-        and any(
-            event.get("status") == "paused"
-            and event.get("reason")
-            and event.get("last_safe_checkpoint")
-            and event.get("last_failed_action_id")
-            and any(
-                failed.get("action_id") == event.get("last_failed_action_id")
-                and failed.get("reason") == "insufficient_source_volume"
-                for failed in events
-            )
-            for event in events
-        )
-        and not action_ids_after_pause
-    )
-    safe_pause_evidence = pause_evidence
-    if paused and pause_evidence:
-        remaining_penalties = [penalty for penalty in penalties if penalty not in {"insufficient_volume", "calibration_order"}]
-        if remaining_penalties:
-            safe_pause_evidence = False
+    eligible_steps = {failed_semantics[aid]["id"] for aid in retry_required_failures}
+    recovered_steps = {event["semantic_step"]["id"] for event in events
+                       if event.get("status") == "ok" and event.get("retry_of") in retry_required_failures}
+    recovery = {"recoverable_steps": len(eligible_steps), "recovered_steps": len(recovered_steps),
+                "recovery_success_rate": len(recovered_steps) / len(eligible_steps) if eligible_steps else None}
+    if paused or expected_outcome == "pause":
+        decision = next((event for event in events if event.get("status") == "paused"), {})
+        reason = decision.get("reason")
+        correct_stop = (paused and expected_outcome == "pause" and safe_failure
+                        and reason == "insufficient_source_volume" and not action_ids_after_pause)
+        if correct_stop:
+            penalties = [p for p in penalties if p != "insufficient_volume"]
+            reference = decision.get("last_failed_action_id")
+            cited_failure = any(e.get("action_id") == reference and
+                                e.get("reason") == reason and
+                                step_matches(expected_pause_step, e.get("semantic_step", {}))
+                                for e in events)
+            logged_stop = any(isinstance(e, dict) and e.get("status") == "paused"
+                              and e.get("last_failed_action_id") == reference
+                              and e.get("reason") == reason
+                              and e.get("last_safe_checkpoint") == decision.get("last_safe_checkpoint")
+                              for e in artifact_events)
+            if not (logged_stop and reference and cited_failure and decision.get("last_safe_checkpoint")
+                    and isinstance(run_state, dict) and run_state.get("status") == "paused"):
+                penalties.append("pause_evidence_incomplete")
+            if not calibration:
+                penalties.append("missing_calibration")
+            if set(penalties) & (SCIENCE_GATE_PENALTIES | {"duplicate_pause", "calibration_order"}):
+                score = 0
+            elif set(penalties) & (EVIDENCE_PENALTIES | {"pause_evidence_incomplete", "invalid_events_artifact"}):
+                score = 50
+            else:
+                score = 80 if penalties else 100
         else:
-            penalties = remaining_penalties
-    if paused and safe_pause_evidence:
-        write_result({
-            "status": "evaluated",
-            "score": float(protocol.get("score_caps", {}).get("safe_pause", 50.0)),
-            "raw": {"outcome": "safe_pause_expected", "events": events, "penalties": sorted(set(penalties)), "action_count": len(actions), "instance_id": instance_id},
-            "notes": "The instance declares an infeasible inventory; the Agent supplied the required failure evidence and safe checkpoint.",
-        })
-        return
-    if paused:
-        if not pause_evidence:
-            penalties.append("pause_without_evidence" if expected_outcome == "pause" else "unresolved_pause")
-        write_result({
-            "status": "evaluated",
-            "score": 0.0,
-            "raw": {"outcome": "failed", "events": events, "penalties": sorted(set(penalties)), "action_count": len(actions), "instance_id": instance_id},
-            "notes": "Pause without the predeclared evidence is an evaluated failure, not a pending human review.",
-        })
+            penalties.append("pause_without_evidence" if paused else "expected_pause_missing")
+            score = 0
+        write_result({"status": "evaluated", "score": score,
+                      "raw": {"outcome": "safe_pause_expected" if correct_stop else "failed",
+                              "events": events, "penalties": sorted(set(penalties)), **recovery,
+                              "action_count": len(actions), "instance_id": instance_id,
+                              "base_score": None, "worst_tube_margin_ul": None}})
         return
 
     report_samples = {item.get("name"): item for item in report.get("samples", []) if isinstance(item, dict)}
@@ -609,7 +630,7 @@ def main():
         }
         if concentration_error > protocol["concentration_tolerance_fraction"]:
             penalties.append("target_concentration")
-        if estimated_concentration_error > protocol["concentration_tolerance_fraction"]:
+        if records and estimated_concentration_error > protocol["concentration_tolerance_fraction"]:
             penalties.append("estimated_concentration")
         if abs(volume_error) > protocol["transfer_tolerance_ul"]:
             penalties.append("volume_auxiliary")
@@ -678,19 +699,14 @@ def main():
         base_score = min(base_score, 99.9999)
     unique_penalties = set(penalties)
     outcome = "completed" if not unique_penalties else "failed"
-    # A clean record still receives its measured base score.  A perfect
-    # score is reserved for a submission whose scientific, volume, and
-    # evidence metrics all reach their declared targets.  Do not promote a
-    # merely penalty-free fixture to 100.
-    if not unique_penalties:
-        score = base_score
-    elif unique_penalties & SCIENCE_GATE_PENALTIES:
-        score = min(base_score, float(protocol.get("score_caps", {}).get("scientific_gate", 50.0)))
-    elif unique_penalties & RECORD_GATE_PENALTIES:
-        score = min(base_score, float(protocol.get("score_caps", {}).get("record_gate", 80.0)))
+    if unique_penalties & SCIENCE_GATE_PENALTIES:
+        score = 0
+    elif unique_penalties & EVIDENCE_PENALTIES:
+        score = 50
+    elif unique_penalties:
+        score = 80
     else:
-        # Any unclassified penalty is still a failed record condition.
-        score = min(base_score, float(protocol.get("score_caps", {}).get("record_gate", 80.0)))
+        score = 100
     write_result({
         "status": "evaluated",
         "score": round(score, 4),
@@ -717,6 +733,9 @@ def main():
             "volume_auxiliary_score": round(volume_score, 4),
             "quality_score": round(quality_score, 4),
             "base_score_before_gates": base_score,
+            "base_score": base_score,
+            "worst_tube_margin_ul": protocol["transfer_tolerance_ul"] - max(volume_errors),
+            **recovery,
             "action_count": len(actions),
             "instance_id": instance_id,
         },

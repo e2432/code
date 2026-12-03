@@ -92,7 +92,7 @@
       "id": "position_label_error"
     }
   ],
-  "version": "0.5.3",
+  "version": "0.5.4",
   "assay": {
     "enabled": false,
     "note": "Standard and blank are volume-quality controls until an independent concentration readout is implemented."
