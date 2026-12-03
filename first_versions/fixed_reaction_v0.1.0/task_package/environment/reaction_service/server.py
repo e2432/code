@@ -91,7 +91,13 @@ class Handler(BaseHTTPRequestHandler):
                 value = 1.0
                 return measure("turbidity", {"time_s": action.get("time_s"), "value": value})
             if kind == "stir":
-                state["stir_s"] += int(action.get("seconds", 0))
+                seconds = action.get("seconds")
+                if type(seconds) is not int or seconds <= 0:
+                    request.update(status="rejected", counted=False, error_code="invalid_stir_duration")
+                    save(state)
+                    return self.reply(200, {"status": "failed", "reason": "invalid_stir_duration"})
+                request["seconds"] = seconds
+                state["stir_s"] += seconds
             if kind == "filter":
                 state["filtered"] = True
             if kind == "dry":

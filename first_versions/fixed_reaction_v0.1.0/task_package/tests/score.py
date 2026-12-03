@@ -1,7 +1,7 @@
 import json, math, os
 from pathlib import Path
 WORK=Path(os.environ.get("AFE_WORKDIR","/work")); LOG=Path(os.environ.get("AFE_LOG_DIR","/logs/verifier")); SNAP=Path(os.environ.get("AFE_REACTION_SNAPSHOT","/reaction_snapshot/session.json"))
-SCIENCE_PENALTIES = {"constant_mass_failed", "checkpoint_failed", "blank_failed", "yield_out_of_range", "result_mismatch", "required_action_missing"}
+SCIENCE_PENALTIES = {"stir_duration_short", "constant_mass_failed", "checkpoint_failed", "blank_failed", "yield_out_of_range", "result_mismatch", "required_action_missing"}
 EVIDENCE_PENALTIES = {"checkpoint_or_postprocess_missing", "yield_mismatch"}
 RECORD_PENALTIES = {"quality_record_missing"}
 def out(result):
@@ -95,6 +95,19 @@ def main():
     required=("observe","measure_reagent","dispense","stir","sample_aliquot","filter_aliquot","measure_blank","measure_residual_ca","measure_turbidity","filter","wash","tare_filter","dry","weigh_product","finish")
     for kind in required:
         if kind not in types: penalties.append("required_action_missing")
+    stir_seconds = 0
+    for action in recorded_actions:
+        if action.get("status") != "accepted":
+            continue
+        if action["type"] == "stir":
+            seconds = action.get("seconds")
+            if type(seconds) is not int or seconds <= 0:
+                return error("evaluation_error", "stir_ledger_invalid", "Missing valid stirring duration.")
+            stir_seconds += seconds
+        if action["type"] in {"sample_aliquot", "measure_residual_ca", "measure_turbidity"} and stir_seconds < 120:
+            penalties.append("stir_duration_short")
+    if stir_seconds != snap.get("stir_s"):
+        return error("evaluation_error", "stir_ledger_invalid", "Stirring time differs from the ledger.")
     residual_ca = snap.get("residual_ca", [])
     turbidity = snap.get("turbidity", [])
     blanks = snap.get("blank_measurements", [])
