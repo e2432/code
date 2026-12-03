@@ -1,5 +1,4 @@
 """Export one coherent ledger after the runner has stopped the solving agent."""
-import json
 import os
 from pathlib import Path
 

@@ -51,6 +51,10 @@ class Session:
     def request(self, action):
         if self.closed or not isinstance(action, dict):
             return {"status": "invalid", "reason": "session_closed_or_invalid_action"}
+        try:
+            score.canonical(action)
+        except (TypeError, ValueError) as exc:
+            return {"status": "invalid", "reason": str(exc)}
         self.actions.append(action)
         try:
             response = next(self.engine)

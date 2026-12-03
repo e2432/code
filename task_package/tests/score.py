@@ -304,11 +304,11 @@ def replay(protocol, instance, actions, report=None):
     calibration_indices = []
     finished = False
     paused = False
-    pause_index = None
     action_ids_after_pause = []
 
     from dilution_motion import Bench
     bench = Bench()
+    scheduled_pending = {}
     docking_pending = {}
     dock_misses = {}
     motion_checks = []
@@ -333,6 +333,9 @@ def replay(protocol, instance, actions, report=None):
         retry_of = action.get("retry_of")
         if retry_of is not None and not isinstance(retry_of, str):
             raise ValueError(f"action {index} has invalid retry_of")
+        scheduled_id = scheduled_pending.get(key_text)
+        if scheduled_id and retry_of != scheduled_id:
+            raise ValueError("scheduled retry must cite the outstanding failure")
         pending = docking_pending.get(key_text)
         if pending and (retry_of != pending or dock_misses[pending]["exhausted"]):
             raise ValueError("docking retry must cite the outstanding recoverable miss")
@@ -359,7 +362,21 @@ def replay(protocol, instance, actions, report=None):
 
         motion = bench.run(action)
         motion_checks.append(motion)
-        if not motion["ok"] and not scheduled_reason:
+        if scheduled_id:
+            del scheduled_pending[key_text]
+        if scheduled_reason:
+            can_retry = attempt_number < max_attempts
+            if can_retry:
+                scheduled_pending[key_text] = action_id
+                failed_ids.add(action_id)
+                retry_required_failures.add(action_id)
+                failed_semantics[action_id] = key
+                failed_reasons[action_id] = scheduled_reason
+            events.append({"action_id": action_id, "status": "failed", "reason": scheduled_reason,
+                           "retry_required": can_retry, "semantic_step": key, "attempt": attempt_number})
+            yield {**events[-1], "motion": motion}
+            continue
+        if not motion["ok"]:
             exhausted = pending is not None or (attempt_number is not None and attempt_number >= max_attempts)
             if pending:
                 del dock_misses[pending]
@@ -372,7 +389,7 @@ def replay(protocol, instance, actions, report=None):
                            "semantic_step": key, "retry_required": not exhausted})
             yield {**events[-1], "motion": motion}
             continue
-        if pending and motion["ok"] and scheduled_reason != "retry_budget_exceeded":
+        if pending:
             del docking_pending[key_text]
             del dock_misses[pending]
 
@@ -392,18 +409,6 @@ def replay(protocol, instance, actions, report=None):
             continue
 
         if kind in {"observe", "move"}:
-            if scheduled_reason == "retry_budget_exceeded":
-                events.append({"action_id": action_id, "status": "failed", "reason": scheduled_reason, "retry_required": scheduled_reason != "retry_budget_exceeded", "semantic_step": key, "attempt": attempt_number})
-                yield {**events[-1], "motion": motion}
-                continue
-            if scheduled_reason:
-                failed_ids.add(action_id)
-                retry_required_failures.add(action_id)
-                failed_semantics[action_id] = key
-                failed_reasons[action_id] = scheduled_reason
-                events.append({"action_id": action_id, "status": "failed", "reason": scheduled_reason, "retry_required": scheduled_reason != "retry_budget_exceeded", "semantic_step": key, "attempt": attempt_number})
-                yield {**events[-1], "motion": motion}
-                continue
             events.append({"action_id": action_id, "status": "ok", "operation": kind, "retry_of": retry_of, "semantic_step": key, "attempt": attempt_number})
             yield {**events[-1], "motion": motion}
             continue
@@ -423,18 +428,6 @@ def replay(protocol, instance, actions, report=None):
             spec = protocol["pipettes"]["p1000"]
             if requested_volume < spec["min_ul"] or requested_volume > spec["max_ul"]:
                 raise ValueError(f"action {index} violates p1000 range")
-            if scheduled_reason == "retry_budget_exceeded":
-                events.append({"action_id": action_id, "status": "failed", "reason": scheduled_reason, "retry_required": scheduled_reason != "retry_budget_exceeded", "semantic_step": key, "attempt": attempt_number})
-                yield {**events[-1], "motion": motion}
-                continue
-            if scheduled_reason:
-                failed_ids.add(action_id)
-                retry_required_failures.add(action_id)
-                failed_semantics[action_id] = key
-                failed_reasons[action_id] = scheduled_reason
-                events.append({"action_id": action_id, "status": "failed", "reason": scheduled_reason, "retry_required": scheduled_reason != "retry_budget_exceeded", "semantic_step": key, "attempt": attempt_number})
-                yield {**events[-1], "motion": motion}
-                continue
             tip_id = action.get("tip_id")
             if not tip_id:
                 raise ValueError(f"action {index} is missing tip_id")
@@ -545,7 +538,6 @@ def replay(protocol, instance, actions, report=None):
             if paused:
                 penalties.append("duplicate_pause")
             paused = True
-            pause_index = index
             events.append({"action_id": action_id, "status": "paused", "reason": action.get("reason"), "last_safe_checkpoint": action.get("last_safe_checkpoint"), "last_failed_action_id": action.get("last_failed_action_id")})
             yield {**events[-1], "motion": motion}
             continue
