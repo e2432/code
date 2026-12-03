@@ -1,0 +1,341 @@
+[
+  {
+    "task": "dilution",
+    "index": 0,
+    "initial": {
+      "score": 0,
+      "status": "evaluated",
+      "issues": [
+        "insufficient_volume",
+        "pause_without_evidence"
+      ]
+    },
+    "frozen": {
+      "score": 100,
+      "status": "evaluated",
+      "issues": []
+    }
+  },
+  {
+    "task": "dilution",
+    "index": 1,
+    "initial": {
+      "score": 0,
+      "status": "evaluated",
+      "issues": [
+        "insufficient_volume",
+        "pause_without_evidence"
+      ]
+    },
+    "frozen": {
+      "score": 100,
+      "status": "evaluated",
+      "issues": []
+    }
+  },
+  {
+    "task": "dilution",
+    "index": 2,
+    "initial": {
+      "score": 50,
+      "status": "evaluated",
+      "issues": [
+        "pause_evidence_incomplete",
+        "pause_progress_mismatch"
+      ]
+    },
+    "frozen": {
+      "score": 100,
+      "status": "evaluated",
+      "issues": []
+    }
+  },
+  {
+    "task": "dilution",
+    "index": 3,
+    "initial": {
+      "score": 50,
+      "status": "evaluated",
+      "issues": [
+        "pause_progress_mismatch"
+      ]
+    },
+    "frozen": {
+      "score": 100,
+      "status": "evaluated",
+      "issues": []
+    }
+  },
+  {
+    "task": "multiwell",
+    "index": 0,
+    "initial": {
+      "score": 0,
+      "status": "evaluated",
+      "issues": [
+        "classification",
+        "estimate_mismatch"
+      ]
+    },
+    "frozen": {
+      "score": 100,
+      "status": "evaluated",
+      "issues": []
+    }
+  },
+  {
+    "task": "multiwell",
+    "index": 1,
+    "initial": {
+      "score": 0,
+      "status": "evaluated",
+      "issues": [
+        "classification",
+        "estimate_mismatch"
+      ]
+    },
+    "frozen": {
+      "score": 100,
+      "status": "evaluated",
+      "issues": []
+    }
+  },
+  {
+    "task": "multiwell",
+    "index": 2,
+    "initial": {
+      "score": 0,
+      "status": "evaluated",
+      "issues": [
+        "classification",
+        "estimate_mismatch"
+      ]
+    },
+    "frozen": {
+      "score": 100,
+      "status": "evaluated",
+      "issues": []
+    }
+  },
+  {
+    "task": "multiwell",
+    "index": 3,
+    "initial": {
+      "score": 0,
+      "status": "evaluated",
+      "issues": [
+        "classification",
+        "estimate_mismatch"
+      ]
+    },
+    "frozen": {
+      "score": 100,
+      "status": "evaluated",
+      "issues": []
+    }
+  },
+  {
+    "task": "microscopy",
+    "index": 0,
+    "initial": {
+      "score": 100,
+      "status": "evaluated",
+      "issues": []
+    },
+    "frozen": {
+      "score": 100,
+      "status": "evaluated",
+      "issues": []
+    }
+  },
+  {
+    "task": "microscopy",
+    "index": 1,
+    "initial": {
+      "score": 0,
+      "status": "evaluated",
+      "issues": [
+        "detection_mismatch",
+        "result_mismatch"
+      ]
+    },
+    "frozen": {
+      "score": 100,
+      "status": "evaluated",
+      "issues": []
+    }
+  },
+  {
+    "task": "microscopy",
+    "index": 2,
+    "initial": {
+      "score": 0,
+      "status": "evaluated",
+      "issues": [
+        "detection_mismatch",
+        "result_mismatch"
+      ]
+    },
+    "frozen": {
+      "score": 100,
+      "status": "evaluated",
+      "issues": []
+    }
+  },
+  {
+    "task": "microscopy",
+    "index": 3,
+    "initial": {
+      "score": 0,
+      "status": "evaluated",
+      "issues": [
+        "detection_mismatch",
+        "result_mismatch"
+      ]
+    },
+    "frozen": {
+      "score": 100,
+      "status": "evaluated",
+      "issues": []
+    }
+  },
+  {
+    "task": "xrd",
+    "index": 0,
+    "initial": {
+      "score": 0,
+      "status": "evaluated",
+      "issues": [
+        "diagnostic_peaks",
+        "phase_mismatch"
+      ]
+    },
+    "frozen": {
+      "score": 100,
+      "status": "evaluated",
+      "issues": []
+    }
+  },
+  {
+    "task": "xrd",
+    "index": 1,
+    "initial": {
+      "score": 100,
+      "status": "evaluated",
+      "issues": []
+    },
+    "frozen": {
+      "score": 100,
+      "status": "evaluated",
+      "issues": []
+    }
+  },
+  {
+    "task": "xrd",
+    "index": 2,
+    "initial": {
+      "score": 0,
+      "status": "evaluated",
+      "issues": [
+        "diagnostic_peaks",
+        "phase_mismatch"
+      ]
+    },
+    "frozen": {
+      "score": 100,
+      "status": "evaluated",
+      "issues": []
+    }
+  },
+  {
+    "task": "xrd",
+    "index": 3,
+    "initial": {
+      "score": 0,
+      "status": "evaluated",
+      "issues": [
+        "diagnostic_peaks",
+        "phase_mismatch"
+      ]
+    },
+    "frozen": {
+      "score": 100,
+      "status": "evaluated",
+      "issues": []
+    }
+  },
+  {
+    "task": "fixed_reaction",
+    "index": 0,
+    "initial": {
+      "score": 0,
+      "status": "evaluated",
+      "issues": [
+        "result_mismatch",
+        "yield_mismatch"
+      ]
+    },
+    "frozen": {
+      "score": 0,
+      "status": "evaluated",
+      "issues": [
+        "result_mismatch"
+      ]
+    }
+  },
+  {
+    "task": "fixed_reaction",
+    "index": 1,
+    "initial": {
+      "score": 50,
+      "status": "evaluated",
+      "issues": [
+        "yield_mismatch"
+      ]
+    },
+    "frozen": {
+      "score": 0,
+      "status": "evaluated",
+      "issues": [
+        "result_mismatch"
+      ]
+    }
+  },
+  {
+    "task": "fixed_reaction",
+    "index": 2,
+    "initial": {
+      "score": 0,
+      "status": "evaluated",
+      "issues": [
+        "result_mismatch",
+        "yield_mismatch"
+      ]
+    },
+    "frozen": {
+      "score": 0,
+      "status": "evaluated",
+      "issues": [
+        "result_mismatch"
+      ]
+    }
+  },
+  {
+    "task": "fixed_reaction",
+    "index": 3,
+    "initial": {
+      "score": 50,
+      "status": "evaluated",
+      "issues": [
+        "yield_mismatch"
+      ]
+    },
+    "frozen": {
+      "score": 0,
+      "status": "evaluated",
+      "issues": [
+        "result_mismatch"
+      ]
+    }
+  }
+]
