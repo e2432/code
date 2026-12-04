@@ -28,7 +28,10 @@ def main():
     root = args.evidence.resolve()
     release = root / "release"
     with zipfile.ZipFile(args.archive) as bundle:
-        info = json.loads(bundle.read("supplementary/BUILD_INFO.json"))
+        info_path = "补充材料/BUILD_INFO.json"
+        if info_path not in bundle.namelist():
+            info_path = "supplementary/BUILD_INFO.json"
+        info = json.loads(bundle.read(info_path))
         commit = info["commit"]
         prefix = "tasks/serial_dilution/" if git("ls-tree", commit, "--", "tasks/serial_dilution") else ""
         files = {}

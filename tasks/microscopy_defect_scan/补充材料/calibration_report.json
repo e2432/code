@@ -1,0 +1,12 @@
+{
+  "status": "pending",
+  "package_version": "0.1.2-alpha",
+  "evidence_level": "finite_synthetic_workflow",
+  "pending": [
+    "independent_scientific_calibration"
+  ],
+  "validation": "validation/qualified-services/microscopy-defect-scan/review.json",
+  "native_harbor": "prior_release_verified_on_wp",
+  "source": "Author-generated synthetic service and fixtures. AFE protocol 1.0, template 1.0.1.",
+  "native_harbor_evidence": "验证记录.md"
+}

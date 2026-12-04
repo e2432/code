@@ -26,7 +26,8 @@ PACKAGES = {
     "fixed-reaction": "tasks/fixed_reaction/",
 }
 EXTRA = ("docs/VALIDATION_SUMMARY.md", "docs/sources.md", "docs/服务器验证回传数据清单.md")
-INFO = "supplementary/BUILD_INFO.json"
+MATERIALS = "补充材料"
+INFO = MATERIALS + "/BUILD_INFO.json"
 
 
 def git(*args, data=None):
@@ -38,7 +39,7 @@ def package_files(commit, prefix):
     slug = next(name for name, directory in PACKAGES.items() if directory == prefix)
     if not git("ls-tree", commit, "--", prefix.rstrip("/")):
         prefix = LEGACY_PREFIX[slug]
-    paths = [prefix + "task_package", prefix + "supplementary", *(EXTRA if slug == "serial-dilution-pipetting" else [])]
+    paths = [prefix + "task_package", prefix + MATERIALS, *(EXTRA if slug == "serial-dilution-pipetting" else [])]
     entries = []
     for entry in git("ls-tree", "-rz", commit, "--", *paths).split(b"\0"):
         if not entry:
@@ -48,7 +49,7 @@ def package_files(commit, prefix):
         if mode not in (b"100644", b"100755") or kind != b"blob":
             raise ValueError(f"Unexpected entry: {raw_path!r}")
         path = raw_path.decode()
-        name = "supplementary/" + Path(path).name if path in EXTRA else path.removeprefix(prefix)
+        name = MATERIALS + "/" + Path(path).name if path in EXTRA else path.removeprefix(prefix)
         entries.append((name, int(mode, 8), oid))
     stream = io.BytesIO(git("cat-file", "--batch", data=b"".join(oid + b"\n" for _, _, oid in entries)))
     files = {}
