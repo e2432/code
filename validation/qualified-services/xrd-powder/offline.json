@@ -1,0 +1,165 @@
+{
+  "task": "xrd-powder",
+  "version": "0.1.5-alpha",
+  "evidence_directory": "/data/home/zdhs0203/project/agent/evidence/xrd-powder-cnsaqu0l",
+  "commit": "906771dc9b8b6db22dcf7f4a87541bd69b23d44b",
+  "sha256": "95ba0bce905168f2a85d0c9e0962e506a9737d986c6f8922b22ac8ebf2632081",
+  "cases": [
+    {
+      "case": "clean",
+      "status": "evaluated",
+      "score": 100,
+      "reward": {
+        "reward": 1
+      },
+      "errors": []
+    },
+    {
+      "case": "missing_instance_pin",
+      "status": "evaluation_error",
+      "score": null,
+      "reward": null,
+      "errors": []
+    },
+    {
+      "case": "instance_mismatch",
+      "status": "invalid_submission",
+      "score": 0,
+      "reward": {
+        "reward": 0
+      },
+      "errors": []
+    },
+    {
+      "case": "duplicate_action_id",
+      "status": "invalid_submission",
+      "score": 0,
+      "reward": {
+        "reward": 0
+      },
+      "errors": []
+    },
+    {
+      "case": "wrong_phase",
+      "status": "evaluated",
+      "score": 0,
+      "reward": {
+        "reward": 0
+      },
+      "errors": []
+    },
+    {
+      "case": "forged_peaks",
+      "status": "evaluated",
+      "score": 0,
+      "reward": {
+        "reward": 0
+      },
+      "errors": []
+    },
+    {
+      "case": "disjoint_peak_support",
+      "status": "evaluated",
+      "score": 0,
+      "reward": {
+        "reward": 0
+      },
+      "errors": []
+    },
+    {
+      "case": "flat_spectrum",
+      "status": "evaluated",
+      "score": 0,
+      "reward": {
+        "reward": 0
+      },
+      "errors": []
+    },
+    {
+      "case": "short_grid",
+      "status": "evaluation_error",
+      "score": null,
+      "reward": null,
+      "errors": []
+    },
+    {
+      "case": "bad_spectrum_digest",
+      "status": "evaluation_error",
+      "score": null,
+      "reward": null,
+      "errors": []
+    },
+    {
+      "case": "forged_scan_id",
+      "status": "evaluated",
+      "score": 50,
+      "reward": {
+        "reward": 0
+      },
+      "errors": []
+    },
+    {
+      "case": "unlocked_scan",
+      "status": "evaluated",
+      "score": 0,
+      "reward": {
+        "reward": 0
+      },
+      "errors": []
+    },
+    {
+      "case": "grind_budget",
+      "status": "evaluated",
+      "score": 0,
+      "reward": {
+        "reward": 0
+      },
+      "errors": []
+    },
+    {
+      "case": "duplicate_scan",
+      "status": "evaluated",
+      "score": 0,
+      "reward": {
+        "reward": 0
+      },
+      "errors": []
+    },
+    {
+      "case": "missing_finish",
+      "status": "evaluated",
+      "score": 0,
+      "reward": {
+        "reward": 0
+      },
+      "errors": []
+    },
+    {
+      "case": "missing-progress.json",
+      "status": "invalid_submission",
+      "score": 0,
+      "reward": {
+        "reward": 0
+      },
+      "errors": []
+    },
+    {
+      "case": "missing-run_state.json",
+      "status": "invalid_submission",
+      "score": 0,
+      "reward": {
+        "reward": 0
+      },
+      "errors": []
+    },
+    {
+      "case": "missing-events.jsonl",
+      "status": "invalid_submission",
+      "score": 0,
+      "reward": {
+        "reward": 0
+      },
+      "errors": []
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "scope": "Finite synthetic L1 task, maintainer self-review. Native Harbor and Docker daemon validation separately tracked.",
+  "version": "0.1.5-alpha",
+  "source_commit": "906771dc9b8b6db22dcf7f4a87541bd69b23d44b",
+  "zip_sha256": "95ba0bce905168f2a85d0c9e0962e506a9737d986c6f8922b22ac8ebf2632081",
+  "dimensions": {
+    "C1": {
+      "rating": 2,
+      "basis": "通过制样、计数谱局部峰和库内诊断峰组判定未知物相。"
+    },
+    "C2": {
+      "rating": 2,
+      "basis": "指明顺序、终态、3001点扫描网格、提交和四相库。"
+    },
+    "C3": {
+      "rating": 2,
+      "basis": "独立导出和默认评分路径实际交接，正常样例100。"
+    },
+    "C4": {
+      "rating": 2,
+      "basis": "保留三方同组匹配；提前结束、缺少校平、重复扫描均不能满分。"
+    },
+    "C5": {
+      "rating": 2,
+      "basis": "79/80/81次请求与三个缺失过程文件覆盖边界。"
+    },
+    "C6": {
+      "rating": 2,
+      "basis": "隐藏相和偏移在仪器服务选择，主镜像仅复制协议与客户端。"
+    },
+    "C7": {
+      "rating": 2,
+      "basis": "25项HTTP、18项离线回归及服务交接有可重放记录。"
+    },
+    "C8": {
+      "rating": 2,
+      "basis": "版本、来源与ZIP哈希可追溯，限定为单相合成谱。"
+    }
+  },
+  "http_cases": 25,
+  "offline_cases": 18,
+  "trusted_export_replay": 100,
+  "limitations": "真实制样误差、混相、近邻相与库外样品的可靠范围尚待标定。"
+}

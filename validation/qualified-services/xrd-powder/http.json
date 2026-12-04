@@ -1,0 +1,289 @@
+{
+  "task": "xrd-powder",
+  "version": "0.1.5-alpha",
+  "evidence_directory": "/data/home/zdhs0203/project/agent/evidence/xrd-powder-8gf6nbw4",
+  "commit": "707f8b34b8475583280cdafeda6aa9efd1f191c8",
+  "cases": [
+    {
+      "case": "reference",
+      "expected_score": 100,
+      "score": 100,
+      "status": "evaluated",
+      "signals": "a61b0a079aa332711067daf605e3d8f2406b1ee0abc34cf5f29917430d4170fd",
+      "rejected": [],
+      "result": "calcite",
+      "penalties": []
+    },
+    {
+      "case": "challenge-0",
+      "expected_score": 100,
+      "score": 100,
+      "status": "evaluated",
+      "signals": "e600a377c8c01aec22fcd7d2672fcfd3bb6e980e7a4f1390cef4fd502cdf1f63",
+      "rejected": [],
+      "result": "aragonite",
+      "penalties": []
+    },
+    {
+      "case": "challenge-1",
+      "expected_score": 100,
+      "score": 100,
+      "status": "evaluated",
+      "signals": "4ff0f856fe56e92aaac5a7e307153b767817690aecb4f08945344150c41eebe5",
+      "rejected": [],
+      "result": "calcite",
+      "penalties": []
+    },
+    {
+      "case": "challenge-2",
+      "expected_score": 100,
+      "score": 100,
+      "status": "evaluated",
+      "signals": "da9c02d690fea308215c1b7d435f3d6bafebff44da15e6401ca1b2724209797f",
+      "rejected": [],
+      "result": "halite",
+      "penalties": []
+    },
+    {
+      "case": "challenge-3",
+      "expected_score": 100,
+      "score": 100,
+      "status": "evaluated",
+      "signals": "cef41e8bdf2e29f50057a8b5315006ae6476ba9ecd9608d078767fa47bcdf2c8",
+      "rejected": [],
+      "result": "quartz",
+      "penalties": []
+    },
+    {
+      "case": "challenge-4",
+      "expected_score": 100,
+      "score": 100,
+      "status": "evaluated",
+      "signals": "4180c61f4280db0fd537b5d5b2406747aa6cb6fd0efdd8a7b762b9ae244f23dd",
+      "rejected": [],
+      "result": "aragonite",
+      "penalties": []
+    },
+    {
+      "case": "challenge-5",
+      "expected_score": 100,
+      "score": 100,
+      "status": "evaluated",
+      "signals": "a0492ee43b2cd7212ee4f079bb9322130c2efc5e5918f0b5ef2ea13d9aeb199b",
+      "rejected": [],
+      "result": "calcite",
+      "penalties": []
+    },
+    {
+      "case": "challenge-6",
+      "expected_score": 100,
+      "score": 100,
+      "status": "evaluated",
+      "signals": "d2a39a0116bda9189ab7ff1b9c3ee6182beb71e1d2b2e5668bc659de0e1dd742",
+      "rejected": [],
+      "result": "halite",
+      "penalties": []
+    },
+    {
+      "case": "challenge-7",
+      "expected_score": 100,
+      "score": 100,
+      "status": "evaluated",
+      "signals": "d2d044c6ed9ad22cc58b4bc26e8ac1feba5672a1fc94d8ff35cfb3a96f8e9d6e",
+      "rejected": [],
+      "result": "quartz",
+      "penalties": []
+    },
+    {
+      "case": "challenge-8",
+      "expected_score": 100,
+      "score": 100,
+      "status": "evaluated",
+      "signals": "95de7e1d346b0eae1d2768ef3c4364007e415878cbfef0e69423ee4bb33814f8",
+      "rejected": [],
+      "result": "aragonite",
+      "penalties": []
+    },
+    {
+      "case": "challenge-9",
+      "expected_score": 100,
+      "score": 100,
+      "status": "evaluated",
+      "signals": "51cda61a2f33e8a05ab95c05d2ddba15fd67b023de1b232bea5bf9a77fa5bb72",
+      "rejected": [],
+      "result": "calcite",
+      "penalties": []
+    },
+    {
+      "case": "challenge-10",
+      "expected_score": 100,
+      "score": 100,
+      "status": "evaluated",
+      "signals": "16bd58a07e8bcbcff575578dd4a7db442af691120ece66619d84853557bdf805",
+      "rejected": [],
+      "result": "halite",
+      "penalties": []
+    },
+    {
+      "case": "challenge-11",
+      "expected_score": 100,
+      "score": 100,
+      "status": "evaluated",
+      "signals": "6d8cf86bc2e1257ca9bf437a9ca7655ffcecab24853304f9fd19d1100e2c8541",
+      "rejected": [],
+      "result": "quartz",
+      "penalties": []
+    },
+    {
+      "case": "challenge-12",
+      "expected_score": 100,
+      "score": 100,
+      "status": "evaluated",
+      "signals": "ddb4c81ebda966cfd9845c0e970d2f0958c1d26d39485743acf46e77e87c5844",
+      "rejected": [],
+      "result": "aragonite",
+      "penalties": []
+    },
+    {
+      "case": "challenge-13",
+      "expected_score": 100,
+      "score": 100,
+      "status": "evaluated",
+      "signals": "85e3762fff053e405ee0dd24e2f07f3a70423889947cc92ab1fec785ed6e47c3",
+      "rejected": [],
+      "result": "calcite",
+      "penalties": []
+    },
+    {
+      "case": "challenge-14",
+      "expected_score": 100,
+      "score": 100,
+      "status": "evaluated",
+      "signals": "2a878cc965aaf9aac9c284600eaf568107b0f39b10bba057a494ec3638bdeb17",
+      "rejected": [],
+      "result": "halite",
+      "penalties": []
+    },
+    {
+      "case": "challenge-15",
+      "expected_score": 100,
+      "score": 100,
+      "status": "evaluated",
+      "signals": "600de26a5a93d69d0be358f13b017617642fe6b93ac645b6f3f915cfe332caa3",
+      "rejected": [],
+      "result": "quartz",
+      "penalties": []
+    },
+    {
+      "case": "finish-first",
+      "expected_score": 0,
+      "score": 0,
+      "status": "evaluated",
+      "signals": "a61b0a079aa332711067daf605e3d8f2406b1ee0abc34cf5f29917430d4170fd",
+      "rejected": [
+        "scan_before_finish"
+      ],
+      "result": "calcite",
+      "penalties": [
+        "required_action_missing"
+      ]
+    },
+    {
+      "case": "finish-before-scan",
+      "expected_score": 0,
+      "score": 0,
+      "status": "evaluated",
+      "signals": "a61b0a079aa332711067daf605e3d8f2406b1ee0abc34cf5f29917430d4170fd",
+      "rejected": [
+        "scan_before_finish"
+      ],
+      "result": "calcite",
+      "penalties": [
+        "required_action_missing"
+      ]
+    },
+    {
+      "case": "after-finish",
+      "expected_score": 0,
+      "score": 0,
+      "status": "evaluated",
+      "signals": "a61b0a079aa332711067daf605e3d8f2406b1ee0abc34cf5f29917430d4170fd",
+      "rejected": [
+        "session_finished"
+      ],
+      "result": "calcite",
+      "penalties": [
+        "required_action_missing"
+      ]
+    },
+    {
+      "case": "missing-level",
+      "expected_score": 0,
+      "score": 0,
+      "status": "evaluated",
+      "signals": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "rejected": [
+        "preparation_order",
+        "preparation_order",
+        "preparation_order",
+        "scan_before_finish"
+      ],
+      "result": "unknown",
+      "penalties": [
+        "phase_mismatch",
+        "required_action_missing",
+        "scan_evidence_missing",
+        "scan_not_ready"
+      ]
+    },
+    {
+      "case": "second-scan",
+      "expected_score": 0,
+      "score": 0,
+      "status": "evaluated",
+      "signals": "a61b0a079aa332711067daf605e3d8f2406b1ee0abc34cf5f29917430d4170fd",
+      "rejected": [
+        "scan_budget_exhausted"
+      ],
+      "result": "calcite",
+      "penalties": [
+        "required_action_missing"
+      ]
+    },
+    {
+      "case": "actions-79",
+      "expected_score": 100,
+      "score": 100,
+      "status": "evaluated",
+      "signals": "a61b0a079aa332711067daf605e3d8f2406b1ee0abc34cf5f29917430d4170fd",
+      "rejected": [],
+      "result": "calcite",
+      "penalties": []
+    },
+    {
+      "case": "actions-80",
+      "expected_score": 100,
+      "score": 100,
+      "status": "evaluated",
+      "signals": "a61b0a079aa332711067daf605e3d8f2406b1ee0abc34cf5f29917430d4170fd",
+      "rejected": [],
+      "result": "calcite",
+      "penalties": []
+    },
+    {
+      "case": "actions-81",
+      "expected_score": 0,
+      "score": 0,
+      "status": "evaluated",
+      "signals": "a61b0a079aa332711067daf605e3d8f2406b1ee0abc34cf5f29917430d4170fd",
+      "rejected": [
+        "max_actions_exceeded"
+      ],
+      "result": "calcite",
+      "penalties": [
+        "budget_exceeded",
+        "required_action_missing"
+      ]
+    }
+  ]
+}
