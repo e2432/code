@@ -59,6 +59,9 @@ def run(task, path, plan, config, protocol):
     sub = bridge.build_submission(context, {})
     sub["actions"] = actions_from_snapshot(state)
     write_json(path / "output/submission.json", sub)
+    if (verifier(task).parent / "process_records.py").is_file():
+        from process_fixtures import write_process
+        write_process(path / "output", sub)
     env = dict(os.environ, AFE_INSTANCE_ID=pin, AFE_WORKDIR=str(path), AFE_LOG_DIR=str(path),
                **{TASK_INFO[task]["snapshot_env"]: str(snapshot)})
     subprocess.run([sys.executable, str(verifier(task))], env=env, check=True)

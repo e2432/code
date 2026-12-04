@@ -31,6 +31,11 @@ def run_case(package, service, case, case_dir, image):
     if "mutate" in case:
         case["mutate"](sub, state)
     (output / "submission.json").write_text(json.dumps(sub), encoding="utf-8")
+    if (package / "tests/process_records.py").is_file():
+        from process_fixtures import write_process
+        write_process(output, sub)
+        if case.get("omit_artifact"):
+            (output / case["omit_artifact"]).unlink()
     cmd = ["apptainer", "exec", "--cleanenv", "--containall", "--net", "--network", "none",
            "--no-mount", "hostfs,cwd,bind-paths", "--pwd", "/tmp",
            "-B", f"{package}/tests:/tests:ro", "-B", f"{output}:/work/output:ro",

@@ -1,6 +1,6 @@
 # 多孔板生物实验任务
 
-版本 v0.1.4-alpha，等级 AFE L1。第一版的标定、Compose 联调和 Harbor 回放尚未完成。
+版本 v0.1.5-alpha，等级 AFE L1。本版采用确定性的合成仪器模型。
 
 目标是按公开终点荧光 SOP 完成 96 孔板的加样、混匀、孵育和读板，使用预装标准孔的曲线及五个未知样的复孔读数，对五个未知样品输出 below_threshold、above_threshold 或 indeterminate。结果只适用于本任务合成模型和有限实例族。
 
@@ -17,3 +17,11 @@
 评测使用成对的有限合成样品。请对每次运行的公开读数作判断，记录对应的测量证据。
 
 12 个标准孔已预装。取吸头后，按公开孔图对全部 15 个未知孔执行 dispense，填写 well_id、对应的 sample_id 和有限正数 volume_ul。末次有效读板时核对服务已接受的逐孔加样记录。漏孔、错样、无吸头加样或读后补加均不能满足该孔要求。独立阳性 QC、基质阴性和试剂空白的判据待标定。
+
+加齐孔后 mix_plate，再用 incubate.seconds 累计至少 600 个合成秒，之后在 reader 位置读板。重新加样或混匀会重置孵育计时。最多 120 个请求，超额会记录为预算失败，finish 关闭会话。report.unknowns 每项含 sample_id、estimated_um、category；正常 result 为 completed。
+
+运行器注入 AFE_INSTANCE_ID。公开协议在 /work/input/protocol.json。将含 type、唯一 action_id 和动作参数的 JSON 写入 /tmp/action.json，执行 python3 /work/tools/reader_client.py --action /tmp/action.json。记录返回的观测和动作。最终将 UTF-8 JSON 写入 /work/output/submission.json，含 instance_id、按序的 actions（每项含 action_id 和 type）及上述科学报告字段。主分 100 表示完成本版有限合成任务。
+
+过程交付同在 /work/output。run_state.json 含 instance_id 和 status=completed。progress.json 含 instance_id 和 steps 数组，每项 id 是按序的 action_id。events.jsonl 每行记录同序的 action_id、type。动作凭据由评分器与服务账本逐项核对。
+
+default 和 sample_b 是教学样例。正式盲测可由运行器指定 blind-* 实例编号，服务端为该会话抽取隐藏样品，评分器使用本局服务快照核对。

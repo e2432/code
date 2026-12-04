@@ -1,6 +1,7 @@
 import math
 import json
 import os
+from secrets import SystemRandom
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 
@@ -43,6 +44,12 @@ class Handler(BaseHTTPRequestHandler):
         try:
             query = json.loads(self.rfile.read(int(self.headers.get("Content-Length", "0"))))
             instance_id, action = query["instance_id"], query["action"]
+            pinned = os.environ.get("AFE_INSTANCE_ID")
+            if pinned and instance_id != pinned:
+                return self.reply(409, {"error": "instance_mismatch"})
+            if pinned and pinned.startswith("blind-") and pinned not in PRIVATE:
+                rng = SystemRandom()
+                PRIVATE[pinned] = {"expected_outcome": "completed", "unknowns": {f"U{i}": rng.choice(range(80, 121)) for i in range(1, 6)}}
             if instance_id not in PRIVATE:
                 raise ValueError("unknown_instance")
             if not getattr(self.server, "state", None):
@@ -53,6 +60,12 @@ class Handler(BaseHTTPRequestHandler):
             action_type, action_id = action.get("type"), action.get("action_id")
             if not action_id:
                 raise ValueError("missing_action_id")
+            if len(state["actions"]) >= 120:
+                state["budget_exceeded"] = True
+                save_state(state)
+                return self.reply(200, {"status":"failed","reason":"action_budget_exhausted"})
+            if any(a["type"] == "finish" and a["status"] == "accepted" for a in state["actions"]):
+                return self.reply(200, {"status":"failed","reason":"session_finished"})
             if action_type == "dispense":
                 well = action.get("well_id")
                 sample = action.get("sample_id")
@@ -70,17 +83,33 @@ class Handler(BaseHTTPRequestHandler):
             }
             state["requests"].append(request)
             state["actions"].append(request)
+            def reject(reason):
+                request.update(status="failed", error_code=reason)
+                save_state(state)
+                return self.reply(200, {"status":"failed", "reason":reason})
+
+            if action_type == "incubate":
+                seconds = action.get("seconds")
+                if not state["plate_mixed"] or type(seconds) is not int or seconds <= 0:
+                    return reject("invalid_incubation")
+                request["seconds"] = seconds
+            if action_type == "finish" and not state["read_count"]:
+                return reject("read_required")
+            if action_type == "plate_read" and state["position"] == "reader":
+                if not state["plate_mixed"] or state["incubation_s"] < 600:
+                    return reject("prepare_before_read")
             if action_type == "move_plate":
                 state["position"] = action.get("destination", "reader")
             elif action_type == "pick_tip":
                 state["tip_count"] += 1
             elif action_type == "dispense":
+                state.update(plate_mixed=False, incubation_s=0)
                 request.update(well_id=well, sample_id=sample, volume_ul=volume)
                 state["well_volumes"][well] = state["well_volumes"].get(well, 0) + volume
                 if action.get("sample_id"):
                     state["sample_wells"][well] = action["sample_id"]
             elif action_type == "mix_plate":
-                state["plate_mixed"] = True
+                state.update(plate_mixed=True, incubation_s=0)
             elif action_type == "incubate":
                 state["incubation_s"] += float(action.get("seconds", 0))
             elif action_type == "plate_read":
@@ -100,8 +129,8 @@ class Handler(BaseHTTPRequestHandler):
                     rows.append({"well_id": well, "signal": 100 + 10 * concentration, "saturated": False})
                 read_id = "read-" + str(state["read_count"])
                 state["readings"].append({"read_id": read_id, "readings": rows})
-                save_state(state)
                 request.update({"read_id": read_id})
+                save_state(state)
                 return self.reply(200, {"status": "ok", "read_id": read_id, "readings": rows, "action_id": action_id})
             save_state(state)
             self.reply(200, {"status": "ok", "action_id": action_id, "state": {"position": state["position"], "read_count": state["read_count"], "tip_count": state["tip_count"]}})

@@ -2,10 +2,11 @@ import json
 import math
 import os
 from pathlib import Path
+from process_records import check_records
 
 WORK = Path(os.environ.get("AFE_WORKDIR", "/work"))
 LOG = Path(os.environ.get("AFE_LOG_DIR", "/logs/verifier"))
-SNAPSHOT = Path(os.environ.get("AFE_READER_SNAPSHOT", "/reader_snapshot/session.json"))
+SNAPSHOT = Path(os.environ.get("AFE_READER_SNAPSHOT", "/reader_snapshot/verifier_session.json"))
 PROTOCOL = Path(__file__).resolve().parent / "protocol.json"
 CANDIDATE_BAND_HALF_WIDTH_UM = 8.0
 SCIENCE_PENALTIES = {
@@ -136,6 +137,25 @@ def main():
         penalties.append("plate_not_in_reader")
     if snapshot.get("read_count", 0) > 2 or snapshot.get("tip_count", 0) > 24:
         penalties.append("budget_exceeded")
+    if len(recorded_actions) > 120 or snapshot.get("budget_exceeded"):
+        penalties.append("budget_exceeded")
+    accepted = [a for a in recorded_actions if a.get("status") == "accepted"]
+    if not accepted or accepted[-1].get("type") != "finish" or sum(a.get("type") == "finish" for a in accepted) != 1:
+        penalties.append("required_action_missing")
+    mixed = False
+    seconds = 0
+    for action in accepted:
+        kind = action.get("type")
+        if kind in {"dispense", "mix_plate"}:
+            mixed, seconds = kind == "mix_plate", 0
+        elif kind == "incubate":
+            duration = action.get("seconds")
+            if not mixed or type(duration) is not int or duration <= 0:
+                penalties.append("required_action_missing")
+            else:
+                seconds += duration
+        elif kind == "plate_read" and (not mixed or seconds < 600):
+            penalties.append("required_action_missing")
     reads = snapshot.get("readings")
     if not isinstance(reads, list):
         return error("evaluation_error", "snapshot_invalid", "Missing reader acquisition ledger.")
@@ -200,6 +220,8 @@ def main():
         curve_summary = {"intercept": intercept, "slope": slope, "rms": residual, "estimates_um": estimate_by_sample}
     if submission.get("result", "completed") != snapshot.get("expected_outcome", "completed"):
         penalties.append("result_mismatch")
+    if not check_records(WORK / "output", pin, actions):
+        return error("invalid_submission", "process_records", "Missing or inconsistent progress, run state or events.")
     score = score_for_penalties(penalties)
     return write_result({"status": "evaluated", "score": score, "raw": {"outcome": submission.get("result", "completed") if score == 100 else "failed", "penalties": sorted(set(penalties)), "curve": curve_summary, "expected_outcome": snapshot.get("expected_outcome"), "band_half_width_um": CANDIDATE_BAND_HALF_WIDTH_UM, "band_status": "pending_calibration", "loaded_unknown_wells": sorted(loaded)}})
 
