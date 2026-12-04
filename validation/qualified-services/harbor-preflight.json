@@ -1,0 +1,45 @@
+{
+  "host": "sn02",
+  "harbor_version": "0.25.0",
+  "native_trial": "blocked_before_container_start",
+  "error": "permission denied on unix:///var/run/docker.sock",
+  "evidence_directory": "/data/home/zdhs0203/project/agent/evidence/five-release-x8FXrO",
+  "scope": "Release clients, live service and verifier on host. Dilution used seed 42 and MuJoCo 3.3.0. Harbor trial results pending on Docker-enabled host.",
+  "packages": [
+    {
+      "archive": "afe-serial-dilution-pipetting-v0.5.10-submission.zip",
+      "sha256": "d81acdac5a57f328c096daf8ea64f3a0071fb7147231aa0a72eaa42de763c6e3",
+      "public_interface_score": 100,
+      "harbor_lint": [],
+      "harbor_config_resolved": true
+    },
+    {
+      "archive": "afe-fixed-reaction-v0.1.7-alpha.zip",
+      "sha256": "8a71e80b488e99bf1e5e5c350147cb35fc82c796e511f07a8347c9a66c846d1b",
+      "public_interface_score": 100,
+      "harbor_lint": [],
+      "harbor_config_resolved": true
+    },
+    {
+      "archive": "afe-microscopy-defect-scan-v0.1.2-alpha.zip",
+      "sha256": "521558342e7f42eed582866c2083e0707c2249663bf614091c26b666ea067de2",
+      "public_interface_score": 100,
+      "harbor_lint": [],
+      "harbor_config_resolved": true
+    },
+    {
+      "archive": "afe-multiwell-bio-v0.1.5-alpha.zip",
+      "sha256": "751c563a4176e68722b0a7dc443117d23a1d0ca4de5df3bff16a59d504a81403",
+      "public_interface_score": 100,
+      "harbor_lint": [],
+      "harbor_config_resolved": true
+    },
+    {
+      "archive": "afe-xrd-powder-v0.1.5-alpha.zip",
+      "sha256": "95ba0bce905168f2a85d0c9e0962e506a9737d986c6f8922b22ac8ebf2632081",
+      "public_interface_score": 100,
+      "harbor_lint": [],
+      "harbor_config_resolved": true
+    }
+  ]
+}
