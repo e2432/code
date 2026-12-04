@@ -1,0 +1,21 @@
+name: afe-fixed-reaction
+services:
+  main:
+    image: afe-fixed-reaction-main:${AFE_BUILD_ID:-dev}
+    build: {context: ., dockerfile: Dockerfile}
+    command: ["sleep", "infinity"]
+    depends_on: {reaction: {condition: service_healthy}}
+  reaction:
+    image: afe-fixed-reaction-reaction:${AFE_BUILD_ID:-dev}
+    build: {context: ./reaction_service}
+    command: ["python3", "/service/server.py"]
+    environment:
+      AFE_INSTANCE_ID: "${AFE_INSTANCE_ID:-default}"
+    expose: ["8000"]
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+    volumes:
+      - reaction_snapshot:/reaction_snapshot
+volumes:
+  reaction_snapshot:
+    name: afe-fixed-reaction_reaction_snapshot

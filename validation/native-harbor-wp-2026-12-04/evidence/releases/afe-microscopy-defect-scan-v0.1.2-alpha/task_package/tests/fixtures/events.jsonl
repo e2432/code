@@ -1,0 +1,6 @@
+{"event":"observe","sequence":1}
+{"event":"navigate","sequence":2}
+{"event":"focus_probe","sequence":3}
+{"event":"move_tile","sequence":4}
+{"event":"acquire","sequence":5}
+{"event":"finished","sequence":6}

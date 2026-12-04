@@ -1,0 +1,11 @@
+Task afe/fixed-formula-reaction: Configured runtime overrides apply only to the agent environment and are not propagated to separate verifier environments (extra_docker_compose: /home/robot/afe-harbor-1IU3gf/reference-fixed-reaction-JIJ6zw/shared-sidecar.yaml). Bake grading dependencies into the verifier image under tests/ or declare required agent outputs as artifacts.
+Agent 'afe-instrument-reference' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__6b89f3bb701f5714adb2b09dbc4cd2aa: docker inspect returned 1
+Agent 'afe-instrument-reference' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Main service stopped
+Collecting sidecar artifacts from services: ['reaction']
+Running collect hook in service 'reaction': 'python3 /service/export_state.py'
+Collect hook in service 'reaction' completed
+Skipping image OS validation for hb__17cc6cae1a78c3b54b500c76c3f2a57d: docker inspect returned 1

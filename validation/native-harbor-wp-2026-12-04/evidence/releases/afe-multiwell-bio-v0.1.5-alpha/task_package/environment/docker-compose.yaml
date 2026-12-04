@@ -1,0 +1,23 @@
+name: afe-multiwell
+services:
+  main:
+    image: afe-multiwell-main:${AFE_BUILD_ID:-dev}
+    build: {context: ., dockerfile: Dockerfile}
+    depends_on: {reader: {condition: service_healthy}}
+    command: ["sleep", "infinity"]
+    environment: {READER_URL: "http://reader:8000"}
+  reader:
+    image: afe-multiwell-reader:${AFE_BUILD_ID:-dev}
+    build: {context: ./reader_service}
+    command: ["python3", "/service/server.py"]
+    environment:
+      AFE_INSTANCE_ID: "${AFE_INSTANCE_ID:-default}"
+    expose: ["8000"]
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+    volumes:
+      - reader_snapshot:/reader_snapshot
+volumes:
+  reader_snapshot:
+    name: afe-multiwell_reader_snapshot
+

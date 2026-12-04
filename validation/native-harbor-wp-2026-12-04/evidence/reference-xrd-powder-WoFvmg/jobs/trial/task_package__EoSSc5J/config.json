@@ -1,0 +1,23 @@
+{
+    "task": {
+        "path": "/home/robot/afe-harbor-1IU3gf/releases/afe-xrd-powder-v0.1.5-alpha/task_package"
+    },
+    "trial_name": "task_package__EoSSc5J",
+    "trials_dir": "/home/robot/afe-harbor-1IU3gf/reference-xrd-powder-WoFvmg/jobs/trial",
+    "agent": {
+        "name": "validation.harbor_services:ServiceReference"
+    },
+    "environment": {
+        "type": "docker",
+        "extra_docker_compose": [
+            "/home/robot/afe-harbor-1IU3gf/reference-xrd-powder-WoFvmg/shared-sidecar.yaml"
+        ]
+    },
+    "verifier": {
+        "env": {
+            "AFE_INSTANCE_ID": "default",
+            "AFE_XRD_SNAPSHOT": "/xrd_snapshot/verifier_session.json"
+        }
+    },
+    "job_id": "251fd35b-4fbb-47da-8d6f-b4f464b95bec"
+}

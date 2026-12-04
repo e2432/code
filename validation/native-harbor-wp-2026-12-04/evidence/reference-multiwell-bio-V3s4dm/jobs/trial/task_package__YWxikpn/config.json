@@ -1,0 +1,23 @@
+{
+    "task": {
+        "path": "/home/robot/afe-harbor-1IU3gf/releases/afe-multiwell-bio-v0.1.5-alpha/task_package"
+    },
+    "trial_name": "task_package__YWxikpn",
+    "trials_dir": "/home/robot/afe-harbor-1IU3gf/reference-multiwell-bio-V3s4dm/jobs/trial",
+    "agent": {
+        "name": "validation.harbor_services:ServiceReference"
+    },
+    "environment": {
+        "type": "docker",
+        "extra_docker_compose": [
+            "/home/robot/afe-harbor-1IU3gf/reference-multiwell-bio-V3s4dm/shared-sidecar.yaml"
+        ]
+    },
+    "verifier": {
+        "env": {
+            "AFE_INSTANCE_ID": "default",
+            "AFE_READER_SNAPSHOT": "/reader_snapshot/verifier_session.json"
+        }
+    },
+    "job_id": "a75c800b-55c5-48aa-a69c-0089608e2247"
+}

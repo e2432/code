@@ -1,0 +1,26 @@
+[
+  {
+    "source": "/logs/artifacts",
+    "destination": "artifacts/logs/artifacts",
+    "type": "file",
+    "status": "failed",
+    "service": null,
+    "exclude": []
+  },
+  {
+    "source": "/work/output",
+    "destination": "artifacts/work/output",
+    "type": "file",
+    "status": "failed",
+    "service": null,
+    "exclude": []
+  },
+  {
+    "source": "/reader_snapshot/verifier_session.json",
+    "destination": "artifacts/reader_snapshot/verifier_session.json",
+    "type": "file",
+    "status": "failed",
+    "service": "reader",
+    "exclude": []
+  }
+]

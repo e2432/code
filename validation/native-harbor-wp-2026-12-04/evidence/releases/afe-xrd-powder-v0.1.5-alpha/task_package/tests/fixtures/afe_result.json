@@ -1,0 +1,30 @@
+{
+  "status": "evaluated",
+  "score": 100,
+  "raw": {
+    "matched_peaks_deg": [
+      {
+        "reported": 39.4,
+        "observed": 39.400000000000006,
+        "reference": 39.4
+      },
+      {
+        "reported": 43.1,
+        "observed": 43.1,
+        "reference": 43.1
+      },
+      {
+        "reported": 47.5,
+        "observed": 47.5,
+        "reference": 47.5
+      }
+    ],
+    "peak_residuals_deg": [
+      7.105427357601002e-15,
+      0.0,
+      0.0
+    ],
+    "penalties": [],
+    "expected_outcome": "phase_identified"
+  }
+}

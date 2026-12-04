@@ -1,0 +1,20 @@
+{
+  "job_name": "trial",
+  "jobs_dir": "/home/robot/afe-harbor-1IU3gf/reference-multiwell-bio-D8WJC9/jobs",
+  "verifier": {
+    "env": {
+      "AFE_INSTANCE_ID": "default",
+      "AFE_READER_SNAPSHOT": "/reader_snapshot/verifier_session.json"
+    }
+  },
+  "agents": [
+    {
+      "name": "validation.harbor_services:ServiceReference"
+    }
+  ],
+  "tasks": [
+    {
+      "path": "/home/robot/afe-harbor-1IU3gf/releases/afe-multiwell-bio-v0.1.5-alpha/task_package"
+    }
+  ]
+}

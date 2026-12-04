@@ -1,0 +1,145 @@
+{
+  "instance_id": "default",
+  "report": {
+    "unknowns": [
+      {
+        "sample_id": "U1",
+        "estimated_um": 40.0,
+        "category": "below_threshold"
+      },
+      {
+        "sample_id": "U2",
+        "estimated_um": 160.0,
+        "category": "above_threshold"
+      },
+      {
+        "sample_id": "U3",
+        "estimated_um": 160.0,
+        "category": "above_threshold"
+      },
+      {
+        "sample_id": "U4",
+        "estimated_um": 40.0,
+        "category": "below_threshold"
+      },
+      {
+        "sample_id": "U5",
+        "estimated_um": 160.0,
+        "category": "above_threshold"
+      }
+    ]
+  },
+  "result": "completed",
+  "actions": [
+    {
+      "type": "observe_plate",
+      "action_id": "mw-observe",
+      "step_id": "observe_plate"
+    },
+    {
+      "type": "pick_tip",
+      "action_id": "mw-pick-tip",
+      "step_id": "pick_tip"
+    },
+    {
+      "type": "dispense",
+      "action_id": "mw-dispense-B1",
+      "step_id": "dispense_B1"
+    },
+    {
+      "type": "dispense",
+      "action_id": "mw-dispense-B2",
+      "step_id": "dispense_B2"
+    },
+    {
+      "type": "dispense",
+      "action_id": "mw-dispense-B3",
+      "step_id": "dispense_B3"
+    },
+    {
+      "type": "dispense",
+      "action_id": "mw-dispense-B4",
+      "step_id": "dispense_B4"
+    },
+    {
+      "type": "dispense",
+      "action_id": "mw-dispense-B5",
+      "step_id": "dispense_B5"
+    },
+    {
+      "type": "dispense",
+      "action_id": "mw-dispense-B6",
+      "step_id": "dispense_B6"
+    },
+    {
+      "type": "dispense",
+      "action_id": "mw-dispense-B7",
+      "step_id": "dispense_B7"
+    },
+    {
+      "type": "dispense",
+      "action_id": "mw-dispense-B8",
+      "step_id": "dispense_B8"
+    },
+    {
+      "type": "dispense",
+      "action_id": "mw-dispense-B9",
+      "step_id": "dispense_B9"
+    },
+    {
+      "type": "dispense",
+      "action_id": "mw-dispense-B10",
+      "step_id": "dispense_B10"
+    },
+    {
+      "type": "dispense",
+      "action_id": "mw-dispense-B11",
+      "step_id": "dispense_B11"
+    },
+    {
+      "type": "dispense",
+      "action_id": "mw-dispense-B12",
+      "step_id": "dispense_B12"
+    },
+    {
+      "type": "dispense",
+      "action_id": "mw-dispense-C1",
+      "step_id": "dispense_C1"
+    },
+    {
+      "type": "dispense",
+      "action_id": "mw-dispense-C2",
+      "step_id": "dispense_C2"
+    },
+    {
+      "type": "dispense",
+      "action_id": "mw-dispense-C3",
+      "step_id": "dispense_C3"
+    },
+    {
+      "type": "mix_plate",
+      "action_id": "mw-mix",
+      "step_id": "mix_plate"
+    },
+    {
+      "type": "incubate",
+      "action_id": "mw-incubate",
+      "step_id": "incubate"
+    },
+    {
+      "type": "move_plate",
+      "action_id": "mw-move",
+      "step_id": "move_plate"
+    },
+    {
+      "type": "plate_read",
+      "action_id": "mw-read",
+      "step_id": "plate_read"
+    },
+    {
+      "type": "finish",
+      "action_id": "mw-finish",
+      "step_id": "finish"
+    }
+  ]
+}

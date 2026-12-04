@@ -1,0 +1,9 @@
+Skipping image OS validation for hb__ef8bd3aa415b5f90a4fe65c701f0c556: docker inspect returned 1
+Agent 'afe-instrument-reference' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Main service stopped
+Collecting sidecar artifacts from services: ['reader']
+Running collect hook in service 'reader': 'python3 /service/export_state.py'
+Collect hook in service 'reader' completed
+Skipping image OS validation for hb__5af0ebc7e8bd157242f249d2dbbb2707: docker inspect returned 1

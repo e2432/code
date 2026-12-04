@@ -1,0 +1,122 @@
+{
+  "instance_id": "default",
+  "result": "reaction_passed",
+  "retained_yield_fraction": 0.98001998001998,
+  "actions": [
+    {
+      "type": "observe",
+      "action_id": "fr-observe",
+      "step_id": null
+    },
+    {
+      "type": "measure_reagent",
+      "action_id": "fr-measure_reagent-CaCl2",
+      "step_id": null
+    },
+    {
+      "type": "dispense",
+      "action_id": "fr-dispense-CaCl2",
+      "step_id": null
+    },
+    {
+      "type": "measure_reagent",
+      "action_id": "fr-measure_reagent-Na2CO3",
+      "step_id": null
+    },
+    {
+      "type": "dispense",
+      "action_id": "fr-dispense-Na2CO3",
+      "step_id": null
+    },
+    {
+      "type": "stir",
+      "action_id": "fr-stir",
+      "step_id": null
+    },
+    {
+      "type": "sample_aliquot",
+      "action_id": "fr-sample-upper",
+      "step_id": null
+    },
+    {
+      "type": "sample_aliquot",
+      "action_id": "fr-sample-lower",
+      "step_id": null
+    },
+    {
+      "type": "filter_aliquot",
+      "action_id": "fr-filter-aliquot",
+      "step_id": null
+    },
+    {
+      "type": "measure_residual_ca",
+      "action_id": "fr-ca-upper",
+      "step_id": null
+    },
+    {
+      "type": "measure_residual_ca",
+      "action_id": "fr-ca-lower",
+      "step_id": null
+    },
+    {
+      "type": "measure_blank",
+      "action_id": "fr-blank-c",
+      "step_id": null
+    },
+    {
+      "type": "measure_blank",
+      "action_id": "fr-blank-a",
+      "step_id": null
+    },
+    {
+      "type": "measure_turbidity",
+      "action_id": "fr-turb-30",
+      "step_id": null
+    },
+    {
+      "type": "measure_turbidity",
+      "action_id": "fr-turb-60",
+      "step_id": null
+    },
+    {
+      "type": "measure_turbidity",
+      "action_id": "fr-turb-120",
+      "step_id": null
+    },
+    {
+      "type": "tare_filter",
+      "action_id": "fr-tare",
+      "step_id": null
+    },
+    {
+      "type": "filter",
+      "action_id": "fr-filter",
+      "step_id": null
+    },
+    {
+      "type": "wash",
+      "action_id": "fr-wash",
+      "step_id": null
+    },
+    {
+      "type": "dry",
+      "action_id": "fr-dry",
+      "step_id": null
+    },
+    {
+      "type": "weigh_product",
+      "action_id": "fr-weigh-1",
+      "step_id": null
+    },
+    {
+      "type": "weigh_product",
+      "action_id": "fr-weigh-2",
+      "step_id": null
+    },
+    {
+      "type": "finish",
+      "action_id": "fr-finish",
+      "step_id": null
+    }
+  ]
+}

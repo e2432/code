@@ -1,0 +1,15 @@
+{
+  "threshold_um": 100.0,
+  "indeterminate_half_width_um": 8.0,
+  "plate_map": {
+    "standard_wells": {"A1": 0, "A2": 0, "A3": 20, "A4": 20, "A5": 40, "A6": 40, "A7": 80, "A8": 80, "A9": 160, "A10": 160, "A11": 240, "A12": 240},
+    "unknown_wells": {"B1": "U1", "B2": "U1", "B3": "U1", "B4": "U2", "B5": "U2", "B6": "U2", "B7": "U3", "B8": "U3", "B9": "U3", "B10": "U4", "B11": "U4", "B12": "U4", "C1": "U5", "C2": "U5", "C3": "U5"}
+  },
+  "budget": {
+    "plate_read_budget": 2,
+    "tip_budget": 24,
+    "max_actions": 120,
+    "status": "candidate_pending_derivation"
+  },
+  "indeterminate_half_width_status": "pending_calibration"
+}

@@ -1,0 +1,21 @@
+{
+  "job_name": "trial",
+  "jobs_dir": "/home/robot/afe-harbor-1IU3gf/reference-serial-dilution-pipetting-ym9F11/jobs",
+  "verifier": {
+    "env": {
+      "AFE_INSTANCE_ID": "default",
+      "AFE_DILUTION_SNAPSHOT": "/run/afe-verifier/export.json",
+      "AFE_RUN_ID": "reference-serial-dilution-pipetting-ym9F11"
+    }
+  },
+  "agents": [
+    {
+      "name": "validation.harbor_dilution:DilutionReference"
+    }
+  ],
+  "tasks": [
+    {
+      "path": "/home/robot/afe-harbor-1IU3gf/releases/afe-serial-dilution-pipetting-v0.5.10-submission/task_package"
+    }
+  ]
+}

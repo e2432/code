@@ -1,0 +1,27 @@
+Agent 'afe-dilution-reference' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+  1/1 Mean: 1.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:05:25 0:00:00
+adhoc • afe-dilution-reference
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          0 │ 1.000 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 1      │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 5m 25s
+Results written to 
+/home/robot/afe-harbor-1IU3gf/reference-serial-dilution-pipetting-ym9F11/jobs/tr
+ial/result.json
+Inspect results by running `harbor view 
+/home/robot/afe-harbor-1IU3gf/reference-serial-dilution-pipetting-ym9F11/jobs`
+Share results by running `harbor upload 
+/home/robot/afe-harbor-1IU3gf/reference-serial-dilution-pipetting-ym9F11/jobs/tr
+ial`
+
+16:57:37 - LiteLLM:WARNING: get_model_cost_map.py:448 - LiteLLM: Failed to fetch remote model cost map from https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json: error fetching https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json: could not reach the provider: error sending request: client error (Connect): tls handshake eof. Falling back to local backup.

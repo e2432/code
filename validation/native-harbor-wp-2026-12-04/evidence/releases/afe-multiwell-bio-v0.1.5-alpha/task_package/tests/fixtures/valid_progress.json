@@ -1,0 +1,15 @@
+{
+  "instance_id": "default",
+  "status": "completed",
+  "step": "completed",
+  "completed_steps": [
+    "observe_plate",
+    "pick_tip",
+    "dispense",
+    "mix_plate",
+    "incubate",
+    "move_plate",
+    "plate_read",
+    "finish"
+  ]
+}

@@ -1,0 +1,75 @@
+Traceback (most recent call last):
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/harbor/trial/trial.py", line 606, in run
+    await self._prepare()
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/harbor/trial/trial.py", line 645, in _prepare
+    await self._setup_agent_environment()
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/harbor/trial/trial.py", line 1849, in _setup_agent_environment
+    await self._start_agent_environment()
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/harbor/trial/trial.py", line 1855, in _start_agent_environment
+    await asyncio.wait_for(
+  File "/home/robot/miniconda3/envs/harbor-test/lib/python3.12/asyncio/tasks.py", line 520, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/harbor/environments/docker/docker.py", line 1091, in start
+    await self._run_docker_compose_command(["up", *runtime.up_args])
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/harbor/environments/docker/docker.py", line 765, in _run_docker_compose_command
+    raise RuntimeError(
+RuntimeError: Docker compose command failed for environment multiwell-bio-assay. Command: docker compose --project-name task_package__j4dclmm__env --project-directory /home/robot/afe-harbor-1IU3gf/releases/afe-multiwell-bio-v0.1.5-alpha/task_package/environment -f /tmp/tmpzc951mzr/task_package__J4DcLmm__env-docker-compose-resources.json -f /home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/harbor/environments/docker/docker-compose-build.yaml -f /home/robot/afe-harbor-1IU3gf/releases/afe-multiwell-bio-v0.1.5-alpha/task_package/environment/docker-compose.yaml -f /tmp/tmpha5cu8cz/docker-compose-environment.json -f /tmp/tmp1ul9zxln/docker-compose-mounts.json -f /home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/harbor/environments/docker/docker-compose-egress-control.yaml -f /tmp/tmpos9j1d3a/docker-compose-egress-control-services.json up --detach --wait. Return code: 1. Stdout: #1 [internal] load local bake definitions
+#1 reading from stdin 1.31kB done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 234B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.11-slim
+#3 DONE 0.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [1/5] FROM docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34
+#5 resolve docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34 0.0s done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 133B done
+#6 DONE 0.0s
+
+#7 [4/5] COPY tools/ /work/tools/
+#7 CACHED
+
+#8 [2/5] WORKDIR /work
+#8 CACHED
+
+#9 [3/5] COPY input/ /work/input/
+#9 CACHED
+
+#10 [5/5] RUN useradd --create-home --uid 10001 afe && mkdir -p /work/output && chown -R afe:afe /work/output
+#10 CACHED
+
+#11 exporting to image
+#11 exporting layers done
+#11 exporting manifest sha256:4c0e16679c5372a9da08324b47c9af848eebaf107f97baf39e48c3279c32b085 done
+#11 exporting config sha256:c0d36ea462ac2d2510434418bf34784cbfe15ca251a57c95a674a856b935c13a done
+#11 exporting attestation manifest sha256:c31cafefa9ab5fe8866478d7dddd3056ce658ebd2c606df9555e753dba6a628b 0.0s done
+#11 exporting manifest list sha256:dc0d0297c89e484cd023f9f0f1b88ac256ad1773d4c8374ce9e96834297f0765 0.0s done
+#11 naming to docker.io/library/afe-multiwell-main:reference-multiwell-bio-D8WJC9
+#11 naming to docker.io/library/afe-multiwell-main:reference-multiwell-bio-D8WJC9 done
+#11 unpacking to docker.io/library/afe-multiwell-main:reference-multiwell-bio-D8WJC9 0.0s done
+#11 DONE 0.2s
+
+#12 resolving provenance for metadata file
+#12 DONE 0.0s
+ afe-multiwell-main:reference-multiwell-bio-D8WJC9  Built
+ Network task_package__j4dclmm__env_default  Creating
+ Network task_package__j4dclmm__env_default  Created
+ Volume afe-multiwell_reader_snapshot  Creating
+ Volume afe-multiwell_reader_snapshot  Created
+ Container task_package__j4dclmm__env-harbor-docker-egress-control-sidecar-1  Creating
+ Container task_package__j4dclmm__env-harbor-docker-egress-control-sidecar-1  Created
+ Container task_package__j4dclmm__env-reader-1  Creating
+ Container task_package__j4dclmm__env-reader-1  Error response from daemon: conflicting options: port exposing and the container type network mode
+Error response from daemon: conflicting options: port exposing and the container type network mode
+. Stderr: None. 

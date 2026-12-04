@@ -1,0 +1,5 @@
+/home/robot/project1/agent/afe-code/dist/afe-serial-dilution-pipetting-v0.5.10-submission.zip
+/home/robot/project1/agent/afe-code/dist/afe-multiwell-bio-v0.1.5-alpha.zip
+/home/robot/project1/agent/afe-code/dist/afe-microscopy-defect-scan-v0.1.2-alpha.zip
+/home/robot/project1/agent/afe-code/dist/afe-xrd-powder-v0.1.5-alpha.zip
+/home/robot/project1/agent/afe-code/dist/afe-fixed-reaction-v0.1.7-alpha.zip

@@ -1,0 +1,10 @@
+Agent 'afe-dilution-reference' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__80ca67390c32f45b881fdc3078332f1a: docker inspect returned 1
+Agent 'afe-dilution-reference' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Stopping main service before sidecar evidence collection
+Main service stopped
+Collecting sidecar artifacts from services: ['dilution']
+Running collect hook in service 'dilution': 'python3 /tests/export_state.py'
+Collect hook in service 'dilution' completed
+Skipping image OS validation for hb__552a1cfd0ddbe46251708b93b819194a: docker inspect returned 1

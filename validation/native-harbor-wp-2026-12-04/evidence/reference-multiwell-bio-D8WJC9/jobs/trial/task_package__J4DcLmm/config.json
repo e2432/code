@@ -1,0 +1,17 @@
+{
+    "task": {
+        "path": "/home/robot/afe-harbor-1IU3gf/releases/afe-multiwell-bio-v0.1.5-alpha/task_package"
+    },
+    "trial_name": "task_package__J4DcLmm",
+    "trials_dir": "/home/robot/afe-harbor-1IU3gf/reference-multiwell-bio-D8WJC9/jobs/trial",
+    "agent": {
+        "name": "validation.harbor_services:ServiceReference"
+    },
+    "verifier": {
+        "env": {
+            "AFE_INSTANCE_ID": "default",
+            "AFE_READER_SNAPSHOT": "/reader_snapshot/verifier_session.json"
+        }
+    },
+    "job_id": "41b885b5-5044-4bda-aea7-2243711e74ca"
+}

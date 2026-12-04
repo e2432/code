@@ -1,0 +1,23 @@
+{
+    "task": {
+        "path": "/home/robot/afe-harbor-1IU3gf/releases/afe-fixed-reaction-v0.1.7-alpha/task_package"
+    },
+    "trial_name": "task_package__UFzYutP",
+    "trials_dir": "/home/robot/afe-harbor-1IU3gf/reference-fixed-reaction-JIJ6zw/jobs/trial",
+    "agent": {
+        "name": "validation.harbor_services:ServiceReference"
+    },
+    "environment": {
+        "type": "docker",
+        "extra_docker_compose": [
+            "/home/robot/afe-harbor-1IU3gf/reference-fixed-reaction-JIJ6zw/shared-sidecar.yaml"
+        ]
+    },
+    "verifier": {
+        "env": {
+            "AFE_INSTANCE_ID": "default",
+            "AFE_REACTION_SNAPSHOT": "/reaction_snapshot/verifier_session.json"
+        }
+    },
+    "job_id": "5decabd5-e135-469a-9993-c0e41cac41fc"
+}

@@ -1,0 +1,43 @@
+{
+    "schema_version": 2,
+    "task": {
+        "name": "task_package",
+        "version": "0.5.10",
+        "type": "local",
+        "digest": "sha256:e3f421723b1cb4e04e4f50a349981cd84a0fbec3586f9cb91ad3fc9b838c93d2",
+        "path": "/home/robot/afe-harbor-1IU3gf/releases/afe-serial-dilution-pipetting-v0.5.10-submission/task_package"
+    },
+    "install_only": false,
+    "timeout_multiplier": 1.0,
+    "agent": {
+        "name": "validation.harbor_dilution:DilutionReference",
+        "skip_model_parsing": false,
+        "skills": [],
+        "resume_trajectory": false,
+        "extra_allowed_hosts": [],
+        "kwargs": {},
+        "mcp_servers": []
+    },
+    "bridge_inputs": {},
+    "skills": [],
+    "environment": {
+        "type": "docker",
+        "force_build": false,
+        "delete": true,
+        "stream": false,
+        "cpu_enforcement_policy": "auto",
+        "memory_enforcement_policy": "auto",
+        "extra_docker_compose": [],
+        "kwargs": {},
+        "extra_allowed_hosts": []
+    },
+    "verifier": {
+        "env": {
+            "AFE_INSTANCE_ID": "default",
+            "AFE_DILUTION_SNAPSHOT": "/run/afe-verifier/export.json",
+            "AFE_RUN_ID": "reference-serial-dilution-pipetting-ym9F11"
+        },
+        "disable": false,
+        "environment_mode": "separate"
+    }
+}

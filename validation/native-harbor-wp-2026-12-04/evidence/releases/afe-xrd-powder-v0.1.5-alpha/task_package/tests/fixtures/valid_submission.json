@@ -1,0 +1,62 @@
+{
+  "instance_id": "default",
+  "phase": "calcite",
+  "reported_peaks": [
+    39.4,
+    43.1,
+    47.5
+  ],
+  "scan_id": "scan-1",
+  "actions": [
+    {
+      "type": "observe",
+      "action_id": "xr-observe",
+      "step_id": null
+    },
+    {
+      "type": "weigh",
+      "action_id": "xr-weigh",
+      "step_id": null
+    },
+    {
+      "type": "grind",
+      "action_id": "xr-grind",
+      "step_id": null
+    },
+    {
+      "type": "sieve",
+      "action_id": "xr-sieve",
+      "step_id": null
+    },
+    {
+      "type": "load_holder",
+      "action_id": "xr-load",
+      "step_id": null
+    },
+    {
+      "type": "level",
+      "action_id": "xr-level",
+      "step_id": null
+    },
+    {
+      "type": "inspect_mount",
+      "action_id": "xr-inspect",
+      "step_id": null
+    },
+    {
+      "type": "lock_holder",
+      "action_id": "xr-lock",
+      "step_id": null
+    },
+    {
+      "type": "scan",
+      "action_id": "xr-scan",
+      "step_id": null
+    },
+    {
+      "type": "finish",
+      "action_id": "xr-finish",
+      "step_id": null
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+    "id": "71dbb0c8-2de2-4ed7-a6c2-5910996f4918",
+    "task_name": "afe/multiwell-bio-assay",
+    "trial_name": "task_package__YWxikpn",
+    "trial_uri": "file:///home/robot/afe-harbor-1IU3gf/reference-multiwell-bio-V3s4dm/jobs/trial/task_package__YWxikpn",
+    "task_id": {
+        "path": "/home/robot/afe-harbor-1IU3gf/releases/afe-multiwell-bio-v0.1.5-alpha/task_package"
+    },
+    "source": null,
+    "task_checksum": "b937e151fea1f77b7247c0897b8fd8abd78dfabbffd9b24de3440ae6471f2aff",
+    "config": {
+        "task": {
+            "path": "/home/robot/afe-harbor-1IU3gf/releases/afe-multiwell-bio-v0.1.5-alpha/task_package",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "task_package__YWxikpn",
+        "trials_dir": "/home/robot/afe-harbor-1IU3gf/reference-multiwell-bio-V3s4dm/jobs/trial",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "validation.harbor_services:ServiceReference",
+            "import_path": null,
+            "model_name": null,
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {},
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [
+                "/home/robot/afe-harbor-1IU3gf/reference-multiwell-bio-V3s4dm/shared-sidecar.yaml"
+            ],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "env": {
+                "AFE_INSTANCE_ID": "default",
+                "AFE_READER_SNAPSHOT": "/reader_snapshot/verifier_session.json"
+            },
+            "disable": false
+        },
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "a75c800b-55c5-48aa-a69c-0089608e2247",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "afe-instrument-reference",
+        "version": "1.0.0",
+        "model_info": null
+    },
+    "agent_result": null,
+    "verifier_result": null,
+    "verifier_environment_mode": "separate",
+    "exception_info": {
+        "exception_type": "ConstructorError",
+        "exception_message": "could not determine a constructor for the tag '!reset'\n  in \"<unicode string>\", line 6, column 13:\n        expose: !reset []\n                ^",
+        "exception_traceback": "Traceback (most recent call last):\n  File \"/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/harbor/trial/trial.py\", line 606, in run\n    await self._prepare()\n  File \"/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/harbor/trial/trial.py\", line 645, in _prepare\n    await self._setup_agent_environment()\n  File \"/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/harbor/trial/trial.py\", line 1849, in _setup_agent_environment\n    await self._start_agent_environment()\n  File \"/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/harbor/trial/trial.py\", line 1855, in _start_agent_environment\n    await asyncio.wait_for(\n  File \"/home/robot/miniconda3/envs/harbor-test/lib/python3.12/asyncio/tasks.py\", line 520, in wait_for\n    return await fut\n           ^^^^^^^^^\n  File \"/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/harbor/environments/docker/docker.py\", line 1042, in start\n    self._write_egress_control_services_compose_file()\n  File \"/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/harbor/environments/docker/docker.py\", line 504, in _write_egress_control_services_compose_file\n    for service_name in self._egress_controlled_service_names()\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/harbor/environments/docker/docker.py\", line 452, in _egress_controlled_service_names\n    document = yaml.safe_load(compose_path.read_text())\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/yaml/__init__.py\", line 125, in safe_load\n    return load(stream, SafeLoader)\n           ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/yaml/__init__.py\", line 81, in load\n    return loader.get_single_data()\n           ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/yaml/constructor.py\", line 51, in get_single_data\n    return self.construct_document(node)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/yaml/constructor.py\", line 60, in construct_document\n    for dummy in generator:\n                 ^^^^^^^^^\n  File \"/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/yaml/constructor.py\", line 416, in construct_yaml_map\n    value = self.construct_mapping(node)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/yaml/constructor.py\", line 221, in construct_mapping\n    return super().construct_mapping(node, deep=deep)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/yaml/constructor.py\", line 143, in construct_mapping\n    value = self.construct_object(value_node, deep=deep)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/yaml/constructor.py\", line 100, in construct_object\n    data = constructor(self, node)\n           ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/yaml/constructor.py\", line 430, in construct_undefined\n    raise ConstructorError(None, None,\nyaml.constructor.ConstructorError: could not determine a constructor for the tag '!reset'\n  in \"<unicode string>\", line 6, column 13:\n        expose: !reset []\n                ^\n",
+        "occurred_at": "2026-12-04T08:58:15.794562Z"
+    },
+    "started_at": "2026-12-04T08:58:15.763478Z",
+    "finished_at": "2026-12-04T08:58:16.563514Z",
+    "environment_setup": {
+        "started_at": "2026-12-04T08:58:15.790198Z",
+        "finished_at": "2026-12-04T08:58:15.793463Z"
+    },
+    "agent_setup": null,
+    "agent_execution": null,
+    "verifier": null,
+    "step_results": null
+}

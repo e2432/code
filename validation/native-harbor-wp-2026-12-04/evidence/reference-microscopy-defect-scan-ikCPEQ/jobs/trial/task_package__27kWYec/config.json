@@ -1,0 +1,23 @@
+{
+    "task": {
+        "path": "/home/robot/afe-harbor-1IU3gf/releases/afe-microscopy-defect-scan-v0.1.2-alpha/task_package"
+    },
+    "trial_name": "task_package__27kWYec",
+    "trials_dir": "/home/robot/afe-harbor-1IU3gf/reference-microscopy-defect-scan-ikCPEQ/jobs/trial",
+    "agent": {
+        "name": "validation.harbor_services:ServiceReference"
+    },
+    "environment": {
+        "type": "docker",
+        "extra_docker_compose": [
+            "/home/robot/afe-harbor-1IU3gf/reference-microscopy-defect-scan-ikCPEQ/shared-sidecar.yaml"
+        ]
+    },
+    "verifier": {
+        "env": {
+            "AFE_INSTANCE_ID": "default",
+            "AFE_MICROSCOPE_SNAPSHOT": "/microscope_snapshot/verifier_session.json"
+        }
+    },
+    "job_id": "da777571-6802-43a7-a32f-14f2bbe1f761"
+}

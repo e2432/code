@@ -1,0 +1,5 @@
+{"event":"observe","sequence":1}
+{"event":"stir","sequence":2}
+{"event":"measure_turbidity","sequence":3}
+{"event":"dry","sequence":4}
+{"event":"finished","sequence":5}

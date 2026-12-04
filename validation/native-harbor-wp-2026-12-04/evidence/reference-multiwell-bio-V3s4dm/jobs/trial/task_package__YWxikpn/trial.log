@@ -1,0 +1,292 @@
+Trial task_package__YWxikpn failed: could not determine a constructor for the tag '!reset'
+  in "<unicode string>", line 6, column 13:
+        expose: !reset []
+                ^
+compose cp failed; retrying download with engine cp: Docker compose command failed for environment multiwell-bio-assay. Command: docker compose --project-name task_package__ywxikpn__env --project-directory /home/robot/afe-harbor-1IU3gf/releases/afe-multiwell-bio-v0.1.5-alpha/task_package/environment -f /home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/harbor/environments/docker/docker-compose-build.yaml -f /home/robot/afe-harbor-1IU3gf/releases/afe-multiwell-bio-v0.1.5-alpha/task_package/environment/docker-compose.yaml -f /home/robot/afe-harbor-1IU3gf/reference-multiwell-bio-V3s4dm/shared-sidecar.yaml -f /tmp/tmpmne9amey/docker-compose-environment.json -f /tmp/tmp2ef3k5as/docker-compose-mounts.json -f /home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/harbor/environments/docker/docker-compose-egress-control.yaml cp main:/logs/agent/. /home/robot/afe-harbor-1IU3gf/reference-multiwell-bio-V3s4dm/jobs/trial/task_package__YWxikpn/agent. Return code: 1. Stdout: no container found for service "main"
+. Stderr: None. 
+Failed to download logs to /home/robot/afe-harbor-1IU3gf/reference-multiwell-bio-V3s4dm/jobs/trial/task_package__YWxikpn/agent: Could not resolve container for compose service 'main' in project 'task_package__ywxikpn__env'.
+Traceback (most recent call last):
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/harbor/trial/trial.py", line 606, in run
+    await self._prepare()
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/harbor/trial/trial.py", line 645, in _prepare
+    await self._setup_agent_environment()
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/harbor/trial/trial.py", line 1849, in _setup_agent_environment
+    await self._start_agent_environment()
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/harbor/trial/trial.py", line 1855, in _start_agent_environment
+    await asyncio.wait_for(
+  File "/home/robot/miniconda3/envs/harbor-test/lib/python3.12/asyncio/tasks.py", line 520, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/harbor/environments/docker/docker.py", line 1042, in start
+    self._write_egress_control_services_compose_file()
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/harbor/environments/docker/docker.py", line 504, in _write_egress_control_services_compose_file
+    for service_name in self._egress_controlled_service_names()
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/harbor/environments/docker/docker.py", line 452, in _egress_controlled_service_names
+    document = yaml.safe_load(compose_path.read_text())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/yaml/__init__.py", line 125, in safe_load
+    return load(stream, SafeLoader)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/yaml/__init__.py", line 81, in load
+    return loader.get_single_data()
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/yaml/constructor.py", line 51, in get_single_data
+    return self.construct_document(node)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/yaml/constructor.py", line 60, in construct_document
+    for dummy in generator:
+                 ^^^^^^^^^
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/yaml/constructor.py", line 416, in construct_yaml_map
+    value = self.construct_mapping(node)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/yaml/constructor.py", line 221, in construct_mapping
+    return super().construct_mapping(node, deep=deep)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/yaml/constructor.py", line 143, in construct_mapping
+    value = self.construct_object(value_node, deep=deep)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/yaml/constructor.py", line 100, in construct_object
+    data = constructor(self, node)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/yaml/constructor.py", line 430, in construct_undefined
+    raise ConstructorError(None, None,
+yaml.constructor.ConstructorError: could not determine a constructor for the tag '!reset'
+  in "<unicode string>", line 6, column 13:
+        expose: !reset []
+                ^
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/harbor/trial/trial.py", line 824, in _download_role_logs
+    await self.agent_environment.download_dir(
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/harbor/environments/docker/docker.py", line 1308, in download_dir
+    await self._platform.download_dir(source_dir, target_dir)
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/harbor/environments/docker/docker_unix.py", line 304, in download_dir
+    await self._download_via_engine_cp(f"{source_dir}/.", target_dir, service)
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/harbor/environments/docker/docker_unix.py", line 251, in _download_via_engine_cp
+    container = await self._resolve_service_container(service)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/harbor/environments/docker/docker_unix.py", line 230, in _resolve_service_container
+    raise RuntimeError(
+RuntimeError: Could not resolve container for compose service 'main' in project 'task_package__ywxikpn__env'.
+Collecting main service artifacts
+compose cp failed; retrying download with engine cp: Docker compose command failed for environment multiwell-bio-assay. Command: docker compose --project-name task_package__ywxikpn__env --project-directory /home/robot/afe-harbor-1IU3gf/releases/afe-multiwell-bio-v0.1.5-alpha/task_package/environment -f /home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/harbor/environments/docker/docker-compose-build.yaml -f /home/robot/afe-harbor-1IU3gf/releases/afe-multiwell-bio-v0.1.5-alpha/task_package/environment/docker-compose.yaml -f /home/robot/afe-harbor-1IU3gf/reference-multiwell-bio-V3s4dm/shared-sidecar.yaml -f /tmp/tmpmne9amey/docker-compose-environment.json -f /tmp/tmp2ef3k5as/docker-compose-mounts.json -f /home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/harbor/environments/docker/docker-compose-egress-control.yaml cp main:/logs/artifacts /home/robot/afe-harbor-1IU3gf/reference-multiwell-bio-V3s4dm/jobs/trial/task_package__YWxikpn/artifacts/logs/artifacts. Return code: 1. Stdout: no container found for service "main"
+. Stderr: None. 
+Failed to download artifact '/logs/artifacts' from service 'main' (best-effort)
+Traceback (most recent call last):
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/harbor/trial/trial.py", line 606, in run
+    await self._prepare()
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/harbor/trial/trial.py", line 645, in _prepare
+    await self._setup_agent_environment()
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/harbor/trial/trial.py", line 1849, in _setup_agent_environment
+    await self._start_agent_environment()
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/harbor/trial/trial.py", line 1855, in _start_agent_environment
+    await asyncio.wait_for(
+  File "/home/robot/miniconda3/envs/harbor-test/lib/python3.12/asyncio/tasks.py", line 520, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/harbor/environments/docker/docker.py", line 1042, in start
+    self._write_egress_control_services_compose_file()
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/harbor/environments/docker/docker.py", line 504, in _write_egress_control_services_compose_file
+    for service_name in self._egress_controlled_service_names()
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/harbor/environments/docker/docker.py", line 452, in _egress_controlled_service_names
+    document = yaml.safe_load(compose_path.read_text())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/yaml/__init__.py", line 125, in safe_load
+    return load(stream, SafeLoader)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/yaml/__init__.py", line 81, in load
+    return loader.get_single_data()
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/yaml/constructor.py", line 51, in get_single_data
+    return self.construct_document(node)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/yaml/constructor.py", line 60, in construct_document
+    for dummy in generator:
+                 ^^^^^^^^^
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/yaml/constructor.py", line 416, in construct_yaml_map
+    value = self.construct_mapping(node)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/yaml/constructor.py", line 221, in construct_mapping
+    return super().construct_mapping(node, deep=deep)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/yaml/constructor.py", line 143, in construct_mapping
+    value = self.construct_object(value_node, deep=deep)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/yaml/constructor.py", line 100, in construct_object
+    data = constructor(self, node)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/yaml/constructor.py", line 430, in construct_undefined
+    raise ConstructorError(None, None,
+yaml.constructor.ConstructorError: could not determine a constructor for the tag '!reset'
+  in "<unicode string>", line 6, column 13:
+        expose: !reset []
+                ^
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/harbor/trial/artifact_handler.py", line 351, in _download_artifact
+    await source_env.service_download_file(
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/harbor/environments/docker/docker.py", line 1319, in service_download_file
+    await self.download_file(source_path, target_path)
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/harbor/environments/docker/docker.py", line 1304, in download_file
+    await self._platform.download_file(source_path, target_path)
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/harbor/environments/docker/docker_unix.py", line 278, in download_file
+    await self._download_via_engine_cp(source_path, target_path, service)
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/harbor/environments/docker/docker_unix.py", line 251, in _download_via_engine_cp
+    container = await self._resolve_service_container(service)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/harbor/environments/docker/docker_unix.py", line 230, in _resolve_service_container
+    raise RuntimeError(
+RuntimeError: Could not resolve container for compose service 'main' in project 'task_package__ywxikpn__env'.
+compose cp failed; retrying download with engine cp: Docker compose command failed for environment multiwell-bio-assay. Command: docker compose --project-name task_package__ywxikpn__env --project-directory /home/robot/afe-harbor-1IU3gf/releases/afe-multiwell-bio-v0.1.5-alpha/task_package/environment -f /home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/harbor/environments/docker/docker-compose-build.yaml -f /home/robot/afe-harbor-1IU3gf/releases/afe-multiwell-bio-v0.1.5-alpha/task_package/environment/docker-compose.yaml -f /home/robot/afe-harbor-1IU3gf/reference-multiwell-bio-V3s4dm/shared-sidecar.yaml -f /tmp/tmpmne9amey/docker-compose-environment.json -f /tmp/tmp2ef3k5as/docker-compose-mounts.json -f /home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/harbor/environments/docker/docker-compose-egress-control.yaml cp main:/work/output /home/robot/afe-harbor-1IU3gf/reference-multiwell-bio-V3s4dm/jobs/trial/task_package__YWxikpn/artifacts/work/output. Return code: 1. Stdout: no container found for service "main"
+. Stderr: None. 
+Failed to download artifact '/work/output' from service 'main' (best-effort)
+Traceback (most recent call last):
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/harbor/trial/trial.py", line 606, in run
+    await self._prepare()
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/harbor/trial/trial.py", line 645, in _prepare
+    await self._setup_agent_environment()
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/harbor/trial/trial.py", line 1849, in _setup_agent_environment
+    await self._start_agent_environment()
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/harbor/trial/trial.py", line 1855, in _start_agent_environment
+    await asyncio.wait_for(
+  File "/home/robot/miniconda3/envs/harbor-test/lib/python3.12/asyncio/tasks.py", line 520, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/harbor/environments/docker/docker.py", line 1042, in start
+    self._write_egress_control_services_compose_file()
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/harbor/environments/docker/docker.py", line 504, in _write_egress_control_services_compose_file
+    for service_name in self._egress_controlled_service_names()
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/harbor/environments/docker/docker.py", line 452, in _egress_controlled_service_names
+    document = yaml.safe_load(compose_path.read_text())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/yaml/__init__.py", line 125, in safe_load
+    return load(stream, SafeLoader)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/yaml/__init__.py", line 81, in load
+    return loader.get_single_data()
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/yaml/constructor.py", line 51, in get_single_data
+    return self.construct_document(node)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/yaml/constructor.py", line 60, in construct_document
+    for dummy in generator:
+                 ^^^^^^^^^
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/yaml/constructor.py", line 416, in construct_yaml_map
+    value = self.construct_mapping(node)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/yaml/constructor.py", line 221, in construct_mapping
+    return super().construct_mapping(node, deep=deep)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/yaml/constructor.py", line 143, in construct_mapping
+    value = self.construct_object(value_node, deep=deep)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/yaml/constructor.py", line 100, in construct_object
+    data = constructor(self, node)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/yaml/constructor.py", line 430, in construct_undefined
+    raise ConstructorError(None, None,
+yaml.constructor.ConstructorError: could not determine a constructor for the tag '!reset'
+  in "<unicode string>", line 6, column 13:
+        expose: !reset []
+                ^
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/harbor/trial/artifact_handler.py", line 351, in _download_artifact
+    await source_env.service_download_file(
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/harbor/environments/docker/docker.py", line 1319, in service_download_file
+    await self.download_file(source_path, target_path)
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/harbor/environments/docker/docker.py", line 1304, in download_file
+    await self._platform.download_file(source_path, target_path)
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/harbor/environments/docker/docker_unix.py", line 278, in download_file
+    await self._download_via_engine_cp(source_path, target_path, service)
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/harbor/environments/docker/docker_unix.py", line 251, in _download_via_engine_cp
+    container = await self._resolve_service_container(service)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/harbor/environments/docker/docker_unix.py", line 230, in _resolve_service_container
+    raise RuntimeError(
+RuntimeError: Could not resolve container for compose service 'main' in project 'task_package__ywxikpn__env'.
+Collecting sidecar artifacts from services: ['reader']
+Running collect hook in service 'reader': 'python3 /service/export_state.py'
+Collect hook in service 'reader' exited with code 1: 'python3 /service/export_state.py'. stdout: service "reader" is not running
+ stderr: None
+compose cp failed; retrying download with engine cp: Docker compose command failed for environment multiwell-bio-assay. Command: docker compose --project-name task_package__ywxikpn__env --project-directory /home/robot/afe-harbor-1IU3gf/releases/afe-multiwell-bio-v0.1.5-alpha/task_package/environment -f /home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/harbor/environments/docker/docker-compose-build.yaml -f /home/robot/afe-harbor-1IU3gf/releases/afe-multiwell-bio-v0.1.5-alpha/task_package/environment/docker-compose.yaml -f /home/robot/afe-harbor-1IU3gf/reference-multiwell-bio-V3s4dm/shared-sidecar.yaml -f /tmp/tmpmne9amey/docker-compose-environment.json -f /tmp/tmp2ef3k5as/docker-compose-mounts.json -f /home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/harbor/environments/docker/docker-compose-egress-control.yaml cp reader:/reader_snapshot/verifier_session.json /home/robot/afe-harbor-1IU3gf/reference-multiwell-bio-V3s4dm/jobs/trial/task_package__YWxikpn/artifacts/reader_snapshot/verifier_session.json. Return code: 1. Stdout: no container found for service "reader"
+. Stderr: None. 
+Failed to download artifact '/reader_snapshot/verifier_session.json' from service 'reader' (best-effort)
+Traceback (most recent call last):
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/harbor/trial/trial.py", line 606, in run
+    await self._prepare()
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/harbor/trial/trial.py", line 645, in _prepare
+    await self._setup_agent_environment()
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/harbor/trial/trial.py", line 1849, in _setup_agent_environment
+    await self._start_agent_environment()
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/harbor/trial/trial.py", line 1855, in _start_agent_environment
+    await asyncio.wait_for(
+  File "/home/robot/miniconda3/envs/harbor-test/lib/python3.12/asyncio/tasks.py", line 520, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/harbor/environments/docker/docker.py", line 1042, in start
+    self._write_egress_control_services_compose_file()
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/harbor/environments/docker/docker.py", line 504, in _write_egress_control_services_compose_file
+    for service_name in self._egress_controlled_service_names()
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/harbor/environments/docker/docker.py", line 452, in _egress_controlled_service_names
+    document = yaml.safe_load(compose_path.read_text())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/yaml/__init__.py", line 125, in safe_load
+    return load(stream, SafeLoader)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/yaml/__init__.py", line 81, in load
+    return loader.get_single_data()
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/yaml/constructor.py", line 51, in get_single_data
+    return self.construct_document(node)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/yaml/constructor.py", line 60, in construct_document
+    for dummy in generator:
+                 ^^^^^^^^^
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/yaml/constructor.py", line 416, in construct_yaml_map
+    value = self.construct_mapping(node)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/yaml/constructor.py", line 221, in construct_mapping
+    return super().construct_mapping(node, deep=deep)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/yaml/constructor.py", line 143, in construct_mapping
+    value = self.construct_object(value_node, deep=deep)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/yaml/constructor.py", line 100, in construct_object
+    data = constructor(self, node)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/yaml/constructor.py", line 430, in construct_undefined
+    raise ConstructorError(None, None,
+yaml.constructor.ConstructorError: could not determine a constructor for the tag '!reset'
+  in "<unicode string>", line 6, column 13:
+        expose: !reset []
+                ^
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/harbor/trial/artifact_handler.py", line 351, in _download_artifact
+    await source_env.service_download_file(
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/harbor/environments/docker/docker.py", line 1322, in service_download_file
+    await platform.download_file(source_path, target_path, service=service)
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/harbor/environments/docker/docker_unix.py", line 278, in download_file
+    await self._download_via_engine_cp(source_path, target_path, service)
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/harbor/environments/docker/docker_unix.py", line 251, in _download_via_engine_cp
+    container = await self._resolve_service_container(service)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/harbor/environments/docker/docker_unix.py", line 230, in _resolve_service_container
+    raise RuntimeError(
+RuntimeError: Could not resolve container for compose service 'reader' in project 'task_package__ywxikpn__env'.
+Docker compose down failed: Docker compose command failed for environment multiwell-bio-assay. Command: docker compose --project-name task_package__ywxikpn__env --project-directory /home/robot/afe-harbor-1IU3gf/releases/afe-multiwell-bio-v0.1.5-alpha/task_package/environment -f /home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/harbor/environments/docker/docker-compose-build.yaml -f /home/robot/afe-harbor-1IU3gf/releases/afe-multiwell-bio-v0.1.5-alpha/task_package/environment/docker-compose.yaml -f /home/robot/afe-harbor-1IU3gf/reference-multiwell-bio-V3s4dm/shared-sidecar.yaml -f /tmp/tmpmne9amey/docker-compose-environment.json -f /tmp/tmp2ef3k5as/docker-compose-mounts.json -f /home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/harbor/environments/docker/docker-compose-egress-control.yaml down --rmi local --volumes --remove-orphans. Return code: 1. Stdout: time="2026-12-04T16:58:16+08:00" level=warning msg="The \"EGRESS_CONTROL_SIDECAR_IMAGE_NAME\" variable is not set. Defaulting to a blank string."
+service "harbor-docker-egress-control-sidecar" has neither an image nor a build context specified: invalid compose project
+. Stderr: None. 

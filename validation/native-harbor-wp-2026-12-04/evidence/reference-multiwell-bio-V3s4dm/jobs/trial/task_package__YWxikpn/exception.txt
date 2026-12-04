@@ -1,0 +1,50 @@
+Traceback (most recent call last):
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/harbor/trial/trial.py", line 606, in run
+    await self._prepare()
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/harbor/trial/trial.py", line 645, in _prepare
+    await self._setup_agent_environment()
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/harbor/trial/trial.py", line 1849, in _setup_agent_environment
+    await self._start_agent_environment()
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/harbor/trial/trial.py", line 1855, in _start_agent_environment
+    await asyncio.wait_for(
+  File "/home/robot/miniconda3/envs/harbor-test/lib/python3.12/asyncio/tasks.py", line 520, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/harbor/environments/docker/docker.py", line 1042, in start
+    self._write_egress_control_services_compose_file()
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/harbor/environments/docker/docker.py", line 504, in _write_egress_control_services_compose_file
+    for service_name in self._egress_controlled_service_names()
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/harbor/environments/docker/docker.py", line 452, in _egress_controlled_service_names
+    document = yaml.safe_load(compose_path.read_text())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/yaml/__init__.py", line 125, in safe_load
+    return load(stream, SafeLoader)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/yaml/__init__.py", line 81, in load
+    return loader.get_single_data()
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/yaml/constructor.py", line 51, in get_single_data
+    return self.construct_document(node)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/yaml/constructor.py", line 60, in construct_document
+    for dummy in generator:
+                 ^^^^^^^^^
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/yaml/constructor.py", line 416, in construct_yaml_map
+    value = self.construct_mapping(node)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/yaml/constructor.py", line 221, in construct_mapping
+    return super().construct_mapping(node, deep=deep)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/yaml/constructor.py", line 143, in construct_mapping
+    value = self.construct_object(value_node, deep=deep)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/yaml/constructor.py", line 100, in construct_object
+    data = constructor(self, node)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/robot/project1/agent/afe-harbor-025/lib/python3.12/site-packages/yaml/constructor.py", line 430, in construct_undefined
+    raise ConstructorError(None, None,
+yaml.constructor.ConstructorError: could not determine a constructor for the tag '!reset'
+  in "<unicode string>", line 6, column 13:
+        expose: !reset []
+                ^
