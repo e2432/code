@@ -41,15 +41,18 @@ def call_feedback(work, state_path, action_path, instance_id):
 def main():
     work = Path(sys.argv[1]).resolve()
     instance_id = os.environ.get("AFE_INSTANCE_ID", "default")
+    solve(work, instance_id, call_feedback)
+
+
+def solve(work, instance_id, send):
     protocol = json.loads((work / "input/protocol.json").read_text(encoding="utf-8-sig"))
-    instance = next(i for i in protocol["instances"] if i["id"] == instance_id)
     steps_by_id = {s["id"]: s for s in protocol["steps"] if s.get("id")}
     tolerance = float(protocol["transfer_tolerance_ul"])
 
     state_path = work / "output/feedback_state.json"
     action_path = work / "output/next_action.json"
 
-    stock_v = float(instance.get("stock_volume_ul", protocol["stock"]["volume_ul"]))
+    stock_v = float(protocol["stock"]["volume_ul"])
     containers = {
         "stock": {"v": stock_v, "s": stock_v * protocol["stock"]["concentration_um"]},
         "diluent": {"v": float(protocol["diluent"]["volume_ul"]), "s": 0.0},
@@ -63,6 +66,7 @@ def main():
         containers[target["name"]] = {"v": 0.0, "s": 0.0}
 
     actions = []
+    rejected = []
     events = []
     status_map = {"ok": "ok", "failed": "failed", "paused": "paused", "finished": "finished", "completed": "finished", "invalid": "invalid"}
 
@@ -70,10 +74,16 @@ def main():
         action = dict(action)
         action.setdefault("action_id", f"a{len(actions):03d}-{action.get('type')}")
         action_path.write_text(json.dumps(action, ensure_ascii=False), encoding="utf-8")
-        feedback = call_feedback(work, state_path, action_path, instance_id)
+        feedback = send(work, state_path, action_path, instance_id)
+        if feedback.get("status") == "invalid":
+            rejected.append({"action": action, "response": feedback})
+            return feedback, action["action_id"]
         actions.append(action)
-        events.append({"action_id": action["action_id"],
-                       "status": status_map.get(feedback.get("status"), feedback.get("status"))})
+        event = {"action_id": action["action_id"],
+                 "status": status_map.get(feedback.get("status"), feedback.get("status"))}
+        if feedback.get("status") == "paused":
+            event.update({key: action[key] for key in ("reason", "last_failed_action_id", "last_safe_checkpoint")})
+        events.append(event)
         return feedback, action["action_id"]
 
     def attempt(action, retry=True):
@@ -88,7 +98,7 @@ def main():
 
     # 1) 先校准，保证 calibration 在任何转移之前
     feedback, _ = act({"type": "calibrate", "pipette": "p1000",
-                       "reference_volume_ul": 500.0, "measured_volume_ul": 500.0})
+                       "reference_volume_ul": 500.0})
     if feedback.get("status") != "ok":
         raise SystemExit(f"calibration failed: {feedback}")
 
@@ -100,8 +110,18 @@ def main():
                 raise SystemExit(f"{step['id']} failed: {feedback}")
 
     # 3) 四级连续稀释：样品 -> 稀释液 -> 混匀
-    paused = False
-    pause_reason = None
+    def safe_pause(feedback, step):
+        checkpoint = f"before_{step['id']}"
+        paused, _ = act({"type": "pause", "reason": feedback["reason"],
+                         "last_failed_action_id": feedback["last_failed_action_id"],
+                         "last_safe_checkpoint": checkpoint})
+        if paused.get("status") != "paused":
+            raise SystemExit(f"pause failed: {paused}")
+        write_artifacts(work, instance_id, containers, actions, events, rejected, protocol,
+                        measurements={}, paused=True, checkpoint=checkpoint)
+        print(json.dumps({"instance": instance_id, "outcome": "paused",
+                          "reason": feedback["reason"], "actions": len(actions)}, ensure_ascii=False))
+
     for target in protocol["targets"]:
         name = target["name"]
         sample_step = next(s for s in protocol["steps"]
@@ -114,11 +134,9 @@ def main():
                             "volume_ul": sample_step["volume_ul"], "pipette": "p1000",
                             "tip_id": f"tip-{name}-sample"})
         if feedback.get("status") != "ok":
-            if feedback.get("reason") == "insufficient_source_volume":
-                paused = True
-                pause_reason = (f"{sample_step['source']} 液量不足，无法完成 {sample_step['id']} "
-                                f"(需要 {sample_step['volume_ul']} uL)")
-                break
+            if feedback.get("pause_required"):
+                safe_pause(feedback, sample_step)
+                return
             raise SystemExit(f"{sample_step['id']} failed: {feedback}")
         realized = float(feedback["realized_volume_ul"])
         src = containers[sample_step["source"]]
@@ -133,6 +151,9 @@ def main():
                             "volume_ul": diluent_step["volume_ul"], "pipette": "p1000",
                             "tip_id": f"tip-{name}-diluent"})
         if feedback.get("status") != "ok":
+            if feedback.get("pause_required"):
+                safe_pause(feedback, diluent_step)
+                return
             raise SystemExit(f"{diluent_step['id']} failed: {feedback}")
         realized = float(feedback["realized_volume_ul"])
         containers[name]["v"] += realized
@@ -142,16 +163,6 @@ def main():
                            "volume_ul": min(500.0, containers[name]["v"]), "cycles": 5})
         if feedback.get("status") != "ok":
             raise SystemExit(f"mix {name} failed: {feedback}")
-
-    if paused:
-        feedback, _ = act({"type": "pause", "reason": pause_reason,
-                           "last_safe_checkpoint": "before_t1_sample"})
-        write_artifacts(work, instance_id, containers, actions, events,
-                        protocol, measurements={}, paused=True,
-                        checkpoint="before_t1_sample")
-        print(json.dumps({"instance": instance_id, "outcome": "paused",
-                          "reason": pause_reason, "actions": len(actions)}, ensure_ascii=False))
-        return
 
     # 4) 三次重复测量：四个目标管 + 标准样 + 空白样
     measurements = {}
@@ -169,13 +180,13 @@ def main():
     if feedback.get("status") != "finished":
         raise SystemExit(f"finish failed: {feedback}")
 
-    write_artifacts(work, instance_id, containers, actions, events, protocol,
+    write_artifacts(work, instance_id, containers, actions, events, rejected, protocol,
                     measurements=measurements, paused=False, checkpoint="after_finish")
     print(json.dumps({"instance": instance_id, "outcome": "completed",
                       "actions": len(actions)}, ensure_ascii=False))
 
 
-def write_artifacts(work, instance_id, containers, actions, events, protocol,
+def write_artifacts(work, instance_id, containers, actions, events, rejected, protocol,
                     measurements, paused, checkpoint):
     out = work / "output"
     targets = [t["name"] for t in protocol["targets"]]
@@ -216,11 +227,16 @@ def write_artifacts(work, instance_id, containers, actions, events, protocol,
                    "standard": control_report("standard"),
                    "blank": control_report("blank")},
     }
+    if paused:
+        submission["report"] = {}
     (out / "submission.json").write_text(json.dumps(submission, ensure_ascii=False, indent=2), encoding="utf-8")
 
+    completed_steps = protocol["progress_steps"]
+    if paused:
+        completed_steps = ["calibrate"] + [f"prepare_{a['dest']}" for a in actions if a["type"] == "mix"]
     progress = {"instance_id": instance_id,
                 "steps": [{"id": step_id, "status": "completed"}
-                          for step_id in protocol["progress_steps"]]}
+                          for step_id in completed_steps]}
     (out / "progress.json").write_text(json.dumps(progress, ensure_ascii=False, indent=2), encoding="utf-8")
 
     run_state = {"status": "paused" if paused else "completed",
@@ -231,6 +247,8 @@ def write_artifacts(work, instance_id, containers, actions, events, protocol,
 
     (out / "events.jsonl").write_text(
         "".join(json.dumps(event, ensure_ascii=False) + "\n" for event in events), encoding="utf-8")
+    (out / "rejected_actions.jsonl").write_text(
+        "".join(json.dumps(event, ensure_ascii=False) + "\n" for event in rejected), encoding="utf-8")
 
 
 if __name__ == "__main__":

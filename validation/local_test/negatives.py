@@ -9,7 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 OUT = ROOT / "_local_test_runs"
-TESTS = ROOT / "task_package" / "tests"
+TESTS = ROOT / "tasks/serial_dilution/task_package" / "tests"
 
 
 def score(work, logdir, instance):

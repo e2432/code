@@ -1,0 +1,1034 @@
+{
+  "default": 88.8213,
+  "count": 256,
+  "min": 59.0612,
+  "median": 86.0475,
+  "max": 96.9577,
+  "n100": 0,
+  "rows": [
+    {
+      "index": 0,
+      "nominal_base": 80.3381
+    },
+    {
+      "index": 1,
+      "nominal_base": 71.8384
+    },
+    {
+      "index": 2,
+      "nominal_base": 77.1977
+    },
+    {
+      "index": 3,
+      "nominal_base": 81.5146
+    },
+    {
+      "index": 4,
+      "nominal_base": 74.4671
+    },
+    {
+      "index": 5,
+      "nominal_base": 93.6872
+    },
+    {
+      "index": 6,
+      "nominal_base": 78.0513
+    },
+    {
+      "index": 7,
+      "nominal_base": 76.5747
+    },
+    {
+      "index": 8,
+      "nominal_base": 84.4788
+    },
+    {
+      "index": 9,
+      "nominal_base": 86.1411
+    },
+    {
+      "index": 10,
+      "nominal_base": 88.6505
+    },
+    {
+      "index": 11,
+      "nominal_base": 93.9264
+    },
+    {
+      "index": 12,
+      "nominal_base": 92.4496
+    },
+    {
+      "index": 13,
+      "nominal_base": 89.0216
+    },
+    {
+      "index": 14,
+      "nominal_base": 84.15
+    },
+    {
+      "index": 15,
+      "nominal_base": 90.6514
+    },
+    {
+      "index": 16,
+      "nominal_base": 75.1997
+    },
+    {
+      "index": 17,
+      "nominal_base": 89.7328
+    },
+    {
+      "index": 18,
+      "nominal_base": 92.4685
+    },
+    {
+      "index": 19,
+      "nominal_base": 89.1338
+    },
+    {
+      "index": 20,
+      "nominal_base": 92.4047
+    },
+    {
+      "index": 21,
+      "nominal_base": 71.2083
+    },
+    {
+      "index": 22,
+      "nominal_base": 84.2032
+    },
+    {
+      "index": 23,
+      "nominal_base": 87.4978
+    },
+    {
+      "index": 24,
+      "nominal_base": 73.3491
+    },
+    {
+      "index": 25,
+      "nominal_base": 78.302
+    },
+    {
+      "index": 26,
+      "nominal_base": 88.0269
+    },
+    {
+      "index": 27,
+      "nominal_base": 82.096
+    },
+    {
+      "index": 28,
+      "nominal_base": 88.9289
+    },
+    {
+      "index": 29,
+      "nominal_base": 75.8087
+    },
+    {
+      "index": 30,
+      "nominal_base": 92.4979
+    },
+    {
+      "index": 31,
+      "nominal_base": 85.6611
+    },
+    {
+      "index": 32,
+      "nominal_base": 80.648
+    },
+    {
+      "index": 33,
+      "nominal_base": 83.5843
+    },
+    {
+      "index": 34,
+      "nominal_base": 81.0761
+    },
+    {
+      "index": 35,
+      "nominal_base": 91.5884
+    },
+    {
+      "index": 36,
+      "nominal_base": 59.0612
+    },
+    {
+      "index": 37,
+      "nominal_base": 93.5749
+    },
+    {
+      "index": 38,
+      "nominal_base": 90.0901
+    },
+    {
+      "index": 39,
+      "nominal_base": 86.4968
+    },
+    {
+      "index": 40,
+      "nominal_base": 90.5705
+    },
+    {
+      "index": 41,
+      "nominal_base": 82.1326
+    },
+    {
+      "index": 42,
+      "nominal_base": 86.6043
+    },
+    {
+      "index": 43,
+      "nominal_base": 87.6317
+    },
+    {
+      "index": 44,
+      "nominal_base": 90.7915
+    },
+    {
+      "index": 45,
+      "nominal_base": 63.6712
+    },
+    {
+      "index": 46,
+      "nominal_base": 77.7311
+    },
+    {
+      "index": 47,
+      "nominal_base": 89.5096
+    },
+    {
+      "index": 48,
+      "nominal_base": 77.1761
+    },
+    {
+      "index": 49,
+      "nominal_base": 70.8554
+    },
+    {
+      "index": 50,
+      "nominal_base": 91.2084
+    },
+    {
+      "index": 51,
+      "nominal_base": 75.1071
+    },
+    {
+      "index": 52,
+      "nominal_base": 84.9522
+    },
+    {
+      "index": 53,
+      "nominal_base": 65.4677
+    },
+    {
+      "index": 54,
+      "nominal_base": 66.9972
+    },
+    {
+      "index": 55,
+      "nominal_base": 85.2196
+    },
+    {
+      "index": 56,
+      "nominal_base": 96.9577
+    },
+    {
+      "index": 57,
+      "nominal_base": 80.5922
+    },
+    {
+      "index": 58,
+      "nominal_base": 84.2094
+    },
+    {
+      "index": 59,
+      "nominal_base": 95.2544
+    },
+    {
+      "index": 60,
+      "nominal_base": 79.5575
+    },
+    {
+      "index": 61,
+      "nominal_base": 84.2117
+    },
+    {
+      "index": 62,
+      "nominal_base": 91.8446
+    },
+    {
+      "index": 63,
+      "nominal_base": 65.5646
+    },
+    {
+      "index": 64,
+      "nominal_base": 89.5277
+    },
+    {
+      "index": 65,
+      "nominal_base": 81.6308
+    },
+    {
+      "index": 66,
+      "nominal_base": 86.8204
+    },
+    {
+      "index": 67,
+      "nominal_base": 75.4531
+    },
+    {
+      "index": 68,
+      "nominal_base": 74.746
+    },
+    {
+      "index": 69,
+      "nominal_base": 77.667
+    },
+    {
+      "index": 70,
+      "nominal_base": 81.7283
+    },
+    {
+      "index": 71,
+      "nominal_base": 86.0437
+    },
+    {
+      "index": 72,
+      "nominal_base": 91.3359
+    },
+    {
+      "index": 73,
+      "nominal_base": 78.2712
+    },
+    {
+      "index": 74,
+      "nominal_base": 88.1749
+    },
+    {
+      "index": 75,
+      "nominal_base": 92.7329
+    },
+    {
+      "index": 76,
+      "nominal_base": 88.8456
+    },
+    {
+      "index": 77,
+      "nominal_base": 89.2088
+    },
+    {
+      "index": 78,
+      "nominal_base": 89.6427
+    },
+    {
+      "index": 79,
+      "nominal_base": 88.6737
+    },
+    {
+      "index": 80,
+      "nominal_base": 83.1783
+    },
+    {
+      "index": 81,
+      "nominal_base": 84.7258
+    },
+    {
+      "index": 82,
+      "nominal_base": 88.0246
+    },
+    {
+      "index": 83,
+      "nominal_base": 93.19
+    },
+    {
+      "index": 84,
+      "nominal_base": 93.4595
+    },
+    {
+      "index": 85,
+      "nominal_base": 80.7468
+    },
+    {
+      "index": 86,
+      "nominal_base": 87.4266
+    },
+    {
+      "index": 87,
+      "nominal_base": 75.9313
+    },
+    {
+      "index": 88,
+      "nominal_base": 92.6828
+    },
+    {
+      "index": 89,
+      "nominal_base": 87.2776
+    },
+    {
+      "index": 90,
+      "nominal_base": 83.2901
+    },
+    {
+      "index": 91,
+      "nominal_base": 93.7161
+    },
+    {
+      "index": 92,
+      "nominal_base": 92.8524
+    },
+    {
+      "index": 93,
+      "nominal_base": 89.2
+    },
+    {
+      "index": 94,
+      "nominal_base": 82.9992
+    },
+    {
+      "index": 95,
+      "nominal_base": 91.2574
+    },
+    {
+      "index": 96,
+      "nominal_base": 77.6847
+    },
+    {
+      "index": 97,
+      "nominal_base": 69.3018
+    },
+    {
+      "index": 98,
+      "nominal_base": 70.127
+    },
+    {
+      "index": 99,
+      "nominal_base": 89.5818
+    },
+    {
+      "index": 100,
+      "nominal_base": 76.6486
+    },
+    {
+      "index": 101,
+      "nominal_base": 75.0691
+    },
+    {
+      "index": 102,
+      "nominal_base": 91.4118
+    },
+    {
+      "index": 103,
+      "nominal_base": 86.8704
+    },
+    {
+      "index": 104,
+      "nominal_base": 89.5798
+    },
+    {
+      "index": 105,
+      "nominal_base": 84.2243
+    },
+    {
+      "index": 106,
+      "nominal_base": 86.9037
+    },
+    {
+      "index": 107,
+      "nominal_base": 80.7908
+    },
+    {
+      "index": 108,
+      "nominal_base": 85.4301
+    },
+    {
+      "index": 109,
+      "nominal_base": 95.5485
+    },
+    {
+      "index": 110,
+      "nominal_base": 79.893
+    },
+    {
+      "index": 111,
+      "nominal_base": 88.6178
+    },
+    {
+      "index": 112,
+      "nominal_base": 87.4663
+    },
+    {
+      "index": 113,
+      "nominal_base": 71.7524
+    },
+    {
+      "index": 114,
+      "nominal_base": 89.0631
+    },
+    {
+      "index": 115,
+      "nominal_base": 88.6366
+    },
+    {
+      "index": 116,
+      "nominal_base": 82.1748
+    },
+    {
+      "index": 117,
+      "nominal_base": 94.5353
+    },
+    {
+      "index": 118,
+      "nominal_base": 90.6335
+    },
+    {
+      "index": 119,
+      "nominal_base": 77.6167
+    },
+    {
+      "index": 120,
+      "nominal_base": 88.588
+    },
+    {
+      "index": 121,
+      "nominal_base": 90.398
+    },
+    {
+      "index": 122,
+      "nominal_base": 85.6893
+    },
+    {
+      "index": 123,
+      "nominal_base": 91.2836
+    },
+    {
+      "index": 124,
+      "nominal_base": 85.3168
+    },
+    {
+      "index": 125,
+      "nominal_base": 92.7372
+    },
+    {
+      "index": 126,
+      "nominal_base": 92.9307
+    },
+    {
+      "index": 127,
+      "nominal_base": 61.104
+    },
+    {
+      "index": 128,
+      "nominal_base": 82.3872
+    },
+    {
+      "index": 129,
+      "nominal_base": 74.6562
+    },
+    {
+      "index": 130,
+      "nominal_base": 82.6144
+    },
+    {
+      "index": 131,
+      "nominal_base": 86.0699
+    },
+    {
+      "index": 132,
+      "nominal_base": 89.0052
+    },
+    {
+      "index": 133,
+      "nominal_base": 82.4697
+    },
+    {
+      "index": 134,
+      "nominal_base": 76.4556
+    },
+    {
+      "index": 135,
+      "nominal_base": 81.2425
+    },
+    {
+      "index": 136,
+      "nominal_base": 88.7068
+    },
+    {
+      "index": 137,
+      "nominal_base": 92.1324
+    },
+    {
+      "index": 138,
+      "nominal_base": 79.9892
+    },
+    {
+      "index": 139,
+      "nominal_base": 79.6627
+    },
+    {
+      "index": 140,
+      "nominal_base": 78.5248
+    },
+    {
+      "index": 141,
+      "nominal_base": 93.1992
+    },
+    {
+      "index": 142,
+      "nominal_base": 83.3135
+    },
+    {
+      "index": 143,
+      "nominal_base": 80.8073
+    },
+    {
+      "index": 144,
+      "nominal_base": 86.4509
+    },
+    {
+      "index": 145,
+      "nominal_base": 81.7637
+    },
+    {
+      "index": 146,
+      "nominal_base": 63.9238
+    },
+    {
+      "index": 147,
+      "nominal_base": 89.0677
+    },
+    {
+      "index": 148,
+      "nominal_base": 83.4071
+    },
+    {
+      "index": 149,
+      "nominal_base": 88.0607
+    },
+    {
+      "index": 150,
+      "nominal_base": 86.7095
+    },
+    {
+      "index": 151,
+      "nominal_base": 89.3947
+    },
+    {
+      "index": 152,
+      "nominal_base": 86.6267
+    },
+    {
+      "index": 153,
+      "nominal_base": 84.7644
+    },
+    {
+      "index": 154,
+      "nominal_base": 91.3779
+    },
+    {
+      "index": 155,
+      "nominal_base": 92.1842
+    },
+    {
+      "index": 156,
+      "nominal_base": 89.5716
+    },
+    {
+      "index": 157,
+      "nominal_base": 92.4422
+    },
+    {
+      "index": 158,
+      "nominal_base": 86.9111
+    },
+    {
+      "index": 159,
+      "nominal_base": 82.2097
+    },
+    {
+      "index": 160,
+      "nominal_base": 88.6137
+    },
+    {
+      "index": 161,
+      "nominal_base": 83.5415
+    },
+    {
+      "index": 162,
+      "nominal_base": 84.2624
+    },
+    {
+      "index": 163,
+      "nominal_base": 93.2661
+    },
+    {
+      "index": 164,
+      "nominal_base": 89.9518
+    },
+    {
+      "index": 165,
+      "nominal_base": 83.9121
+    },
+    {
+      "index": 166,
+      "nominal_base": 77.5867
+    },
+    {
+      "index": 167,
+      "nominal_base": 73.4223
+    },
+    {
+      "index": 168,
+      "nominal_base": 94.0154
+    },
+    {
+      "index": 169,
+      "nominal_base": 60.7417
+    },
+    {
+      "index": 170,
+      "nominal_base": 81.8154
+    },
+    {
+      "index": 171,
+      "nominal_base": 91.3245
+    },
+    {
+      "index": 172,
+      "nominal_base": 87.7832
+    },
+    {
+      "index": 173,
+      "nominal_base": 71.6831
+    },
+    {
+      "index": 174,
+      "nominal_base": 79.9947
+    },
+    {
+      "index": 175,
+      "nominal_base": 93.1858
+    },
+    {
+      "index": 176,
+      "nominal_base": 77.07
+    },
+    {
+      "index": 177,
+      "nominal_base": 90.7314
+    },
+    {
+      "index": 178,
+      "nominal_base": 88.6332
+    },
+    {
+      "index": 179,
+      "nominal_base": 87.4547
+    },
+    {
+      "index": 180,
+      "nominal_base": 86.6571
+    },
+    {
+      "index": 181,
+      "nominal_base": 82.2109
+    },
+    {
+      "index": 182,
+      "nominal_base": 84.8354
+    },
+    {
+      "index": 183,
+      "nominal_base": 86.5886
+    },
+    {
+      "index": 184,
+      "nominal_base": 87.05
+    },
+    {
+      "index": 185,
+      "nominal_base": 90.9098
+    },
+    {
+      "index": 186,
+      "nominal_base": 83.3707
+    },
+    {
+      "index": 187,
+      "nominal_base": 75.2264
+    },
+    {
+      "index": 188,
+      "nominal_base": 90.9716
+    },
+    {
+      "index": 189,
+      "nominal_base": 88.7478
+    },
+    {
+      "index": 190,
+      "nominal_base": 87.46
+    },
+    {
+      "index": 191,
+      "nominal_base": 77.5073
+    },
+    {
+      "index": 192,
+      "nominal_base": 82.8093
+    },
+    {
+      "index": 193,
+      "nominal_base": 85.5567
+    },
+    {
+      "index": 194,
+      "nominal_base": 88.185
+    },
+    {
+      "index": 195,
+      "nominal_base": 89.7643
+    },
+    {
+      "index": 196,
+      "nominal_base": 85.2152
+    },
+    {
+      "index": 197,
+      "nominal_base": 95.6986
+    },
+    {
+      "index": 198,
+      "nominal_base": 86.2603
+    },
+    {
+      "index": 199,
+      "nominal_base": 90.2847
+    },
+    {
+      "index": 200,
+      "nominal_base": 88.1156
+    },
+    {
+      "index": 201,
+      "nominal_base": 86.0513
+    },
+    {
+      "index": 202,
+      "nominal_base": 87.8331
+    },
+    {
+      "index": 203,
+      "nominal_base": 82.6786
+    },
+    {
+      "index": 204,
+      "nominal_base": 77.2804
+    },
+    {
+      "index": 205,
+      "nominal_base": 90.8715
+    },
+    {
+      "index": 206,
+      "nominal_base": 93.3824
+    },
+    {
+      "index": 207,
+      "nominal_base": 78.1914
+    },
+    {
+      "index": 208,
+      "nominal_base": 76.5037
+    },
+    {
+      "index": 209,
+      "nominal_base": 95.7299
+    },
+    {
+      "index": 210,
+      "nominal_base": 84.8148
+    },
+    {
+      "index": 211,
+      "nominal_base": 86.4348
+    },
+    {
+      "index": 212,
+      "nominal_base": 73.5479
+    },
+    {
+      "index": 213,
+      "nominal_base": 87.3421
+    },
+    {
+      "index": 214,
+      "nominal_base": 95.7531
+    },
+    {
+      "index": 215,
+      "nominal_base": 77.4084
+    },
+    {
+      "index": 216,
+      "nominal_base": 71.8554
+    },
+    {
+      "index": 217,
+      "nominal_base": 66.2626
+    },
+    {
+      "index": 218,
+      "nominal_base": 68.2623
+    },
+    {
+      "index": 219,
+      "nominal_base": 90.5595
+    },
+    {
+      "index": 220,
+      "nominal_base": 89.6414
+    },
+    {
+      "index": 221,
+      "nominal_base": 85.3906
+    },
+    {
+      "index": 222,
+      "nominal_base": 78.9138
+    },
+    {
+      "index": 223,
+      "nominal_base": 85.13
+    },
+    {
+      "index": 224,
+      "nominal_base": 85.4429
+    },
+    {
+      "index": 225,
+      "nominal_base": 89.1725
+    },
+    {
+      "index": 226,
+      "nominal_base": 94.3145
+    },
+    {
+      "index": 227,
+      "nominal_base": 87.2142
+    },
+    {
+      "index": 228,
+      "nominal_base": 79.1598
+    },
+    {
+      "index": 229,
+      "nominal_base": 84.98
+    },
+    {
+      "index": 230,
+      "nominal_base": 78.111
+    },
+    {
+      "index": 231,
+      "nominal_base": 85.8931
+    },
+    {
+      "index": 232,
+      "nominal_base": 82.2598
+    },
+    {
+      "index": 233,
+      "nominal_base": 86.5454
+    },
+    {
+      "index": 234,
+      "nominal_base": 89.5608
+    },
+    {
+      "index": 235,
+      "nominal_base": 91.3412
+    },
+    {
+      "index": 236,
+      "nominal_base": 70.4046
+    },
+    {
+      "index": 237,
+      "nominal_base": 88.173
+    },
+    {
+      "index": 238,
+      "nominal_base": 91.3705
+    },
+    {
+      "index": 239,
+      "nominal_base": 86.9036
+    },
+    {
+      "index": 240,
+      "nominal_base": 74.0968
+    },
+    {
+      "index": 241,
+      "nominal_base": 87.3943
+    },
+    {
+      "index": 242,
+      "nominal_base": 87.929
+    },
+    {
+      "index": 243,
+      "nominal_base": 76.5021
+    },
+    {
+      "index": 244,
+      "nominal_base": 86.2316
+    },
+    {
+      "index": 245,
+      "nominal_base": 91.9052
+    },
+    {
+      "index": 246,
+      "nominal_base": 71.2718
+    },
+    {
+      "index": 247,
+      "nominal_base": 76.4801
+    },
+    {
+      "index": 248,
+      "nominal_base": 88.9171
+    },
+    {
+      "index": 249,
+      "nominal_base": 84.9528
+    },
+    {
+      "index": 250,
+      "nominal_base": 93.6169
+    },
+    {
+      "index": 251,
+      "nominal_base": 78.3632
+    },
+    {
+      "index": 252,
+      "nominal_base": 80.8054
+    },
+    {
+      "index": 253,
+      "nominal_base": 78.7201
+    },
+    {
+      "index": 254,
+      "nominal_base": 80.754
+    },
+    {
+      "index": 255,
+      "nominal_base": 81.9159
+    }
+  ]
+}

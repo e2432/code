@@ -1,0 +1,46 @@
+{
+  "task": "dilution",
+  "seed": 0,
+  "episodes": 1,
+  "service_mode": "http",
+  "results": [
+    {
+      "task": "dilution",
+      "seed": 0,
+      "service_mode": "http",
+      "render_enabled": false,
+      "instance_id": "default",
+      "action_count": 37,
+      "files": {
+        "scene": "scene.xml",
+        "actions": "actions.jsonl",
+        "trajectory": "trajectory.npz",
+        "submission": "submission.json"
+      },
+      "hashes": {
+        "scene_sha256": "ea232204ab1f1a3c9ba211be45bcd3f1189e24b1354b86b4d9c3cd6c198e45cf",
+        "trajectory_sha256": "ceeb968ea69d97671009d46dca61e4fe22558254ec40ab60b6ec9909c53a637d",
+        "service_snapshot_canonical_sha256": "06ea92df1818b0529d7355f9ac3bcb42899d5e46c255df9f2d488b85dd71c569",
+        "initial_state_hash": "17b0761f87b081d5cf10757ccc89f12be355c70e2e29df288b65b30710dcbcd1",
+        "final_state_hash": "5b0e6b257e30e431666880f2825bb8f8088de0cff77f35fbe44bc5499da42e78",
+        "ledger_canonical_sha256": "880a9491b0042731db4ef36b5de50d2add9366665029afe83688b656d7826f67",
+        "submission_sha256": "91f19f9c210d46cc7f5edc6473c3910a14571236038d4b0fb7077395b76fbbf1",
+        "progress_sha256": "1016fd3188898569e4d8207d38c5539dcd1be02f3047e632badfd704c130e749",
+        "run_state_sha256": "df0ce07cca0a0cf1992dfed5f47ff85cee169a780339532e9219bbeae06f5cc9",
+        "events_sha256": "0c75030c87ae79bed582e32ddc5271a8a5556b3e49bbea27bb389949e3b2fe5c"
+      },
+      "frames": {},
+      "verifier": {
+        "status": "evaluated",
+        "score": 100,
+        "reward": {
+          "reward": 1
+        },
+        "error": null,
+        "penalties": [],
+        "exit_code": 0,
+        "log": "verifier/stdout.log"
+      }
+    }
+  ]
+}

@@ -36,7 +36,7 @@ class BaseTaskBridge:
         self.scene_xml = self.build_scene()
         self.sim = Sim(self.scene_xml, self.info["required_names"], render=render)
         self.episode = Episode(episode_root, self.task, seed, service_mode, self.scene_xml, instance)
-        self.service = ServiceProcess(self.task, self.episode.root, instance) if service_mode == "http" else StubService()
+        self.service = self.make_service() if service_mode == "http" else StubService()
         self.ledger: list[dict] = []
         self.responses: list[dict] = []
 
@@ -52,6 +52,9 @@ class BaseTaskBridge:
 
     def build_submission(self, snapshot: dict) -> dict:
         raise NotImplementedError
+
+    def make_service(self):
+        return ServiceProcess(self.task, self.episode.root, self.instance)
 
     def stub_result(self) -> str:
         return "completed"
@@ -198,6 +201,7 @@ class BaseTaskBridge:
             "task": self.task,
             "seed": self.seed,
             "service_mode": self.service_mode,
+            "render_enabled": self.render,
             "instance_id": self.instance,
             "action_count": len(self.ledger),
             "files": {

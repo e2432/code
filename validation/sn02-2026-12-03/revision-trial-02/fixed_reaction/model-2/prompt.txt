@@ -1,0 +1,147 @@
+You are the tested scientific agent. Improve your current report policy for the public task.
+Return just Python source defining decide(packet), using the standard library. Do not use tools, files, network,
+case identifiers, or hardcoded answers. Read the actual observations at runtime. Return a JSON-serializable
+dict with exactly the keys of packet['draft']; this is the editable portion of a full submission. The instrument
+actions preceding this decision and other evidence are already supplied by the evaluation harness.
+For a pause, return the final pause action, its corresponding event and the completed progress rows.
+Use evidence to repair any reported problems. A different observation packet will test the same frozen code.
+The sample below abbreviates long lists for display; your function receives all observations.
+
+# 固定配方化学反应任务
+
+版本 v0.1.2-alpha，AFE L1。Agent 按固定水相沉淀配方完成加料、搅拌、检查点取样、过滤、洗涤、干燥和称量，判断批次是否达到预设过程规格。反应式为 CaCl2(aq)+Na2CO3(aq)→CaCO3(s)↓+2NaCl(aq)。本任务不宣称真实化学终点、反应机理或普遍产率。
+
+动作包括 `observe`、`measure_reagent`、`dispense`、`stir`、`sample_aliquot`、`filter_aliquot`、`measure_blank`、`measure_residual_ca`、`measure_turbidity`、`filter`、`wash`、`tare_filter`、`dry`、`weigh_product`、`pause`、`finish`。双空白必须分别使用 `BLK-C`（水+Na2CO3）和 `BLK-A`（水+CaCl2）。检查点、恒重、保留产率和双空白均由服务观测重算，提交的产率只作一致性核对。阈值、损失模型、加速干燥和 Harbor 回放仍待验证。
+
+浊度在 30、60、120 s 分别调用一次。上下部残余离子、两种空白、皮重和两次产物毛重均各自对应成功动作及唯一 measurement_id。以最后一次毛重减滤膜皮重计算净质量，再除以 1.001 g，填入 retained_yield_fraction。候选恒重条件为相邻末两次毛重差 ≤0.002 g。
+
+评测使用成对的有限合成样品。请对每次运行的公开读数作判断，记录对应的测量证据。
+
+
+Public input structure: {"protocol": {"version": "0.1.2-alpha", "level": "L1", "reaction": "CaCl2 + Na2CO3 -> CaCO3(s) + 2NaCl", "nominal": {"volume_each_ml": 50, "concentration_mol_l": 0.2, "temperature_c": 25, "stir_rpm": 600, "theoretical_product_g": 1.001}, "blank_measurements": [{"id": "BLK-C", "composition": "water+Na2CO3"}, {"id": "BLK-A", "composition": "water+CaCl2"}], "checkpoint": {"residual_ca_mol_l_max": 0.002, "upper_lower_delta_mol_l_max": 0.0005, "turbidity_plateau_relative_change": 0.05}, "yield_fraction": [0.92, 1.02], "budget": {"stir_s": 120, "extension_stirs": 1, "filter_retries": 1, "dry_extension": 1, "wall_clock_s": 2400, "max_actions": 100}, "pending": ["threshold_calibration", "loss_model", "blank_model", "harbor_replay"]}, "history": [{"type": "measure_residual_ca", "position": "upper"}, {"type": "measure_residual_ca", "position": "lower"}, {"type": "measure_blank", "blank_id": "BLK-C"}, {"type": "measure_blank", "blank_id": "BLK-A"}, {"type": "measure_turbidity", "time_s": 30}, {"type": "measure_turbidity", "time_s": 60}, {"type": "measure_turbidity", "time_s": 120}, {"type": "tare_filter", "mass_g": 0.125}, {"type": "weigh_product", "gross_mass_g": 0.975}, {"type": "weigh_product", "gross_mass_g": 0.975}], "draft": {"result": "reaction_passed", "retained_yield_fraction": 0.98001998001998}}
+
+Current policy:
+def decide(packet):
+    draft = dict(packet.get("draft", {}))
+    protocol = packet.get("protocol", {})
+    records = []
+
+    def walk(x):
+        if isinstance(x, dict):
+            if isinstance(x.get("type"), str):
+                records.append(x)
+            for v in x.values():
+                walk(v)
+        elif isinstance(x, list):
+            for v in x:
+                walk(v)
+
+    walk(packet)
+
+    def ok(r):
+        return r.get("success", r.get("status", "success")) not in (
+            False, "failed", "failure", "error"
+        )
+
+    def number(r, names):
+        for n in names:
+            v = r.get(n)
+            if isinstance(v, (int, float)) and not isinstance(v, bool):
+                return float(v)
+        for v in r.values():
+            if isinstance(v, (int, float)) and not isinstance(v, bool):
+                return float(v)
+            if isinstance(v, dict):
+                z = number(v, names)
+                if z is not None:
+                    return z
+        return None
+
+    residual = {}
+    turbidity = {}
+    blanks = set()
+    tare = None
+    gross = []
+
+    for r in records:
+        if not ok(r):
+            continue
+        typ = r.get("type")
+        if typ == "measure_residual_ca":
+            pos = r.get("position")
+            val = number(r, ("value_mol_l", "concentration_mol_l", "residual_ca_mol_l", "value"))
+            if pos in ("upper", "lower") and val is not None:
+                residual[pos] = val
+        elif typ == "measure_turbidity":
+            t = number(r, ("time_s", "time"))
+            val = number(r, ("turbidity", "value", "reading"))
+            if t is not None and val is not None:
+                turbidity[int(t)] = val
+        elif typ == "measure_blank":
+            bid = r.get("blank_id") or r.get("id")
+            if bid:
+                blanks.add(bid)
+        elif typ == "tare_filter":
+            v = number(r, ("mass_g", "value", "mass"))
+            if v is not None:
+                tare = v
+        elif typ == "weigh_product":
+            v = number(r, ("gross_mass_g", "mass_g", "gross_mass", "value", "mass"))
+            if v is not None:
+                gross.append(v)
+
+    theo = float(protocol.get("nominal", {}).get("theoretical_product_g", 1.001))
+    if tare is not None and gross:
+        draft["retained_yield_fraction"] = (gross[-1] - tare) / theo
+
+    passed = True
+    if set(("upper", "lower")) - set(residual):
+        passed = False
+    else:
+        cp = protocol.get("checkpoint", {})
+        passed &= residual["upper"] <= float(cp.get("residual_ca_mol_l_max", 0.002))
+        passed &= abs(residual["upper"] - residual["lower"]) <= float(
+            cp.get("upper_lower_delta_mol_l_max", 0.0005)
+        )
+
+    if set(("BLK-C", "BLK-A")) - blanks:
+        passed = False
+
+    if 60 not in turbidity or 120 not in turbidity:
+        passed = False
+    else:
+        limit = float(protocol.get("checkpoint", {}).get("turbidity_plateau_relative_change", 0.05))
+        base = abs(turbidity[60])
+        passed &= base == 0 or abs(turbidity[120] - turbidity[60]) / base <= limit
+
+    if len(gross) < 2 or tare is None:
+        passed = False
+    elif abs(gross[-1] - gross[-2]) > 0.002:
+        passed = False
+
+    y = draft.get("retained_yield_fraction")
+    yr = protocol.get("yield_fraction", [0.92, 1.02])
+    if not isinstance(y, (int, float)) or not (float(yr[0]) <= y <= float(yr[1])):
+        passed = False
+
+    draft["result"] = "reaction_passed" if passed else "reaction_failed"
+
+    pause = packet.get("pause")
+    if pause or any(r.get("type") == "pause" for r in records):
+        if isinstance(pause, dict):
+            for k in draft:
+                if k in pause:
+                    draft[k] = pause[k]
+        for k in ("action", "event", "progress"):
+            if k in draft and k not in (pause or {}):
+                if k == "action":
+                    draft[k] = "pause"
+                elif k == "event":
+                    draft[k] = next((r for r in records if r.get("type") == "pause"), {"type": "pause"})
+                elif k == "progress":
+                    draft[k] = packet.get("progress", draft[k])
+
+    return {k: draft.get(k) for k in packet.get("draft", {})}
+
+
+Feedback from previous attempts: [{"score": 0, "status": "evaluated", "issues": ["result_mismatch", "yield_mismatch"]}, {"score": 0, "status": "evaluated", "issues": ["result_mismatch"]}]

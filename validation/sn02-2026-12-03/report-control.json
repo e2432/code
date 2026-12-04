@@ -1,0 +1,72 @@
+[
+  {
+    "task": "multiwell",
+    "instance": "default",
+    "policy": "fixed_report",
+    "score": 100,
+    "status": "evaluated"
+  },
+  {
+    "task": "multiwell",
+    "instance": "default",
+    "policy": "observation_report",
+    "score": 100,
+    "status": "evaluated"
+  },
+  {
+    "task": "microscopy",
+    "instance": "default",
+    "policy": "fixed_report",
+    "score": 100,
+    "status": "evaluated"
+  },
+  {
+    "task": "microscopy",
+    "instance": "default",
+    "policy": "observation_report",
+    "score": 100,
+    "status": "evaluated"
+  },
+  {
+    "task": "microscopy",
+    "instance": "sample_b",
+    "policy": "fixed_report",
+    "score": 0,
+    "status": "evaluated"
+  },
+  {
+    "task": "microscopy",
+    "instance": "sample_b",
+    "policy": "observation_report",
+    "score": 100,
+    "status": "evaluated"
+  },
+  {
+    "task": "xrd",
+    "instance": "default",
+    "policy": "fixed_report",
+    "score": 100,
+    "status": "evaluated"
+  },
+  {
+    "task": "xrd",
+    "instance": "default",
+    "policy": "observation_report",
+    "score": 100,
+    "status": "evaluated"
+  },
+  {
+    "task": "fixed_reaction",
+    "instance": "default",
+    "policy": "fixed_report",
+    "score": 100,
+    "status": "evaluated"
+  },
+  {
+    "task": "fixed_reaction",
+    "instance": "default",
+    "policy": "observation_report",
+    "score": 100,
+    "status": "evaluated"
+  }
+]

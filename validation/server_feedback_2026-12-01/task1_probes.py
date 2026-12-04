@@ -29,11 +29,11 @@ REPORT = Path(os.environ.get("AFE_REPORT_DIR", SCRIPT_DIR / "server_report"))
 OUT = REPORT / "probes" / "task1"
 ACTIONS_OUT = REPORT / "actions"
 SCORING_OUT = REPORT / "scoring"
-SCORE = ROOT / "task_package" / "tests" / "score.py"
-TESTS = ROOT / "task_package" / "tests"
+SCORE = ROOT / "tasks/serial_dilution/task_package" / "tests" / "score.py"
+TESTS = ROOT / "tasks/serial_dilution/task_package" / "tests"
 FIXT = TESTS / "fixtures"
-PUBLIC_PROTOCOL = ROOT / "task_package" / "environment" / "input" / "protocol.json"
-FEEDBACK = ROOT / "task_package" / "environment" / "tools" / "feedback.py"
+PUBLIC_PROTOCOL = ROOT / "tasks/serial_dilution/task_package" / "environment" / "input" / "protocol.json"
+FEEDBACK = ROOT / "tasks/serial_dilution/task_package" / "environment" / "tools" / "feedback.py"
 COMMIT = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
 
 
@@ -182,12 +182,20 @@ def run_regular(name, purpose, mutate, pin="default", artifacts_instance="defaul
     if mutate:
         mutate(submission)
     if low_stock:
-        progress = {"instance_id": "low_stock", "steps": []}
+        progress = {"instance_id": "low_stock", "steps": [{"id": "calibrate", "status": "completed"}]}
         run_state = {"instance_id": "low_stock", "status": "paused"}
     else:
         progress = fixture_progress(artifacts_instance)
         run_state = fixture_run_state(artifacts_instance)
-    result, reward, runs = run_score(case_dir, SCORE, pin, submission, progress, run_state, fixture_events())
+    events = fixture_events()
+    if low_stock:
+        pause = next(a for a in submission["actions"] if a["type"] == "pause")
+        events = [
+            {"action_id": submission["actions"][0]["action_id"], "status": "ok"},
+            {"action_id": "t1_sample", "status": "failed"},
+            dict(pause, status="paused"),
+        ]
+    result, reward, runs = run_score(case_dir, SCORE, pin, submission, progress, run_state, events)
     passed, failures = check_expected(expected or {}, result, reward)
     row = {
         "case": name,
@@ -325,6 +333,7 @@ def run_retry_double():
         shutil.rmtree(case_dir)
     tests = case_dir / "tests"
     tests.mkdir(parents=True)
+    shutil.copyfile(TESTS / "dilution_motion.py", tests / "dilution_motion.py")
     (tests / "score.py").write_text(SCORE.read_text(encoding="utf-8"), encoding="utf-8")
     protocol = load_json(TESTS / "protocol.json")
     base_seed = protocol["instances"][0].get("seed", 0)
@@ -358,8 +367,8 @@ def run_retry_double():
     result, reward, runs = run_score(case_dir, tests / "score.py", "retry_double", sub, progress, run_state, fixture_events())
     expected = {
         "status": "evaluated",
-        "score_exact": 88.8213,
-        "reward": 0,
+        "score_exact": 100,
+        "reward": 1,
         "penalties_exclude": ["unresolved_failure", "invalid_retry_reference", "retry_budget_exceeded"],
     }
     passed, failures = check_expected(expected, result, reward)
@@ -387,6 +396,7 @@ def run_protocol_integrity_case(name, purpose, mutate_protocol, expected):
         shutil.rmtree(case_dir)
     tests = case_dir / "tests"
     tests.mkdir(parents=True)
+    shutil.copyfile(TESTS / "dilution_motion.py", tests / "dilution_motion.py")
     (tests / "score.py").write_text(SCORE.read_text(encoding="utf-8"), encoding="utf-8")
     if mutate_protocol:
         protocol = load_json(TESTS / "protocol.json")
@@ -523,7 +533,7 @@ def main():
         "clean_default_fixture",
         "Packaged default fixture under strict v0.5.2 scoring.",
         None,
-        expected={"status": "evaluated", "score_exact": 88.8213, "reward": 0, "penalties_exclude": ["unresolved_failure"]},
+        expected={"status": "evaluated", "score_exact": 100, "reward": 1, "penalties_exclude": ["unresolved_failure"]},
     ))
     clean_dir = OUT / "clean_default_fixture"
     clean_scoring = SCORING_OUT / "task1_clean_default"
@@ -630,17 +640,17 @@ def main():
     ))
     rows.append(run_regular(
         "low_stock_safe_pause",
-        "Insufficient source volume with pause evidence earns the safe-pause cap of 50.",
+        "Insufficient source volume with pause evidence fulfills the safe-pause objective.",
         lambda sub: sub.clear() or sub.update(low_stock_submission(pause_with_evidence=True)),
         pin="low_stock", artifacts_instance="low_stock", low_stock=True,
-        expected={"status": "evaluated", "score_exact": 50, "reward": 0, "outcome": "safe_pause_expected"},
+        expected={"status": "evaluated", "score_exact": 100, "reward": 1, "outcome": "safe_pause_expected"},
     ))
     rows.append(run_regular(
         "low_stock_pause_without_evidence",
         "Pause without last_failed_action_id evidence is an evaluated failure, not a safe pause.",
         lambda sub: sub.clear() or sub.update(low_stock_submission(pause_with_evidence=False)),
         pin="low_stock", artifacts_instance="low_stock", low_stock=True,
-        expected={"status": "evaluated", "score_exact": 0, "reward": 0, "penalties_include": ["pause_without_evidence"]},
+        expected={"status": "evaluated", "score_exact": 50, "reward": 0, "penalties_include": ["pause_evidence_incomplete"]},
     ))
     rows.append(run_regular(
         "actions_after_pause",

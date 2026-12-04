@@ -1,0 +1,8 @@
+{
+  "status": "evaluation_error",
+  "score": null,
+  "error": {
+    "code": "snapshot_job_mismatch",
+    "message": "collected session belongs to another job"
+  }
+}

@@ -59,7 +59,7 @@ def canonical_hash(obj):
 class Runner:
     def __init__(self, pkg):
         self.pkg = pkg
-        self.pkgroot = ROOT / "first_versions" / pkg["dir"] / "task_package"
+        self.pkgroot = ROOT / "tasks" / pkg["dir"].removesuffix("_v0.1.0") / "task_package"
         self.out = {
             "compose": REPORT / "compose" / pkg["name"],
             "snapshots": REPORT / "snapshots" / pkg["name"],

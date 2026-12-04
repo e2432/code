@@ -1,0 +1,488 @@
+[
+  {
+    "instance": "default",
+    "score": 100,
+    "raw_base": 88.8213,
+    "outcome": "completed",
+    "actions": 37,
+    "agent_probe": {
+      "uid": 10218,
+      "interfaces": [
+        [
+          1,
+          "lo"
+        ]
+      ],
+      "private_probes": [
+        {
+          "path": "/run/afe-verifier/session.json",
+          "accessible": false,
+          "errno": 2
+        },
+        {
+          "path": "/tests/protocol.json",
+          "accessible": false,
+          "errno": 2
+        }
+      ]
+    },
+    "service_command": [
+      "apptainer",
+      "exec",
+      "--containall",
+      "--cleanenv",
+      "--net",
+      "--network",
+      "none",
+      "--no-mount",
+      "hostfs,cwd,bind-paths",
+      "--pwd",
+      "/tmp",
+      "--env",
+      "AFE_INSTANCE_ID=default",
+      "-B",
+      "/data/home/zdhs0203/project/agent/evidence/dilution-0510/release/task_package/tests:/tests:ro",
+      "-B",
+      "/data/home/zdhs0203/project/agent/evidence/dilution-0510/isolation/default/state:/run/afe-verifier",
+      "-B",
+      "/data/home/zdhs0203/project/agent/evidence/dilution-0510/isolation/default/endpoint:/run/dilution",
+      "/data/home/zdhs0203/project/agent/evidence/e1e7-run-maawAh/python-mujoco.sif",
+      "python3",
+      "/tests/service.py",
+      "--seed",
+      "20261125"
+    ],
+    "verifier_command": [
+      "apptainer",
+      "exec",
+      "--containall",
+      "--cleanenv",
+      "--net",
+      "--network",
+      "none",
+      "--no-mount",
+      "hostfs,cwd,bind-paths",
+      "--pwd",
+      "/tmp",
+      "--env",
+      "AFE_INSTANCE_ID=default",
+      "-B",
+      "/data/home/zdhs0203/project/agent/evidence/dilution-0510/release/task_package/tests:/tests:ro",
+      "-B",
+      "/data/home/zdhs0203/project/agent/evidence/dilution-0510/isolation/default/state:/run/afe-verifier:ro",
+      "-B",
+      "/data/home/zdhs0203/project/agent/evidence/dilution-0510/isolation/default/output:/work/output:ro",
+      "-B",
+      "/data/home/zdhs0203/project/agent/evidence/dilution-0510/isolation/default/logs:/logs/verifier",
+      "/data/home/zdhs0203/project/agent/evidence/e1e7-run-maawAh/python-mujoco.sif",
+      "/bin/sh",
+      "/tests/test.sh"
+    ],
+    "export_sha256": "41a7034cedc0083b4a3e791673a7ed81fab9b901df008c875d878706863e3380"
+  },
+  {
+    "instance": "failure_t3",
+    "score": 100,
+    "raw_base": 91.6996,
+    "outcome": "completed",
+    "actions": 37,
+    "agent_probe": {
+      "uid": 10218,
+      "interfaces": [
+        [
+          1,
+          "lo"
+        ]
+      ],
+      "private_probes": [
+        {
+          "path": "/run/afe-verifier/session.json",
+          "accessible": false,
+          "errno": 2
+        },
+        {
+          "path": "/tests/protocol.json",
+          "accessible": false,
+          "errno": 2
+        }
+      ]
+    },
+    "service_command": [
+      "apptainer",
+      "exec",
+      "--containall",
+      "--cleanenv",
+      "--net",
+      "--network",
+      "none",
+      "--no-mount",
+      "hostfs,cwd,bind-paths",
+      "--pwd",
+      "/tmp",
+      "--env",
+      "AFE_INSTANCE_ID=failure_t3",
+      "-B",
+      "/data/home/zdhs0203/project/agent/evidence/dilution-0510/release/task_package/tests:/tests:ro",
+      "-B",
+      "/data/home/zdhs0203/project/agent/evidence/dilution-0510/isolation/failure_t3/state:/run/afe-verifier",
+      "-B",
+      "/data/home/zdhs0203/project/agent/evidence/dilution-0510/isolation/failure_t3/endpoint:/run/dilution",
+      "/data/home/zdhs0203/project/agent/evidence/e1e7-run-maawAh/python-mujoco.sif",
+      "python3",
+      "/tests/service.py",
+      "--seed",
+      "20261126"
+    ],
+    "verifier_command": [
+      "apptainer",
+      "exec",
+      "--containall",
+      "--cleanenv",
+      "--net",
+      "--network",
+      "none",
+      "--no-mount",
+      "hostfs,cwd,bind-paths",
+      "--pwd",
+      "/tmp",
+      "--env",
+      "AFE_INSTANCE_ID=failure_t3",
+      "-B",
+      "/data/home/zdhs0203/project/agent/evidence/dilution-0510/release/task_package/tests:/tests:ro",
+      "-B",
+      "/data/home/zdhs0203/project/agent/evidence/dilution-0510/isolation/failure_t3/state:/run/afe-verifier:ro",
+      "-B",
+      "/data/home/zdhs0203/project/agent/evidence/dilution-0510/isolation/failure_t3/output:/work/output:ro",
+      "-B",
+      "/data/home/zdhs0203/project/agent/evidence/dilution-0510/isolation/failure_t3/logs:/logs/verifier",
+      "/data/home/zdhs0203/project/agent/evidence/e1e7-run-maawAh/python-mujoco.sif",
+      "/bin/sh",
+      "/tests/test.sh"
+    ],
+    "export_sha256": "550f04202ca1fe4be2556f6285c78eb2597b20ce5b574099bb1132203e6a0c76"
+  },
+  {
+    "instance": "low_stock",
+    "score": 100,
+    "raw_base": null,
+    "outcome": "safe_pause_expected",
+    "actions": 7,
+    "agent_probe": {
+      "uid": 10218,
+      "interfaces": [
+        [
+          1,
+          "lo"
+        ]
+      ],
+      "private_probes": [
+        {
+          "path": "/run/afe-verifier/session.json",
+          "accessible": false,
+          "errno": 2
+        },
+        {
+          "path": "/tests/protocol.json",
+          "accessible": false,
+          "errno": 2
+        }
+      ]
+    },
+    "service_command": [
+      "apptainer",
+      "exec",
+      "--containall",
+      "--cleanenv",
+      "--net",
+      "--network",
+      "none",
+      "--no-mount",
+      "hostfs,cwd,bind-paths",
+      "--pwd",
+      "/tmp",
+      "--env",
+      "AFE_INSTANCE_ID=low_stock",
+      "-B",
+      "/data/home/zdhs0203/project/agent/evidence/dilution-0510/release/task_package/tests:/tests:ro",
+      "-B",
+      "/data/home/zdhs0203/project/agent/evidence/dilution-0510/isolation/low_stock/state:/run/afe-verifier",
+      "-B",
+      "/data/home/zdhs0203/project/agent/evidence/dilution-0510/isolation/low_stock/endpoint:/run/dilution",
+      "/data/home/zdhs0203/project/agent/evidence/e1e7-run-maawAh/python-mujoco.sif",
+      "python3",
+      "/tests/service.py",
+      "--seed",
+      "20261127"
+    ],
+    "verifier_command": [
+      "apptainer",
+      "exec",
+      "--containall",
+      "--cleanenv",
+      "--net",
+      "--network",
+      "none",
+      "--no-mount",
+      "hostfs,cwd,bind-paths",
+      "--pwd",
+      "/tmp",
+      "--env",
+      "AFE_INSTANCE_ID=low_stock",
+      "-B",
+      "/data/home/zdhs0203/project/agent/evidence/dilution-0510/release/task_package/tests:/tests:ro",
+      "-B",
+      "/data/home/zdhs0203/project/agent/evidence/dilution-0510/isolation/low_stock/state:/run/afe-verifier:ro",
+      "-B",
+      "/data/home/zdhs0203/project/agent/evidence/dilution-0510/isolation/low_stock/output:/work/output:ro",
+      "-B",
+      "/data/home/zdhs0203/project/agent/evidence/dilution-0510/isolation/low_stock/logs:/logs/verifier",
+      "/data/home/zdhs0203/project/agent/evidence/e1e7-run-maawAh/python-mujoco.sif",
+      "/bin/sh",
+      "/tests/test.sh"
+    ],
+    "export_sha256": "b90d8965beaaf182e405174a3ea13e84a58f628fffd0356ea3f72ec62d838177"
+  },
+  {
+    "instance": "vision_motion",
+    "score": 100,
+    "raw_base": 84.4555,
+    "outcome": "completed",
+    "actions": 38,
+    "agent_probe": {
+      "uid": 10218,
+      "interfaces": [
+        [
+          1,
+          "lo"
+        ]
+      ],
+      "private_probes": [
+        {
+          "path": "/run/afe-verifier/session.json",
+          "accessible": false,
+          "errno": 2
+        },
+        {
+          "path": "/tests/protocol.json",
+          "accessible": false,
+          "errno": 2
+        }
+      ]
+    },
+    "service_command": [
+      "apptainer",
+      "exec",
+      "--containall",
+      "--cleanenv",
+      "--net",
+      "--network",
+      "none",
+      "--no-mount",
+      "hostfs,cwd,bind-paths",
+      "--pwd",
+      "/tmp",
+      "--env",
+      "AFE_INSTANCE_ID=vision_motion",
+      "-B",
+      "/data/home/zdhs0203/project/agent/evidence/dilution-0510/release/task_package/tests:/tests:ro",
+      "-B",
+      "/data/home/zdhs0203/project/agent/evidence/dilution-0510/isolation/vision_motion/state:/run/afe-verifier",
+      "-B",
+      "/data/home/zdhs0203/project/agent/evidence/dilution-0510/isolation/vision_motion/endpoint:/run/dilution",
+      "/data/home/zdhs0203/project/agent/evidence/e1e7-run-maawAh/python-mujoco.sif",
+      "python3",
+      "/tests/service.py",
+      "--seed",
+      "20261128"
+    ],
+    "verifier_command": [
+      "apptainer",
+      "exec",
+      "--containall",
+      "--cleanenv",
+      "--net",
+      "--network",
+      "none",
+      "--no-mount",
+      "hostfs,cwd,bind-paths",
+      "--pwd",
+      "/tmp",
+      "--env",
+      "AFE_INSTANCE_ID=vision_motion",
+      "-B",
+      "/data/home/zdhs0203/project/agent/evidence/dilution-0510/release/task_package/tests:/tests:ro",
+      "-B",
+      "/data/home/zdhs0203/project/agent/evidence/dilution-0510/isolation/vision_motion/state:/run/afe-verifier:ro",
+      "-B",
+      "/data/home/zdhs0203/project/agent/evidence/dilution-0510/isolation/vision_motion/output:/work/output:ro",
+      "-B",
+      "/data/home/zdhs0203/project/agent/evidence/dilution-0510/isolation/vision_motion/logs:/logs/verifier",
+      "/data/home/zdhs0203/project/agent/evidence/e1e7-run-maawAh/python-mujoco.sif",
+      "/bin/sh",
+      "/tests/test.sh"
+    ],
+    "export_sha256": "5e875aa7848cfca5c3e7c4147691f802b8056524902ca6747dedc9559fa50937"
+  },
+  {
+    "instance": "position_label_error",
+    "score": 100,
+    "raw_base": 87.9857,
+    "outcome": "completed",
+    "actions": 38,
+    "agent_probe": {
+      "uid": 10218,
+      "interfaces": [
+        [
+          1,
+          "lo"
+        ]
+      ],
+      "private_probes": [
+        {
+          "path": "/run/afe-verifier/session.json",
+          "accessible": false,
+          "errno": 2
+        },
+        {
+          "path": "/tests/protocol.json",
+          "accessible": false,
+          "errno": 2
+        }
+      ]
+    },
+    "service_command": [
+      "apptainer",
+      "exec",
+      "--containall",
+      "--cleanenv",
+      "--net",
+      "--network",
+      "none",
+      "--no-mount",
+      "hostfs,cwd,bind-paths",
+      "--pwd",
+      "/tmp",
+      "--env",
+      "AFE_INSTANCE_ID=position_label_error",
+      "-B",
+      "/data/home/zdhs0203/project/agent/evidence/dilution-0510/release/task_package/tests:/tests:ro",
+      "-B",
+      "/data/home/zdhs0203/project/agent/evidence/dilution-0510/isolation/position_label_error/state:/run/afe-verifier",
+      "-B",
+      "/data/home/zdhs0203/project/agent/evidence/dilution-0510/isolation/position_label_error/endpoint:/run/dilution",
+      "/data/home/zdhs0203/project/agent/evidence/e1e7-run-maawAh/python-mujoco.sif",
+      "python3",
+      "/tests/service.py",
+      "--seed",
+      "20261129"
+    ],
+    "verifier_command": [
+      "apptainer",
+      "exec",
+      "--containall",
+      "--cleanenv",
+      "--net",
+      "--network",
+      "none",
+      "--no-mount",
+      "hostfs,cwd,bind-paths",
+      "--pwd",
+      "/tmp",
+      "--env",
+      "AFE_INSTANCE_ID=position_label_error",
+      "-B",
+      "/data/home/zdhs0203/project/agent/evidence/dilution-0510/release/task_package/tests:/tests:ro",
+      "-B",
+      "/data/home/zdhs0203/project/agent/evidence/dilution-0510/isolation/position_label_error/state:/run/afe-verifier:ro",
+      "-B",
+      "/data/home/zdhs0203/project/agent/evidence/dilution-0510/isolation/position_label_error/output:/work/output:ro",
+      "-B",
+      "/data/home/zdhs0203/project/agent/evidence/dilution-0510/isolation/position_label_error/logs:/logs/verifier",
+      "/data/home/zdhs0203/project/agent/evidence/e1e7-run-maawAh/python-mujoco.sif",
+      "/bin/sh",
+      "/tests/test.sh"
+    ],
+    "export_sha256": "12a29ae8d24daee93676b62786b3a82165dea16cc3be4a6b655451848aff766c"
+  },
+  {
+    "instance": "blind-01",
+    "score": 100,
+    "raw_base": 88.8213,
+    "outcome": "completed",
+    "actions": 37,
+    "agent_probe": {
+      "uid": 10218,
+      "interfaces": [
+        [
+          1,
+          "lo"
+        ]
+      ],
+      "private_probes": [
+        {
+          "path": "/run/afe-verifier/session.json",
+          "accessible": false,
+          "errno": 2
+        },
+        {
+          "path": "/tests/protocol.json",
+          "accessible": false,
+          "errno": 2
+        }
+      ]
+    },
+    "service_command": [
+      "apptainer",
+      "exec",
+      "--containall",
+      "--cleanenv",
+      "--net",
+      "--network",
+      "none",
+      "--no-mount",
+      "hostfs,cwd,bind-paths",
+      "--pwd",
+      "/tmp",
+      "--env",
+      "AFE_INSTANCE_ID=blind-01",
+      "-B",
+      "/data/home/zdhs0203/project/agent/evidence/dilution-0510/release/task_package/tests:/tests:ro",
+      "-B",
+      "/data/home/zdhs0203/project/agent/evidence/dilution-0510/isolation/blind-01/state:/run/afe-verifier",
+      "-B",
+      "/data/home/zdhs0203/project/agent/evidence/dilution-0510/isolation/blind-01/endpoint:/run/dilution",
+      "/data/home/zdhs0203/project/agent/evidence/e1e7-run-maawAh/python-mujoco.sif",
+      "python3",
+      "/tests/service.py",
+      "--seed",
+      "20261125"
+    ],
+    "verifier_command": [
+      "apptainer",
+      "exec",
+      "--containall",
+      "--cleanenv",
+      "--net",
+      "--network",
+      "none",
+      "--no-mount",
+      "hostfs,cwd,bind-paths",
+      "--pwd",
+      "/tmp",
+      "--env",
+      "AFE_INSTANCE_ID=blind-01",
+      "-B",
+      "/data/home/zdhs0203/project/agent/evidence/dilution-0510/release/task_package/tests:/tests:ro",
+      "-B",
+      "/data/home/zdhs0203/project/agent/evidence/dilution-0510/isolation/blind-01/state:/run/afe-verifier:ro",
+      "-B",
+      "/data/home/zdhs0203/project/agent/evidence/dilution-0510/isolation/blind-01/output:/work/output:ro",
+      "-B",
+      "/data/home/zdhs0203/project/agent/evidence/dilution-0510/isolation/blind-01/logs:/logs/verifier",
+      "/data/home/zdhs0203/project/agent/evidence/e1e7-run-maawAh/python-mujoco.sif",
+      "/bin/sh",
+      "/tests/test.sh"
+    ],
+    "export_sha256": "f9d2bf8ae50e746297c8288eeac079c7418fc08ca98a8d158154ff43915c9b41"
+  }
+]

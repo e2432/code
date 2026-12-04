@@ -1,0 +1,68 @@
+[
+  {
+    "task": "fixed_reaction",
+    "index": 0,
+    "initial": {
+      "score": 0,
+      "status": "evaluated",
+      "issues": [
+        "result_mismatch",
+        "yield_mismatch"
+      ]
+    },
+    "frozen": {
+      "score": 100,
+      "status": "evaluated",
+      "issues": []
+    }
+  },
+  {
+    "task": "fixed_reaction",
+    "index": 1,
+    "initial": {
+      "score": 50,
+      "status": "evaluated",
+      "issues": [
+        "yield_mismatch"
+      ]
+    },
+    "frozen": {
+      "score": 100,
+      "status": "evaluated",
+      "issues": []
+    }
+  },
+  {
+    "task": "fixed_reaction",
+    "index": 2,
+    "initial": {
+      "score": 0,
+      "status": "evaluated",
+      "issues": [
+        "result_mismatch",
+        "yield_mismatch"
+      ]
+    },
+    "frozen": {
+      "score": 100,
+      "status": "evaluated",
+      "issues": []
+    }
+  },
+  {
+    "task": "fixed_reaction",
+    "index": 3,
+    "initial": {
+      "score": 50,
+      "status": "evaluated",
+      "issues": [
+        "yield_mismatch"
+      ]
+    },
+    "frozen": {
+      "score": 100,
+      "status": "evaluated",
+      "issues": []
+    }
+  }
+]

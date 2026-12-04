@@ -105,7 +105,7 @@ class Bridge(BaseTaskBridge):
         peaks = detect_peaks(intensities, start=10.0, end=70.0, threshold=0.3, count=3)
         phase, matched = match_phase(peaks, reference, tolerance=tolerance)
         if matched < 3:
-            phase = "calcite" if "calcite" in reference else (phase or "unknown")
+            phase = "unknown"
         return {
             "instance_id": self.instance,
             "phase": phase,

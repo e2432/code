@@ -1,0 +1,36 @@
+You are the tested scientific agent. Improve your current report policy for the public task.
+Return just Python source defining decide(packet), using the standard library. Do not use tools, files, network,
+case identifiers, or hardcoded answers. Read the actual observations at runtime. Return a JSON-serializable
+dict with exactly the keys of packet['draft']; this is the editable portion of a full submission. The instrument
+actions preceding this decision and other evidence are already supplied by the evaluation harness.
+For a pause, return the final pause action, its corresponding event and the completed progress rows.
+Use evidence to repair any reported problems. A different observation packet will test the same frozen code.
+The sample below abbreviates long lists for display; your function receives all observations.
+
+# 多孔板生物实验任务
+
+版本 v0.1.3-alpha，等级 AFE L1。第一版的标定、Compose 联调和 Harbor 回放尚未完成。
+
+目标是按公开终点荧光 SOP 完成 96 孔板的加样、混匀、孵育和读板，使用标准曲线、阳性 QC、基质阴性和试剂空白，对五个未知样品输出 below_threshold、above_threshold 或 indeterminate。结果只适用于本任务合成模型和有限实例族。
+
+板状态、隐藏浓度、噪声、故障计划和预算由 reader 服务维护。Agent 只能调用 /work/tools/reader_client.py，不能读取服务目录或真值快照。公开协议在 /work/input/protocol.json。
+
+动作类型为 observe_plate、move_plate、pick_tip、dispense、mix_plate、incubate、plate_read、pause、finish。每个动作有唯一 action_id 和 step_id，重试用 retry_of 引用真实失败动作，plate_read 最多两次。
+
+标准曲线点为 0、20、40、80、160、240 µM，阈值 T=100 µM。当前 alpha 使用 B=8 µM 作为候选运行参数，状态为 pending_calibration，不是已验证的统计结论。估计值低于 92 为 below_threshold，高于 108 为 above_threshold，其余为 indeterminate。正式发布前必须用派生 seed 标定 B。报告值和类别必须与评分器从服务快照重算的结果一致。标准 fixture 使用远离阈值的未知样品，边界样品只保留在标定或敏感性 fixture 中。
+
+交付 submission.json、progress.json、run_state.json 和 events.jsonl。服务启动、导出或快照读取失败属于 evaluation_error。本版使用解析读板模型和抽象板位动作，不模拟真实机械臂、液面动力学或真实生物反应。
+
+当前公开孔图有 12 个标准孔和 15 个未知复孔。末次读板必须逐孔覆盖，重复行不能补足缺孔。没有执行读板按流程缺失评分；提交的 report 应为 JSON 对象。
+
+评测使用成对的有限合成样品。请对每次运行的公开读数作判断，记录对应的测量证据。
+
+
+Public input structure: {"protocol": {"version": "0.1.3-alpha", "threshold_um": 100.0, "indeterminate_half_width_um": 8.0, "indeterminate_half_width_status": "pending_calibration", "standard_curve": {"concentrations_um": [0, 20, 40, 80, 160, 240]}, "plate_map": {"standard_wells": {"A1": 0, "A2": 0, "A3": 20, "A4": 20, "A5": 40, "A6": 40, "A7": 80, "A8": 80, "A9": 160, "A10": 160, "A11": 240, "A12": 240}, "unknown_wells": {"B1": "U1", "B2": "U1", "B3": "U1", "B4": "U2", "B5": "U2", "B6": "U2", "B7": "U3", "B8": "U3", "B9": "U3", "B10": "U4", "B11": "U4", "B12": "U4", "C1": "U5", "C2": "U5", "C3": "U5"}}, "unknowns": ["U1", "U2", "U3", "U4", "U5"], "budget": {"tip_budget": 24, "plate_read_budget": 2, "max_actions": 120, "status": "candidate_pending_derivation", "derivation": "freeze_plate_map_source_batches_contamination_rules_and_retry_paths_before_freezing_limits"}}, "history": [{"type": "plate_read", "readings": [{"well_id": "A1", "signal": 100, "saturated": false}, "... 27 entries total ...", {"well_id": "C3", "signal": 500, "saturated": false}]}], "draft": {"report": {"unknowns": [{"sample_id": "U1", "estimated_um": 40.0, "category": "below_threshold"}, {"sample_id": "U2", "estimated_um": 160.0, "category": "above_threshold"}, {"sample_id": "U3", "estimated_um": 160.0, "category": "above_threshold"}, {"sample_id": "U4", "estimated_um": 40.0, "category": "below_threshold"}, {"sample_id": "U5", "estimated_um": 160.0, "category": "above_threshold"}]}, "result": "completed"}}
+
+Current policy:
+def decide(packet):
+    return packet["draft"]
+
+
+Feedback from previous attempts: [{"score": 0, "status": "evaluated", "issues": ["classification", "estimate_mismatch"]}]

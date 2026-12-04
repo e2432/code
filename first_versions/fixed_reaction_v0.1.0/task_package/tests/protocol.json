@@ -1,1 +1,0 @@
-{"version":"0.1.1-alpha","level":"L1","blank_measurements":["BLK-C","BLK-A"],"yield_fraction":[0.92,1.02],"minimum_residual_ca_evidence":2,"minimum_turbidity_points":3,"budget":{"max_actions":100},"pending":["threshold_calibration","loss_model","blank_model"]}

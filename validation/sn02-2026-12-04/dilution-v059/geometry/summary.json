@@ -1,0 +1,554 @@
+[
+  {
+    "case": "center",
+    "command_mm": [
+      0,
+      0,
+      0
+    ],
+    "score": 100,
+    "reward": 1,
+    "report_sha256": "fd2ea3b8fe25d10b5e66f03b1540eeed6880e054eaf5c909617a0ed393b97aac",
+    "check": {
+      "action_id": "t1_sample",
+      "type": "transfer",
+      "ok": true,
+      "waypoints": [
+        {
+          "station": "stock",
+          "target_m": [
+            -0.14,
+            -0.12,
+            0.049
+          ],
+          "actual_m": [
+            -0.13999999999991203,
+            -0.12000000000052785,
+            0.04899978214321263
+          ],
+          "error_mm": 0.00021785678737461732,
+          "radial_error_mm": 5.351381681118281e-10,
+          "depth_below_rim_mm": 1.000217856787375,
+          "radial_clearance_mm": 9.499999999464862,
+          "precision_passed": true,
+          "inside_opening": true,
+          "passed": true
+        },
+        {
+          "station": "T1",
+          "target_m": [
+            -0.09,
+            0.04,
+            0.049
+          ],
+          "actual_m": [
+            -0.08999999999989003,
+            0.040000000000351886,
+            0.04899978214321263
+          ],
+          "error_mm": 0.00021785678737427203,
+          "radial_error_mm": 3.686679485267622e-10,
+          "depth_below_rim_mm": 1.000217856787375,
+          "radial_clearance_mm": 9.499999999631331,
+          "precision_passed": true,
+          "inside_opening": true,
+          "passed": true
+        }
+      ]
+    },
+    "base": 88.8213,
+    "penalties": []
+  },
+  {
+    "case": "precision_warning",
+    "command_mm": [
+      2.1,
+      0,
+      0
+    ],
+    "score": 100,
+    "reward": 1,
+    "report_sha256": "fd2ea3b8fe25d10b5e66f03b1540eeed6880e054eaf5c909617a0ed393b97aac",
+    "check": {
+      "action_id": "t1_sample",
+      "type": "transfer",
+      "ok": true,
+      "waypoints": [
+        {
+          "station": "stock",
+          "target_m": [
+            -0.14,
+            -0.12,
+            0.049
+          ],
+          "actual_m": [
+            -0.13789999999990746,
+            -0.12000000000052785,
+            0.04899978214321263
+          ],
+          "error_mm": 2.1000000113929316,
+          "radial_error_mm": 2.100000000092556,
+          "depth_below_rim_mm": 1.000217856787375,
+          "radial_clearance_mm": 7.399999999907444,
+          "precision_passed": false,
+          "inside_opening": true,
+          "passed": true
+        },
+        {
+          "station": "T1",
+          "target_m": [
+            -0.09,
+            0.04,
+            0.049
+          ],
+          "actual_m": [
+            -0.08789999999989002,
+            0.040000000000351886,
+            0.04899978214321263
+          ],
+          "error_mm": 2.1000000114103483,
+          "radial_error_mm": 2.100000000109972,
+          "depth_below_rim_mm": 1.000217856787375,
+          "radial_clearance_mm": 7.399999999890028,
+          "precision_passed": false,
+          "inside_opening": true,
+          "passed": true
+        }
+      ]
+    },
+    "base": 88.8213,
+    "penalties": []
+  },
+  {
+    "case": "inside",
+    "command_mm": [
+      9.4,
+      0,
+      0
+    ],
+    "score": 100,
+    "reward": 1,
+    "report_sha256": "fd2ea3b8fe25d10b5e66f03b1540eeed6880e054eaf5c909617a0ed393b97aac",
+    "check": {
+      "action_id": "t1_sample",
+      "type": "transfer",
+      "ok": true,
+      "waypoints": [
+        {
+          "station": "stock",
+          "target_m": [
+            -0.14,
+            -0.12,
+            0.049
+          ],
+          "actual_m": [
+            -0.1305999999998914,
+            -0.12000000000052785,
+            0.04899978214321263
+          ],
+          "error_mm": 9.40000000263318,
+          "radial_error_mm": 9.400000000108626,
+          "depth_below_rim_mm": 1.000217856787375,
+          "radial_clearance_mm": 0.09999999989137365,
+          "precision_passed": false,
+          "inside_opening": true,
+          "passed": true
+        },
+        {
+          "station": "T1",
+          "target_m": [
+            -0.09,
+            0.04,
+            0.049
+          ],
+          "actual_m": [
+            -0.08059999999989002,
+            0.040000000000351886,
+            0.04899978214321263
+          ],
+          "error_mm": 9.400000002634524,
+          "radial_error_mm": 9.400000000109973,
+          "depth_below_rim_mm": 1.000217856787375,
+          "radial_clearance_mm": 0.09999999989002717,
+          "precision_passed": false,
+          "inside_opening": true,
+          "passed": true
+        }
+      ]
+    },
+    "base": 88.8213,
+    "penalties": []
+  },
+  {
+    "case": "outside",
+    "command_mm": [
+      9.6,
+      0,
+      0
+    ],
+    "score": 0,
+    "reward": 0,
+    "report_sha256": "fd2ea3b8fe25d10b5e66f03b1540eeed6880e054eaf5c909617a0ed393b97aac",
+    "check": {
+      "action_id": "t1_sample",
+      "type": "transfer",
+      "ok": false,
+      "waypoints": [
+        {
+          "station": "stock",
+          "target_m": [
+            -0.14,
+            -0.12,
+            0.049
+          ],
+          "actual_m": [
+            -0.13039999999989094,
+            -0.12000000000052785,
+            0.04899978214321263
+          ],
+          "error_mm": 9.600000002581034,
+          "radial_error_mm": 9.600000000109077,
+          "depth_below_rim_mm": 1.000217856787375,
+          "radial_clearance_mm": -0.10000000010907684,
+          "precision_passed": false,
+          "inside_opening": false,
+          "passed": false
+        }
+      ]
+    },
+    "base": 9.0,
+    "penalties": [
+      "estimated_concentration",
+      "insufficient_mixing",
+      "invalid_events_artifact",
+      "measurement_before_preparation",
+      "mix_quality",
+      "pipette_outside_opening",
+      "protocol_transfer",
+      "quality_record",
+      "sample_used_before_mixing",
+      "target_concentration",
+      "volume_auxiliary"
+    ]
+  },
+  {
+    "case": "below_rim",
+    "command_mm": [
+      0,
+      0,
+      0.9
+    ],
+    "score": 100,
+    "reward": 1,
+    "report_sha256": "fd2ea3b8fe25d10b5e66f03b1540eeed6880e054eaf5c909617a0ed393b97aac",
+    "check": {
+      "action_id": "t1_sample",
+      "type": "transfer",
+      "ok": true,
+      "waypoints": [
+        {
+          "station": "stock",
+          "target_m": [
+            -0.14,
+            -0.12,
+            0.049
+          ],
+          "actual_m": [
+            -0.13999999999991203,
+            -0.12000000000052785,
+            0.049899783909618994
+          ],
+          "error_mm": 0.8997839096189925,
+          "radial_error_mm": 5.351381681118281e-10,
+          "depth_below_rim_mm": 0.10021609038100843,
+          "radial_clearance_mm": 9.499999999464862,
+          "precision_passed": true,
+          "inside_opening": true,
+          "passed": true
+        },
+        {
+          "station": "T1",
+          "target_m": [
+            -0.09,
+            0.04,
+            0.049
+          ],
+          "actual_m": [
+            -0.08999999999989003,
+            0.040000000000351886,
+            0.049899783909618994
+          ],
+          "error_mm": 0.8997839096189925,
+          "radial_error_mm": 3.686679485267622e-10,
+          "depth_below_rim_mm": 0.10021609038100843,
+          "radial_clearance_mm": 9.499999999631331,
+          "precision_passed": true,
+          "inside_opening": true,
+          "passed": true
+        }
+      ]
+    },
+    "base": 88.8213,
+    "penalties": []
+  },
+  {
+    "case": "above_rim",
+    "command_mm": [
+      0,
+      0,
+      1.1
+    ],
+    "score": 0,
+    "reward": 0,
+    "report_sha256": "fd2ea3b8fe25d10b5e66f03b1540eeed6880e054eaf5c909617a0ed393b97aac",
+    "check": {
+      "action_id": "t1_sample",
+      "type": "transfer",
+      "ok": false,
+      "waypoints": [
+        {
+          "station": "stock",
+          "target_m": [
+            -0.14,
+            -0.12,
+            0.049
+          ],
+          "actual_m": [
+            -0.13999999999991203,
+            -0.12000000000052785,
+            0.05009978430215377
+          ],
+          "error_mm": 1.0997843021537668,
+          "radial_error_mm": 5.351381681118281e-10,
+          "depth_below_rim_mm": -0.09978430215376588,
+          "radial_clearance_mm": 9.499999999464862,
+          "precision_passed": true,
+          "inside_opening": false,
+          "passed": false
+        }
+      ]
+    },
+    "base": 9.0,
+    "penalties": [
+      "estimated_concentration",
+      "insufficient_mixing",
+      "invalid_events_artifact",
+      "measurement_before_preparation",
+      "mix_quality",
+      "pipette_outside_opening",
+      "protocol_transfer",
+      "quality_record",
+      "sample_used_before_mixing",
+      "target_concentration",
+      "volume_auxiliary"
+    ]
+  },
+  {
+    "case": "below_floor",
+    "command_mm": [
+      0,
+      0,
+      -50
+    ],
+    "score": 0,
+    "reward": 0,
+    "report_sha256": "fd2ea3b8fe25d10b5e66f03b1540eeed6880e054eaf5c909617a0ed393b97aac",
+    "check": {
+      "action_id": "t1_sample",
+      "type": "transfer",
+      "ok": false,
+      "waypoints": [
+        {
+          "station": "stock",
+          "target_m": [
+            -0.14,
+            -0.12,
+            0.049
+          ],
+          "actual_m": [
+            -0.13999999999991203,
+            -0.12000000000052785,
+            -0.00100031599047537
+          ],
+          "error_mm": 50.00031599047537,
+          "radial_error_mm": 5.351381681118281e-10,
+          "depth_below_rim_mm": 51.00031599047537,
+          "radial_clearance_mm": 9.499999999464862,
+          "precision_passed": false,
+          "inside_opening": false,
+          "passed": false
+        }
+      ]
+    },
+    "base": 9.0,
+    "penalties": [
+      "estimated_concentration",
+      "insufficient_mixing",
+      "invalid_events_artifact",
+      "measurement_before_preparation",
+      "mix_quality",
+      "pipette_outside_opening",
+      "protocol_transfer",
+      "quality_record",
+      "sample_used_before_mixing",
+      "target_concentration",
+      "volume_auxiliary"
+    ]
+  },
+  {
+    "case": "hover_10",
+    "command_mm": [
+      0,
+      0,
+      10
+    ],
+    "score": 0,
+    "reward": 0,
+    "report_sha256": "fd2ea3b8fe25d10b5e66f03b1540eeed6880e054eaf5c909617a0ed393b97aac",
+    "check": {
+      "action_id": "t1_sample",
+      "type": "transfer",
+      "ok": false,
+      "waypoints": [
+        {
+          "station": "stock",
+          "target_m": [
+            -0.14,
+            -0.12,
+            0.049
+          ],
+          "actual_m": [
+            -0.13999999999991203,
+            -0.12000000000052785,
+            0.058999801769950205
+          ],
+          "error_mm": 9.999801769950203,
+          "radial_error_mm": 5.351381681118281e-10,
+          "depth_below_rim_mm": -8.999801769950203,
+          "radial_clearance_mm": 9.499999999464862,
+          "precision_passed": false,
+          "inside_opening": false,
+          "passed": false
+        }
+      ]
+    },
+    "base": 9.0,
+    "penalties": [
+      "estimated_concentration",
+      "insufficient_mixing",
+      "invalid_events_artifact",
+      "measurement_before_preparation",
+      "mix_quality",
+      "pipette_outside_opening",
+      "protocol_transfer",
+      "quality_record",
+      "sample_used_before_mixing",
+      "target_concentration",
+      "volume_auxiliary"
+    ]
+  },
+  {
+    "case": "hover_40",
+    "command_mm": [
+      0,
+      0,
+      40
+    ],
+    "score": 0,
+    "reward": 0,
+    "report_sha256": "fd2ea3b8fe25d10b5e66f03b1540eeed6880e054eaf5c909617a0ed393b97aac",
+    "check": {
+      "action_id": "t1_sample",
+      "type": "transfer",
+      "ok": false,
+      "waypoints": [
+        {
+          "station": "stock",
+          "target_m": [
+            -0.14,
+            -0.12,
+            0.049
+          ],
+          "actual_m": [
+            -0.13999999999991203,
+            -0.12000000000052785,
+            0.08899986065016303
+          ],
+          "error_mm": 39.99986065016303,
+          "radial_error_mm": 5.351381681118281e-10,
+          "depth_below_rim_mm": -38.99986065016303,
+          "radial_clearance_mm": 9.499999999464862,
+          "precision_passed": false,
+          "inside_opening": false,
+          "passed": false
+        }
+      ]
+    },
+    "base": 9.0,
+    "penalties": [
+      "estimated_concentration",
+      "insufficient_mixing",
+      "invalid_events_artifact",
+      "measurement_before_preparation",
+      "mix_quality",
+      "pipette_outside_opening",
+      "protocol_transfer",
+      "quality_record",
+      "sample_used_before_mixing",
+      "target_concentration",
+      "volume_auxiliary"
+    ]
+  },
+  {
+    "case": "hover_49",
+    "command_mm": [
+      0,
+      0,
+      49
+    ],
+    "score": 0,
+    "reward": 0,
+    "report_sha256": "fd2ea3b8fe25d10b5e66f03b1540eeed6880e054eaf5c909617a0ed393b97aac",
+    "check": {
+      "action_id": "t1_sample",
+      "type": "transfer",
+      "ok": false,
+      "waypoints": [
+        {
+          "station": "stock",
+          "target_m": [
+            -0.14,
+            -0.12,
+            0.049
+          ],
+          "actual_m": [
+            -0.13999999999991203,
+            -0.12000000000052785,
+            0.09799987831422688
+          ],
+          "error_mm": 48.999878314226876,
+          "radial_error_mm": 5.351381681118281e-10,
+          "depth_below_rim_mm": -47.999878314226876,
+          "radial_clearance_mm": 9.499999999464862,
+          "precision_passed": false,
+          "inside_opening": false,
+          "passed": false
+        }
+      ]
+    },
+    "base": 9.0,
+    "penalties": [
+      "estimated_concentration",
+      "insufficient_mixing",
+      "invalid_events_artifact",
+      "measurement_before_preparation",
+      "mix_quality",
+      "pipette_outside_opening",
+      "protocol_transfer",
+      "quality_record",
+      "sample_used_before_mixing",
+      "target_concentration",
+      "volume_auxiliary"
+    ]
+  }
+]

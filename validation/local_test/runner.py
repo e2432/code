@@ -14,7 +14,7 @@ from pathlib import Path
 PY = sys.executable
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
-PKG = ROOT / "task_package"
+PKG = ROOT / "tasks/serial_dilution/task_package"
 TESTS = PKG / "tests"
 ENV = PKG / "environment"
 OUT = ROOT / "_local_test_runs"

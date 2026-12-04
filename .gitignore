@@ -8,8 +8,8 @@ _local_test_runs/
 *.log
 slurm-*.out
 .DS_Store
-first_versions/**/_local_logs/
-first_versions/**/_local_run/
+tasks/**/_local_logs/
+tasks/**/_local_run/
 
 # Raw server evidence retained locally
 /afe_local_artifacts_*.zip

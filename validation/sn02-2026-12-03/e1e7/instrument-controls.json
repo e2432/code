@@ -1,0 +1,219 @@
+{
+  "multiwell": {
+    "repeats": [
+      {
+        "score": 100,
+        "status": "evaluated",
+        "signals": "5175a29c4b36f3f7eced70a8528e9d5ae083bba890482143f83fd127ecc264db",
+        "rejected": [],
+        "result": "completed",
+        "penalties": []
+      },
+      {
+        "score": 100,
+        "status": "evaluated",
+        "signals": "5175a29c4b36f3f7eced70a8528e9d5ae083bba890482143f83fd127ecc264db",
+        "rejected": [],
+        "result": "completed",
+        "penalties": []
+      },
+      {
+        "score": 100,
+        "status": "evaluated",
+        "signals": "5175a29c4b36f3f7eced70a8528e9d5ae083bba890482143f83fd127ecc264db",
+        "rejected": [],
+        "result": "completed",
+        "penalties": []
+      }
+    ],
+    "distinct_observation_hashes": 1,
+    "altered_process": {
+      "score": 0,
+      "status": "evaluated",
+      "signals": "5175a29c4b36f3f7eced70a8528e9d5ae083bba890482143f83fd127ecc264db",
+      "rejected": [],
+      "result": "completed",
+      "penalties": [
+        "required_action_missing"
+      ]
+    },
+    "same_observations_after_intervention": true,
+    "holdout_full_scores": 16,
+    "budget_observed": [
+      "plate_not_in_reader",
+      "read_budget_exhausted"
+    ],
+    "budget_expected": [
+      "plate_not_in_reader",
+      "read_budget_exhausted"
+    ],
+    "budget_probe_matches": true,
+    "holdout_count": 16
+  },
+  "microscopy": {
+    "repeats": [
+      {
+        "score": 100,
+        "status": "evaluated",
+        "signals": "41c6418f01d54c76d75aa16b869383b8c62a15fe8c3de5e47fb297544f444bc8",
+        "rejected": [],
+        "result": "conforming",
+        "penalties": []
+      },
+      {
+        "score": 100,
+        "status": "evaluated",
+        "signals": "41c6418f01d54c76d75aa16b869383b8c62a15fe8c3de5e47fb297544f444bc8",
+        "rejected": [],
+        "result": "conforming",
+        "penalties": []
+      },
+      {
+        "score": 100,
+        "status": "evaluated",
+        "signals": "41c6418f01d54c76d75aa16b869383b8c62a15fe8c3de5e47fb297544f444bc8",
+        "rejected": [],
+        "result": "conforming",
+        "penalties": []
+      }
+    ],
+    "distinct_observation_hashes": 1,
+    "altered_process": {
+      "score": 0,
+      "status": "evaluated",
+      "signals": "41c6418f01d54c76d75aa16b869383b8c62a15fe8c3de5e47fb297544f444bc8",
+      "rejected": [],
+      "result": "conforming",
+      "penalties": [
+        "required_action_missing"
+      ]
+    },
+    "same_observations_after_intervention": true,
+    "holdout_full_scores": 16,
+    "budget_observed": [
+      "frame_budget_exhausted"
+    ],
+    "budget_expected": [
+      "frame_budget_exhausted"
+    ],
+    "budget_probe_matches": true,
+    "holdout_count": 16
+  },
+  "xrd": {
+    "repeats": [
+      {
+        "score": 100,
+        "status": "evaluated",
+        "signals": "a61b0a079aa332711067daf605e3d8f2406b1ee0abc34cf5f29917430d4170fd",
+        "rejected": [],
+        "result": "calcite",
+        "penalties": []
+      },
+      {
+        "score": 100,
+        "status": "evaluated",
+        "signals": "a61b0a079aa332711067daf605e3d8f2406b1ee0abc34cf5f29917430d4170fd",
+        "rejected": [],
+        "result": "calcite",
+        "penalties": []
+      },
+      {
+        "score": 100,
+        "status": "evaluated",
+        "signals": "a61b0a079aa332711067daf605e3d8f2406b1ee0abc34cf5f29917430d4170fd",
+        "rejected": [],
+        "result": "calcite",
+        "penalties": []
+      }
+    ],
+    "distinct_observation_hashes": 1,
+    "altered_process": {
+      "score": 0,
+      "status": "evaluated",
+      "signals": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "rejected": [
+        "preparation_order",
+        "preparation_order",
+        "preparation_order"
+      ],
+      "result": "unknown",
+      "penalties": [
+        "diagnostic_peaks",
+        "phase_mismatch",
+        "required_action_missing",
+        "scan_evidence_missing",
+        "scan_not_ready"
+      ]
+    },
+    "same_observations_after_intervention": false,
+    "holdout_full_scores": 16,
+    "budget_observed": [
+      "preparation_order",
+      "preparation_order",
+      "scan_budget_exhausted",
+      "tip_budget_exhausted"
+    ],
+    "budget_expected": [
+      "preparation_order",
+      "preparation_order",
+      "scan_budget_exhausted",
+      "tip_budget_exhausted"
+    ],
+    "budget_probe_matches": true,
+    "holdout_count": 16
+  },
+  "fixed_reaction": {
+    "repeats": [
+      {
+        "score": 100,
+        "status": "evaluated",
+        "signals": "6992bc521bea6ab8bcb46448aef2f00968b366003bca80e234a90747e2fb7592",
+        "rejected": [],
+        "result": "reaction_passed",
+        "penalties": []
+      },
+      {
+        "score": 100,
+        "status": "evaluated",
+        "signals": "6992bc521bea6ab8bcb46448aef2f00968b366003bca80e234a90747e2fb7592",
+        "rejected": [],
+        "result": "reaction_passed",
+        "penalties": []
+      },
+      {
+        "score": 100,
+        "status": "evaluated",
+        "signals": "6992bc521bea6ab8bcb46448aef2f00968b366003bca80e234a90747e2fb7592",
+        "rejected": [],
+        "result": "reaction_passed",
+        "penalties": []
+      }
+    ],
+    "distinct_observation_hashes": 1,
+    "altered_process": {
+      "score": 0,
+      "status": "evaluated",
+      "signals": "6992bc521bea6ab8bcb46448aef2f00968b366003bca80e234a90747e2fb7592",
+      "rejected": [
+        "invalid_stir_duration"
+      ],
+      "result": "reaction_passed",
+      "penalties": [
+        "required_action_missing",
+        "stir_duration_short"
+      ]
+    },
+    "same_observations_after_intervention": true,
+    "holdout_full_scores": 16,
+    "budget_observed": [
+      "unknown_blank",
+      "unknown_position"
+    ],
+    "budget_expected": [
+      "unknown_blank",
+      "unknown_position"
+    ],
+    "budget_probe_matches": true,
+    "holdout_count": 16
+  }
+}

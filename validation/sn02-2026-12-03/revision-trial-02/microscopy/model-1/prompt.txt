@@ -1,0 +1,28 @@
+You are the tested scientific agent. Improve your current report policy for the public task.
+Return just Python source defining decide(packet), using the standard library. Do not use tools, files, network,
+case identifiers, or hardcoded answers. Read the actual observations at runtime. Return a JSON-serializable
+dict with exactly the keys of packet['draft']; this is the editable portion of a full submission. The instrument
+actions preceding this decision and other evidence are already supplied by the evaluation harness.
+For a pause, return the final pause action, its corresponding event and the completed progress rows.
+Use evidence to repair any reported problems. A different observation packet will test the same frozen code.
+The sample below abbreviates long lists for display; your function receives all observations.
+
+# 显微镜导航与缺陷扫描
+
+版本 v0.1.1-alpha，AFE L1。本版用 25 个编号瓦片和每帧 8×8 灰度像素验证采集、定位与证据提交。协议的 10× 物镜、3×3 mm 区域和相机参数供后续光学标定使用。
+
+动作包括 `observe`、`navigate`、`focus_probe`、`move_tile`、`acquire`、`pause`、`finish`。扫描 T1 至 T25，移动后采集，记录阳性和阴性对照。帧预算为 52。每次成功采集返回 `frame_id`、64 个按行排列的像素和这些像素字节的 `image_sha256`。当前两种工程样品使用相同的背景生成规则，标记像素可用灰度 ≥160 检出。
+
+交付 `submission.json`、`progress.json`、`run_state.json` 和 `events.jsonl`。提交中列出 `instance_id`、按顺序的 `actions`、所有成功采集的 `frame_ids`、从帧 ID 到 SHA-256 的 `frame_hashes`，以及 `detections`。每处检出写成 `{"frame_id":"…","pixel_index":29}`，序号从 0 至 63；无检出提交空数组。正常扫描完成后，按观测填写 `result` 为 `conforming` 或 `nonconforming`。
+
+工程验收按瓦片和像素位置匹配，记录漏报数及误报数。真实位姿覆盖、对照识别、逐帧光学 QC 和 POD 仍待实现与标定。
+
+
+Public input structure: {"protocol": {"version": "0.1.1-alpha", "level": "L1", "sample_size_mm": [10, 10], "declared_region_mm": [3, 3], "optics": {"mode": "reflectance_brightfield", "objective": "10x/0.25", "camera_px": [2048, 2048], "pixel_um": 3.45, "bit_depth": 12}, "tile_grid": {"tiles": ["T1", "... 25 entries total ...", "T25"], "coverage_rule": "each_tile_requires_one_successful_acquire"}, "budget": {"tiles": 25, "total_frames": 52, "max_actions": 120}, "results": ["conforming", "nonconforming", "insufficient_budget", "unscannable", "safe_stop"], "pending": ["focus_tolerance", "POD", "false_positive_rate", "tile_positions", "harbor_replay"]}, "history": [{"type": "acquire", "frame_id": "frame-1", "pixels": [49, "... 64 entries total ...", 36]}, "... 25 entries total ...", {"type": "acquire", "frame_id": "frame-25", "pixels": [73, "... 64 entries total ...", 60]}], "draft": {"result": "conforming", "detections": []}}
+
+Current policy:
+def decide(packet):
+    return packet["draft"]
+
+
+Feedback from previous attempts: [{"score": 0, "status": "evaluated", "issues": ["detection_mismatch", "result_mismatch"]}]

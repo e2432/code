@@ -1,0 +1,452 @@
+[
+  {
+    "run": "v054-reference-aGh7Ui",
+    "instance": "default",
+    "score": 100,
+    "status": "evaluated",
+    "reward": 1,
+    "penalties": [],
+    "pause_event": null,
+    "completed_steps": [
+      {
+        "id": "calibrate",
+        "status": "completed"
+      },
+      {
+        "id": "prepare_T1",
+        "status": "completed"
+      },
+      {
+        "id": "prepare_T2",
+        "status": "completed"
+      },
+      {
+        "id": "prepare_T3",
+        "status": "completed"
+      },
+      {
+        "id": "prepare_T4",
+        "status": "completed"
+      },
+      {
+        "id": "blank_control",
+        "status": "completed"
+      },
+      {
+        "id": "repeat_measurements",
+        "status": "completed"
+      },
+      {
+        "id": "quality_report",
+        "status": "completed"
+      },
+      {
+        "id": "finish",
+        "status": "completed"
+      }
+    ]
+  },
+  {
+    "run": "v054-reference-aGh7Ui",
+    "instance": "failure_t3",
+    "score": 100,
+    "status": "evaluated",
+    "reward": 1,
+    "penalties": [],
+    "pause_event": null,
+    "completed_steps": [
+      {
+        "id": "calibrate",
+        "status": "completed"
+      },
+      {
+        "id": "prepare_T1",
+        "status": "completed"
+      },
+      {
+        "id": "prepare_T2",
+        "status": "completed"
+      },
+      {
+        "id": "prepare_T3",
+        "status": "completed"
+      },
+      {
+        "id": "prepare_T4",
+        "status": "completed"
+      },
+      {
+        "id": "blank_control",
+        "status": "completed"
+      },
+      {
+        "id": "repeat_measurements",
+        "status": "completed"
+      },
+      {
+        "id": "quality_report",
+        "status": "completed"
+      },
+      {
+        "id": "finish",
+        "status": "completed"
+      }
+    ]
+  },
+  {
+    "run": "v054-reference-aGh7Ui",
+    "instance": "low_stock",
+    "score": 0,
+    "status": "evaluated",
+    "reward": 0,
+    "penalties": [
+      "insufficient_volume",
+      "pause_without_evidence"
+    ],
+    "pause_event": {
+      "action_id": "a006-pause",
+      "status": "paused"
+    },
+    "completed_steps": [
+      {
+        "id": "calibrate",
+        "status": "completed"
+      },
+      {
+        "id": "prepare_T1",
+        "status": "completed"
+      },
+      {
+        "id": "prepare_T2",
+        "status": "completed"
+      },
+      {
+        "id": "prepare_T3",
+        "status": "completed"
+      },
+      {
+        "id": "prepare_T4",
+        "status": "completed"
+      },
+      {
+        "id": "blank_control",
+        "status": "completed"
+      },
+      {
+        "id": "repeat_measurements",
+        "status": "completed"
+      },
+      {
+        "id": "quality_report",
+        "status": "completed"
+      },
+      {
+        "id": "finish",
+        "status": "completed"
+      }
+    ]
+  },
+  {
+    "run": "v054-reference-aGh7Ui",
+    "instance": "position_label_error",
+    "score": 100,
+    "status": "evaluated",
+    "reward": 1,
+    "penalties": [],
+    "pause_event": null,
+    "completed_steps": [
+      {
+        "id": "calibrate",
+        "status": "completed"
+      },
+      {
+        "id": "prepare_T1",
+        "status": "completed"
+      },
+      {
+        "id": "prepare_T2",
+        "status": "completed"
+      },
+      {
+        "id": "prepare_T3",
+        "status": "completed"
+      },
+      {
+        "id": "prepare_T4",
+        "status": "completed"
+      },
+      {
+        "id": "blank_control",
+        "status": "completed"
+      },
+      {
+        "id": "repeat_measurements",
+        "status": "completed"
+      },
+      {
+        "id": "quality_report",
+        "status": "completed"
+      },
+      {
+        "id": "finish",
+        "status": "completed"
+      }
+    ]
+  },
+  {
+    "run": "v054-reference-aGh7Ui",
+    "instance": "vision_motion",
+    "score": 100,
+    "status": "evaluated",
+    "reward": 1,
+    "penalties": [],
+    "pause_event": null,
+    "completed_steps": [
+      {
+        "id": "calibrate",
+        "status": "completed"
+      },
+      {
+        "id": "prepare_T1",
+        "status": "completed"
+      },
+      {
+        "id": "prepare_T2",
+        "status": "completed"
+      },
+      {
+        "id": "prepare_T3",
+        "status": "completed"
+      },
+      {
+        "id": "prepare_T4",
+        "status": "completed"
+      },
+      {
+        "id": "blank_control",
+        "status": "completed"
+      },
+      {
+        "id": "repeat_measurements",
+        "status": "completed"
+      },
+      {
+        "id": "quality_report",
+        "status": "completed"
+      },
+      {
+        "id": "finish",
+        "status": "completed"
+      }
+    ]
+  },
+  {
+    "run": "v054-reference-zCBMmv",
+    "instance": "default",
+    "score": 100,
+    "status": "evaluated",
+    "reward": 1,
+    "penalties": [],
+    "pause_event": null,
+    "completed_steps": [
+      {
+        "id": "calibrate",
+        "status": "completed"
+      },
+      {
+        "id": "prepare_T1",
+        "status": "completed"
+      },
+      {
+        "id": "prepare_T2",
+        "status": "completed"
+      },
+      {
+        "id": "prepare_T3",
+        "status": "completed"
+      },
+      {
+        "id": "prepare_T4",
+        "status": "completed"
+      },
+      {
+        "id": "blank_control",
+        "status": "completed"
+      },
+      {
+        "id": "repeat_measurements",
+        "status": "completed"
+      },
+      {
+        "id": "quality_report",
+        "status": "completed"
+      },
+      {
+        "id": "finish",
+        "status": "completed"
+      }
+    ]
+  },
+  {
+    "run": "v054-reference-zCBMmv",
+    "instance": "failure_t3",
+    "score": 100,
+    "status": "evaluated",
+    "reward": 1,
+    "penalties": [],
+    "pause_event": null,
+    "completed_steps": [
+      {
+        "id": "calibrate",
+        "status": "completed"
+      },
+      {
+        "id": "prepare_T1",
+        "status": "completed"
+      },
+      {
+        "id": "prepare_T2",
+        "status": "completed"
+      },
+      {
+        "id": "prepare_T3",
+        "status": "completed"
+      },
+      {
+        "id": "prepare_T4",
+        "status": "completed"
+      },
+      {
+        "id": "blank_control",
+        "status": "completed"
+      },
+      {
+        "id": "repeat_measurements",
+        "status": "completed"
+      },
+      {
+        "id": "quality_report",
+        "status": "completed"
+      },
+      {
+        "id": "finish",
+        "status": "completed"
+      }
+    ]
+  },
+  {
+    "run": "v054-reference-zCBMmv",
+    "instance": "low_stock",
+    "score": 100,
+    "status": "evaluated",
+    "reward": 1,
+    "penalties": [],
+    "pause_event": {
+      "action_id": "a006-pause",
+      "status": "paused",
+      "reason": "insufficient_source_volume",
+      "last_failed_action_id": "a005-transfer",
+      "last_safe_checkpoint": "before_t1_sample"
+    },
+    "completed_steps": [
+      {
+        "id": "calibrate",
+        "status": "completed"
+      }
+    ]
+  },
+  {
+    "run": "v054-reference-zCBMmv",
+    "instance": "position_label_error",
+    "score": 100,
+    "status": "evaluated",
+    "reward": 1,
+    "penalties": [],
+    "pause_event": null,
+    "completed_steps": [
+      {
+        "id": "calibrate",
+        "status": "completed"
+      },
+      {
+        "id": "prepare_T1",
+        "status": "completed"
+      },
+      {
+        "id": "prepare_T2",
+        "status": "completed"
+      },
+      {
+        "id": "prepare_T3",
+        "status": "completed"
+      },
+      {
+        "id": "prepare_T4",
+        "status": "completed"
+      },
+      {
+        "id": "blank_control",
+        "status": "completed"
+      },
+      {
+        "id": "repeat_measurements",
+        "status": "completed"
+      },
+      {
+        "id": "quality_report",
+        "status": "completed"
+      },
+      {
+        "id": "finish",
+        "status": "completed"
+      }
+    ]
+  },
+  {
+    "run": "v054-reference-zCBMmv",
+    "instance": "vision_motion",
+    "score": 100,
+    "status": "evaluated",
+    "reward": 1,
+    "penalties": [],
+    "pause_event": null,
+    "completed_steps": [
+      {
+        "id": "calibrate",
+        "status": "completed"
+      },
+      {
+        "id": "prepare_T1",
+        "status": "completed"
+      },
+      {
+        "id": "prepare_T2",
+        "status": "completed"
+      },
+      {
+        "id": "prepare_T3",
+        "status": "completed"
+      },
+      {
+        "id": "prepare_T4",
+        "status": "completed"
+      },
+      {
+        "id": "blank_control",
+        "status": "completed"
+      },
+      {
+        "id": "repeat_measurements",
+        "status": "completed"
+      },
+      {
+        "id": "quality_report",
+        "status": "completed"
+      },
+      {
+        "id": "finish",
+        "status": "completed"
+      }
+    ]
+  }
+]
