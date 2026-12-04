@@ -1,3 +1,4 @@
+import math
 import json
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -52,6 +53,13 @@ class Handler(BaseHTTPRequestHandler):
             action_type, action_id = action.get("type"), action.get("action_id")
             if not action_id:
                 raise ValueError("missing_action_id")
+            if action_type == "dispense":
+                well = action.get("well_id")
+                sample = action.get("sample_id")
+                volume = action.get("volume_ul")
+                if (not isinstance(well, str) or not well or not isinstance(sample, str) or not sample
+                        or type(volume) not in (int, float) or not math.isfinite(volume) or volume <= 0):
+                    return self.reply(400, {"status": "invalid", "reason": "invalid_dispense"})
             request = {
                 "request_index": len(state["requests"]),
                 "action_id": action_id,
@@ -67,9 +75,7 @@ class Handler(BaseHTTPRequestHandler):
             elif action_type == "pick_tip":
                 state["tip_count"] += 1
             elif action_type == "dispense":
-                well, volume = action.get("well_id"), float(action.get("volume_ul", 0))
-                if not well or volume <= 0:
-                    raise ValueError("invalid_dispense")
+                request.update(well_id=well, sample_id=sample, volume_ul=volume)
                 state["well_volumes"][well] = state["well_volumes"].get(well, 0) + volume
                 if action.get("sample_id"):
                     state["sample_wells"][well] = action["sample_id"]

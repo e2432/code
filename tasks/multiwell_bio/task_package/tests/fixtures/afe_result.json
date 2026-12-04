@@ -18,6 +18,23 @@
     },
     "expected_outcome": "completed",
     "band_half_width_um": 8.0,
-    "band_status": "pending_calibration"
+    "band_status": "pending_calibration",
+    "loaded_unknown_wells": [
+      "B1",
+      "B10",
+      "B11",
+      "B12",
+      "B2",
+      "B3",
+      "B4",
+      "B5",
+      "B6",
+      "B7",
+      "B8",
+      "B9",
+      "C1",
+      "C2",
+      "C3"
+    ]
   }
 }

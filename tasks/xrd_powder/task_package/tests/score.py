@@ -37,23 +37,19 @@ def valid_peak_list(values):
     return isinstance(values, list) and all(type(x) in (float, int) and math.isfinite(x) for x in values)
 
 
-def match_peaks(observed, reference):
-    """Maximum-cardinality one-to-one matching in sorted equal-width windows."""
-    peaks = sorted(set(observed))
-    refs = sorted(set(reference))
-    i = j = 0
-    residuals = []
-    while i < len(peaks) and j < len(refs):
-        delta = peaks[i] - refs[j]
-        if delta < -0.15:
-            i += 1
-        elif delta > 0.15:
-            j += 1
+def joint_peaks(reported, observed, reference, tolerance):
+    """Match sorted triples once each; advance the lowest angle if the span is too large."""
+    groups = [sorted(set(values)) for values in (reported, observed, reference)]
+    indices = [0, 0, 0]
+    matches = []
+    while all(index < len(group) for index, group in zip(indices, groups)):
+        triple = [group[index] for group, index in zip(groups, indices)]
+        if max(triple) - min(triple) <= tolerance + 1e-12:
+            matches.append(dict(zip(("reported", "observed", "reference"), triple)))
+            indices = [index + 1 for index in indices]
         else:
-            residuals.append(delta)
-            i += 1
-            j += 1
-    return residuals
+            indices[triple.index(min(triple))] += 1
+    return matches
 
 
 def main():
@@ -91,14 +87,11 @@ def main():
         if required not in types: penalties.append("required_action_missing")
     if not snap.get("locked") or not snap.get("scanned"): penalties.append("scan_not_ready")
     peaks=sub.get("reported_peaks",[])
-    references = snap.get("peaks")
-    if not valid_peak_list(references):
-        return error("evaluation_error", "snapshot_invalid", "Malformed reference peak list.")
     if not valid_peak_list(peaks):
         return error("invalid_submission", "invalid_peaks", "Expected finite numeric peak positions.")
-    residuals = match_peaks(peaks, references)
-    if len(residuals) < 3:
-        penalties.append("diagnostic_peaks")
+    protocol = json.loads(Path(__file__).with_name("protocol.json").read_bytes())
+    references = protocol["reference_peak_table"].get(snap.get("phase"), [])
+    matches = []
     if sub.get("phase")!=snap.get("phase"): penalties.append("phase_mismatch")
     scans = snap.get("scans", [])
     if len(scans) != 1 or not sub.get("scan_id") or sub.get("scan_id") != scans[-1].get("scan_id"):
@@ -113,10 +106,11 @@ def main():
             return error("evaluation_error", "spectrum_digest", "Intensity data disagree with the service digest.")
         observed = [10 + i * 0.02 for i in range(1, len(signal) - 1)
                     if signal[i] >= 0.3 and signal[i] > signal[i-1] and signal[i] >= signal[i+1]]
-        if len(match_peaks(peaks, observed)) < 3:
+        matches = joint_peaks(peaks, observed, references, protocol["peak_tolerance_deg"])
+        if len(matches) < protocol["minimum_diagnostic_peaks"]:
             penalties.append("diagnostic_peaks")
     if snap.get("scan_count", len(scans)) > 1 or snap.get("grind_count", 0) > 3 or snap.get("tip_count", 0) > 4:
         penalties.append("budget_exceeded")
     score=score_for_penalties(penalties)
-    out({"status":"evaluated","score":score,"raw":{"peak_residuals_deg":residuals,"penalties":sorted(set(penalties)),"expected_outcome":snap.get("expected_outcome")}})
+    out({"status":"evaluated","score":score,"raw":{"matched_peaks_deg":matches,"peak_residuals_deg":[m["observed"] - m["reference"] for m in matches],"penalties":sorted(set(penalties)),"expected_outcome":snap.get("expected_outcome")}})
 if __name__=="__main__": main()

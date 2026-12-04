@@ -9,7 +9,7 @@ SNAPSHOT = Path(os.environ.get("AFE_READER_SNAPSHOT", "/reader_snapshot/session.
 PROTOCOL = Path(__file__).resolve().parent / "protocol.json"
 CANDIDATE_BAND_HALF_WIDTH_UM = 8.0
 SCIENCE_PENALTIES = {
-    "classification", "estimate_mismatch", "curve_qc_failed", "result_mismatch",
+    "loading_incomplete", "classification", "estimate_mismatch", "curve_qc_failed", "result_mismatch",
     "plate_not_in_reader", "budget_exceeded", "required_action_missing",
 }
 EVIDENCE_PENALTIES = {
@@ -58,6 +58,31 @@ def score_for_penalties(penalties):
     if unique & RECORD_PENALTIES:
         return 80
     return 50
+
+def loaded_before_read(actions, required_wells, final_read_id):
+    loaded = set()
+    contaminated = set()
+    has_tip = False
+    for action in actions:
+        if action.get("status") != "accepted":
+            continue
+        kind = action.get("type")
+        if kind == "pick_tip":
+            has_tip = True
+        elif kind == "dispense":
+            well = action.get("well_id")
+            if not isinstance(well, str) or well not in required_wells:
+                continue
+            volume = action.get("volume_ul")
+            if (has_tip and action.get("sample_id") == required_wells[well]
+                    and type(volume) in (float, int) and math.isfinite(volume) and volume > 0):
+                loaded.add(well)
+            else:
+                contaminated.add(well)
+        elif kind == "plate_read" and final_read_id and action.get("read_id") == final_read_id:
+            return loaded - contaminated
+    return set()
+
 
 def main():
     pin = os.environ.get("AFE_INSTANCE_ID")
@@ -123,6 +148,9 @@ def main():
            or type(row.get("signal")) not in (int, float) or not math.isfinite(row["signal"])
            for row in readings):
         return error("evaluation_error", "snapshot_invalid", "Malformed well signal.")
+    loaded = loaded_before_read(recorded_actions, unknown_wells, reads[-1].get("read_id") if reads else None)
+    if loaded != set(unknown_wells):
+        penalties.append("loading_incomplete")
     well_ids = [row["well_id"] for row in readings]
     required_wells = set(standard_wells) | set(unknown_wells)
     if not required_wells.issubset(well_ids) or len(set(well_ids)) != len(well_ids):
@@ -173,7 +201,7 @@ def main():
     if submission.get("result", "completed") != snapshot.get("expected_outcome", "completed"):
         penalties.append("result_mismatch")
     score = score_for_penalties(penalties)
-    return write_result({"status": "evaluated", "score": score, "raw": {"outcome": submission.get("result", "completed") if score == 100 else "failed", "penalties": sorted(set(penalties)), "curve": curve_summary, "expected_outcome": snapshot.get("expected_outcome"), "band_half_width_um": CANDIDATE_BAND_HALF_WIDTH_UM, "band_status": "pending_calibration"}})
+    return write_result({"status": "evaluated", "score": score, "raw": {"outcome": submission.get("result", "completed") if score == 100 else "failed", "penalties": sorted(set(penalties)), "curve": curve_summary, "expected_outcome": snapshot.get("expected_outcome"), "band_half_width_um": CANDIDATE_BAND_HALF_WIDTH_UM, "band_status": "pending_calibration", "loaded_unknown_wells": sorted(loaded)}})
 
 if __name__ == "__main__":
     main()

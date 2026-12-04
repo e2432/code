@@ -34,10 +34,10 @@ echo "$AFE_RUN_ROOT"
 | 任务标识 | 版本 | 服务 |
 |---|---|---|
 | serial-dilution-pipetting | 0.5.10 | dilution，Unix socket |
-| multiwell-bio | 0.1.3-alpha | reader |
+| multiwell-bio | 0.1.4-alpha | reader |
 | microscopy-defect-scan | 0.1.1-alpha | microscope |
-| xrd-powder | 0.1.3-alpha | xrd |
-| fixed-reaction | 0.1.4-alpha | reaction |
+| xrd-powder | 0.1.4-alpha | xrd |
+| fixed-reaction | 0.1.5-alpha | reaction |
 
 ## 3. 先跑连续稀释的有效交付
 

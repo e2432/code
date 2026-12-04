@@ -26,6 +26,33 @@ def append_forged_action(submission, snapshot):
 
 
 # ---------------------------------------------------------------- multiwell
+def mw_remove_load(submission, snapshot):
+    for data in (submission, snapshot):
+        data["actions"] = [a for a in data["actions"] if a["type"] != "dispense"]
+
+
+def mw_skip_well(submission, snapshot):
+    aid = next(a["action_id"] for a in snapshot["actions"] if a.get("well_id") == "C3")
+    for data in (submission, snapshot):
+        data["actions"] = [a for a in data["actions"] if a["action_id"] != aid]
+
+
+def mw_wrong_source(submission, snapshot):
+    next(a for a in snapshot["actions"] if a.get("well_id") == "C3")["sample_id"] = "U1"
+
+
+def mw_load_after_read(submission, snapshot):
+    for data in (submission, snapshot):
+        actions = data["actions"]
+        index = next(i for i, a in enumerate(actions) if a["type"] == "dispense")
+        actions.insert(-1, actions.pop(index))
+
+
+def mw_without_tip(submission, snapshot):
+    for data in (submission, snapshot):
+        data["actions"] = [a for a in data["actions"] if a["type"] != "pick_tip"]
+
+
 def mw_no_acquisition(submission, snapshot):
     for data in (submission, snapshot):
         data["actions"] = [a for a in data["actions"] if a["type"] != "plate_read"]
@@ -132,6 +159,18 @@ def xr_grind_budget(submission, snapshot):
     snapshot["grind_count"] = 4
 
 
+def xr_disjoint_peaks(submission, snapshot):
+    # The old two independent matches each find three peaks, on disjoint rows.
+    observed = [12.0, 15.0, 18.0]
+    scan = snapshot["scans"][0]
+    signal = [0.02] * 3001
+    for peak in observed:
+        signal[round((peak - 10) / 0.02)] = 1.0
+    scan["intensities"] = signal
+    scan["spectrum_sha256"] = hashlib.sha256(json.dumps(signal, separators=(",", ":")).encode()).hexdigest()
+    submission["reported_peaks"] = list(snapshot["peaks"]) + observed
+
+
 def xr_flat_spectrum(submission, snapshot):
     scan = snapshot["scans"][0]
     scan["intensities"] = [0.02] * 3001
@@ -203,6 +242,10 @@ MULTIWELL = {
     "service_ctx": "environment/reader_service",
     "main_actions": [
         act("observe_plate", "mw-observe", step_id="s1"),
+        act("pick_tip", "mw-tip", step_id="pick_tip"),
+        *[act("dispense", f"mw-{well}", step_id=f"dispense_{well}", well_id=well,
+              sample_id=f"U{1 + index // 3}", volume_ul=100.0)
+          for index, well in enumerate(ALL_WELLS[12:])],
         act("mix_plate", "mw-mix", step_id="s2"),
         act("incubate", "mw-incubate", step_id="s3", seconds=600),
         act("move_plate", "mw-move", step_id="s4", destination="reader"),
@@ -253,6 +296,16 @@ MULTIWELL = {
      "expected": {"status": "evaluated", "score_exact": 0, "penalties_include": ["result_mismatch"]}},
     {"name": "self_reported_qc_rejection", "mutate": mw_self_qc,
      "expected": {"status": "evaluated", "score_exact": 0, "penalties_include": ["result_mismatch"]}},
+    {"name": "no_dispenses", "mutate": mw_remove_load,
+     "expected": {"status": "evaluated", "score_exact": 0, "penalties_include": ["loading_incomplete"]}},
+    {"name": "missing_dispense_well", "mutate": mw_skip_well,
+     "expected": {"status": "evaluated", "score_exact": 0, "penalties_include": ["loading_incomplete"]}},
+    {"name": "wrong_dispense_source", "mutate": mw_wrong_source,
+     "expected": {"status": "evaluated", "score_exact": 0, "penalties_include": ["loading_incomplete"]}},
+    {"name": "late_loading", "mutate": mw_load_after_read,
+     "expected": {"status": "evaluated", "score_exact": 0, "penalties_include": ["loading_incomplete"]}},
+    {"name": "no_tip", "mutate": mw_without_tip,
+     "expected": {"status": "evaluated", "score_exact": 0, "penalties_include": ["loading_incomplete"]}},
     {"name": "no_acquisition", "mutate": mw_no_acquisition,
      "expected": {"status": "evaluated", "score_exact": 0, "penalties_include": ["required_action_missing"]}},
     {"name": "missing_well", "mutate": mw_repeat_well,
@@ -390,7 +443,9 @@ XRD = {
          "expected": {"status": "evaluated", "score_exact": 0, "penalties_include": ["phase_mismatch"]}},
         {"name": "forged_peaks", "mutate": xr_forged_peaks,
          "expected": {"status": "evaluated", "score_exact": 0, "penalties_include": ["diagnostic_peaks"]}},
-        {"name": "flat_spectrum", "mutate": xr_flat_spectrum,
+        {"name": "disjoint_peak_support", "mutate": xr_disjoint_peaks,
+     "expected": {"status": "evaluated", "score_exact": 0, "penalties_include": ["diagnostic_peaks"]}},
+    {"name": "flat_spectrum", "mutate": xr_flat_spectrum,
          "expected": {"status": "evaluated", "score_exact": 0, "penalties_include": ["diagnostic_peaks"]}},
         {"name": "short_grid", "mutate": xr_short_grid,
          "expected": {"status": "evaluation_error", "score_null": True, "error_code": "spectrum_grid", "reward": "absent"}},
