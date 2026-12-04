@@ -75,6 +75,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--build", action="store_true", help="write archives using HEAD")
     parser.add_argument("--package", choices=PACKAGES, help="limit to a single package")
+    parser.add_argument("--list-archives", action="store_true", help="print active archive paths in release order")
     args = parser.parse_args()
     head = git("rev-parse", "HEAD").decode().strip()
     for slug, prefix in PACKAGES.items():
@@ -84,6 +85,9 @@ def main():
         version = tomllib.loads(files["task_package/task.toml"][1].decode())["task"]["version"]
         suffix = "-submission" if slug == "serial-dilution-pipetting" else ""
         archive = DIST / f"afe-{slug}-v{version}{suffix}.zip"
+        if args.list_archives:
+            print(archive)
+            continue
         if args.build:
             date, info = metadata(head, version, files)
             with zipfile.ZipFile(archive.with_suffix(".tmp"), "w") as bundle:

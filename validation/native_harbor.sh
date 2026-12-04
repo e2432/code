@@ -14,23 +14,14 @@ if [[ "$mode" == prepare ]]; then
     : > "$AFE_RUN_ROOT/archives.sha256"
     harbor --version | tee "$AFE_RUN_ROOT/harbor-version.txt"
     grep -Fxq '0.25.0' "$AFE_RUN_ROOT/harbor-version.txt"
-    for manifest in tasks/*/task_package/task.toml; do
-        archive=$(python3 - "$manifest" <<'PY'
-import sys
-import tomllib
-from pathlib import Path
-task = tomllib.loads(Path(sys.argv[1]).read_text())["task"]
-slug = task["name"].split("/")[-1]
-suffix = "-submission" if slug == "serial-dilution-pipetting" else ""
-print(f"dist/afe-{slug}-v{task['version']}{suffix}.zip")
-PY
-)
+    python3 validation/release_packages.py --list-archives > "$AFE_RUN_ROOT/active-archives.txt"
+    while IFS= read -r archive; do
         sha256sum "$archive" >> "$AFE_RUN_ROOT/archives.sha256"
         dest="$AFE_RUN_ROOT/releases/$(basename "$archive" .zip)"
         unzip -q "$archive" -d "$dest"
         harbor lint --json "$dest/task_package" > "$dest/lint.json"
         docker compose -f "$dest/task_package/environment/docker-compose.yaml" config --quiet
-    done
+    done < "$AFE_RUN_ROOT/active-archives.txt"
     exit 0
 fi
 slug=${2:?provide a release slug from docs/native-harbor.md}
