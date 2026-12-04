@@ -11,10 +11,21 @@ if [[ "$mode" == prepare ]]; then
     mkdir -p "$AFE_RUN_ROOT"
     mkdir "$AFE_RUN_ROOT/releases"
     git rev-parse HEAD > "$AFE_RUN_ROOT/commit.txt"
-    sha256sum dist/*.zip > "$AFE_RUN_ROOT/archives.sha256"
+    : > "$AFE_RUN_ROOT/archives.sha256"
     harbor --version | tee "$AFE_RUN_ROOT/harbor-version.txt"
     grep -Fxq '0.25.0' "$AFE_RUN_ROOT/harbor-version.txt"
-    for archive in dist/*.zip; do
+    for manifest in tasks/*/task_package/task.toml; do
+        archive=$(python3 - "$manifest" <<'PY'
+import sys
+import tomllib
+from pathlib import Path
+task = tomllib.loads(Path(sys.argv[1]).read_text())["task"]
+slug = task["name"].split("/")[-1]
+suffix = "-submission" if slug == "serial-dilution-pipetting" else ""
+print(f"dist/afe-{slug}-v{task['version']}{suffix}.zip")
+PY
+)
+        sha256sum "$archive" >> "$AFE_RUN_ROOT/archives.sha256"
         dest="$AFE_RUN_ROOT/releases/$(basename "$archive" .zip)"
         unzip -q "$archive" -d "$dest"
         harbor lint --json "$dest/task_package" > "$dest/lint.json"
