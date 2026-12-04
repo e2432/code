@@ -63,6 +63,12 @@ def main():
     results = ["controls/summary.json", "geometry/summary.json", "restart/summary.json", "isolation/summary.json",
                "development.json", "holdout.json", "lint.json", "package-fixture/logs/afe_result.json",
                "package-fixture/logs/reward.json"]
+    results.extend(["restart/before_kill.json", "restart/recovered/session.json",
+                    "restart/recovered/logs/afe_result.json", "restart/recovered/logs/reward.json",
+                    "restart/session.json", "restart/wrong_job/logs/afe_result.json"])
+    for case_name in ("old_volume_note", "ledger_volume_note"):
+        for filename in ("output/submission.json", "session.json", "logs/afe_result.json", "logs/reward.json"):
+            results.append(f"controls/{case_name}/{filename}")
     tracked_diff = git("diff", "HEAD", "--name-only").decode().strip()
     assert not tracked_diff and git("rev-parse", "HEAD").decode().strip() == commit
     for name in scripts:

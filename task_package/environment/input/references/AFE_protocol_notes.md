@@ -9,18 +9,20 @@
 
 ## 固定参考液
 
-库存液固定为 1000 µM。标准样固定为 750 µM。空白样浓度为 0 µM，只用于背景和携带污染检查。
+库存液固定为 1000 µM。标准样固定为 750 µM。空白样浓度为 0 µM。空白和标准样均为预装体积对照，用于核对体积重复读数和记录。
 
 ## 浓度误差
 
 评分器根据动作重建溶质量 `S_reconstructed`，并使用三次体积测量平均值 `V_measured`：
 
 ```text
+C_true = S_reconstructed / V_true
+concentration_error_fraction = |C_true - C_target| / C_target
 C_estimated = S_reconstructed / V_measured
-concentration_error_fraction = |C_estimated - C_target| / C_target
+estimated_concentration_error_fraction = |C_estimated - C_target| / C_target
 ```
 
-浓度误差是主指标。体积误差使用同一平均体积计算，阈值为 5 µL，是辅助指标。
+每管真实浓度和估计浓度的相对误差各须 ≤1%。按成功转移反馈中的 realized_volume_ul 累加转入、扣除转出，重建该管终态体积 V_true。填写 volume_error_ul = V_true − V_target，其绝对值须 ≤5 µL。T1–T3 的 V_target 为 500 µL，T4 为 1000 µL。三次测量的平均体积 V_measured 用于估计浓度和计算 measurement_error_ul = V_measured − V_true。
 
 ## 测量误差
 

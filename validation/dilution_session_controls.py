@@ -35,7 +35,7 @@ def main():
     for name, expected in (("fixture", 100), ("inside_9.0", 100), ("miss_10.1", 0),
                            ("retry_transfer", 100), ("repeat_miss", 0), ("observe_miss", 50),
                            ("observe_retry", 100), ("missing_calibration", 0), ("missing_blank", 50),
-                           ("record_only", 80), ("unexecuted_measure", 0), ("damaged_snapshot", None),
+                           ("record_only", 80), ("old_volume_note", 80), ("ledger_volume_note", 100), ("unexecuted_measure", 0), ("damaged_snapshot", None),
                            ("audit_missing", 80), ("audit_wrong", 80), ("audit_invalid", 80),
                            ("observe_twice", 50), ("wrong_retry", 100), ("reuse_retry", 100)):
         case = output / name
@@ -90,6 +90,20 @@ def main():
         submission["actions"] = copy.deepcopy(session.actions)
         if name == "unexecuted_measure":
             submission["actions"].insert(-1, {"type": "measure", "target": "T4", "action_id": "fabricated"})
+        if name in {"old_volume_note", "ledger_volume_note"}:
+            protocol = read(args.package / "environment/input/protocol.json")
+            targets = {row["name"]: row["final_volume_ul"] for row in protocol["targets"]}
+            volumes = dict.fromkeys(targets, 0.0)
+            for event in events:
+                if event.get("operation") == "transfer" and event["status"] == "ok":
+                    step = event["semantic_step"]
+                    if step["source"] in volumes:
+                        volumes[step["source"]] -= event["realized_volume_ul"]
+                    volumes[step["dest"]] += event["realized_volume_ul"]
+            for row in submission["report"]["samples"]:
+                tube = row["name"]
+                observed = row["mean_volume_ul"] if name == "old_volume_note" else volumes[tube]
+                row["volume_error_ul"] = round(observed - targets[tube], 6)
         if name == "record_only":
             submission["report"]["samples"][0]["mean_volume_ul"] = -1
         if name == "damaged_snapshot":
@@ -120,6 +134,8 @@ def main():
         reward_path = case / "logs/reward.json"
         reward = read(reward_path)["reward"] if reward_path.exists() else None
         assert reward == (None if expected is None else int(expected == 100))
+        if name in {"old_volume_note", "ledger_volume_note"}:
+            assert raw["penalties"] == (["quality_record"] if name == "old_volume_note" else [])
         if name == "fixture":
             assert raw["base_score"] == 88.8213
             assert "error_ul" not in raw["calibration"]["p1000"]

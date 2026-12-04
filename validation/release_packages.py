@@ -18,7 +18,7 @@ PACKAGES = {
     "xrd-powder": "first_versions/xrd_powder_v0.1.0/",
     "fixed-reaction": "first_versions/fixed_reaction_v0.1.0/",
 }
-EXTRA = ("docs/sources.md", "docs/服务器验证回传数据清单.md")
+EXTRA = ("docs/VALIDATION_SUMMARY.md", "docs/sources.md", "docs/服务器验证回传数据清单.md")
 INFO = "supplementary/BUILD_INFO.json"
 
 
