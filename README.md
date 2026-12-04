@@ -5,9 +5,9 @@
 | 任务 | 当前发行包 | 本版评分关注点 |
 |---|---|---|
 | 连续稀释与定量移液 | [v0.5.10](dist/afe-serial-dilution-pipetting-v0.5.10-submission.zip) | 标准样例 100 分、reward 1，仅作诊断的连续基础分 88.8213。预设低库存正确暂停且证据齐全得 100 |
-| 多孔板 | [v0.1.4-alpha](dist/afe-multiwell-bio-v0.1.4-alpha.zip) | 按公开标准曲线复算估计量，区分提交缺失和服务账本缺失 |
+| 多孔板 | [v0.1.4-alpha](dist/afe-multiwell-bio-v0.1.4-alpha.zip) | 末次读板前按孔图加齐 15 个未知孔，按标准曲线复算估计量 |
 | 显微镜 | [v0.1.1-alpha](dist/afe-microscopy-defect-scan-v0.1.1-alpha.zip) | 8×8 合成像素、逐帧哈希、候选位置、干净与带标记样品配对 |
-| 粉末制样与 XRD | [v0.1.4-alpha](dist/afe-xrd-powder-v0.1.4-alpha.zip) | 诊断峰一一匹配，记录匹配峰位残差 |
+| 粉末制样与 XRD | [v0.1.4-alpha](dist/afe-xrd-powder-v0.1.4-alpha.zip) | 报告峰、实测谱峰和相库峰须共同匹配至少三组，记录峰位残差 |
 | 固定配方化学反应 | [v0.1.5-alpha](dist/afe-fixed-reaction-v0.1.5-alpha.zip) | 浊度时刻、空白身份、上下部位置、测量 ID、皮重、恒重和保留产率 |
 
 ## 目录
@@ -26,6 +26,7 @@
 
 连续稀释在 sn02 完成了 20 个评分对照、10 个三维边界对照和 6 个 Apptainer 断网实例；原生 Harbor 作业在环境启动时受阻。其余四包为 alpha，科学参数待标定。历史报告中的旧路径对应报告记录的源码版本。
 
+- [四个服务包初审 ZIP 的 SHA-256、版本与静态检查](validation/sn02-2026-12-04/four-review/manifest.json) · [58 个断网用例的 verifier 输出](validation/sn02-2026-12-04/four-review/verifier-results.json) · [新旧评分器同输入对照](validation/sn02-2026-12-04/four-review/old-new.json) · [合成 HTTP 服务实验](validation/sn02-2026-12-04/four-review/http-services.json)
 - [连续稀释发行验证摘要](docs/VALIDATION_SUMMARY.md) · [各版验证记录](docs/validation_record.md)
 - [五包 Agent 自主修订记录](docs/五包Agent自主修订实证.md) · [E1–E7 科学标定进度](docs/sn02-E1-E7.md)
 - [Apptainer 服务器实验记录](docs/sn02-Apptainer验证记录.md) · [服务器验证回传清单](docs/服务器验证回传数据清单.md)

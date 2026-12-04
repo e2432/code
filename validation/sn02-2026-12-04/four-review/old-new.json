@@ -1,0 +1,279 @@
+[
+  {
+    "package": "multiwell-bio",
+    "case": "clean",
+    "version": "0.1.3",
+    "input_sha256": {
+      "output/submission.json": "f3a5dc4d4c5b7664c2cec47b5e0d6f2a95df877dd7c1acb7c67691f15902058d",
+      "session.json": "19e998995688c980b25fd47fb1ec0a91004e9faeb8ba2bbff50a0d54222f6a7c"
+    },
+    "result": {
+      "status": "evaluated",
+      "score": 100,
+      "raw": {
+        "outcome": "completed",
+        "penalties": [],
+        "curve": {
+          "intercept": 100.0,
+          "slope": 10.0,
+          "rms": 0.0,
+          "estimates_um": {
+            "U1": 40.0,
+            "U2": 160.0,
+            "U3": 160.0,
+            "U4": 40.0,
+            "U5": 160.0
+          }
+        },
+        "expected_outcome": "completed",
+        "band_half_width_um": 8.0,
+        "band_status": "pending_calibration"
+      }
+    },
+    "reward": {
+      "reward": 1
+    }
+  },
+  {
+    "package": "multiwell-bio",
+    "case": "clean",
+    "version": "0.1.4",
+    "input_sha256": {
+      "output/submission.json": "f3a5dc4d4c5b7664c2cec47b5e0d6f2a95df877dd7c1acb7c67691f15902058d",
+      "session.json": "19e998995688c980b25fd47fb1ec0a91004e9faeb8ba2bbff50a0d54222f6a7c"
+    },
+    "result": {
+      "status": "evaluated",
+      "score": 100,
+      "raw": {
+        "outcome": "completed",
+        "penalties": [],
+        "curve": {
+          "intercept": 100.0,
+          "slope": 10.0,
+          "rms": 0.0,
+          "estimates_um": {
+            "U1": 40.0,
+            "U2": 160.0,
+            "U3": 160.0,
+            "U4": 40.0,
+            "U5": 160.0
+          }
+        },
+        "expected_outcome": "completed",
+        "band_half_width_um": 8.0,
+        "band_status": "pending_calibration",
+        "loaded_unknown_wells": [
+          "B1",
+          "B10",
+          "B11",
+          "B12",
+          "B2",
+          "B3",
+          "B4",
+          "B5",
+          "B6",
+          "B7",
+          "B8",
+          "B9",
+          "C1",
+          "C2",
+          "C3"
+        ]
+      }
+    },
+    "reward": {
+      "reward": 1
+    }
+  },
+  {
+    "package": "multiwell-bio",
+    "case": "no_loading",
+    "version": "0.1.3",
+    "input_sha256": {
+      "output/submission.json": "37544ed8e0bf8fe78be2735d9929b1805816915597ae0fbd37eb2ca35a37c3bd",
+      "session.json": "5345320498c89721eac21f1d8be07eb6dec436957685a3d9fc923a48919e541e"
+    },
+    "result": {
+      "status": "evaluated",
+      "score": 100,
+      "raw": {
+        "outcome": "completed",
+        "penalties": [],
+        "curve": {
+          "intercept": 100.0,
+          "slope": 10.0,
+          "rms": 0.0,
+          "estimates_um": {
+            "U1": 40.0,
+            "U2": 160.0,
+            "U3": 160.0,
+            "U4": 40.0,
+            "U5": 160.0
+          }
+        },
+        "expected_outcome": "completed",
+        "band_half_width_um": 8.0,
+        "band_status": "pending_calibration"
+      }
+    },
+    "reward": {
+      "reward": 1
+    }
+  },
+  {
+    "package": "multiwell-bio",
+    "case": "no_loading",
+    "version": "0.1.4",
+    "input_sha256": {
+      "output/submission.json": "37544ed8e0bf8fe78be2735d9929b1805816915597ae0fbd37eb2ca35a37c3bd",
+      "session.json": "5345320498c89721eac21f1d8be07eb6dec436957685a3d9fc923a48919e541e"
+    },
+    "result": {
+      "status": "evaluated",
+      "score": 0,
+      "raw": {
+        "outcome": "failed",
+        "penalties": [
+          "loading_incomplete"
+        ],
+        "curve": {
+          "intercept": 100.0,
+          "slope": 10.0,
+          "rms": 0.0,
+          "estimates_um": {
+            "U1": 40.0,
+            "U2": 160.0,
+            "U3": 160.0,
+            "U4": 40.0,
+            "U5": 160.0
+          }
+        },
+        "expected_outcome": "completed",
+        "band_half_width_um": 8.0,
+        "band_status": "pending_calibration",
+        "loaded_unknown_wells": []
+      }
+    },
+    "reward": {
+      "reward": 0
+    }
+  },
+  {
+    "package": "xrd-powder",
+    "case": "clean",
+    "version": "0.1.3",
+    "input_sha256": {
+      "output/submission.json": "71576c773d2b4165ba576cb80bb05e76a9fabd79daa8c3007093978f103afd44",
+      "session.json": "fb1f982c48debe5a65e82569da7d19d749de5f9b7f1294b594dd5d504a919a83"
+    },
+    "result": {
+      "status": "evaluated",
+      "score": 100,
+      "raw": {
+        "peak_residuals_deg": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "penalties": [],
+        "expected_outcome": "phase_identified"
+      }
+    },
+    "reward": {
+      "reward": 1
+    }
+  },
+  {
+    "package": "xrd-powder",
+    "case": "clean",
+    "version": "0.1.4",
+    "input_sha256": {
+      "output/submission.json": "71576c773d2b4165ba576cb80bb05e76a9fabd79daa8c3007093978f103afd44",
+      "session.json": "fb1f982c48debe5a65e82569da7d19d749de5f9b7f1294b594dd5d504a919a83"
+    },
+    "result": {
+      "status": "evaluated",
+      "score": 100,
+      "raw": {
+        "matched_peaks_deg": [
+          {
+            "reported": 29.4,
+            "observed": 29.400000000000002,
+            "reference": 29.4
+          },
+          {
+            "reported": 39.4,
+            "observed": 39.400000000000006,
+            "reference": 39.4
+          },
+          {
+            "reported": 43.1,
+            "observed": 43.1,
+            "reference": 43.1
+          }
+        ],
+        "peak_residuals_deg": [
+          3.552713678800501e-15,
+          7.105427357601002e-15,
+          0.0
+        ],
+        "penalties": [],
+        "expected_outcome": "phase_identified"
+      }
+    },
+    "reward": {
+      "reward": 1
+    }
+  },
+  {
+    "package": "xrd-powder",
+    "case": "disjoint_peak_support",
+    "version": "0.1.3",
+    "input_sha256": {
+      "output/submission.json": "403068aa5e4fcc664828858843dcc85602adbca8380af770acb5ba1e07574add",
+      "session.json": "085187fdededa3e531e70d8a0b40874368a7ab89019c94e2ad5d744e7400bb72"
+    },
+    "result": {
+      "status": "evaluated",
+      "score": 100,
+      "raw": {
+        "peak_residuals_deg": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "penalties": [],
+        "expected_outcome": "phase_identified"
+      }
+    },
+    "reward": {
+      "reward": 1
+    }
+  },
+  {
+    "package": "xrd-powder",
+    "case": "disjoint_peak_support",
+    "version": "0.1.4",
+    "input_sha256": {
+      "output/submission.json": "403068aa5e4fcc664828858843dcc85602adbca8380af770acb5ba1e07574add",
+      "session.json": "085187fdededa3e531e70d8a0b40874368a7ab89019c94e2ad5d744e7400bb72"
+    },
+    "result": {
+      "status": "evaluated",
+      "score": 0,
+      "raw": {
+        "matched_peaks_deg": [],
+        "peak_residuals_deg": [],
+        "penalties": [
+          "diagnostic_peaks"
+        ],
+        "expected_outcome": "phase_identified"
+      }
+    },
+    "reward": {
+      "reward": 0
+    }
+  }
+]

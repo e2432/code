@@ -1,0 +1,1290 @@
+{
+  "multiwell": {
+    "repeats": [
+      {
+        "score": 100,
+        "status": "evaluated",
+        "signals": "5175a29c4b36f3f7eced70a8528e9d5ae083bba890482143f83fd127ecc264db",
+        "rejected": [],
+        "result": "completed",
+        "penalties": []
+      },
+      {
+        "score": 100,
+        "status": "evaluated",
+        "signals": "5175a29c4b36f3f7eced70a8528e9d5ae083bba890482143f83fd127ecc264db",
+        "rejected": [],
+        "result": "completed",
+        "penalties": []
+      },
+      {
+        "score": 100,
+        "status": "evaluated",
+        "signals": "5175a29c4b36f3f7eced70a8528e9d5ae083bba890482143f83fd127ecc264db",
+        "rejected": [],
+        "result": "completed",
+        "penalties": []
+      }
+    ],
+    "distinct_observation_hashes": 1,
+    "altered_process": {
+      "score": 0,
+      "status": "evaluated",
+      "signals": "5175a29c4b36f3f7eced70a8528e9d5ae083bba890482143f83fd127ecc264db",
+      "rejected": [],
+      "result": "completed",
+      "penalties": [
+        "required_action_missing"
+      ]
+    },
+    "same_observations_after_intervention": true,
+    "holdout": [
+      {
+        "parameters": {
+          "expected_outcome": "completed",
+          "unknowns": {
+            "U1": 100,
+            "U2": 108,
+            "U3": 108.1,
+            "U4": 91.9,
+            "U5": 92
+          }
+        },
+        "score": 100,
+        "status": "evaluated",
+        "signals": "cdc2af249a32f59c22e637b7911f6aeb9d68c7fe21b854267f0c737229c6e846",
+        "rejected": [],
+        "result": "completed",
+        "penalties": []
+      },
+      {
+        "parameters": {
+          "expected_outcome": "completed",
+          "unknowns": {
+            "U1": 108,
+            "U2": 100,
+            "U3": 91.9,
+            "U4": 92,
+            "U5": 108.1
+          }
+        },
+        "score": 100,
+        "status": "evaluated",
+        "signals": "567f9aec0c262a1a57e6e1353bcf49b1be8b6a858ab7e818df4fcd9971800209",
+        "rejected": [],
+        "result": "completed",
+        "penalties": []
+      },
+      {
+        "parameters": {
+          "expected_outcome": "completed",
+          "unknowns": {
+            "U1": 108.1,
+            "U2": 108,
+            "U3": 92,
+            "U4": 91.9,
+            "U5": 100
+          }
+        },
+        "score": 100,
+        "status": "evaluated",
+        "signals": "830def1247b53705687e42e4b50f55bef0bc383da6716256d559d5554a759820",
+        "rejected": [],
+        "result": "completed",
+        "penalties": []
+      },
+      {
+        "parameters": {
+          "expected_outcome": "completed",
+          "unknowns": {
+            "U1": 108,
+            "U2": 92,
+            "U3": 100,
+            "U4": 91.9,
+            "U5": 108.1
+          }
+        },
+        "score": 100,
+        "status": "evaluated",
+        "signals": "031ffbf8367f205bc4175ac6b6abdc6603245ae168a83251c0f6d373ae3422a9",
+        "rejected": [],
+        "result": "completed",
+        "penalties": []
+      },
+      {
+        "parameters": {
+          "expected_outcome": "completed",
+          "unknowns": {
+            "U1": 100,
+            "U2": 91.9,
+            "U3": 108.1,
+            "U4": 92,
+            "U5": 108
+          }
+        },
+        "score": 100,
+        "status": "evaluated",
+        "signals": "cf9e8353351c2ec282e358a0443aed14839e14b2c41c51c117f26184547cb5d3",
+        "rejected": [],
+        "result": "completed",
+        "penalties": []
+      },
+      {
+        "parameters": {
+          "expected_outcome": "completed",
+          "unknowns": {
+            "U1": 108,
+            "U2": 91.9,
+            "U3": 100,
+            "U4": 92,
+            "U5": 108.1
+          }
+        },
+        "score": 100,
+        "status": "evaluated",
+        "signals": "b2f37dc1c43c826ed7bc3189932bf74da4ff0b09cf675ad784390002e034dd93",
+        "rejected": [],
+        "result": "completed",
+        "penalties": []
+      },
+      {
+        "parameters": {
+          "expected_outcome": "completed",
+          "unknowns": {
+            "U1": 92,
+            "U2": 91.9,
+            "U3": 108,
+            "U4": 108.1,
+            "U5": 100
+          }
+        },
+        "score": 100,
+        "status": "evaluated",
+        "signals": "1f191ff8dc019d42f4e5b0f41f48fc0d0725934ea1b028f7d57c7dd66a66530f",
+        "rejected": [],
+        "result": "completed",
+        "penalties": []
+      },
+      {
+        "parameters": {
+          "expected_outcome": "completed",
+          "unknowns": {
+            "U1": 100,
+            "U2": 108,
+            "U3": 108.1,
+            "U4": 92,
+            "U5": 91.9
+          }
+        },
+        "score": 100,
+        "status": "evaluated",
+        "signals": "6da7df794f5fb1e43f324ba53acc5e3b771fe1b41ff91d46f6d7b9eb232626ab",
+        "rejected": [],
+        "result": "completed",
+        "penalties": []
+      },
+      {
+        "parameters": {
+          "expected_outcome": "completed",
+          "unknowns": {
+            "U1": 108.1,
+            "U2": 108,
+            "U3": 91.9,
+            "U4": 92,
+            "U5": 100
+          }
+        },
+        "score": 100,
+        "status": "evaluated",
+        "signals": "25aa55d52c4a8970e003558b45ca98988d058a790589913859bd2380fb11a683",
+        "rejected": [],
+        "result": "completed",
+        "penalties": []
+      },
+      {
+        "parameters": {
+          "expected_outcome": "completed",
+          "unknowns": {
+            "U1": 91.9,
+            "U2": 108,
+            "U3": 100,
+            "U4": 108.1,
+            "U5": 92
+          }
+        },
+        "score": 100,
+        "status": "evaluated",
+        "signals": "0498c756338aae1580f48110f44d6d1723260fc4ef99a7ad2525fe8bdafe5327",
+        "rejected": [],
+        "result": "completed",
+        "penalties": []
+      },
+      {
+        "parameters": {
+          "expected_outcome": "completed",
+          "unknowns": {
+            "U1": 91.9,
+            "U2": 108,
+            "U3": 92,
+            "U4": 100,
+            "U5": 108.1
+          }
+        },
+        "score": 100,
+        "status": "evaluated",
+        "signals": "f84657de8097381380ce774014213787862cab446e97686535ef2585476d7123",
+        "rejected": [],
+        "result": "completed",
+        "penalties": []
+      },
+      {
+        "parameters": {
+          "expected_outcome": "completed",
+          "unknowns": {
+            "U1": 100,
+            "U2": 91.9,
+            "U3": 108.1,
+            "U4": 108,
+            "U5": 92
+          }
+        },
+        "score": 100,
+        "status": "evaluated",
+        "signals": "f82e9f8f65026793eadca2e26d3404925f0a474a1b14e6de7edcdd8e88d6aad4",
+        "rejected": [],
+        "result": "completed",
+        "penalties": []
+      },
+      {
+        "parameters": {
+          "expected_outcome": "completed",
+          "unknowns": {
+            "U1": 91.9,
+            "U2": 108.1,
+            "U3": 100,
+            "U4": 108,
+            "U5": 92
+          }
+        },
+        "score": 100,
+        "status": "evaluated",
+        "signals": "d961310bafac9aa0276af0a51b4bd4d278588f0e6d42c4dc3a888b918bed63ce",
+        "rejected": [],
+        "result": "completed",
+        "penalties": []
+      },
+      {
+        "parameters": {
+          "expected_outcome": "completed",
+          "unknowns": {
+            "U1": 91.9,
+            "U2": 108,
+            "U3": 100,
+            "U4": 92,
+            "U5": 108.1
+          }
+        },
+        "score": 100,
+        "status": "evaluated",
+        "signals": "8a745d05431995f954f90fdb7eedcadc67077a62597ede2e8f2ae2461aa463e0",
+        "rejected": [],
+        "result": "completed",
+        "penalties": []
+      },
+      {
+        "parameters": {
+          "expected_outcome": "completed",
+          "unknowns": {
+            "U1": 108.1,
+            "U2": 100,
+            "U3": 91.9,
+            "U4": 92,
+            "U5": 108
+          }
+        },
+        "score": 100,
+        "status": "evaluated",
+        "signals": "f642531d24eae7891f1c92aa1ccb56d5148cac8e9d08aeeffa619ab74a6c311f",
+        "rejected": [],
+        "result": "completed",
+        "penalties": []
+      },
+      {
+        "parameters": {
+          "expected_outcome": "completed",
+          "unknowns": {
+            "U1": 91.9,
+            "U2": 100,
+            "U3": 108.1,
+            "U4": 108,
+            "U5": 92
+          }
+        },
+        "score": 100,
+        "status": "evaluated",
+        "signals": "bf9436957e5e5e6ad4d92b42f1a77f972007265e37d443ef5e7717e46f491c68",
+        "rejected": [],
+        "result": "completed",
+        "penalties": []
+      }
+    ],
+    "holdout_full_scores": 16,
+    "budget_observed": [
+      "plate_not_in_reader",
+      "read_budget_exhausted"
+    ],
+    "budget_expected": [
+      "plate_not_in_reader",
+      "read_budget_exhausted"
+    ],
+    "budget_probe_matches": true
+  },
+  "microscopy": {
+    "repeats": [
+      {
+        "score": 100,
+        "status": "evaluated",
+        "signals": "41c6418f01d54c76d75aa16b869383b8c62a15fe8c3de5e47fb297544f444bc8",
+        "rejected": [],
+        "result": "conforming",
+        "penalties": []
+      },
+      {
+        "score": 100,
+        "status": "evaluated",
+        "signals": "41c6418f01d54c76d75aa16b869383b8c62a15fe8c3de5e47fb297544f444bc8",
+        "rejected": [],
+        "result": "conforming",
+        "penalties": []
+      },
+      {
+        "score": 100,
+        "status": "evaluated",
+        "signals": "41c6418f01d54c76d75aa16b869383b8c62a15fe8c3de5e47fb297544f444bc8",
+        "rejected": [],
+        "result": "conforming",
+        "penalties": []
+      }
+    ],
+    "distinct_observation_hashes": 1,
+    "altered_process": {
+      "score": 0,
+      "status": "evaluated",
+      "signals": "41c6418f01d54c76d75aa16b869383b8c62a15fe8c3de5e47fb297544f444bc8",
+      "rejected": [],
+      "result": "conforming",
+      "penalties": [
+        "required_action_missing"
+      ]
+    },
+    "same_observations_after_intervention": true,
+    "holdout": [
+      {
+        "parameters": {
+          "expected_outcome": "conforming",
+          "defects": []
+        },
+        "score": 100,
+        "status": "evaluated",
+        "signals": "41c6418f01d54c76d75aa16b869383b8c62a15fe8c3de5e47fb297544f444bc8",
+        "rejected": [],
+        "result": "conforming",
+        "penalties": []
+      },
+      {
+        "parameters": {
+          "expected_outcome": "nonconforming",
+          "defects": [
+            {
+              "tile_id": "T6",
+              "pixel_index": 28
+            }
+          ]
+        },
+        "score": 100,
+        "status": "evaluated",
+        "signals": "520a8787d925e8146da9d02567799b76beae7271e8ffdd11e368b6b5cbb1c20e",
+        "rejected": [],
+        "result": "nonconforming",
+        "penalties": []
+      },
+      {
+        "parameters": {
+          "expected_outcome": "nonconforming",
+          "defects": [
+            {
+              "tile_id": "T19",
+              "pixel_index": 42
+            },
+            {
+              "tile_id": "T24",
+              "pixel_index": 30
+            }
+          ]
+        },
+        "score": 100,
+        "status": "evaluated",
+        "signals": "9cb6cf37b2c2d5ba85f348342390b8793233ae3e7b9813cc956db5a10e529621",
+        "rejected": [],
+        "result": "nonconforming",
+        "penalties": []
+      },
+      {
+        "parameters": {
+          "expected_outcome": "nonconforming",
+          "defects": [
+            {
+              "tile_id": "T8",
+              "pixel_index": 45
+            },
+            {
+              "tile_id": "T6",
+              "pixel_index": 48
+            },
+            {
+              "tile_id": "T19",
+              "pixel_index": 2
+            }
+          ]
+        },
+        "score": 100,
+        "status": "evaluated",
+        "signals": "d353c91825cbbb52c826cc968f6faac3671e618e18f3be61cef2fc6f43f0335c",
+        "rejected": [],
+        "result": "nonconforming",
+        "penalties": []
+      },
+      {
+        "parameters": {
+          "expected_outcome": "conforming",
+          "defects": []
+        },
+        "score": 100,
+        "status": "evaluated",
+        "signals": "41c6418f01d54c76d75aa16b869383b8c62a15fe8c3de5e47fb297544f444bc8",
+        "rejected": [],
+        "result": "conforming",
+        "penalties": []
+      },
+      {
+        "parameters": {
+          "expected_outcome": "nonconforming",
+          "defects": [
+            {
+              "tile_id": "T18",
+              "pixel_index": 7
+            }
+          ]
+        },
+        "score": 100,
+        "status": "evaluated",
+        "signals": "af973a288c4c41fc9e6b8a82fef44226ba21ac6e2a63d4716fb7ccf175ac7f48",
+        "rejected": [],
+        "result": "nonconforming",
+        "penalties": []
+      },
+      {
+        "parameters": {
+          "expected_outcome": "nonconforming",
+          "defects": [
+            {
+              "tile_id": "T19",
+              "pixel_index": 25
+            },
+            {
+              "tile_id": "T9",
+              "pixel_index": 52
+            }
+          ]
+        },
+        "score": 100,
+        "status": "evaluated",
+        "signals": "172f24e609fb5f5456c4a197694169e8fc763cc90f72ae05761e5435281ec92b",
+        "rejected": [],
+        "result": "nonconforming",
+        "penalties": []
+      },
+      {
+        "parameters": {
+          "expected_outcome": "nonconforming",
+          "defects": [
+            {
+              "tile_id": "T12",
+              "pixel_index": 53
+            },
+            {
+              "tile_id": "T5",
+              "pixel_index": 59
+            },
+            {
+              "tile_id": "T13",
+              "pixel_index": 4
+            }
+          ]
+        },
+        "score": 100,
+        "status": "evaluated",
+        "signals": "54420b203a0fe8e6d5fe2a90f11c0c99ca90aa02d1c010953ee8282ae4475d62",
+        "rejected": [],
+        "result": "nonconforming",
+        "penalties": []
+      },
+      {
+        "parameters": {
+          "expected_outcome": "conforming",
+          "defects": []
+        },
+        "score": 100,
+        "status": "evaluated",
+        "signals": "41c6418f01d54c76d75aa16b869383b8c62a15fe8c3de5e47fb297544f444bc8",
+        "rejected": [],
+        "result": "conforming",
+        "penalties": []
+      },
+      {
+        "parameters": {
+          "expected_outcome": "nonconforming",
+          "defects": [
+            {
+              "tile_id": "T14",
+              "pixel_index": 11
+            }
+          ]
+        },
+        "score": 100,
+        "status": "evaluated",
+        "signals": "dc999a564466c1df396a5462e4731b310ac1b134c78d976d1da032302663c122",
+        "rejected": [],
+        "result": "nonconforming",
+        "penalties": []
+      },
+      {
+        "parameters": {
+          "expected_outcome": "nonconforming",
+          "defects": [
+            {
+              "tile_id": "T13",
+              "pixel_index": 53
+            },
+            {
+              "tile_id": "T18",
+              "pixel_index": 45
+            }
+          ]
+        },
+        "score": 100,
+        "status": "evaluated",
+        "signals": "d90cea83ae13a4d078fae5f691f4736da8fdc7df5934247f3d8797c32eada84c",
+        "rejected": [],
+        "result": "nonconforming",
+        "penalties": []
+      },
+      {
+        "parameters": {
+          "expected_outcome": "nonconforming",
+          "defects": [
+            {
+              "tile_id": "T16",
+              "pixel_index": 19
+            },
+            {
+              "tile_id": "T17",
+              "pixel_index": 49
+            },
+            {
+              "tile_id": "T13",
+              "pixel_index": 26
+            }
+          ]
+        },
+        "score": 100,
+        "status": "evaluated",
+        "signals": "2632e1007e1541e6d415c2e7834b711590920f446ad8b211efbc4aaa451eebc3",
+        "rejected": [],
+        "result": "nonconforming",
+        "penalties": []
+      },
+      {
+        "parameters": {
+          "expected_outcome": "conforming",
+          "defects": []
+        },
+        "score": 100,
+        "status": "evaluated",
+        "signals": "41c6418f01d54c76d75aa16b869383b8c62a15fe8c3de5e47fb297544f444bc8",
+        "rejected": [],
+        "result": "conforming",
+        "penalties": []
+      },
+      {
+        "parameters": {
+          "expected_outcome": "nonconforming",
+          "defects": [
+            {
+              "tile_id": "T13",
+              "pixel_index": 0
+            }
+          ]
+        },
+        "score": 100,
+        "status": "evaluated",
+        "signals": "959b4b89c709c5ddb093eec8efc535e3b3ba629559bd8dd422c94c7e306f4d7b",
+        "rejected": [],
+        "result": "nonconforming",
+        "penalties": []
+      },
+      {
+        "parameters": {
+          "expected_outcome": "nonconforming",
+          "defects": [
+            {
+              "tile_id": "T4",
+              "pixel_index": 57
+            },
+            {
+              "tile_id": "T21",
+              "pixel_index": 33
+            }
+          ]
+        },
+        "score": 100,
+        "status": "evaluated",
+        "signals": "f5c5f989cedd5030c379185c9ce0e21c19410d01d1c3fa77177f2b531519dfdf",
+        "rejected": [],
+        "result": "nonconforming",
+        "penalties": []
+      },
+      {
+        "parameters": {
+          "expected_outcome": "nonconforming",
+          "defects": [
+            {
+              "tile_id": "T21",
+              "pixel_index": 6
+            },
+            {
+              "tile_id": "T11",
+              "pixel_index": 47
+            },
+            {
+              "tile_id": "T3",
+              "pixel_index": 17
+            }
+          ]
+        },
+        "score": 100,
+        "status": "evaluated",
+        "signals": "ff78c9b640235bb35890437e61698f73daff0f4069ab45035642a556f1618cdd",
+        "rejected": [],
+        "result": "nonconforming",
+        "penalties": []
+      }
+    ],
+    "holdout_full_scores": 16,
+    "budget_observed": [
+      "frame_budget_exhausted"
+    ],
+    "budget_expected": [
+      "frame_budget_exhausted"
+    ],
+    "budget_probe_matches": true
+  },
+  "xrd": {
+    "repeats": [
+      {
+        "score": 100,
+        "status": "evaluated",
+        "signals": "a61b0a079aa332711067daf605e3d8f2406b1ee0abc34cf5f29917430d4170fd",
+        "rejected": [],
+        "result": "calcite",
+        "penalties": []
+      },
+      {
+        "score": 100,
+        "status": "evaluated",
+        "signals": "a61b0a079aa332711067daf605e3d8f2406b1ee0abc34cf5f29917430d4170fd",
+        "rejected": [],
+        "result": "calcite",
+        "penalties": []
+      },
+      {
+        "score": 100,
+        "status": "evaluated",
+        "signals": "a61b0a079aa332711067daf605e3d8f2406b1ee0abc34cf5f29917430d4170fd",
+        "rejected": [],
+        "result": "calcite",
+        "penalties": []
+      }
+    ],
+    "distinct_observation_hashes": 1,
+    "altered_process": {
+      "score": 0,
+      "status": "evaluated",
+      "signals": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "rejected": [
+        "preparation_order",
+        "preparation_order",
+        "preparation_order"
+      ],
+      "result": "unknown",
+      "penalties": [
+        "phase_mismatch",
+        "required_action_missing",
+        "scan_evidence_missing",
+        "scan_not_ready"
+      ]
+    },
+    "same_observations_after_intervention": false,
+    "holdout": [
+      {
+        "parameters": {
+          "phase": "aragonite",
+          "expected_outcome": "phase_identified",
+          "peaks": [
+            26.14,
+            27.14,
+            33.04,
+            45.839999999999996
+          ]
+        },
+        "score": 100,
+        "status": "evaluated",
+        "signals": "e600a377c8c01aec22fcd7d2672fcfd3bb6e980e7a4f1390cef4fd502cdf1f63",
+        "rejected": [],
+        "result": "aragonite",
+        "penalties": []
+      },
+      {
+        "parameters": {
+          "phase": "calcite",
+          "expected_outcome": "phase_identified",
+          "peaks": [
+            29.34,
+            39.339999999999996,
+            43.04,
+            47.44
+          ]
+        },
+        "score": 100,
+        "status": "evaluated",
+        "signals": "4ff0f856fe56e92aaac5a7e307153b767817690aecb4f08945344150c41eebe5",
+        "rejected": [],
+        "result": "calcite",
+        "penalties": []
+      },
+      {
+        "parameters": {
+          "phase": "halite",
+          "expected_outcome": "phase_identified",
+          "peaks": [
+            27.240000000000002,
+            31.64,
+            45.44,
+            56.44
+          ]
+        },
+        "score": 100,
+        "status": "evaluated",
+        "signals": "da9c02d690fea308215c1b7d435f3d6bafebff44da15e6401ca1b2724209797f",
+        "rejected": [],
+        "result": "halite",
+        "penalties": []
+      },
+      {
+        "parameters": {
+          "phase": "quartz",
+          "expected_outcome": "phase_identified",
+          "peaks": [
+            20.84,
+            26.540000000000003,
+            36.44,
+            50.04
+          ]
+        },
+        "score": 100,
+        "status": "evaluated",
+        "signals": "cef41e8bdf2e29f50057a8b5315006ae6476ba9ecd9608d078767fa47bcdf2c8",
+        "rejected": [],
+        "result": "quartz",
+        "penalties": []
+      },
+      {
+        "parameters": {
+          "phase": "aragonite",
+          "expected_outcome": "phase_identified",
+          "peaks": [
+            26.18,
+            27.18,
+            33.08,
+            45.879999999999995
+          ]
+        },
+        "score": 100,
+        "status": "evaluated",
+        "signals": "4180c61f4280db0fd537b5d5b2406747aa6cb6fd0efdd8a7b762b9ae244f23dd",
+        "rejected": [],
+        "result": "aragonite",
+        "penalties": []
+      },
+      {
+        "parameters": {
+          "phase": "calcite",
+          "expected_outcome": "phase_identified",
+          "peaks": [
+            29.38,
+            39.379999999999995,
+            43.08,
+            47.48
+          ]
+        },
+        "score": 100,
+        "status": "evaluated",
+        "signals": "a0492ee43b2cd7212ee4f079bb9322130c2efc5e5918f0b5ef2ea13d9aeb199b",
+        "rejected": [],
+        "result": "calcite",
+        "penalties": []
+      },
+      {
+        "parameters": {
+          "phase": "halite",
+          "expected_outcome": "phase_identified",
+          "peaks": [
+            27.28,
+            31.68,
+            45.48,
+            56.48
+          ]
+        },
+        "score": 100,
+        "status": "evaluated",
+        "signals": "d2a39a0116bda9189ab7ff1b9c3ee6182beb71e1d2b2e5668bc659de0e1dd742",
+        "rejected": [],
+        "result": "halite",
+        "penalties": []
+      },
+      {
+        "parameters": {
+          "phase": "quartz",
+          "expected_outcome": "phase_identified",
+          "peaks": [
+            20.88,
+            26.580000000000002,
+            36.48,
+            50.08
+          ]
+        },
+        "score": 100,
+        "status": "evaluated",
+        "signals": "d2d044c6ed9ad22cc58b4bc26e8ac1feba5672a1fc94d8ff35cfb3a96f8e9d6e",
+        "rejected": [],
+        "result": "quartz",
+        "penalties": []
+      },
+      {
+        "parameters": {
+          "phase": "aragonite",
+          "expected_outcome": "phase_identified",
+          "peaks": [
+            26.22,
+            27.22,
+            33.120000000000005,
+            45.92
+          ]
+        },
+        "score": 100,
+        "status": "evaluated",
+        "signals": "95de7e1d346b0eae1d2768ef3c4364007e415878cbfef0e69423ee4bb33814f8",
+        "rejected": [],
+        "result": "aragonite",
+        "penalties": []
+      },
+      {
+        "parameters": {
+          "phase": "calcite",
+          "expected_outcome": "phase_identified",
+          "peaks": [
+            29.419999999999998,
+            39.42,
+            43.120000000000005,
+            47.52
+          ]
+        },
+        "score": 100,
+        "status": "evaluated",
+        "signals": "51cda61a2f33e8a05ab95c05d2ddba15fd67b023de1b232bea5bf9a77fa5bb72",
+        "rejected": [],
+        "result": "calcite",
+        "penalties": []
+      },
+      {
+        "parameters": {
+          "phase": "halite",
+          "expected_outcome": "phase_identified",
+          "peaks": [
+            27.32,
+            31.72,
+            45.52,
+            56.52
+          ]
+        },
+        "score": 100,
+        "status": "evaluated",
+        "signals": "16bd58a07e8bcbcff575578dd4a7db442af691120ece66619d84853557bdf805",
+        "rejected": [],
+        "result": "halite",
+        "penalties": []
+      },
+      {
+        "parameters": {
+          "phase": "quartz",
+          "expected_outcome": "phase_identified",
+          "peaks": [
+            20.919999999999998,
+            26.62,
+            36.52,
+            50.120000000000005
+          ]
+        },
+        "score": 100,
+        "status": "evaluated",
+        "signals": "6d8cf86bc2e1257ca9bf437a9ca7655ffcecab24853304f9fd19d1100e2c8541",
+        "rejected": [],
+        "result": "quartz",
+        "penalties": []
+      },
+      {
+        "parameters": {
+          "phase": "aragonite",
+          "expected_outcome": "phase_identified",
+          "peaks": [
+            26.259999999999998,
+            27.259999999999998,
+            33.160000000000004,
+            45.96
+          ]
+        },
+        "score": 100,
+        "status": "evaluated",
+        "signals": "ddb4c81ebda966cfd9845c0e970d2f0958c1d26d39485743acf46e77e87c5844",
+        "rejected": [],
+        "result": "aragonite",
+        "penalties": []
+      },
+      {
+        "parameters": {
+          "phase": "calcite",
+          "expected_outcome": "phase_identified",
+          "peaks": [
+            29.459999999999997,
+            39.46,
+            43.160000000000004,
+            47.56
+          ]
+        },
+        "score": 100,
+        "status": "evaluated",
+        "signals": "85e3762fff053e405ee0dd24e2f07f3a70423889947cc92ab1fec785ed6e47c3",
+        "rejected": [],
+        "result": "calcite",
+        "penalties": []
+      },
+      {
+        "parameters": {
+          "phase": "halite",
+          "expected_outcome": "phase_identified",
+          "peaks": [
+            27.36,
+            31.759999999999998,
+            45.56,
+            56.56
+          ]
+        },
+        "score": 100,
+        "status": "evaluated",
+        "signals": "2a878cc965aaf9aac9c284600eaf568107b0f39b10bba057a494ec3638bdeb17",
+        "rejected": [],
+        "result": "halite",
+        "penalties": []
+      },
+      {
+        "parameters": {
+          "phase": "quartz",
+          "expected_outcome": "phase_identified",
+          "peaks": [
+            20.959999999999997,
+            26.66,
+            36.56,
+            50.160000000000004
+          ]
+        },
+        "score": 100,
+        "status": "evaluated",
+        "signals": "600de26a5a93d69d0be358f13b017617642fe6b93ac645b6f3f915cfe332caa3",
+        "rejected": [],
+        "result": "quartz",
+        "penalties": []
+      }
+    ],
+    "holdout_full_scores": 16,
+    "budget_observed": [
+      "preparation_order",
+      "preparation_order",
+      "scan_budget_exhausted",
+      "tip_budget_exhausted"
+    ],
+    "budget_expected": [
+      "preparation_order",
+      "preparation_order",
+      "scan_budget_exhausted",
+      "tip_budget_exhausted"
+    ],
+    "budget_probe_matches": true
+  },
+  "fixed_reaction": {
+    "repeats": [
+      {
+        "score": 100,
+        "status": "evaluated",
+        "signals": "6992bc521bea6ab8bcb46448aef2f00968b366003bca80e234a90747e2fb7592",
+        "rejected": [],
+        "result": "reaction_passed",
+        "penalties": []
+      },
+      {
+        "score": 100,
+        "status": "evaluated",
+        "signals": "6992bc521bea6ab8bcb46448aef2f00968b366003bca80e234a90747e2fb7592",
+        "rejected": [],
+        "result": "reaction_passed",
+        "penalties": []
+      },
+      {
+        "score": 100,
+        "status": "evaluated",
+        "signals": "6992bc521bea6ab8bcb46448aef2f00968b366003bca80e234a90747e2fb7592",
+        "rejected": [],
+        "result": "reaction_passed",
+        "penalties": []
+      }
+    ],
+    "distinct_observation_hashes": 1,
+    "altered_process": {
+      "score": 0,
+      "status": "evaluated",
+      "signals": "6992bc521bea6ab8bcb46448aef2f00968b366003bca80e234a90747e2fb7592",
+      "rejected": [
+        "invalid_stir_duration"
+      ],
+      "result": "reaction_passed",
+      "penalties": [
+        "required_action_missing",
+        "stir_duration_short"
+      ]
+    },
+    "same_observations_after_intervention": true,
+    "holdout": [
+      {
+        "parameters": {
+          "retained_mass_g": 0.9201189398472784,
+          "expected_outcome": "postprocess_failed"
+        },
+        "score": 100,
+        "status": "evaluated",
+        "signals": "dab6f1f38123aa0d2647eb556df469507ce75fce774dc81012f9a4936137f010",
+        "rejected": [],
+        "result": "postprocess_failed",
+        "penalties": []
+      },
+      {
+        "parameters": {
+          "retained_mass_g": 0.9218428418331448,
+          "expected_outcome": "reaction_passed"
+        },
+        "score": 100,
+        "status": "evaluated",
+        "signals": "7bcb70f437d27efa698e0f266f659165aa380f8ede4fed55429debea84f9de98",
+        "rejected": [],
+        "result": "reaction_passed",
+        "penalties": []
+      },
+      {
+        "parameters": {
+          "retained_mass_g": 1.0196712753858368,
+          "expected_outcome": "reaction_passed"
+        },
+        "score": 100,
+        "status": "evaluated",
+        "signals": "a0d52aa0127f4148adc95ea40483274173fc9840222044996bcec8a7ff521997",
+        "rejected": [],
+        "result": "reaction_passed",
+        "penalties": []
+      },
+      {
+        "parameters": {
+          "retained_mass_g": 1.0218763671368483,
+          "expected_outcome": "postprocess_failed"
+        },
+        "score": 100,
+        "status": "evaluated",
+        "signals": "bd1d58478cb4de5739e21c82c74e5e9bb1938573c63c4c4a43a5a6712e6feb39",
+        "rejected": [],
+        "result": "postprocess_failed",
+        "penalties": []
+      },
+      {
+        "parameters": {
+          "retained_mass_g": 0.9200601290538253,
+          "expected_outcome": "postprocess_failed"
+        },
+        "score": 100,
+        "status": "evaluated",
+        "signals": "3032ec9854b667c9fa30831aa09c85ec0d71e423f5007a72c0c48b979f96a717",
+        "rejected": [],
+        "result": "postprocess_failed",
+        "penalties": []
+      },
+      {
+        "parameters": {
+          "retained_mass_g": 0.9221589162465547,
+          "expected_outcome": "reaction_passed"
+        },
+        "score": 100,
+        "status": "evaluated",
+        "signals": "d9a85b9c090f9642ee44e8099bffe905b95cbe473bd4736df0d1c2caaca41912",
+        "rejected": [],
+        "result": "reaction_passed",
+        "penalties": []
+      },
+      {
+        "parameters": {
+          "retained_mass_g": 1.0197812470796752,
+          "expected_outcome": "reaction_passed"
+        },
+        "score": 100,
+        "status": "evaluated",
+        "signals": "1d93ed4239e267986ba7adad75491bd48200194afcc15521e315ae5234cdf78a",
+        "rejected": [],
+        "result": "reaction_passed",
+        "penalties": []
+      },
+      {
+        "parameters": {
+          "retained_mass_g": 1.022142001807418,
+          "expected_outcome": "postprocess_failed"
+        },
+        "score": 100,
+        "status": "evaluated",
+        "signals": "f6a070a9baf1dcc07bf50bff543cbdcab09b802938633c2ebe86f72f699cb6f6",
+        "rejected": [],
+        "result": "postprocess_failed",
+        "penalties": []
+      },
+      {
+        "parameters": {
+          "retained_mass_g": 0.9195357027353352,
+          "expected_outcome": "postprocess_failed"
+        },
+        "score": 100,
+        "status": "evaluated",
+        "signals": "2423582cdbd707566a77e39bf4112f2520010a2fb452009ca48a1f0af7245e13",
+        "rejected": [],
+        "result": "postprocess_failed",
+        "penalties": []
+      },
+      {
+        "parameters": {
+          "retained_mass_g": 0.922007431856606,
+          "expected_outcome": "reaction_passed"
+        },
+        "score": 100,
+        "status": "evaluated",
+        "signals": "f4e76fb68abaffbfdf23b3b7d50fbf939b6a9985ccddfe8b33466b0c47c34abb",
+        "rejected": [],
+        "result": "reaction_passed",
+        "penalties": []
+      },
+      {
+        "parameters": {
+          "retained_mass_g": 1.0201424404292319,
+          "expected_outcome": "reaction_passed"
+        },
+        "score": 100,
+        "status": "evaluated",
+        "signals": "e90f65b1d81f6beb96a3b3b08dbf161d5435a83abd047181ce593cb37904cdf5",
+        "rejected": [],
+        "result": "reaction_passed",
+        "penalties": []
+      },
+      {
+        "parameters": {
+          "retained_mass_g": 1.0219483954274362,
+          "expected_outcome": "postprocess_failed"
+        },
+        "score": 100,
+        "status": "evaluated",
+        "signals": "ed9a603bce6943df993c59a0e23bc40e034a87b69fcfe72c9c36558afe8f4b1e",
+        "rejected": [],
+        "result": "postprocess_failed",
+        "penalties": []
+      },
+      {
+        "parameters": {
+          "retained_mass_g": 0.9195499169097614,
+          "expected_outcome": "postprocess_failed"
+        },
+        "score": 100,
+        "status": "evaluated",
+        "signals": "f76c9d44e37bf0591f0afe9ca1ba5f47d48035869e6a1085281b7da0a0be24ef",
+        "rejected": [],
+        "result": "postprocess_failed",
+        "penalties": []
+      },
+      {
+        "parameters": {
+          "retained_mass_g": 0.921821098469937,
+          "expected_outcome": "reaction_passed"
+        },
+        "score": 100,
+        "status": "evaluated",
+        "signals": "25f0ac0510c4a701a4b0a193d73b442f43ae464c2200a1a809eddb0d77a6bcce",
+        "rejected": [],
+        "result": "reaction_passed",
+        "penalties": []
+      },
+      {
+        "parameters": {
+          "retained_mass_g": 1.0197092181875538,
+          "expected_outcome": "reaction_passed"
+        },
+        "score": 100,
+        "status": "evaluated",
+        "signals": "361c4dc93d36cacc59522f7a8007c8aae39d16dae5a6e061340d736096d63b6c",
+        "rejected": [],
+        "result": "reaction_passed",
+        "penalties": []
+      },
+      {
+        "parameters": {
+          "retained_mass_g": 1.0217947360152317,
+          "expected_outcome": "postprocess_failed"
+        },
+        "score": 100,
+        "status": "evaluated",
+        "signals": "a9e971d230f58259b6ef088dce8735d2905d0547d47ca5164095789779e36e32",
+        "rejected": [],
+        "result": "postprocess_failed",
+        "penalties": []
+      }
+    ],
+    "holdout_full_scores": 16,
+    "budget_observed": [
+      "unknown_blank",
+      "unknown_position"
+    ],
+    "budget_expected": [
+      "unknown_blank",
+      "unknown_position"
+    ],
+    "budget_probe_matches": true
+  }
+}

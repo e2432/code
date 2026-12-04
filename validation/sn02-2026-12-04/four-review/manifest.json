@@ -1,0 +1,191 @@
+{
+  "source_commit": "66d7f4f9bb5ce7676be3ff4f7912ad519647023e",
+  "native_harbor_e2e": "not_executed",
+  "scientific_calibration": "pending",
+  "packages": [
+    {
+      "file": "afe-fixed-reaction-v0.1.5-alpha.zip",
+      "sha256": "1e910d75280868d9c43b87fa3d58e6b42d8828b5f116ab9189eb1c01418c73e3",
+      "build": {
+        "commit": "66d7f4f9bb5ce7676be3ff4f7912ad519647023e",
+        "version": "0.1.5-alpha",
+        "built_at": "2026-12-04T06:55:26+00:00",
+        "timestamp_basis": "source_commit_utc",
+        "score_sha256": "fb12a1b6a288f13a788ab72c095f79ee955ebb8be91825712dbf1ba6dcddd168",
+        "fixture_sha256": "820165a05127302c235291773c94c312eac534e23b68de4d8ca42292d6b64d24"
+      },
+      "harbor_0250_lint": [],
+      "compose_config_exit": 0,
+      "structure": {
+        "counts": {
+          "通过": 36,
+          "待核实": 4,
+          "提醒": 1
+        },
+        "has_failures": false,
+        "note": "结构事实与线索，不是科学正确性、运行成功或接收决定"
+      },
+      "structure_followup": [
+        {
+          "id": "F4.build_context",
+          "status": "待核实"
+        },
+        {
+          "id": "F5.provenance",
+          "status": "待核实"
+        },
+        {
+          "id": "F5.evidence",
+          "status": "待核实"
+        },
+        {
+          "id": "F6.coverage",
+          "status": "提醒"
+        },
+        {
+          "id": "F7.lint",
+          "status": "待核实"
+        }
+      ],
+      "apptainer_cases": 11
+    },
+    {
+      "file": "afe-microscopy-defect-scan-v0.1.1-alpha.zip",
+      "sha256": "e205fa5cdd573e5d5b248cc3a6095c8ab43572ae285e5a22c7a7fddece28cb05",
+      "build": {
+        "commit": "6a50157b11541030c3e5d5f8601c3cefcdf7a922",
+        "version": "0.1.1-alpha",
+        "built_at": "2026-12-03T10:46:49+00:00",
+        "timestamp_basis": "source_commit_utc",
+        "score_sha256": "50a7d5111bb4c5b60a9992221908f0bcbe0dff7e6fd41c83e4d5dfeb72eb8261",
+        "fixture_sha256": "0d2c95d9d7e86111ac2cf081912b46bee663302cc5777735e88494f71a79da99"
+      },
+      "harbor_0250_lint": [],
+      "compose_config_exit": 0,
+      "structure": {
+        "counts": {
+          "通过": 36,
+          "待核实": 4,
+          "提醒": 1
+        },
+        "has_failures": false,
+        "note": "结构事实与线索，不是科学正确性、运行成功或接收决定"
+      },
+      "structure_followup": [
+        {
+          "id": "F4.build_context",
+          "status": "待核实"
+        },
+        {
+          "id": "F5.provenance",
+          "status": "待核实"
+        },
+        {
+          "id": "F5.evidence",
+          "status": "待核实"
+        },
+        {
+          "id": "F6.coverage",
+          "status": "提醒"
+        },
+        {
+          "id": "F7.lint",
+          "status": "待核实"
+        }
+      ],
+      "apptainer_cases": 11
+    },
+    {
+      "file": "afe-multiwell-bio-v0.1.4-alpha.zip",
+      "sha256": "20c004b20d92ec6d2618ab72bbcd7e5da8442844fac89631da945cd4fca66c1a",
+      "build": {
+        "commit": "66d7f4f9bb5ce7676be3ff4f7912ad519647023e",
+        "version": "0.1.4-alpha",
+        "built_at": "2026-12-04T06:55:26+00:00",
+        "timestamp_basis": "source_commit_utc",
+        "score_sha256": "d28d0da0bb60534176157f8a8bb2a2215ea697af913e5501cb67e813a72302b7",
+        "fixture_sha256": "87fb7d5191e2c8a086281e5375636a91361dbc971bdfd7c2a36e9716221b0531"
+      },
+      "harbor_0250_lint": [],
+      "compose_config_exit": 0,
+      "structure": {
+        "counts": {
+          "通过": 36,
+          "待核实": 4,
+          "提醒": 1
+        },
+        "has_failures": false,
+        "note": "结构事实与线索，不是科学正确性、运行成功或接收决定"
+      },
+      "structure_followup": [
+        {
+          "id": "F4.build_context",
+          "status": "待核实"
+        },
+        {
+          "id": "F5.provenance",
+          "status": "待核实"
+        },
+        {
+          "id": "F5.evidence",
+          "status": "待核实"
+        },
+        {
+          "id": "F6.coverage",
+          "status": "提醒"
+        },
+        {
+          "id": "F7.lint",
+          "status": "待核实"
+        }
+      ],
+      "apptainer_cases": 21
+    },
+    {
+      "file": "afe-xrd-powder-v0.1.4-alpha.zip",
+      "sha256": "62c652b59eae7d0b9e3b3570a11c27e53e72903134c7f61739ef40344ff7ee78",
+      "build": {
+        "commit": "66d7f4f9bb5ce7676be3ff4f7912ad519647023e",
+        "version": "0.1.4-alpha",
+        "built_at": "2026-12-04T06:55:26+00:00",
+        "timestamp_basis": "source_commit_utc",
+        "score_sha256": "d10195d26a35f6ceb72b9f9b0f2f79c686738c519baa26823c8f6389ec7da4c2",
+        "fixture_sha256": "d0da372455b50276659229fd727455c6f2205d441953c30b1d95fe7f826c35cf"
+      },
+      "harbor_0250_lint": [],
+      "compose_config_exit": 0,
+      "structure": {
+        "counts": {
+          "通过": 36,
+          "待核实": 4,
+          "提醒": 1
+        },
+        "has_failures": false,
+        "note": "结构事实与线索，不是科学正确性、运行成功或接收决定"
+      },
+      "structure_followup": [
+        {
+          "id": "F4.build_context",
+          "status": "待核实"
+        },
+        {
+          "id": "F5.provenance",
+          "status": "待核实"
+        },
+        {
+          "id": "F5.evidence",
+          "status": "待核实"
+        },
+        {
+          "id": "F6.coverage",
+          "status": "提醒"
+        },
+        {
+          "id": "F7.lint",
+          "status": "待核实"
+        }
+      ],
+      "apptainer_cases": 15
+    }
+  ]
+}

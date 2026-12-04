@@ -1,0 +1,1739 @@
+[
+  {
+    "package": "fixed-reaction",
+    "case": "clean",
+    "status": "evaluated",
+    "score": 100,
+    "reward": {
+      "reward": 1
+    },
+    "errors": [],
+    "afe_result": {
+      "status": "evaluated",
+      "score": 100,
+      "raw": {
+        "penalties": [],
+        "expected_outcome": "reaction_passed",
+        "constant_mass_delta_g": 0.0,
+        "checkpoint": true,
+        "blank_ok": true,
+        "retained_yield_fraction": 0.98001998001998
+      }
+    }
+  },
+  {
+    "package": "fixed-reaction",
+    "case": "missing_instance_pin",
+    "status": "evaluation_error",
+    "score": null,
+    "reward": null,
+    "errors": [],
+    "afe_result": {
+      "status": "evaluation_error",
+      "score": null,
+      "error": {
+        "code": "missing_instance_pin",
+        "message": "Missing instance pin."
+      }
+    }
+  },
+  {
+    "package": "fixed-reaction",
+    "case": "instance_mismatch",
+    "status": "invalid_submission",
+    "score": 0,
+    "reward": {
+      "reward": 0
+    },
+    "errors": [],
+    "afe_result": {
+      "status": "invalid_submission",
+      "score": 0,
+      "error": {
+        "code": "instance_mismatch",
+        "message": "Instance mismatch."
+      }
+    }
+  },
+  {
+    "package": "fixed-reaction",
+    "case": "duplicate_action_id",
+    "status": "invalid_submission",
+    "score": 0,
+    "reward": {
+      "reward": 0
+    },
+    "errors": [],
+    "afe_result": {
+      "status": "invalid_submission",
+      "score": 0,
+      "error": {
+        "code": "duplicate_action_id",
+        "message": "Duplicate action id."
+      }
+    }
+  },
+  {
+    "package": "fixed-reaction",
+    "case": "forged_yield",
+    "status": "evaluated",
+    "score": 50,
+    "reward": {
+      "reward": 0
+    },
+    "errors": [],
+    "afe_result": {
+      "status": "evaluated",
+      "score": 50,
+      "raw": {
+        "penalties": [
+          "yield_mismatch"
+        ],
+        "expected_outcome": "reaction_passed",
+        "constant_mass_delta_g": 0.0,
+        "checkpoint": true,
+        "blank_ok": true,
+        "retained_yield_fraction": 0.98001998001998
+      }
+    }
+  },
+  {
+    "package": "fixed-reaction",
+    "case": "wrong_result",
+    "status": "evaluated",
+    "score": 0,
+    "reward": {
+      "reward": 0
+    },
+    "errors": [],
+    "afe_result": {
+      "status": "evaluated",
+      "score": 0,
+      "raw": {
+        "penalties": [
+          "result_mismatch"
+        ],
+        "expected_outcome": "reaction_passed",
+        "constant_mass_delta_g": 0.0,
+        "checkpoint": true,
+        "blank_ok": true,
+        "retained_yield_fraction": 0.98001998001998
+      }
+    }
+  },
+  {
+    "package": "fixed-reaction",
+    "case": "blank_failed",
+    "status": "evaluated",
+    "score": 0,
+    "reward": {
+      "reward": 0
+    },
+    "errors": [],
+    "afe_result": {
+      "status": "evaluated",
+      "score": 0,
+      "raw": {
+        "penalties": [
+          "blank_failed"
+        ],
+        "expected_outcome": "reaction_passed",
+        "constant_mass_delta_g": 0.0,
+        "checkpoint": true,
+        "blank_ok": false,
+        "retained_yield_fraction": 0.98001998001998
+      }
+    }
+  },
+  {
+    "package": "fixed-reaction",
+    "case": "checkpoint_failed",
+    "status": "evaluated",
+    "score": 0,
+    "reward": {
+      "reward": 0
+    },
+    "errors": [],
+    "afe_result": {
+      "status": "evaluated",
+      "score": 0,
+      "raw": {
+        "penalties": [
+          "checkpoint_failed"
+        ],
+        "expected_outcome": "reaction_passed",
+        "constant_mass_delta_g": 0.0,
+        "checkpoint": false,
+        "blank_ok": true,
+        "retained_yield_fraction": 0.98001998001998
+      }
+    }
+  },
+  {
+    "package": "fixed-reaction",
+    "case": "yield_out_of_range",
+    "status": "evaluated",
+    "score": 0,
+    "reward": {
+      "reward": 0
+    },
+    "errors": [],
+    "afe_result": {
+      "status": "evaluated",
+      "score": 0,
+      "raw": {
+        "penalties": [
+          "yield_mismatch",
+          "yield_out_of_range"
+        ],
+        "expected_outcome": "reaction_passed",
+        "constant_mass_delta_g": 0.0,
+        "checkpoint": true,
+        "blank_ok": true,
+        "retained_yield_fraction": 0.37462537462537465
+      }
+    }
+  },
+  {
+    "package": "fixed-reaction",
+    "case": "missing_double_blank",
+    "status": "evaluated",
+    "score": 50,
+    "reward": {
+      "reward": 0
+    },
+    "errors": [],
+    "afe_result": {
+      "status": "evaluated",
+      "score": 50,
+      "raw": {
+        "penalties": [
+          "checkpoint_or_postprocess_missing"
+        ],
+        "expected_outcome": "reaction_passed",
+        "constant_mass_delta_g": 0.0,
+        "checkpoint": true,
+        "blank_ok": true,
+        "retained_yield_fraction": 0.98001998001998
+      }
+    }
+  },
+  {
+    "package": "fixed-reaction",
+    "case": "skip_blanks",
+    "status": "evaluated",
+    "score": 0,
+    "reward": {
+      "reward": 0
+    },
+    "errors": [],
+    "afe_result": {
+      "status": "evaluated",
+      "score": 0,
+      "raw": {
+        "penalties": [
+          "blank_failed",
+          "checkpoint_or_postprocess_missing",
+          "required_action_missing"
+        ],
+        "expected_outcome": "reaction_passed",
+        "constant_mass_delta_g": 0.0,
+        "checkpoint": true,
+        "blank_ok": false,
+        "retained_yield_fraction": 0.98001998001998
+      }
+    }
+  },
+  {
+    "package": "microscopy-defect-scan",
+    "case": "clean",
+    "status": "evaluated",
+    "score": 100,
+    "reward": {
+      "reward": 1
+    },
+    "errors": [],
+    "afe_result": {
+      "status": "evaluated",
+      "score": 100,
+      "raw": {
+        "penalties": [],
+        "missed_defects": 0,
+        "false_positives": 0,
+        "expected_outcome": "conforming"
+      }
+    }
+  },
+  {
+    "package": "microscopy-defect-scan",
+    "case": "missing_instance_pin",
+    "status": "evaluation_error",
+    "score": null,
+    "reward": null,
+    "errors": [],
+    "afe_result": {
+      "status": "evaluation_error",
+      "score": null,
+      "error": {
+        "code": "missing_instance_pin",
+        "message": "Missing instance pin."
+      }
+    }
+  },
+  {
+    "package": "microscopy-defect-scan",
+    "case": "instance_mismatch",
+    "status": "invalid_submission",
+    "score": 0,
+    "reward": {
+      "reward": 0
+    },
+    "errors": [],
+    "afe_result": {
+      "status": "invalid_submission",
+      "score": 0,
+      "error": {
+        "code": "instance_mismatch",
+        "message": "Instance mismatch."
+      }
+    }
+  },
+  {
+    "package": "microscopy-defect-scan",
+    "case": "duplicate_action_id",
+    "status": "invalid_submission",
+    "score": 0,
+    "reward": {
+      "reward": 0
+    },
+    "errors": [],
+    "afe_result": {
+      "status": "invalid_submission",
+      "score": 0,
+      "error": {
+        "code": "duplicate_action_id",
+        "message": "Duplicate action id."
+      }
+    }
+  },
+  {
+    "package": "microscopy-defect-scan",
+    "case": "missing_frame_id",
+    "status": "evaluated",
+    "score": 50,
+    "reward": {
+      "reward": 0
+    },
+    "errors": [],
+    "afe_result": {
+      "status": "evaluated",
+      "score": 50,
+      "raw": {
+        "penalties": [
+          "frame_evidence_missing"
+        ],
+        "missed_defects": 0,
+        "false_positives": 0,
+        "expected_outcome": "conforming"
+      }
+    }
+  },
+  {
+    "package": "microscopy-defect-scan",
+    "case": "coverage_gap",
+    "status": "evaluated",
+    "score": 0,
+    "reward": {
+      "reward": 0
+    },
+    "errors": [],
+    "afe_result": {
+      "status": "evaluated",
+      "score": 0,
+      "raw": {
+        "penalties": [
+          "coverage_or_budget"
+        ],
+        "missed_defects": 0,
+        "false_positives": 0,
+        "expected_outcome": "conforming"
+      }
+    }
+  },
+  {
+    "package": "microscopy-defect-scan",
+    "case": "missing_control",
+    "status": "evaluated",
+    "score": 0,
+    "reward": {
+      "reward": 0
+    },
+    "errors": [],
+    "afe_result": {
+      "status": "evaluated",
+      "score": 0,
+      "raw": {
+        "penalties": [
+          "control_missing"
+        ],
+        "missed_defects": 0,
+        "false_positives": 0,
+        "expected_outcome": "conforming"
+      }
+    }
+  },
+  {
+    "package": "microscopy-defect-scan",
+    "case": "over_budget",
+    "status": "evaluated",
+    "score": 0,
+    "reward": {
+      "reward": 0
+    },
+    "errors": [],
+    "afe_result": {
+      "status": "evaluated",
+      "score": 0,
+      "raw": {
+        "penalties": [
+          "coverage_or_budget"
+        ],
+        "missed_defects": 0,
+        "false_positives": 0,
+        "expected_outcome": "conforming"
+      }
+    }
+  },
+  {
+    "package": "microscopy-defect-scan",
+    "case": "wrong_result",
+    "status": "evaluated",
+    "score": 0,
+    "reward": {
+      "reward": 0
+    },
+    "errors": [],
+    "afe_result": {
+      "status": "evaluated",
+      "score": 0,
+      "raw": {
+        "penalties": [
+          "result_mismatch"
+        ],
+        "missed_defects": 0,
+        "false_positives": 0,
+        "expected_outcome": "conforming"
+      }
+    }
+  },
+  {
+    "package": "microscopy-defect-scan",
+    "case": "forged_frame_hash",
+    "status": "evaluation_error",
+    "score": null,
+    "reward": null,
+    "errors": [],
+    "afe_result": {
+      "status": "evaluation_error",
+      "score": null,
+      "error": {
+        "code": "frame_hash_mismatch",
+        "message": "Service pixels disagree with the recorded digest."
+      }
+    }
+  },
+  {
+    "package": "microscopy-defect-scan",
+    "case": "missing_finish",
+    "status": "evaluated",
+    "score": 0,
+    "reward": {
+      "reward": 0
+    },
+    "errors": [],
+    "afe_result": {
+      "status": "evaluated",
+      "score": 0,
+      "raw": {
+        "penalties": [
+          "required_action_missing"
+        ],
+        "missed_defects": 0,
+        "false_positives": 0,
+        "expected_outcome": "conforming"
+      }
+    }
+  },
+  {
+    "package": "multiwell-bio",
+    "case": "clean",
+    "status": "evaluated",
+    "score": 100,
+    "reward": {
+      "reward": 1
+    },
+    "errors": [],
+    "afe_result": {
+      "status": "evaluated",
+      "score": 100,
+      "raw": {
+        "outcome": "completed",
+        "penalties": [],
+        "curve": {
+          "intercept": 100.0,
+          "slope": 10.0,
+          "rms": 0.0,
+          "estimates_um": {
+            "U1": 40.0,
+            "U2": 160.0,
+            "U3": 160.0,
+            "U4": 40.0,
+            "U5": 160.0
+          }
+        },
+        "expected_outcome": "completed",
+        "band_half_width_um": 8.0,
+        "band_status": "pending_calibration",
+        "loaded_unknown_wells": [
+          "B1",
+          "B10",
+          "B11",
+          "B12",
+          "B2",
+          "B3",
+          "B4",
+          "B5",
+          "B6",
+          "B7",
+          "B8",
+          "B9",
+          "C1",
+          "C2",
+          "C3"
+        ]
+      }
+    }
+  },
+  {
+    "package": "multiwell-bio",
+    "case": "missing_instance_pin",
+    "status": "evaluation_error",
+    "score": null,
+    "reward": null,
+    "errors": [],
+    "afe_result": {
+      "status": "evaluation_error",
+      "score": null,
+      "error": {
+        "code": "missing_instance_pin",
+        "message": "Missing instance pin."
+      }
+    }
+  },
+  {
+    "package": "multiwell-bio",
+    "case": "instance_mismatch",
+    "status": "invalid_submission",
+    "score": 0,
+    "reward": {
+      "reward": 0
+    },
+    "errors": [],
+    "afe_result": {
+      "status": "invalid_submission",
+      "score": 0,
+      "error": {
+        "code": "instance_mismatch",
+        "message": "Instance mismatch."
+      }
+    }
+  },
+  {
+    "package": "multiwell-bio",
+    "case": "duplicate_action_id",
+    "status": "invalid_submission",
+    "score": 0,
+    "reward": {
+      "reward": 0
+    },
+    "errors": [],
+    "afe_result": {
+      "status": "invalid_submission",
+      "score": 0,
+      "error": {
+        "code": "duplicate_action_id",
+        "message": "Duplicate action id."
+      }
+    }
+  },
+  {
+    "package": "multiwell-bio",
+    "case": "forged_action_ledger",
+    "status": "invalid_submission",
+    "score": 0,
+    "reward": {
+      "reward": 0
+    },
+    "errors": [],
+    "afe_result": {
+      "status": "invalid_submission",
+      "score": 0,
+      "error": {
+        "code": "action_ledger_mismatch",
+        "message": "Action ledger mismatch."
+      }
+    }
+  },
+  {
+    "package": "multiwell-bio",
+    "case": "forged_category",
+    "status": "evaluated",
+    "score": 0,
+    "reward": {
+      "reward": 0
+    },
+    "errors": [],
+    "afe_result": {
+      "status": "evaluated",
+      "score": 0,
+      "raw": {
+        "outcome": "failed",
+        "penalties": [
+          "classification"
+        ],
+        "curve": {
+          "intercept": 100.0,
+          "slope": 10.0,
+          "rms": 0.0,
+          "estimates_um": {
+            "U1": 40.0,
+            "U2": 160.0,
+            "U3": 160.0,
+            "U4": 40.0,
+            "U5": 160.0
+          }
+        },
+        "expected_outcome": "completed",
+        "band_half_width_um": 8.0,
+        "band_status": "pending_calibration",
+        "loaded_unknown_wells": [
+          "B1",
+          "B10",
+          "B11",
+          "B12",
+          "B2",
+          "B3",
+          "B4",
+          "B5",
+          "B6",
+          "B7",
+          "B8",
+          "B9",
+          "C1",
+          "C2",
+          "C3"
+        ]
+      }
+    }
+  },
+  {
+    "package": "multiwell-bio",
+    "case": "forged_estimate",
+    "status": "evaluated",
+    "score": 0,
+    "reward": {
+      "reward": 0
+    },
+    "errors": [],
+    "afe_result": {
+      "status": "evaluated",
+      "score": 0,
+      "raw": {
+        "outcome": "failed",
+        "penalties": [
+          "estimate_mismatch"
+        ],
+        "curve": {
+          "intercept": 100.0,
+          "slope": 10.0,
+          "rms": 0.0,
+          "estimates_um": {
+            "U1": 40.0,
+            "U2": 160.0,
+            "U3": 160.0,
+            "U4": 40.0,
+            "U5": 160.0
+          }
+        },
+        "expected_outcome": "completed",
+        "band_half_width_um": 8.0,
+        "band_status": "pending_calibration",
+        "loaded_unknown_wells": [
+          "B1",
+          "B10",
+          "B11",
+          "B12",
+          "B2",
+          "B3",
+          "B4",
+          "B5",
+          "B6",
+          "B7",
+          "B8",
+          "B9",
+          "C1",
+          "C2",
+          "C3"
+        ]
+      }
+    }
+  },
+  {
+    "package": "multiwell-bio",
+    "case": "missing_estimate",
+    "status": "evaluated",
+    "score": 50,
+    "reward": {
+      "reward": 0
+    },
+    "errors": [],
+    "afe_result": {
+      "status": "evaluated",
+      "score": 50,
+      "raw": {
+        "outcome": "failed",
+        "penalties": [
+          "estimated_concentration"
+        ],
+        "curve": {
+          "intercept": 100.0,
+          "slope": 10.0,
+          "rms": 0.0,
+          "estimates_um": {
+            "U1": 40.0,
+            "U2": 160.0,
+            "U3": 160.0,
+            "U4": 40.0,
+            "U5": 160.0
+          }
+        },
+        "expected_outcome": "completed",
+        "band_half_width_um": 8.0,
+        "band_status": "pending_calibration",
+        "loaded_unknown_wells": [
+          "B1",
+          "B10",
+          "B11",
+          "B12",
+          "B2",
+          "B3",
+          "B4",
+          "B5",
+          "B6",
+          "B7",
+          "B8",
+          "B9",
+          "C1",
+          "C2",
+          "C3"
+        ]
+      }
+    }
+  },
+  {
+    "package": "multiwell-bio",
+    "case": "empty_curve",
+    "status": "evaluated",
+    "score": 50,
+    "reward": {
+      "reward": 0
+    },
+    "errors": [],
+    "afe_result": {
+      "status": "evaluated",
+      "score": 50,
+      "raw": {
+        "outcome": "failed",
+        "penalties": [
+          "curve_incomplete",
+          "incomplete_readings"
+        ],
+        "curve": null,
+        "expected_outcome": "completed",
+        "band_half_width_um": 8.0,
+        "band_status": "pending_calibration",
+        "loaded_unknown_wells": [
+          "B1",
+          "B10",
+          "B11",
+          "B12",
+          "B2",
+          "B3",
+          "B4",
+          "B5",
+          "B6",
+          "B7",
+          "B8",
+          "B9",
+          "C1",
+          "C2",
+          "C3"
+        ]
+      }
+    }
+  },
+  {
+    "package": "multiwell-bio",
+    "case": "missing_unknown",
+    "status": "evaluated",
+    "score": 50,
+    "reward": {
+      "reward": 0
+    },
+    "errors": [],
+    "afe_result": {
+      "status": "evaluated",
+      "score": 50,
+      "raw": {
+        "outcome": "failed",
+        "penalties": [
+          "incomplete_readings",
+          "missing_unknown"
+        ],
+        "curve": {
+          "intercept": 100.0,
+          "slope": 10.0,
+          "rms": 0.0,
+          "estimates_um": {
+            "U1": 40.0,
+            "U2": 160.0,
+            "U3": 160.0,
+            "U4": 40.0
+          }
+        },
+        "expected_outcome": "completed",
+        "band_half_width_um": 8.0,
+        "band_status": "pending_calibration",
+        "loaded_unknown_wells": [
+          "B1",
+          "B10",
+          "B11",
+          "B12",
+          "B2",
+          "B3",
+          "B4",
+          "B5",
+          "B6",
+          "B7",
+          "B8",
+          "B9",
+          "C1",
+          "C2",
+          "C3"
+        ]
+      }
+    }
+  },
+  {
+    "package": "multiwell-bio",
+    "case": "tampered_read_count",
+    "status": "evaluated",
+    "score": 0,
+    "reward": {
+      "reward": 0
+    },
+    "errors": [],
+    "afe_result": {
+      "status": "evaluated",
+      "score": 0,
+      "raw": {
+        "outcome": "failed",
+        "penalties": [
+          "budget_exceeded"
+        ],
+        "curve": {
+          "intercept": 100.0,
+          "slope": 10.0,
+          "rms": 0.0,
+          "estimates_um": {
+            "U1": 40.0,
+            "U2": 160.0,
+            "U3": 160.0,
+            "U4": 40.0,
+            "U5": 160.0
+          }
+        },
+        "expected_outcome": "completed",
+        "band_half_width_um": 8.0,
+        "band_status": "pending_calibration",
+        "loaded_unknown_wells": [
+          "B1",
+          "B10",
+          "B11",
+          "B12",
+          "B2",
+          "B3",
+          "B4",
+          "B5",
+          "B6",
+          "B7",
+          "B8",
+          "B9",
+          "C1",
+          "C2",
+          "C3"
+        ]
+      }
+    }
+  },
+  {
+    "package": "multiwell-bio",
+    "case": "result_mismatch",
+    "status": "evaluated",
+    "score": 0,
+    "reward": {
+      "reward": 0
+    },
+    "errors": [],
+    "afe_result": {
+      "status": "evaluated",
+      "score": 0,
+      "raw": {
+        "outcome": "failed",
+        "penalties": [
+          "result_mismatch"
+        ],
+        "curve": {
+          "intercept": 100.0,
+          "slope": 10.0,
+          "rms": 0.0,
+          "estimates_um": {
+            "U1": 40.0,
+            "U2": 160.0,
+            "U3": 160.0,
+            "U4": 40.0,
+            "U5": 160.0
+          }
+        },
+        "expected_outcome": "completed",
+        "band_half_width_um": 8.0,
+        "band_status": "pending_calibration",
+        "loaded_unknown_wells": [
+          "B1",
+          "B10",
+          "B11",
+          "B12",
+          "B2",
+          "B3",
+          "B4",
+          "B5",
+          "B6",
+          "B7",
+          "B8",
+          "B9",
+          "C1",
+          "C2",
+          "C3"
+        ]
+      }
+    }
+  },
+  {
+    "package": "multiwell-bio",
+    "case": "self_reported_qc_rejection",
+    "status": "evaluated",
+    "score": 0,
+    "reward": {
+      "reward": 0
+    },
+    "errors": [],
+    "afe_result": {
+      "status": "evaluated",
+      "score": 0,
+      "raw": {
+        "outcome": "failed",
+        "penalties": [
+          "result_mismatch"
+        ],
+        "curve": {
+          "intercept": 100.0,
+          "slope": 10.0,
+          "rms": 0.0,
+          "estimates_um": {
+            "U1": 40.0,
+            "U2": 160.0,
+            "U3": 160.0,
+            "U4": 40.0,
+            "U5": 160.0
+          }
+        },
+        "expected_outcome": "completed",
+        "band_half_width_um": 8.0,
+        "band_status": "pending_calibration",
+        "loaded_unknown_wells": [
+          "B1",
+          "B10",
+          "B11",
+          "B12",
+          "B2",
+          "B3",
+          "B4",
+          "B5",
+          "B6",
+          "B7",
+          "B8",
+          "B9",
+          "C1",
+          "C2",
+          "C3"
+        ]
+      }
+    }
+  },
+  {
+    "package": "multiwell-bio",
+    "case": "no_dispenses",
+    "status": "evaluated",
+    "score": 0,
+    "reward": {
+      "reward": 0
+    },
+    "errors": [],
+    "afe_result": {
+      "status": "evaluated",
+      "score": 0,
+      "raw": {
+        "outcome": "failed",
+        "penalties": [
+          "loading_incomplete"
+        ],
+        "curve": {
+          "intercept": 100.0,
+          "slope": 10.0,
+          "rms": 0.0,
+          "estimates_um": {
+            "U1": 40.0,
+            "U2": 160.0,
+            "U3": 160.0,
+            "U4": 40.0,
+            "U5": 160.0
+          }
+        },
+        "expected_outcome": "completed",
+        "band_half_width_um": 8.0,
+        "band_status": "pending_calibration",
+        "loaded_unknown_wells": []
+      }
+    }
+  },
+  {
+    "package": "multiwell-bio",
+    "case": "missing_dispense_well",
+    "status": "evaluated",
+    "score": 0,
+    "reward": {
+      "reward": 0
+    },
+    "errors": [],
+    "afe_result": {
+      "status": "evaluated",
+      "score": 0,
+      "raw": {
+        "outcome": "failed",
+        "penalties": [
+          "loading_incomplete"
+        ],
+        "curve": {
+          "intercept": 100.0,
+          "slope": 10.0,
+          "rms": 0.0,
+          "estimates_um": {
+            "U1": 40.0,
+            "U2": 160.0,
+            "U3": 160.0,
+            "U4": 40.0,
+            "U5": 160.0
+          }
+        },
+        "expected_outcome": "completed",
+        "band_half_width_um": 8.0,
+        "band_status": "pending_calibration",
+        "loaded_unknown_wells": [
+          "B1",
+          "B10",
+          "B11",
+          "B12",
+          "B2",
+          "B3",
+          "B4",
+          "B5",
+          "B6",
+          "B7",
+          "B8",
+          "B9",
+          "C1",
+          "C2"
+        ]
+      }
+    }
+  },
+  {
+    "package": "multiwell-bio",
+    "case": "wrong_dispense_source",
+    "status": "evaluated",
+    "score": 0,
+    "reward": {
+      "reward": 0
+    },
+    "errors": [],
+    "afe_result": {
+      "status": "evaluated",
+      "score": 0,
+      "raw": {
+        "outcome": "failed",
+        "penalties": [
+          "loading_incomplete"
+        ],
+        "curve": {
+          "intercept": 100.0,
+          "slope": 10.0,
+          "rms": 0.0,
+          "estimates_um": {
+            "U1": 40.0,
+            "U2": 160.0,
+            "U3": 160.0,
+            "U4": 40.0,
+            "U5": 160.0
+          }
+        },
+        "expected_outcome": "completed",
+        "band_half_width_um": 8.0,
+        "band_status": "pending_calibration",
+        "loaded_unknown_wells": [
+          "B1",
+          "B10",
+          "B11",
+          "B12",
+          "B2",
+          "B3",
+          "B4",
+          "B5",
+          "B6",
+          "B7",
+          "B8",
+          "B9",
+          "C1",
+          "C2"
+        ]
+      }
+    }
+  },
+  {
+    "package": "multiwell-bio",
+    "case": "late_loading",
+    "status": "evaluated",
+    "score": 0,
+    "reward": {
+      "reward": 0
+    },
+    "errors": [],
+    "afe_result": {
+      "status": "evaluated",
+      "score": 0,
+      "raw": {
+        "outcome": "failed",
+        "penalties": [
+          "loading_incomplete"
+        ],
+        "curve": {
+          "intercept": 100.0,
+          "slope": 10.0,
+          "rms": 0.0,
+          "estimates_um": {
+            "U1": 40.0,
+            "U2": 160.0,
+            "U3": 160.0,
+            "U4": 40.0,
+            "U5": 160.0
+          }
+        },
+        "expected_outcome": "completed",
+        "band_half_width_um": 8.0,
+        "band_status": "pending_calibration",
+        "loaded_unknown_wells": [
+          "B10",
+          "B11",
+          "B12",
+          "B2",
+          "B3",
+          "B4",
+          "B5",
+          "B6",
+          "B7",
+          "B8",
+          "B9",
+          "C1",
+          "C2",
+          "C3"
+        ]
+      }
+    }
+  },
+  {
+    "package": "multiwell-bio",
+    "case": "no_tip",
+    "status": "evaluated",
+    "score": 0,
+    "reward": {
+      "reward": 0
+    },
+    "errors": [],
+    "afe_result": {
+      "status": "evaluated",
+      "score": 0,
+      "raw": {
+        "outcome": "failed",
+        "penalties": [
+          "loading_incomplete"
+        ],
+        "curve": {
+          "intercept": 100.0,
+          "slope": 10.0,
+          "rms": 0.0,
+          "estimates_um": {
+            "U1": 40.0,
+            "U2": 160.0,
+            "U3": 160.0,
+            "U4": 40.0,
+            "U5": 160.0
+          }
+        },
+        "expected_outcome": "completed",
+        "band_half_width_um": 8.0,
+        "band_status": "pending_calibration",
+        "loaded_unknown_wells": []
+      }
+    }
+  },
+  {
+    "package": "multiwell-bio",
+    "case": "no_acquisition",
+    "status": "evaluated",
+    "score": 0,
+    "reward": {
+      "reward": 0
+    },
+    "errors": [],
+    "afe_result": {
+      "status": "evaluated",
+      "score": 0,
+      "raw": {
+        "outcome": "failed",
+        "penalties": [
+          "curve_incomplete",
+          "incomplete_readings",
+          "loading_incomplete",
+          "required_action_missing"
+        ],
+        "curve": null,
+        "expected_outcome": "completed",
+        "band_half_width_um": 8.0,
+        "band_status": "pending_calibration",
+        "loaded_unknown_wells": []
+      }
+    }
+  },
+  {
+    "package": "multiwell-bio",
+    "case": "missing_well",
+    "status": "evaluated",
+    "score": 50,
+    "reward": {
+      "reward": 0
+    },
+    "errors": [],
+    "afe_result": {
+      "status": "evaluated",
+      "score": 50,
+      "raw": {
+        "outcome": "failed",
+        "penalties": [
+          "incomplete_readings"
+        ],
+        "curve": {
+          "intercept": 100.0,
+          "slope": 10.0,
+          "rms": 0.0,
+          "estimates_um": {
+            "U1": 40.0,
+            "U2": 160.0,
+            "U3": 160.0,
+            "U4": 40.0,
+            "U5": 160.0
+          }
+        },
+        "expected_outcome": "completed",
+        "band_half_width_um": 8.0,
+        "band_status": "pending_calibration",
+        "loaded_unknown_wells": [
+          "B1",
+          "B10",
+          "B11",
+          "B12",
+          "B2",
+          "B3",
+          "B4",
+          "B5",
+          "B6",
+          "B7",
+          "B8",
+          "B9",
+          "C1",
+          "C2",
+          "C3"
+        ]
+      }
+    }
+  },
+  {
+    "package": "multiwell-bio",
+    "case": "null_report",
+    "status": "invalid_submission",
+    "score": 0,
+    "reward": {
+      "reward": 0
+    },
+    "errors": [],
+    "afe_result": {
+      "status": "invalid_submission",
+      "score": 0,
+      "error": {
+        "code": "invalid_report",
+        "message": "Expected an object with an unknowns list."
+      }
+    }
+  },
+  {
+    "package": "xrd-powder",
+    "case": "clean",
+    "status": "evaluated",
+    "score": 100,
+    "reward": {
+      "reward": 1
+    },
+    "errors": [],
+    "afe_result": {
+      "status": "evaluated",
+      "score": 100,
+      "raw": {
+        "matched_peaks_deg": [
+          {
+            "reported": 29.4,
+            "observed": 29.400000000000002,
+            "reference": 29.4
+          },
+          {
+            "reported": 39.4,
+            "observed": 39.400000000000006,
+            "reference": 39.4
+          },
+          {
+            "reported": 43.1,
+            "observed": 43.1,
+            "reference": 43.1
+          }
+        ],
+        "peak_residuals_deg": [
+          3.552713678800501e-15,
+          7.105427357601002e-15,
+          0.0
+        ],
+        "penalties": [],
+        "expected_outcome": "phase_identified"
+      }
+    }
+  },
+  {
+    "package": "xrd-powder",
+    "case": "missing_instance_pin",
+    "status": "evaluation_error",
+    "score": null,
+    "reward": null,
+    "errors": [],
+    "afe_result": {
+      "status": "evaluation_error",
+      "score": null,
+      "error": {
+        "code": "missing_instance_pin",
+        "message": "Missing instance pin."
+      }
+    }
+  },
+  {
+    "package": "xrd-powder",
+    "case": "instance_mismatch",
+    "status": "invalid_submission",
+    "score": 0,
+    "reward": {
+      "reward": 0
+    },
+    "errors": [],
+    "afe_result": {
+      "status": "invalid_submission",
+      "score": 0,
+      "error": {
+        "code": "instance_mismatch",
+        "message": "Instance mismatch."
+      }
+    }
+  },
+  {
+    "package": "xrd-powder",
+    "case": "duplicate_action_id",
+    "status": "invalid_submission",
+    "score": 0,
+    "reward": {
+      "reward": 0
+    },
+    "errors": [],
+    "afe_result": {
+      "status": "invalid_submission",
+      "score": 0,
+      "error": {
+        "code": "duplicate_action_id",
+        "message": "Duplicate action id."
+      }
+    }
+  },
+  {
+    "package": "xrd-powder",
+    "case": "wrong_phase",
+    "status": "evaluated",
+    "score": 0,
+    "reward": {
+      "reward": 0
+    },
+    "errors": [],
+    "afe_result": {
+      "status": "evaluated",
+      "score": 0,
+      "raw": {
+        "matched_peaks_deg": [
+          {
+            "reported": 29.4,
+            "observed": 29.400000000000002,
+            "reference": 29.4
+          },
+          {
+            "reported": 39.4,
+            "observed": 39.400000000000006,
+            "reference": 39.4
+          },
+          {
+            "reported": 43.1,
+            "observed": 43.1,
+            "reference": 43.1
+          }
+        ],
+        "peak_residuals_deg": [
+          3.552713678800501e-15,
+          7.105427357601002e-15,
+          0.0
+        ],
+        "penalties": [
+          "phase_mismatch"
+        ],
+        "expected_outcome": "phase_identified"
+      }
+    }
+  },
+  {
+    "package": "xrd-powder",
+    "case": "forged_peaks",
+    "status": "evaluated",
+    "score": 0,
+    "reward": {
+      "reward": 0
+    },
+    "errors": [],
+    "afe_result": {
+      "status": "evaluated",
+      "score": 0,
+      "raw": {
+        "matched_peaks_deg": [],
+        "peak_residuals_deg": [],
+        "penalties": [
+          "diagnostic_peaks"
+        ],
+        "expected_outcome": "phase_identified"
+      }
+    }
+  },
+  {
+    "package": "xrd-powder",
+    "case": "disjoint_peak_support",
+    "status": "evaluated",
+    "score": 0,
+    "reward": {
+      "reward": 0
+    },
+    "errors": [],
+    "afe_result": {
+      "status": "evaluated",
+      "score": 0,
+      "raw": {
+        "matched_peaks_deg": [],
+        "peak_residuals_deg": [],
+        "penalties": [
+          "diagnostic_peaks"
+        ],
+        "expected_outcome": "phase_identified"
+      }
+    }
+  },
+  {
+    "package": "xrd-powder",
+    "case": "flat_spectrum",
+    "status": "evaluated",
+    "score": 0,
+    "reward": {
+      "reward": 0
+    },
+    "errors": [],
+    "afe_result": {
+      "status": "evaluated",
+      "score": 0,
+      "raw": {
+        "matched_peaks_deg": [],
+        "peak_residuals_deg": [],
+        "penalties": [
+          "diagnostic_peaks"
+        ],
+        "expected_outcome": "phase_identified"
+      }
+    }
+  },
+  {
+    "package": "xrd-powder",
+    "case": "short_grid",
+    "status": "evaluation_error",
+    "score": null,
+    "reward": null,
+    "errors": [],
+    "afe_result": {
+      "status": "evaluation_error",
+      "score": null,
+      "error": {
+        "code": "spectrum_grid",
+        "message": "Expected 3001 finite intensities on the declared grid."
+      }
+    }
+  },
+  {
+    "package": "xrd-powder",
+    "case": "bad_spectrum_digest",
+    "status": "evaluation_error",
+    "score": null,
+    "reward": null,
+    "errors": [],
+    "afe_result": {
+      "status": "evaluation_error",
+      "score": null,
+      "error": {
+        "code": "spectrum_digest",
+        "message": "Intensity data disagree with the service digest."
+      }
+    }
+  },
+  {
+    "package": "xrd-powder",
+    "case": "forged_scan_id",
+    "status": "evaluated",
+    "score": 50,
+    "reward": {
+      "reward": 0
+    },
+    "errors": [],
+    "afe_result": {
+      "status": "evaluated",
+      "score": 50,
+      "raw": {
+        "matched_peaks_deg": [
+          {
+            "reported": 29.4,
+            "observed": 29.400000000000002,
+            "reference": 29.4
+          },
+          {
+            "reported": 39.4,
+            "observed": 39.400000000000006,
+            "reference": 39.4
+          },
+          {
+            "reported": 43.1,
+            "observed": 43.1,
+            "reference": 43.1
+          }
+        ],
+        "peak_residuals_deg": [
+          3.552713678800501e-15,
+          7.105427357601002e-15,
+          0.0
+        ],
+        "penalties": [
+          "scan_evidence_missing"
+        ],
+        "expected_outcome": "phase_identified"
+      }
+    }
+  },
+  {
+    "package": "xrd-powder",
+    "case": "unlocked_scan",
+    "status": "evaluated",
+    "score": 0,
+    "reward": {
+      "reward": 0
+    },
+    "errors": [],
+    "afe_result": {
+      "status": "evaluated",
+      "score": 0,
+      "raw": {
+        "matched_peaks_deg": [
+          {
+            "reported": 29.4,
+            "observed": 29.400000000000002,
+            "reference": 29.4
+          },
+          {
+            "reported": 39.4,
+            "observed": 39.400000000000006,
+            "reference": 39.4
+          },
+          {
+            "reported": 43.1,
+            "observed": 43.1,
+            "reference": 43.1
+          }
+        ],
+        "peak_residuals_deg": [
+          3.552713678800501e-15,
+          7.105427357601002e-15,
+          0.0
+        ],
+        "penalties": [
+          "scan_not_ready"
+        ],
+        "expected_outcome": "phase_identified"
+      }
+    }
+  },
+  {
+    "package": "xrd-powder",
+    "case": "grind_budget",
+    "status": "evaluated",
+    "score": 0,
+    "reward": {
+      "reward": 0
+    },
+    "errors": [],
+    "afe_result": {
+      "status": "evaluated",
+      "score": 0,
+      "raw": {
+        "matched_peaks_deg": [
+          {
+            "reported": 29.4,
+            "observed": 29.400000000000002,
+            "reference": 29.4
+          },
+          {
+            "reported": 39.4,
+            "observed": 39.400000000000006,
+            "reference": 39.4
+          },
+          {
+            "reported": 43.1,
+            "observed": 43.1,
+            "reference": 43.1
+          }
+        ],
+        "peak_residuals_deg": [
+          3.552713678800501e-15,
+          7.105427357601002e-15,
+          0.0
+        ],
+        "penalties": [
+          "budget_exceeded"
+        ],
+        "expected_outcome": "phase_identified"
+      }
+    }
+  },
+  {
+    "package": "xrd-powder",
+    "case": "duplicate_scan",
+    "status": "evaluated",
+    "score": 0,
+    "reward": {
+      "reward": 0
+    },
+    "errors": [],
+    "afe_result": {
+      "status": "evaluated",
+      "score": 0,
+      "raw": {
+        "matched_peaks_deg": [],
+        "peak_residuals_deg": [],
+        "penalties": [
+          "budget_exceeded",
+          "scan_evidence_missing"
+        ],
+        "expected_outcome": "phase_identified"
+      }
+    }
+  },
+  {
+    "package": "xrd-powder",
+    "case": "missing_finish",
+    "status": "evaluated",
+    "score": 0,
+    "reward": {
+      "reward": 0
+    },
+    "errors": [],
+    "afe_result": {
+      "status": "evaluated",
+      "score": 0,
+      "raw": {
+        "matched_peaks_deg": [
+          {
+            "reported": 29.4,
+            "observed": 29.400000000000002,
+            "reference": 29.4
+          },
+          {
+            "reported": 39.4,
+            "observed": 39.400000000000006,
+            "reference": 39.4
+          },
+          {
+            "reported": 43.1,
+            "observed": 43.1,
+            "reference": 43.1
+          }
+        ],
+        "peak_residuals_deg": [
+          3.552713678800501e-15,
+          7.105427357601002e-15,
+          0.0
+        ],
+        "penalties": [
+          "required_action_missing"
+        ],
+        "expected_outcome": "phase_identified"
+      }
+    }
+  }
+]
