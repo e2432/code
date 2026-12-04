@@ -1,0 +1,5124 @@
+[
+  {
+    "index": 0,
+    "seed": 12288552288470202735,
+    "metrics": {
+      "T1": {
+        "measurements_ul": [
+          499.451066,
+          498.535679,
+          500.701548
+        ],
+        "mean_volume_ul": 499.562764,
+        "volume_error_ul": -0.355728,
+        "measurement_error_ul": -0.081508,
+        "volume_sd_ul": 0.887733,
+        "estimated_concentration_um": 498.07919,
+        "estimated_concentration_error_fraction": 0.003842,
+        "concentration_error_fraction": 0.004004,
+        "true_volume_ul": 499.644272,
+        "target_volume_error_ul": -0.355728,
+        "true_concentration_um": 497.997938
+      },
+      "T2": {
+        "measurements_ul": [
+          497.531846,
+          496.121929,
+          498.380659
+        ],
+        "mean_volume_ul": 497.344811,
+        "volume_error_ul": -1.314449,
+        "measurement_error_ul": -1.340739,
+        "volume_sd_ul": 0.931558,
+        "estimated_concentration_um": 249.616358,
+        "estimated_concentration_error_fraction": 0.001535,
+        "concentration_error_fraction": 0.004219,
+        "true_volume_ul": 498.685551,
+        "target_volume_error_ul": -1.314449,
+        "true_concentration_um": 248.945253
+      },
+      "T3": {
+        "measurements_ul": [
+          499.84431,
+          501.672611,
+          501.097096
+        ],
+        "mean_volume_ul": 500.871339,
+        "volume_error_ul": 0.343721,
+        "measurement_error_ul": 0.527618,
+        "volume_sd_ul": 0.76328,
+        "estimated_concentration_um": 124.69458,
+        "estimated_concentration_error_fraction": 0.002443,
+        "concentration_error_fraction": 0.001391,
+        "true_volume_ul": 500.343721,
+        "target_volume_error_ul": 0.343721,
+        "true_concentration_um": 124.826072
+      },
+      "T4": {
+        "measurements_ul": [
+          1003.19848,
+          1002.81133,
+          1004.939984
+        ],
+        "mean_volume_ul": 1003.649931,
+        "volume_error_ul": 3.686678,
+        "measurement_error_ul": -0.036747,
+        "volume_sd_ul": 0.925796,
+        "estimated_concentration_um": 62.403821,
+        "estimated_concentration_error_fraction": 0.001539,
+        "concentration_error_fraction": 0.001575,
+        "true_volume_ul": 1003.686678,
+        "target_volume_error_ul": 3.686678,
+        "true_concentration_um": 62.401537
+      }
+    },
+    "score": 100,
+    "base": 74.7698,
+    "worst_tube_margin_ul": 1.3133217324214002,
+    "O_fixed_margin_ul": 1.3133217324214002,
+    "recovery_success_rate": 1.0,
+    "penalties": []
+  },
+  {
+    "index": 1,
+    "seed": 2290656696013234901,
+    "metrics": {
+      "T1": {
+        "measurements_ul": [
+          496.616337,
+          499.717839,
+          499.054481
+        ],
+        "mean_volume_ul": 498.462886,
+        "volume_error_ul": -1.146233,
+        "measurement_error_ul": -0.390882,
+        "volume_sd_ul": 1.333496,
+        "estimated_concentration_um": 499.826234,
+        "estimated_concentration_error_fraction": 0.000348,
+        "concentration_error_fraction": 0.001131,
+        "true_volume_ul": 498.853767,
+        "target_volume_error_ul": -1.146233,
+        "true_concentration_um": 499.43459
+      },
+      "T2": {
+        "measurements_ul": [
+          498.830977,
+          499.749925,
+          498.793668
+        ],
+        "mean_volume_ul": 499.124857,
+        "volume_error_ul": -1.324929,
+        "measurement_error_ul": 0.449785,
+        "volume_sd_ul": 0.442253,
+        "estimated_concentration_um": 249.842418,
+        "estimated_concentration_error_fraction": 0.00063,
+        "concentration_error_fraction": 0.000271,
+        "true_volume_ul": 498.675071,
+        "target_volume_error_ul": -1.324929,
+        "true_concentration_um": 250.067766
+      },
+      "T3": {
+        "measurements_ul": [
+          498.569298,
+          498.937203,
+          497.582181
+        ],
+        "mean_volume_ul": 498.362894,
+        "volume_error_ul": -0.808004,
+        "measurement_error_ul": -0.829102,
+        "volume_sd_ul": 0.572115,
+        "estimated_concentration_um": 125.196784,
+        "estimated_concentration_error_fraction": 0.001574,
+        "concentration_error_fraction": 8.9e-05,
+        "true_volume_ul": 499.191996,
+        "target_volume_error_ul": -0.808004,
+        "true_concentration_um": 124.988846
+      },
+      "T4": {
+        "measurements_ul": [
+          1000.594714,
+          1000.105097,
+          1000.992096
+        ],
+        "mean_volume_ul": 1000.563969,
+        "volume_error_ul": 0.96169,
+        "measurement_error_ul": -0.397721,
+        "volume_sd_ul": 0.362768,
+        "estimated_concentration_um": 62.488232,
+        "estimated_concentration_error_fraction": 0.000188,
+        "concentration_error_fraction": 0.000586,
+        "true_volume_ul": 1000.96169,
+        "target_volume_error_ul": 0.96169,
+        "true_concentration_um": 62.463403
+      }
+    },
+    "score": 100,
+    "base": 93.7262,
+    "worst_tube_margin_ul": 3.6750710887009177,
+    "O_fixed_margin_ul": 3.6750710887009177,
+    "recovery_success_rate": 1.0,
+    "penalties": []
+  },
+  {
+    "index": 2,
+    "seed": 10315273482009970958,
+    "metrics": {
+      "T1": {
+        "measurements_ul": [
+          502.084113,
+          502.039967,
+          502.377779
+        ],
+        "mean_volume_ul": 502.167287,
+        "volume_error_ul": 2.14015,
+        "measurement_error_ul": 0.027136,
+        "volume_sd_ul": 0.149928,
+        "estimated_concentration_um": 500.247939,
+        "estimated_concentration_error_fraction": 0.000496,
+        "concentration_error_fraction": 0.00055,
+        "true_volume_ul": 502.14015,
+        "target_volume_error_ul": 2.14015,
+        "true_concentration_um": 500.274973
+      },
+      "T2": {
+        "measurements_ul": [
+          500.259028,
+          501.452553,
+          499.844924
+        ],
+        "mean_volume_ul": 500.518835,
+        "volume_error_ul": -0.523086,
+        "measurement_error_ul": 1.041921,
+        "volume_sd_ul": 0.681539,
+        "estimated_concentration_um": 249.375056,
+        "estimated_concentration_error_fraction": 0.0025,
+        "concentration_error_fraction": 0.000419,
+        "true_volume_ul": 499.476914,
+        "target_volume_error_ul": -0.523086,
+        "true_concentration_um": 249.895259
+      },
+      "T3": {
+        "measurements_ul": [
+          501.933179,
+          502.036872,
+          500.359084
+        ],
+        "mean_volume_ul": 501.443045,
+        "volume_error_ul": 1.228292,
+        "measurement_error_ul": 0.214753,
+        "volume_sd_ul": 0.767644,
+        "estimated_concentration_um": 124.8399,
+        "estimated_concentration_error_fraction": 0.001281,
+        "concentration_error_fraction": 0.000853,
+        "true_volume_ul": 501.228292,
+        "target_volume_error_ul": 1.228292,
+        "true_concentration_um": 124.893388
+      },
+      "T4": {
+        "measurements_ul": [
+          1004.065071,
+          1004.402428,
+          1003.02804
+        ],
+        "mean_volume_ul": 1003.831846,
+        "volume_error_ul": 3.124648,
+        "measurement_error_ul": 0.707198,
+        "volume_sd_ul": 0.584825,
+        "estimated_concentration_um": 62.232645,
+        "estimated_concentration_error_fraction": 0.004278,
+        "concentration_error_fraction": 0.003576,
+        "true_volume_ul": 1003.124648,
+        "target_volume_error_ul": 3.124648,
+        "true_concentration_um": 62.276519
+      }
+    },
+    "score": 100,
+    "base": 85.6969,
+    "worst_tube_margin_ul": 1.8753523519394548,
+    "O_fixed_margin_ul": 1.8753523519394548,
+    "recovery_success_rate": 1.0,
+    "penalties": []
+  },
+  {
+    "index": 3,
+    "seed": 7234985884296935506,
+    "metrics": {
+      "T1": {
+        "measurements_ul": [
+          502.64531,
+          502.836574,
+          503.424716
+        ],
+        "mean_volume_ul": 502.968867,
+        "volume_error_ul": 1.410421,
+        "measurement_error_ul": 1.558445,
+        "volume_sd_ul": 0.331657,
+        "estimated_concentration_um": 499.640879,
+        "estimated_concentration_error_fraction": 0.000718,
+        "concentration_error_fraction": 0.002388,
+        "true_volume_ul": 501.410421,
+        "target_volume_error_ul": 1.410421,
+        "true_concentration_um": 501.193824
+      },
+      "T2": {
+        "measurements_ul": [
+          498.690813,
+          498.864612,
+          497.831506
+        ],
+        "mean_volume_ul": 498.46231,
+        "volume_error_ul": -0.861672,
+        "measurement_error_ul": -0.676018,
+        "volume_sd_ul": 0.451654,
+        "estimated_concentration_um": 250.831473,
+        "estimated_concentration_error_fraction": 0.003326,
+        "concentration_error_fraction": 0.001967,
+        "true_volume_ul": 499.138328,
+        "target_volume_error_ul": -0.861672,
+        "true_concentration_um": 250.491754
+      },
+      "T3": {
+        "measurements_ul": [
+          502.959678,
+          502.538467,
+          502.908
+        ],
+        "mean_volume_ul": 502.802048,
+        "volume_error_ul": 3.011102,
+        "measurement_error_ul": -0.209054,
+        "volume_sd_ul": 0.187571,
+        "estimated_concentration_um": 125.373292,
+        "estimated_concentration_error_fraction": 0.002986,
+        "concentration_error_fraction": 0.002569,
+        "true_volume_ul": 503.011102,
+        "target_volume_error_ul": 3.011102,
+        "true_concentration_um": 125.321186
+      },
+      "T4": {
+        "measurements_ul": [
+          998.288774,
+          998.584127,
+          999.126643
+        ],
+        "mean_volume_ul": 998.666515,
+        "volume_error_ul": -1.135005,
+        "measurement_error_ul": -0.198481,
+        "volume_sd_ul": 0.346984,
+        "estimated_concentration_um": 62.626821,
+        "estimated_concentration_error_fraction": 0.002029,
+        "concentration_error_fraction": 0.00183,
+        "true_volume_ul": 998.864995,
+        "target_volume_error_ul": -1.135005,
+        "true_concentration_um": 62.614377
+      }
+    },
+    "score": 100,
+    "base": 79.2825,
+    "worst_tube_margin_ul": 1.9888978814954044,
+    "O_fixed_margin_ul": 1.9888978814954044,
+    "recovery_success_rate": 1.0,
+    "penalties": []
+  },
+  {
+    "index": 4,
+    "seed": 14498453166626914332,
+    "metrics": {
+      "T1": {
+        "measurements_ul": [
+          499.29876,
+          500.973287,
+          499.578908
+        ],
+        "mean_volume_ul": 499.950318,
+        "volume_error_ul": 0.172519,
+        "measurement_error_ul": -0.222201,
+        "volume_sd_ul": 0.732334,
+        "estimated_concentration_um": 500.22538,
+        "estimated_concentration_error_fraction": 0.000451,
+        "concentration_error_fraction": 6e-06,
+        "true_volume_ul": 500.172519,
+        "target_volume_error_ul": 0.172519,
+        "true_concentration_um": 500.003156
+      },
+      "T2": {
+        "measurements_ul": [
+          503.352756,
+          503.781354,
+          501.925436
+        ],
+        "mean_volume_ul": 503.019848,
+        "volume_error_ul": 2.938362,
+        "measurement_error_ul": 0.081487,
+        "volume_sd_ul": 0.793401,
+        "estimated_concentration_um": 249.694896,
+        "estimated_concentration_error_fraction": 0.00122,
+        "concentration_error_fraction": 0.001059,
+        "true_volume_ul": 502.938362,
+        "target_volume_error_ul": 2.938362,
+        "true_concentration_um": 249.735352
+      },
+      "T3": {
+        "measurements_ul": [
+          497.581317,
+          496.665548,
+          497.968688
+        ],
+        "mean_volume_ul": 497.405184,
+        "volume_error_ul": -2.309998,
+        "measurement_error_ul": -0.284817,
+        "volume_sd_ul": 0.546389,
+        "estimated_concentration_um": 125.14849,
+        "estimated_concentration_error_fraction": 0.001188,
+        "concentration_error_fraction": 0.000615,
+        "true_volume_ul": 497.690002,
+        "target_volume_error_ul": -2.309998,
+        "true_concentration_um": 125.07687
+      },
+      "T4": {
+        "measurements_ul": [
+          1000.772548,
+          1000.893503,
+          1001.018677
+        ],
+        "mean_volume_ul": 1000.89491,
+        "volume_error_ul": 1.530115,
+        "measurement_error_ul": -0.635205,
+        "volume_sd_ul": 0.100487,
+        "estimated_concentration_um": 62.607467,
+        "estimated_concentration_error_fraction": 0.001719,
+        "concentration_error_fraction": 0.001084,
+        "true_volume_ul": 1001.530115,
+        "target_volume_error_ul": 1.530115,
+        "true_concentration_um": 62.567759
+      }
+    },
+    "score": 100,
+    "base": 90.9965,
+    "worst_tube_margin_ul": 2.0616384468074784,
+    "O_fixed_margin_ul": 2.0616384468074784,
+    "recovery_success_rate": 1.0,
+    "penalties": []
+  },
+  {
+    "index": 5,
+    "seed": 7634115100552309435,
+    "metrics": {
+      "T1": {
+        "measurements_ul": [
+          501.451752,
+          500.11925,
+          499.463529
+        ],
+        "mean_volume_ul": 500.344843,
+        "volume_error_ul": -0.488687,
+        "measurement_error_ul": 0.833531,
+        "volume_sd_ul": 0.827215,
+        "estimated_concentration_um": 499.093504,
+        "estimated_concentration_error_fraction": 0.001813,
+        "concentration_error_fraction": 0.000147,
+        "true_volume_ul": 499.511313,
+        "target_volume_error_ul": -0.488687,
+        "true_concentration_um": 499.926337
+      },
+      "T2": {
+        "measurements_ul": [
+          497.201014,
+          498.421245,
+          497.889409
+        ],
+        "mean_volume_ul": 497.837223,
+        "volume_error_ul": -1.704317,
+        "measurement_error_ul": -0.45846,
+        "volume_sd_ul": 0.499522,
+        "estimated_concentration_um": 250.221391,
+        "estimated_concentration_error_fraction": 0.000886,
+        "concentration_error_fraction": 3.5e-05,
+        "true_volume_ul": 498.295683,
+        "target_volume_error_ul": -1.704317,
+        "true_concentration_um": 249.991173
+      },
+      "T3": {
+        "measurements_ul": [
+          501.776631,
+          500.939407,
+          502.234864
+        ],
+        "mean_volume_ul": 501.650301,
+        "volume_error_ul": -0.349688,
+        "measurement_error_ul": 1.999989,
+        "volume_sd_ul": 0.536359,
+        "estimated_concentration_um": 124.433557,
+        "estimated_concentration_error_fraction": 0.004532,
+        "concentration_error_fraction": 0.000547,
+        "true_volume_ul": 499.650312,
+        "target_volume_error_ul": -0.349688,
+        "true_concentration_um": 124.931637
+      },
+      "T4": {
+        "measurements_ul": [
+          999.356264,
+          999.477823,
+          999.955691
+        ],
+        "mean_volume_ul": 999.596593,
+        "volume_error_ul": -0.580597,
+        "measurement_error_ul": 0.17719,
+        "volume_sd_ul": 0.258725,
+        "estimated_concentration_um": 62.603955,
+        "estimated_concentration_error_fraction": 0.001663,
+        "concentration_error_fraction": 0.001841,
+        "true_volume_ul": 999.419403,
+        "target_volume_error_ul": -0.580597,
+        "true_concentration_um": 62.615054
+      }
+    },
+    "score": 100,
+    "base": 93.2975,
+    "worst_tube_margin_ul": 3.295682621945957,
+    "O_fixed_margin_ul": 3.295682621945957,
+    "recovery_success_rate": 1.0,
+    "penalties": []
+  },
+  {
+    "index": 6,
+    "seed": 12403718406415149624,
+    "metrics": {
+      "T1": {
+        "measurements_ul": [
+          503.895732,
+          503.028666,
+          502.899317
+        ],
+        "mean_volume_ul": 503.274571,
+        "volume_error_ul": 2.720608,
+        "measurement_error_ul": 0.553964,
+        "volume_sd_ul": 0.44239,
+        "estimated_concentration_um": 500.052939,
+        "estimated_concentration_error_fraction": 0.000106,
+        "concentration_error_fraction": 0.001208,
+        "true_volume_ul": 502.720608,
+        "target_volume_error_ul": 2.720608,
+        "true_concentration_um": 500.603963
+      },
+      "T2": {
+        "measurements_ul": [
+          498.734752,
+          499.442088,
+          500.703419
+        ],
+        "mean_volume_ul": 499.626753,
+        "volume_error_ul": -0.386348,
+        "measurement_error_ul": 0.013102,
+        "volume_sd_ul": 0.814243,
+        "estimated_concentration_um": 249.871111,
+        "estimated_concentration_error_fraction": 0.000516,
+        "concentration_error_fraction": 0.000489,
+        "true_volume_ul": 499.613652,
+        "target_volume_error_ul": -0.386348,
+        "true_concentration_um": 249.877664
+      },
+      "T3": {
+        "measurements_ul": [
+          499.211904,
+          500.310036,
+          500.817012
+        ],
+        "mean_volume_ul": 500.112984,
+        "volume_error_ul": -0.682986,
+        "measurement_error_ul": 0.79597,
+        "volume_sd_ul": 0.669933,
+        "estimated_concentration_um": 124.863426,
+        "estimated_concentration_error_fraction": 0.001093,
+        "concentration_error_fraction": 0.0005,
+        "true_volume_ul": 499.317014,
+        "target_volume_error_ul": -0.682986,
+        "true_concentration_um": 125.062473
+      },
+      "T4": {
+        "measurements_ul": [
+          1001.245567,
+          999.991,
+          1001.575554
+        ],
+        "mean_volume_ul": 1000.937374,
+        "volume_error_ul": 1.197201,
+        "measurement_error_ul": -0.259827,
+        "volume_sd_ul": 0.682613,
+        "estimated_concentration_um": 62.351262,
+        "estimated_concentration_error_fraction": 0.00238,
+        "concentration_error_fraction": 0.002639,
+        "true_volume_ul": 1001.197201,
+        "target_volume_error_ul": 1.197201,
+        "true_concentration_um": 62.335081
+      }
+    },
+    "score": 100,
+    "base": 87.8349,
+    "worst_tube_margin_ul": 2.2793921311825898,
+    "O_fixed_margin_ul": 2.2793921311825898,
+    "recovery_success_rate": 1.0,
+    "penalties": []
+  },
+  {
+    "index": 7,
+    "seed": 1970340878492695903,
+    "metrics": {
+      "T1": {
+        "measurements_ul": [
+          503.709993,
+          502.499518,
+          505.457614
+        ],
+        "mean_volume_ul": 503.889042,
+        "volume_error_ul": 3.408587,
+        "measurement_error_ul": 0.480454,
+        "volume_sd_ul": 1.214256,
+        "estimated_concentration_um": 498.993582,
+        "estimated_concentration_error_fraction": 0.002013,
+        "concentration_error_fraction": 0.00106,
+        "true_volume_ul": 503.408587,
+        "target_volume_error_ul": 3.408587,
+        "true_concentration_um": 499.469822
+      },
+      "T2": {
+        "measurements_ul": [
+          501.11598,
+          498.880319,
+          498.877773
+        ],
+        "mean_volume_ul": 499.624691,
+        "volume_error_ul": -0.565107,
+        "measurement_error_ul": 0.189798,
+        "volume_sd_ul": 1.054501,
+        "estimated_concentration_um": 249.544784,
+        "estimated_concentration_error_fraction": 0.001821,
+        "concentration_error_fraction": 0.001442,
+        "true_volume_ul": 499.434893,
+        "target_volume_error_ul": -0.565107,
+        "true_concentration_um": 249.639618
+      },
+      "T3": {
+        "measurements_ul": [
+          499.002735,
+          501.160188,
+          498.216975
+        ],
+        "mean_volume_ul": 499.459966,
+        "volume_error_ul": -0.739334,
+        "measurement_error_ul": 0.199299,
+        "volume_sd_ul": 1.244299,
+        "estimated_concentration_um": 124.997018,
+        "estimated_concentration_error_fraction": 2.4e-05,
+        "concentration_error_fraction": 0.000375,
+        "true_volume_ul": 499.260666,
+        "target_volume_error_ul": -0.739334,
+        "true_concentration_um": 125.046916
+      },
+      "T4": {
+        "measurements_ul": [
+          1003.210454,
+          1001.303624,
+          1002.001293
+        ],
+        "mean_volume_ul": 1002.17179,
+        "volume_error_ul": 2.158706,
+        "measurement_error_ul": 0.013084,
+        "volume_sd_ul": 0.78774,
+        "estimated_concentration_um": 62.422722,
+        "estimated_concentration_error_fraction": 0.001236,
+        "concentration_error_fraction": 0.001223,
+        "true_volume_ul": 1002.158706,
+        "target_volume_error_ul": 2.158706,
+        "true_concentration_um": 62.423537
+      }
+    },
+    "score": 100,
+    "base": 88.3629,
+    "worst_tube_margin_ul": 1.5914125317000867,
+    "O_fixed_margin_ul": 1.5914125317000867,
+    "recovery_success_rate": 1.0,
+    "penalties": []
+  },
+  {
+    "index": 8,
+    "seed": 14677195771227786914,
+    "metrics": {
+      "T1": {
+        "measurements_ul": [
+          500.601435,
+          499.808287,
+          500.65981
+        ],
+        "mean_volume_ul": 500.356511,
+        "volume_error_ul": -0.541978,
+        "measurement_error_ul": 0.898489,
+        "volume_sd_ul": 0.388385,
+        "estimated_concentration_um": 499.356457,
+        "estimated_concentration_error_fraction": 0.001287,
+        "concentration_error_fraction": 0.00051,
+        "true_volume_ul": 499.458022,
+        "target_volume_error_ul": -0.541978,
+        "true_concentration_um": 500.254763
+      },
+      "T2": {
+        "measurements_ul": [
+          499.742197,
+          501.304182,
+          500.073818
+        ],
+        "mean_volume_ul": 500.373399,
+        "volume_error_ul": 0.309514,
+        "measurement_error_ul": 0.063885,
+        "volume_sd_ul": 0.671943,
+        "estimated_concentration_um": 250.530652,
+        "estimated_concentration_error_fraction": 0.002123,
+        "concentration_error_fraction": 0.002251,
+        "true_volume_ul": 500.309514,
+        "target_volume_error_ul": 0.309514,
+        "true_concentration_um": 250.562642
+      },
+      "T3": {
+        "measurements_ul": [
+          499.111596,
+          501.232132,
+          500.221932
+        ],
+        "mean_volume_ul": 500.188553,
+        "volume_error_ul": 0.341022,
+        "measurement_error_ul": -0.152468,
+        "volume_sd_ul": 0.866027,
+        "estimated_concentration_um": 125.253856,
+        "estimated_concentration_error_fraction": 0.002031,
+        "concentration_error_fraction": 0.001726,
+        "true_volume_ul": 500.341022,
+        "target_volume_error_ul": 0.341022,
+        "true_concentration_um": 125.215688
+      },
+      "T4": {
+        "measurements_ul": [
+          998.910335,
+          999.658119,
+          998.689583
+        ],
+        "mean_volume_ul": 999.086013,
+        "volume_error_ul": -1.425518,
+        "measurement_error_ul": 0.51153,
+        "volume_sd_ul": 0.414458,
+        "estimated_concentration_um": 62.429416,
+        "estimated_concentration_error_fraction": 0.001129,
+        "concentration_error_fraction": 0.000618,
+        "true_volume_ul": 998.574482,
+        "target_volume_error_ul": -1.425518,
+        "true_concentration_um": 62.461396
+      }
+    },
+    "score": 100,
+    "base": 88.4845,
+    "worst_tube_margin_ul": 3.5744820603079006,
+    "O_fixed_margin_ul": 3.5744820603079006,
+    "recovery_success_rate": 1.0,
+    "penalties": []
+  },
+  {
+    "index": 9,
+    "seed": 14646167064650594705,
+    "metrics": {
+      "T1": {
+        "measurements_ul": [
+          502.464621,
+          502.337167,
+          503.757144
+        ],
+        "mean_volume_ul": 502.852977,
+        "volume_error_ul": 2.009493,
+        "measurement_error_ul": 0.843484,
+        "volume_sd_ul": 0.641456,
+        "estimated_concentration_um": 499.245688,
+        "estimated_concentration_error_fraction": 0.001509,
+        "concentration_error_fraction": 0.000169,
+        "true_volume_ul": 502.009493,
+        "target_volume_error_ul": 2.009493,
+        "true_concentration_um": 500.084528
+      },
+      "T2": {
+        "measurements_ul": [
+          498.910324,
+          498.833819,
+          501.423702
+        ],
+        "mean_volume_ul": 499.722615,
+        "volume_error_ul": -0.744297,
+        "measurement_error_ul": 0.466912,
+        "volume_sd_ul": 1.203256,
+        "estimated_concentration_um": 249.566028,
+        "estimated_concentration_error_fraction": 0.001736,
+        "concentration_error_fraction": 0.000802,
+        "true_volume_ul": 499.255703,
+        "target_volume_error_ul": -0.744297,
+        "true_concentration_um": 249.799426
+      },
+      "T3": {
+        "measurements_ul": [
+          499.348872,
+          500.535667,
+          498.978975
+        ],
+        "mean_volume_ul": 499.621171,
+        "volume_error_ul": -0.226857,
+        "measurement_error_ul": -0.151971,
+        "volume_sd_ul": 0.664044,
+        "estimated_concentration_um": 125.2762,
+        "estimated_concentration_error_fraction": 0.00221,
+        "concentration_error_fraction": 0.001905,
+        "true_volume_ul": 499.773143,
+        "target_volume_error_ul": -0.226857,
+        "true_concentration_um": 125.238106
+      },
+      "T4": {
+        "measurements_ul": [
+          999.721228,
+          1001.339316,
+          1001.484736
+        ],
+        "mean_volume_ul": 1000.848427,
+        "volume_error_ul": 0.701288,
+        "measurement_error_ul": 0.147138,
+        "volume_sd_ul": 0.799258,
+        "estimated_concentration_um": 62.542472,
+        "estimated_concentration_error_fraction": 0.00068,
+        "concentration_error_fraction": 0.000827,
+        "true_volume_ul": 1000.701288,
+        "target_volume_error_ul": 0.701288,
+        "true_concentration_um": 62.551668
+      }
+    },
+    "score": 100,
+    "base": 90.7532,
+    "worst_tube_margin_ul": 2.9905069094461396,
+    "O_fixed_margin_ul": 2.9905069094461396,
+    "recovery_success_rate": 1.0,
+    "penalties": []
+  },
+  {
+    "index": 10,
+    "seed": 10791037948084579050,
+    "metrics": {
+      "T1": {
+        "measurements_ul": [
+          499.393354,
+          498.845223,
+          499.154711
+        ],
+        "mean_volume_ul": 499.131096,
+        "volume_error_ul": -0.322641,
+        "measurement_error_ul": -0.546263,
+        "volume_sd_ul": 0.224396,
+        "estimated_concentration_um": 500.201567,
+        "estimated_concentration_error_fraction": 0.000403,
+        "concentration_error_fraction": 0.000691,
+        "true_volume_ul": 499.677359,
+        "target_volume_error_ul": -0.322641,
+        "true_concentration_um": 499.654731
+      },
+      "T2": {
+        "measurements_ul": [
+          498.7983,
+          498.590269,
+          498.849444
+        ],
+        "mean_volume_ul": 498.746004,
+        "volume_error_ul": -1.208558,
+        "measurement_error_ul": -0.045438,
+        "volume_sd_ul": 0.112083,
+        "estimated_concentration_um": 250.264003,
+        "estimated_concentration_error_fraction": 0.001056,
+        "concentration_error_fraction": 0.000965,
+        "true_volume_ul": 498.791442,
+        "target_volume_error_ul": -1.208558,
+        "true_concentration_um": 250.241204
+      },
+      "T3": {
+        "measurements_ul": [
+          499.632827,
+          500.837718,
+          499.965929
+        ],
+        "mean_volume_ul": 500.145492,
+        "volume_error_ul": 0.156374,
+        "measurement_error_ul": -0.010882,
+        "volume_sd_ul": 0.508018,
+        "estimated_concentration_um": 125.222148,
+        "estimated_concentration_error_fraction": 0.001777,
+        "concentration_error_fraction": 0.001755,
+        "true_volume_ul": 500.156374,
+        "target_volume_error_ul": 0.156374,
+        "true_concentration_um": 125.219423
+      },
+      "T4": {
+        "measurements_ul": [
+          1000.819312,
+          1000.290421,
+          1000.913111
+        ],
+        "mean_volume_ul": 1000.674281,
+        "volume_error_ul": -0.12154,
+        "measurement_error_ul": 0.795821,
+        "volume_sd_ul": 0.274118,
+        "estimated_concentration_um": 62.671652,
+        "estimated_concentration_error_fraction": 0.002746,
+        "concentration_error_fraction": 0.003545,
+        "true_volume_ul": 999.87846,
+        "target_volume_error_ul": -0.12154,
+        "true_concentration_um": 62.721533
+      }
+    },
+    "score": 100,
+    "base": 85.1849,
+    "worst_tube_margin_ul": 3.791442192683803,
+    "O_fixed_margin_ul": 3.791442192683803,
+    "recovery_success_rate": 1.0,
+    "penalties": []
+  },
+  {
+    "index": 11,
+    "seed": 90601574869767568,
+    "metrics": {
+      "T1": {
+        "measurements_ul": [
+          500.402401,
+          500.030572,
+          500.720878
+        ],
+        "mean_volume_ul": 500.384617,
+        "volume_error_ul": -0.138555,
+        "measurement_error_ul": 0.523172,
+        "volume_sd_ul": 0.282097,
+        "estimated_concentration_um": 498.824171,
+        "estimated_concentration_error_fraction": 0.002352,
+        "concentration_error_fraction": 0.001307,
+        "true_volume_ul": 499.861445,
+        "target_volume_error_ul": -0.138555,
+        "true_concentration_um": 499.346257
+      },
+      "T2": {
+        "measurements_ul": [
+          500.668853,
+          501.81094,
+          499.406367
+        ],
+        "mean_volume_ul": 500.62872,
+        "volume_error_ul": 0.94586,
+        "measurement_error_ul": -0.31714,
+        "volume_sd_ul": 0.982073,
+        "estimated_concentration_um": 249.590651,
+        "estimated_concentration_error_fraction": 0.001637,
+        "concentration_error_fraction": 0.002269,
+        "true_volume_ul": 500.94586,
+        "target_volume_error_ul": 0.94586,
+        "true_concentration_um": 249.432639
+      },
+      "T3": {
+        "measurements_ul": [
+          502.227103,
+          503.24005,
+          498.528299
+        ],
+        "mean_volume_ul": 501.331817,
+        "volume_error_ul": 1.26894,
+        "measurement_error_ul": 0.062877,
+        "volume_sd_ul": 2.02506,
+        "estimated_concentration_um": 124.595697,
+        "estimated_concentration_error_fraction": 0.003234,
+        "concentration_error_fraction": 0.003109,
+        "true_volume_ul": 501.26894,
+        "target_volume_error_ul": 1.26894,
+        "true_concentration_um": 124.611326
+      },
+      "T4": {
+        "measurements_ul": [
+          998.241294,
+          999.32614,
+          1000.042728
+        ],
+        "mean_volume_ul": 999.203387,
+        "volume_error_ul": -0.385754,
+        "measurement_error_ul": -0.410859,
+        "volume_sd_ul": 0.740537,
+        "estimated_concentration_um": 62.220525,
+        "estimated_concentration_error_fraction": 0.004472,
+        "concentration_error_fraction": 0.004881,
+        "true_volume_ul": 999.614246,
+        "target_volume_error_ul": -0.385754,
+        "true_concentration_um": 62.194951
+      }
+    },
+    "score": 100,
+    "base": 75.4962,
+    "worst_tube_margin_ul": 3.7310596314194413,
+    "O_fixed_margin_ul": 3.7310596314194413,
+    "recovery_success_rate": 1.0,
+    "penalties": []
+  },
+  {
+    "index": 12,
+    "seed": 8978897134349998048,
+    "metrics": {
+      "T1": {
+        "measurements_ul": [
+          499.705256,
+          499.635324,
+          497.957201
+        ],
+        "mean_volume_ul": 499.09926,
+        "volume_error_ul": -1.013199,
+        "measurement_error_ul": 0.112459,
+        "volume_sd_ul": 0.808062,
+        "estimated_concentration_um": 500.446461,
+        "estimated_concentration_error_fraction": 0.000893,
+        "concentration_error_fraction": 0.001118,
+        "true_volume_ul": 498.986801,
+        "target_volume_error_ul": -1.013199,
+        "true_concentration_um": 500.559249
+      },
+      "T2": {
+        "measurements_ul": [
+          499.695937,
+          501.982519,
+          502.28098
+        ],
+        "mean_volume_ul": 501.319812,
+        "volume_error_ul": 1.21602,
+        "measurement_error_ul": 0.103792,
+        "volume_sd_ul": 1.1547,
+        "estimated_concentration_um": 249.836886,
+        "estimated_concentration_error_fraction": 0.000652,
+        "concentration_error_fraction": 0.000446,
+        "true_volume_ul": 501.21602,
+        "target_volume_error_ul": 1.21602,
+        "true_concentration_um": 249.888623
+      },
+      "T3": {
+        "measurements_ul": [
+          500.324092,
+          500.47167,
+          500.296639
+        ],
+        "mean_volume_ul": 500.364133,
+        "volume_error_ul": 0.053357,
+        "measurement_error_ul": 0.310776,
+        "volume_sd_ul": 0.076861,
+        "estimated_concentration_um": 124.958564,
+        "estimated_concentration_error_fraction": 0.000331,
+        "concentration_error_fraction": 0.00029,
+        "true_volume_ul": 500.053357,
+        "target_volume_error_ul": 0.053357,
+        "true_concentration_um": 125.036224
+      },
+      "T4": {
+        "measurements_ul": [
+          1000.781996,
+          1000.261019,
+          1000.388178
+        ],
+        "mean_volume_ul": 1000.477065,
+        "volume_error_ul": -0.693006,
+        "measurement_error_ul": 1.17007,
+        "volume_sd_ul": 0.22178,
+        "estimated_concentration_um": 62.405298,
+        "estimated_concentration_error_fraction": 0.001515,
+        "concentration_error_fraction": 0.000346,
+        "true_volume_ul": 999.306994,
+        "target_volume_error_ul": -0.693006,
+        "true_concentration_um": 62.478367
+      }
+    },
+    "score": 100,
+    "base": 94.1124,
+    "worst_tube_margin_ul": 3.7839801927921144,
+    "O_fixed_margin_ul": 3.7839801927921144,
+    "recovery_success_rate": 1.0,
+    "penalties": []
+  },
+  {
+    "index": 13,
+    "seed": 1760913775240957377,
+    "metrics": {
+      "T1": {
+        "measurements_ul": [
+          502.656647,
+          503.146451,
+          503.506556
+        ],
+        "mean_volume_ul": 503.103218,
+        "volume_error_ul": 2.277294,
+        "measurement_error_ul": 0.825923,
+        "volume_sd_ul": 0.348318,
+        "estimated_concentration_um": 500.109721,
+        "estimated_concentration_error_fraction": 0.000219,
+        "concentration_error_fraction": 0.001864,
+        "true_volume_ul": 502.277294,
+        "target_volume_error_ul": 2.277294,
+        "true_concentration_um": 500.93208
+      },
+      "T2": {
+        "measurements_ul": [
+          498.382394,
+          494.721359,
+          496.1314
+        ],
+        "mean_volume_ul": 496.411718,
+        "volume_error_ul": -4.007198,
+        "measurement_error_ul": 0.418916,
+        "volume_sd_ul": 1.507698,
+        "estimated_concentration_um": 249.957722,
+        "estimated_concentration_error_fraction": 0.000169,
+        "concentration_error_fraction": 0.000675,
+        "true_volume_ul": 495.992802,
+        "target_volume_error_ul": -4.007198,
+        "true_concentration_um": 250.168836
+      },
+      "T3": {
+        "measurements_ul": [
+          502.236151,
+          500.902783,
+          501.177253
+        ],
+        "mean_volume_ul": 501.438729,
+        "volume_error_ul": 1.700307,
+        "measurement_error_ul": -0.261578,
+        "volume_sd_ul": 0.574888,
+        "estimated_concentration_um": 125.300772,
+        "estimated_concentration_error_fraction": 0.002406,
+        "concentration_error_fraction": 0.001884,
+        "true_volume_ul": 501.700307,
+        "target_volume_error_ul": 1.700307,
+        "true_concentration_um": 125.235443
+      },
+      "T4": {
+        "measurements_ul": [
+          996.885211,
+          998.923687,
+          998.134191
+        ],
+        "mean_volume_ul": 997.98103,
+        "volume_error_ul": -2.358375,
+        "measurement_error_ul": 0.339405,
+        "volume_sd_ul": 0.839222,
+        "estimated_concentration_um": 62.634909,
+        "estimated_concentration_error_fraction": 0.002159,
+        "concentration_error_fraction": 0.002499,
+        "true_volume_ul": 997.641625,
+        "target_volume_error_ul": -2.358375,
+        "true_concentration_um": 62.656218
+      }
+    },
+    "score": 100,
+    "base": 80.9834,
+    "worst_tube_margin_ul": 0.9928024527037564,
+    "O_fixed_margin_ul": 0.9928024527037564,
+    "recovery_success_rate": 1.0,
+    "penalties": []
+  },
+  {
+    "index": 14,
+    "seed": 15809609885968176487,
+    "metrics": {
+      "T1": {
+        "measurements_ul": [
+          496.666833,
+          498.793508,
+          496.188169
+        ],
+        "mean_volume_ul": 497.21617,
+        "volume_error_ul": -2.782566,
+        "measurement_error_ul": -0.001264,
+        "volume_sd_ul": 1.132336,
+        "estimated_concentration_um": 500.971756,
+        "estimated_concentration_error_fraction": 0.001944,
+        "concentration_error_fraction": 0.001941,
+        "true_volume_ul": 497.217434,
+        "target_volume_error_ul": -2.782566,
+        "true_concentration_um": 500.970483
+      },
+      "T2": {
+        "measurements_ul": [
+          501.165262,
+          502.223419,
+          502.092234
+        ],
+        "mean_volume_ul": 501.826972,
+        "volume_error_ul": 2.060226,
+        "measurement_error_ul": -0.233254,
+        "volume_sd_ul": 0.470955,
+        "estimated_concentration_um": 250.771218,
+        "estimated_concentration_error_fraction": 0.003085,
+        "concentration_error_fraction": 0.002619,
+        "true_volume_ul": 502.060226,
+        "target_volume_error_ul": 2.060226,
+        "true_concentration_um": 250.654711
+      },
+      "T3": {
+        "measurements_ul": [
+          499.857086,
+          500.317525,
+          500.34798
+        ],
+        "mean_volume_ul": 500.174197,
+        "volume_error_ul": 0.335071,
+        "measurement_error_ul": -0.160875,
+        "volume_sd_ul": 0.224576,
+        "estimated_concentration_um": 125.254453,
+        "estimated_concentration_error_fraction": 0.002036,
+        "concentration_error_fraction": 0.001713,
+        "true_volume_ul": 500.335071,
+        "target_volume_error_ul": 0.335071,
+        "true_concentration_um": 125.21418
+      },
+      "T4": {
+        "measurements_ul": [
+          996.745225,
+          999.07769,
+          998.000493
+        ],
+        "mean_volume_ul": 997.941136,
+        "volume_error_ul": -1.8424,
+        "measurement_error_ul": -0.216464,
+        "volume_sd_ul": 0.953149,
+        "estimated_concentration_um": 62.635271,
+        "estimated_concentration_error_fraction": 0.002164,
+        "concentration_error_fraction": 0.001947,
+        "true_volume_ul": 998.1576,
+        "target_volume_error_ul": -1.8424,
+        "true_concentration_um": 62.621688
+      }
+    },
+    "score": 100,
+    "base": 80.0494,
+    "worst_tube_margin_ul": 2.2174337554270096,
+    "O_fixed_margin_ul": 2.2174337554270096,
+    "recovery_success_rate": 1.0,
+    "penalties": []
+  },
+  {
+    "index": 15,
+    "seed": 507125734390739520,
+    "metrics": {
+      "T1": {
+        "measurements_ul": [
+          500.361955,
+          500.393165,
+          500.294421
+        ],
+        "mean_volume_ul": 500.349847,
+        "volume_error_ul": -0.036946,
+        "measurement_error_ul": 0.386793,
+        "volume_sd_ul": 0.041211,
+        "estimated_concentration_um": 499.918148,
+        "estimated_concentration_error_fraction": 0.000164,
+        "concentration_error_fraction": 0.00061,
+        "true_volume_ul": 499.963054,
+        "target_volume_error_ul": -0.036946,
+        "true_concentration_um": 500.304906
+      },
+      "T2": {
+        "measurements_ul": [
+          496.842788,
+          500.462055,
+          497.398715
+        ],
+        "mean_volume_ul": 498.23452,
+        "volume_error_ul": -0.396693,
+        "measurement_error_ul": -1.368788,
+        "volume_sd_ul": 1.591372,
+        "estimated_concentration_um": 251.3061,
+        "estimated_concentration_error_fraction": 0.005224,
+        "concentration_error_fraction": 0.00247,
+        "true_volume_ul": 499.603307,
+        "target_volume_error_ul": -0.396693,
+        "true_concentration_um": 250.617584
+      },
+      "T3": {
+        "measurements_ul": [
+          497.680512,
+          497.95949,
+          499.453468
+        ],
+        "mean_volume_ul": 498.36449,
+        "volume_error_ul": -1.409878,
+        "measurement_error_ul": -0.225632,
+        "volume_sd_ul": 0.778401,
+        "estimated_concentration_um": 125.263285,
+        "estimated_concentration_error_fraction": 0.002106,
+        "concentration_error_fraction": 0.001653,
+        "true_volume_ul": 498.590122,
+        "target_volume_error_ul": -1.409878,
+        "true_concentration_um": 125.206598
+      },
+      "T4": {
+        "measurements_ul": [
+          1000.387752,
+          1000.899889,
+          999.862906
+        ],
+        "mean_volume_ul": 1000.383516,
+        "volume_error_ul": 0.420524,
+        "measurement_error_ul": -0.037009,
+        "volume_sd_ul": 0.423357,
+        "estimated_concentration_um": 62.672503,
+        "estimated_concentration_error_fraction": 0.00276,
+        "concentration_error_fraction": 0.002723,
+        "true_volume_ul": 1000.420524,
+        "target_volume_error_ul": 0.420524,
+        "true_concentration_um": 62.670184
+      }
+    },
+    "score": 100,
+    "base": 83.9562,
+    "worst_tube_margin_ul": 3.590122446384214,
+    "O_fixed_margin_ul": 3.590122446384214,
+    "recovery_success_rate": 1.0,
+    "penalties": []
+  },
+  {
+    "index": 16,
+    "seed": 2332468756046917432,
+    "metrics": {
+      "T1": {
+        "measurements_ul": [
+          504.416471,
+          500.883589,
+          501.657022
+        ],
+        "mean_volume_ul": 502.319027,
+        "volume_error_ul": 2.276456,
+        "measurement_error_ul": 0.042571,
+        "volume_sd_ul": 1.516356,
+        "estimated_concentration_um": 501.195755,
+        "estimated_concentration_error_fraction": 0.002392,
+        "concentration_error_fraction": 0.002476,
+        "true_volume_ul": 502.276456,
+        "target_volume_error_ul": 2.276456,
+        "true_concentration_um": 501.238235
+      },
+      "T2": {
+        "measurements_ul": [
+          500.105749,
+          500.68841,
+          500.427514
+        ],
+        "mean_volume_ul": 500.407224,
+        "volume_error_ul": -0.452373,
+        "measurement_error_ul": 0.859597,
+        "volume_sd_ul": 0.238302,
+        "estimated_concentration_um": 249.609596,
+        "estimated_concentration_error_fraction": 0.001562,
+        "concentration_error_fraction": 0.000156,
+        "true_volume_ul": 499.547627,
+        "target_volume_error_ul": -0.452373,
+        "true_concentration_um": 250.039112
+      },
+      "T3": {
+        "measurements_ul": [
+          499.498955,
+          501.360402,
+          500.532863
+        ],
+        "mean_volume_ul": 500.464073,
+        "volume_error_ul": 0.262278,
+        "measurement_error_ul": 0.201795,
+        "volume_sd_ul": 0.761488,
+        "estimated_concentration_um": 124.93793,
+        "estimated_concentration_error_fraction": 0.000497,
+        "concentration_error_fraction": 9.3e-05,
+        "true_volume_ul": 500.262278,
+        "target_volume_error_ul": 0.262278,
+        "true_concentration_um": 124.988327
+      },
+      "T4": {
+        "measurements_ul": [
+          1000.355402,
+          1001.799255,
+          999.330102
+        ],
+        "mean_volume_ul": 1000.49492,
+        "volume_error_ul": 0.233955,
+        "measurement_error_ul": 0.260964,
+        "volume_sd_ul": 1.012844,
+        "estimated_concentration_um": 62.510458,
+        "estimated_concentration_error_fraction": 0.000167,
+        "concentration_error_fraction": 0.000428,
+        "true_volume_ul": 1000.233955,
+        "target_volume_error_ul": 0.233955,
+        "true_concentration_um": 62.526767
+      }
+    },
+    "score": 100,
+    "base": 92.0783,
+    "worst_tube_margin_ul": 2.7235440485794697,
+    "O_fixed_margin_ul": 2.7235440485794697,
+    "recovery_success_rate": 1.0,
+    "penalties": []
+  },
+  {
+    "index": 17,
+    "seed": 16943058917939725327,
+    "metrics": {
+      "T1": {
+        "measurements_ul": [
+          497.294353,
+          498.060396,
+          496.582943
+        ],
+        "mean_volume_ul": 497.312564,
+        "volume_error_ul": -2.083075,
+        "measurement_error_ul": -0.604361,
+        "volume_sd_ul": 0.603305,
+        "estimated_concentration_um": 501.748142,
+        "estimated_concentration_error_fraction": 0.003496,
+        "concentration_error_fraction": 0.002278,
+        "true_volume_ul": 497.916925,
+        "target_volume_error_ul": -2.083075,
+        "true_concentration_um": 501.139131
+      },
+      "T2": {
+        "measurements_ul": [
+          499.558474,
+          499.265973,
+          498.903914
+        ],
+        "mean_volume_ul": 499.242787,
+        "volume_error_ul": 0.385309,
+        "measurement_error_ul": -1.142522,
+        "volume_sd_ul": 0.267725,
+        "estimated_concentration_um": 251.699872,
+        "estimated_concentration_error_fraction": 0.006799,
+        "concentration_error_fraction": 0.004501,
+        "true_volume_ul": 500.385309,
+        "target_volume_error_ul": 0.385309,
+        "true_concentration_um": 251.125169
+      },
+      "T3": {
+        "measurements_ul": [
+          502.135952,
+          501.019623,
+          502.294548
+        ],
+        "mean_volume_ul": 501.816708,
+        "volume_error_ul": 0.199301,
+        "measurement_error_ul": 1.617406,
+        "volume_sd_ul": 0.567331,
+        "estimated_concentration_um": 125.323058,
+        "estimated_concentration_error_fraction": 0.002584,
+        "concentration_error_fraction": 0.005826,
+        "true_volume_ul": 500.199301,
+        "target_volume_error_ul": 0.199301,
+        "true_concentration_um": 125.728293
+      },
+      "T4": {
+        "measurements_ul": [
+          1001.617441,
+          998.738954,
+          998.106423
+        ],
+        "mean_volume_ul": 999.487606,
+        "volume_error_ul": -0.028602,
+        "measurement_error_ul": -0.483792,
+        "volume_sd_ul": 1.527999,
+        "estimated_concentration_um": 62.796034,
+        "estimated_concentration_error_fraction": 0.004737,
+        "concentration_error_fraction": 0.00425,
+        "true_volume_ul": 999.971398,
+        "target_volume_error_ul": -0.028602,
+        "true_concentration_um": 62.765653
+      }
+    },
+    "score": 100,
+    "base": 64.9404,
+    "worst_tube_margin_ul": 2.9169249474405774,
+    "O_fixed_margin_ul": 2.9169249474405774,
+    "recovery_success_rate": 1.0,
+    "penalties": []
+  },
+  {
+    "index": 18,
+    "seed": 13531562547539910637,
+    "metrics": {
+      "T1": {
+        "measurements_ul": [
+          498.982807,
+          500.139369,
+          497.117399
+        ],
+        "mean_volume_ul": 498.746525,
+        "volume_error_ul": -1.996079,
+        "measurement_error_ul": 0.742604,
+        "volume_sd_ul": 1.244976,
+        "estimated_concentration_um": 498.836851,
+        "estimated_concentration_error_fraction": 0.002326,
+        "concentration_error_fraction": 0.000839,
+        "true_volume_ul": 498.003921,
+        "target_volume_error_ul": -1.996079,
+        "true_concentration_um": 499.580697
+      },
+      "T2": {
+        "measurements_ul": [
+          497.288266,
+          498.010644,
+          495.664632
+        ],
+        "mean_volume_ul": 496.987848,
+        "volume_error_ul": -2.07111,
+        "measurement_error_ul": -0.941043,
+        "volume_sd_ul": 0.981031,
+        "estimated_concentration_um": 250.618765,
+        "estimated_concentration_error_fraction": 0.002475,
+        "concentration_error_fraction": 0.00058,
+        "true_volume_ul": 497.92889,
+        "target_volume_error_ul": -2.07111,
+        "true_concentration_um": 250.145117
+      },
+      "T3": {
+        "measurements_ul": [
+          501.428689,
+          503.46705,
+          502.088435
+        ],
+        "mean_volume_ul": 502.328058,
+        "volume_error_ul": 2.068446,
+        "measurement_error_ul": 0.259612,
+        "volume_sd_ul": 0.849232,
+        "estimated_concentration_um": 125.227645,
+        "estimated_concentration_error_fraction": 0.001821,
+        "concentration_error_fraction": 0.002339,
+        "true_volume_ul": 502.068446,
+        "target_volume_error_ul": 2.068446,
+        "true_concentration_um": 125.292398
+      },
+      "T4": {
+        "measurements_ul": [
+          995.267426,
+          996.491646,
+          996.047703
+        ],
+        "mean_volume_ul": 995.935591,
+        "volume_error_ul": -3.585606,
+        "measurement_error_ul": -0.478803,
+        "volume_sd_ul": 0.506034,
+        "estimated_concentration_um": 62.675993,
+        "estimated_concentration_error_fraction": 0.002816,
+        "concentration_error_fraction": 0.002334,
+        "true_volume_ul": 996.414394,
+        "target_volume_error_ul": -3.585606,
+        "true_concentration_um": 62.645875
+      }
+    },
+    "score": 100,
+    "base": 82.9548,
+    "worst_tube_margin_ul": 1.4143942670243632,
+    "O_fixed_margin_ul": 1.4143942670243632,
+    "recovery_success_rate": 1.0,
+    "penalties": []
+  },
+  {
+    "index": 19,
+    "seed": 17780038897892752450,
+    "metrics": {
+      "T1": {
+        "measurements_ul": [
+          500.79176,
+          499.382657,
+          501.20496
+        ],
+        "mean_volume_ul": 500.459793,
+        "volume_error_ul": 0.995452,
+        "measurement_error_ul": -0.535659,
+        "volume_sd_ul": 0.780106,
+        "estimated_concentration_um": 500.381999,
+        "estimated_concentration_error_fraction": 0.000764,
+        "concentration_error_fraction": 0.000306,
+        "true_volume_ul": 500.995452,
+        "target_volume_error_ul": 0.995452,
+        "true_concentration_um": 499.846995
+      },
+      "T2": {
+        "measurements_ul": [
+          500.376032,
+          500.055401,
+          499.497835
+        ],
+        "mean_volume_ul": 499.976423,
+        "volume_error_ul": -0.593206,
+        "measurement_error_ul": 0.569628,
+        "volume_sd_ul": 0.362846,
+        "estimated_concentration_um": 249.471978,
+        "estimated_concentration_error_fraction": 0.002112,
+        "concentration_error_fraction": 0.000974,
+        "true_volume_ul": 499.406794,
+        "target_volume_error_ul": -0.593206,
+        "true_concentration_um": 249.756528
+      },
+      "T3": {
+        "measurements_ul": [
+          500.315009,
+          499.469621,
+          499.820194
+        ],
+        "mean_volume_ul": 499.868275,
+        "volume_error_ul": -1.277336,
+        "measurement_error_ul": 1.145611,
+        "volume_sd_ul": 0.346799,
+        "estimated_concentration_um": 124.506229,
+        "estimated_concentration_error_fraction": 0.00395,
+        "concentration_error_fraction": 0.001662,
+        "true_volume_ul": 498.722664,
+        "target_volume_error_ul": -1.277336,
+        "true_concentration_um": 124.792231
+      },
+      "T4": {
+        "measurements_ul": [
+          1000.899713,
+          1000.362693,
+          999.166354
+        ],
+        "mean_volume_ul": 1000.14292,
+        "volume_error_ul": 0.661824,
+        "measurement_error_ul": -0.518904,
+        "volume_sd_ul": 0.724504,
+        "estimated_concentration_um": 62.399763,
+        "estimated_concentration_error_fraction": 0.001604,
+        "concentration_error_fraction": 0.002122,
+        "true_volume_ul": 1000.661824,
+        "target_volume_error_ul": 0.661824,
+        "true_concentration_um": 62.367405
+      }
+    },
+    "score": 100,
+    "base": 88.109,
+    "worst_tube_margin_ul": 3.72266409848595,
+    "O_fixed_margin_ul": 3.72266409848595,
+    "recovery_success_rate": 1.0,
+    "penalties": []
+  },
+  {
+    "index": 20,
+    "seed": 15807372509553828851,
+    "metrics": {
+      "T1": {
+        "measurements_ul": [
+          496.655004,
+          499.241532,
+          499.431842
+        ],
+        "mean_volume_ul": 498.442793,
+        "volume_error_ul": -1.663881,
+        "measurement_error_ul": 0.106674,
+        "volume_sd_ul": 1.266543,
+        "estimated_concentration_um": 499.60428,
+        "estimated_concentration_error_fraction": 0.000791,
+        "concentration_error_fraction": 0.000578,
+        "true_volume_ul": 498.336119,
+        "target_volume_error_ul": -1.663881,
+        "true_concentration_um": 499.711226
+      },
+      "T2": {
+        "measurements_ul": [
+          499.027161,
+          499.990345,
+          500.657134
+        ],
+        "mean_volume_ul": 499.891547,
+        "volume_error_ul": 0.017981,
+        "measurement_error_ul": -0.126435,
+        "volume_sd_ul": 0.669091,
+        "estimated_concentration_um": 250.369089,
+        "estimated_concentration_error_fraction": 0.001476,
+        "concentration_error_fraction": 0.001223,
+        "true_volume_ul": 500.017981,
+        "target_volume_error_ul": 0.017981,
+        "true_concentration_um": 250.305781
+      },
+      "T3": {
+        "measurements_ul": [
+          498.385478,
+          498.346884,
+          499.115688
+        ],
+        "mean_volume_ul": 498.616016,
+        "volume_error_ul": -0.885929,
+        "measurement_error_ul": -0.498055,
+        "volume_sd_ul": 0.353672,
+        "estimated_concentration_um": 125.527476,
+        "estimated_concentration_error_fraction": 0.00422,
+        "concentration_error_fraction": 0.003218,
+        "true_volume_ul": 499.114071,
+        "target_volume_error_ul": -0.885929,
+        "true_concentration_um": 125.402215
+      },
+      "T4": {
+        "measurements_ul": [
+          1001.525949,
+          1001.079811,
+          1001.194299
+        ],
+        "mean_volume_ul": 1001.266686,
+        "volume_error_ul": 1.484696,
+        "measurement_error_ul": -0.21801,
+        "volume_sd_ul": 0.189191,
+        "estimated_concentration_um": 62.735858,
+        "estimated_concentration_error_fraction": 0.003774,
+        "concentration_error_fraction": 0.003555,
+        "true_volume_ul": 1001.484696,
+        "target_volume_error_ul": 1.484696,
+        "true_concentration_um": 62.722201
+      }
+    },
+    "score": 100,
+    "base": 80.8266,
+    "worst_tube_margin_ul": 3.3361188544705556,
+    "O_fixed_margin_ul": 3.3361188544705556,
+    "recovery_success_rate": 1.0,
+    "penalties": []
+  },
+  {
+    "index": 21,
+    "seed": 9943823154776695845,
+    "metrics": {
+      "T1": {
+        "measurements_ul": [
+          499.120018,
+          499.882483,
+          499.840174
+        ],
+        "mean_volume_ul": 499.614225,
+        "volume_error_ul": -0.687884,
+        "measurement_error_ul": 0.30211,
+        "volume_sd_ul": 0.349884,
+        "estimated_concentration_um": 499.931825,
+        "estimated_concentration_error_fraction": 0.000136,
+        "concentration_error_fraction": 0.000469,
+        "true_volume_ul": 499.312116,
+        "target_volume_error_ul": -0.687884,
+        "true_concentration_um": 500.23431
+      },
+      "T2": {
+        "measurements_ul": [
+          498.130061,
+          499.721524,
+          498.844303
+        ],
+        "mean_volume_ul": 498.89863,
+        "volume_error_ul": -1.7701,
+        "measurement_error_ul": 0.668729,
+        "volume_sd_ul": 0.650847,
+        "estimated_concentration_um": 250.006712,
+        "estimated_concentration_error_fraction": 2.7e-05,
+        "concentration_error_fraction": 0.001369,
+        "true_volume_ul": 498.2299,
+        "target_volume_error_ul": -1.7701,
+        "true_concentration_um": 250.342274
+      },
+      "T3": {
+        "measurements_ul": [
+          498.394307,
+          496.720743,
+          497.677168
+        ],
+        "mean_volume_ul": 497.597406,
+        "volume_error_ul": -1.946369,
+        "measurement_error_ul": -0.456226,
+        "volume_sd_ul": 0.685554,
+        "estimated_concentration_um": 125.593356,
+        "estimated_concentration_error_fraction": 0.004747,
+        "concentration_error_fraction": 0.003826,
+        "true_volume_ul": 498.053631,
+        "target_volume_error_ul": -1.946369,
+        "true_concentration_um": 125.47831
+      },
+      "T4": {
+        "measurements_ul": [
+          1002.38768,
+          1002.359558,
+          1004.131622
+        ],
+        "mean_volume_ul": 1002.95962,
+        "volume_error_ul": 2.404933,
+        "measurement_error_ul": 0.554687,
+        "volume_sd_ul": 0.82881,
+        "estimated_concentration_um": 62.804164,
+        "estimated_concentration_error_fraction": 0.004867,
+        "concentration_error_fraction": 0.005423,
+        "true_volume_ul": 1002.404933,
+        "target_volume_error_ul": 2.404933,
+        "true_concentration_um": 62.838917
+      }
+    },
+    "score": 100,
+    "base": 74.4216,
+    "worst_tube_margin_ul": 2.595067217517453,
+    "O_fixed_margin_ul": 2.595067217517453,
+    "recovery_success_rate": 1.0,
+    "penalties": []
+  },
+  {
+    "index": 22,
+    "seed": 229781492626395046,
+    "metrics": {
+      "T1": {
+        "measurements_ul": [
+          498.252046,
+          499.690423,
+          498.768721
+        ],
+        "mean_volume_ul": 498.90373,
+        "volume_error_ul": -0.406286,
+        "measurement_error_ul": -0.689984,
+        "volume_sd_ul": 0.594925,
+        "estimated_concentration_um": 500.762943,
+        "estimated_concentration_error_fraction": 0.001526,
+        "concentration_error_fraction": 0.000143,
+        "true_volume_ul": 499.593714,
+        "target_volume_error_ul": -0.406286,
+        "true_concentration_um": 500.071344
+      },
+      "T2": {
+        "measurements_ul": [
+          502.748314,
+          504.061749,
+          501.740284
+        ],
+        "mean_volume_ul": 502.850116,
+        "volume_error_ul": 2.747053,
+        "measurement_error_ul": 0.103063,
+        "volume_sd_ul": 0.950464,
+        "estimated_concentration_um": 249.748367,
+        "estimated_concentration_error_fraction": 0.001007,
+        "concentration_error_fraction": 0.000802,
+        "true_volume_ul": 502.747053,
+        "target_volume_error_ul": 2.747053,
+        "true_concentration_um": 249.799565
+      },
+      "T3": {
+        "measurements_ul": [
+          496.87435,
+          497.404159,
+          497.571131
+        ],
+        "mean_volume_ul": 497.283213,
+        "volume_error_ul": -1.907653,
+        "measurement_error_ul": -0.809134,
+        "volume_sd_ul": 0.297038,
+        "estimated_concentration_um": 124.96323,
+        "estimated_concentration_error_fraction": 0.000294,
+        "concentration_error_fraction": 0.001918,
+        "true_volume_ul": 498.092347,
+        "target_volume_error_ul": -1.907653,
+        "true_concentration_um": 124.760232
+      },
+      "T4": {
+        "measurements_ul": [
+          1003.624427,
+          1001.898325,
+          1001.928992
+        ],
+        "mean_volume_ul": 1002.483915,
+        "volume_error_ul": 1.614712,
+        "measurement_error_ul": 0.869203,
+        "volume_sd_ul": 0.806561,
+        "estimated_concentration_um": 62.443228,
+        "estimated_concentration_error_fraction": 0.000908,
+        "concentration_error_fraction": 4.1e-05,
+        "true_volume_ul": 1001.614712,
+        "target_volume_error_ul": 1.614712,
+        "true_concentration_um": 62.497416
+      }
+    },
+    "score": 100,
+    "base": 90.8543,
+    "worst_tube_margin_ul": 2.2529473319865474,
+    "O_fixed_margin_ul": 2.2529473319865474,
+    "recovery_success_rate": 1.0,
+    "penalties": []
+  },
+  {
+    "index": 23,
+    "seed": 12804345839291890585,
+    "metrics": {
+      "T1": {
+        "measurements_ul": [
+          503.195187,
+          502.333227,
+          503.200171
+        ],
+        "mean_volume_ul": 502.909529,
+        "volume_error_ul": 2.572629,
+        "measurement_error_ul": 0.336899,
+        "volume_sd_ul": 0.407512,
+        "estimated_concentration_um": 499.722118,
+        "estimated_concentration_error_fraction": 0.000556,
+        "concentration_error_fraction": 0.000114,
+        "true_volume_ul": 502.572629,
+        "target_volume_error_ul": 2.572629,
+        "true_concentration_um": 500.057106
+      },
+      "T2": {
+        "measurements_ul": [
+          498.359311,
+          497.302089,
+          498.796471
+        ],
+        "mean_volume_ul": 498.152624,
+        "volume_error_ul": -1.115019,
+        "measurement_error_ul": -0.732358,
+        "volume_sd_ul": 0.62734,
+        "estimated_concentration_um": 250.382011,
+        "estimated_concentration_error_fraction": 0.001528,
+        "concentration_error_fraction": 5.8e-05,
+        "true_volume_ul": 498.884981,
+        "target_volume_error_ul": -1.115019,
+        "true_concentration_um": 250.014453
+      },
+      "T3": {
+        "measurements_ul": [
+          501.37256,
+          498.757452,
+          500.025635
+        ],
+        "mean_volume_ul": 500.051882,
+        "volume_error_ul": 0.392976,
+        "measurement_error_ul": -0.341094,
+        "volume_sd_ul": 1.067775,
+        "estimated_concentration_um": 124.737967,
+        "estimated_concentration_error_fraction": 0.002096,
+        "concentration_error_fraction": 0.002776,
+        "true_volume_ul": 500.392976,
+        "target_volume_error_ul": 0.392976,
+        "true_concentration_um": 124.652939
+      },
+      "T4": {
+        "measurements_ul": [
+          1000.073803,
+          1000.402369,
+          999.012636
+        ],
+        "mean_volume_ul": 999.829603,
+        "volume_error_ul": 0.777569,
+        "measurement_error_ul": -0.947967,
+        "volume_sd_ul": 0.593052,
+        "estimated_concentration_um": 62.284498,
+        "estimated_concentration_error_fraction": 0.003448,
+        "concentration_error_fraction": 0.004392,
+        "true_volume_ul": 1000.777569,
+        "target_volume_error_ul": 0.777569,
+        "true_concentration_um": 62.2255
+      }
+    },
+    "score": 100,
+    "base": 82.8899,
+    "worst_tube_margin_ul": 2.42737070037208,
+    "O_fixed_margin_ul": 2.42737070037208,
+    "recovery_success_rate": 1.0,
+    "penalties": []
+  },
+  {
+    "index": 24,
+    "seed": 11235773867175845997,
+    "metrics": {
+      "T1": {
+        "measurements_ul": [
+          501.601924,
+          501.020433,
+          502.197975
+        ],
+        "mean_volume_ul": 501.606777,
+        "volume_error_ul": 1.688897,
+        "measurement_error_ul": -0.082119,
+        "volume_sd_ul": 0.480742,
+        "estimated_concentration_um": 499.499959,
+        "estimated_concentration_error_fraction": 0.001,
+        "concentration_error_fraction": 0.001164,
+        "true_volume_ul": 501.688897,
+        "target_volume_error_ul": 1.688897,
+        "true_concentration_um": 499.418198
+      },
+      "T2": {
+        "measurements_ul": [
+          498.979463,
+          497.820502,
+          499.757159
+        ],
+        "mean_volume_ul": 498.852374,
+        "volume_error_ul": -1.199239,
+        "measurement_error_ul": 0.051614,
+        "volume_sd_ul": 0.795728,
+        "estimated_concentration_um": 249.329193,
+        "estimated_concentration_error_fraction": 0.002683,
+        "concentration_error_fraction": 0.00258,
+        "true_volume_ul": 498.800761,
+        "target_volume_error_ul": -1.199239,
+        "true_concentration_um": 249.354992
+      },
+      "T3": {
+        "measurements_ul": [
+          501.486282,
+          499.887932,
+          501.61147
+        ],
+        "mean_volume_ul": 500.995228,
+        "volume_error_ul": 1.327003,
+        "measurement_error_ul": -0.331775,
+        "volume_sd_ul": 0.784643,
+        "estimated_concentration_um": 124.513478,
+        "estimated_concentration_error_fraction": 0.003892,
+        "concentration_error_fraction": 0.004551,
+        "true_volume_ul": 501.327003,
+        "target_volume_error_ul": 1.327003,
+        "true_concentration_um": 124.431075
+      },
+      "T4": {
+        "measurements_ul": [
+          1002.366301,
+          1003.030758,
+          1004.288676
+        ],
+        "mean_volume_ul": 1003.228578,
+        "volume_error_ul": 2.405814,
+        "measurement_error_ul": 0.822764,
+        "volume_sd_ul": 0.797175,
+        "estimated_concentration_um": 62.012911,
+        "estimated_concentration_error_fraction": 0.007793,
+        "concentration_error_fraction": 0.006979,
+        "true_volume_ul": 1002.405814,
+        "target_volume_error_ul": 2.405814,
+        "true_concentration_um": 62.06381
+      }
+    },
+    "score": 100,
+    "base": 66.1414,
+    "worst_tube_margin_ul": 2.5941864035586377,
+    "O_fixed_margin_ul": 2.5941864035586377,
+    "recovery_success_rate": 1.0,
+    "penalties": []
+  },
+  {
+    "index": 25,
+    "seed": 18228398041040783746,
+    "metrics": {
+      "T1": {
+        "measurements_ul": [
+          503.36034,
+          502.514487,
+          502.271468
+        ],
+        "mean_volume_ul": 502.715432,
+        "volume_error_ul": 2.994497,
+        "measurement_error_ul": -0.279065,
+        "volume_sd_ul": 0.466687,
+        "estimated_concentration_um": 501.192038,
+        "estimated_concentration_error_fraction": 0.002384,
+        "concentration_error_fraction": 0.001828,
+        "true_volume_ul": 502.994497,
+        "target_volume_error_ul": 2.994497,
+        "true_concentration_um": 500.913973
+      },
+      "T2": {
+        "measurements_ul": [
+          500.097436,
+          497.932391,
+          498.823873
+        ],
+        "mean_volume_ul": 498.951233,
+        "volume_error_ul": -0.75193,
+        "measurement_error_ul": -0.296837,
+        "volume_sd_ul": 0.888452,
+        "estimated_concentration_um": 250.207346,
+        "estimated_concentration_error_fraction": 0.000829,
+        "concentration_error_fraction": 0.000234,
+        "true_volume_ul": 499.24807,
+        "target_volume_error_ul": -0.75193,
+        "true_concentration_um": 250.05858
+      },
+      "T3": {
+        "measurements_ul": [
+          500.926575,
+          499.803916,
+          501.280206
+        ],
+        "mean_volume_ul": 500.670232,
+        "volume_error_ul": 0.466488,
+        "measurement_error_ul": 0.203744,
+        "volume_sd_ul": 0.62936,
+        "estimated_concentration_um": 125.080787,
+        "estimated_concentration_error_fraction": 0.000646,
+        "concentration_error_fraction": 0.001054,
+        "true_volume_ul": 500.466488,
+        "target_volume_error_ul": 0.466488,
+        "true_concentration_um": 125.131709
+      },
+      "T4": {
+        "measurements_ul": [
+          1000.55054,
+          999.674095,
+          1000.487047
+        ],
+        "mean_volume_ul": 1000.237227,
+        "volume_error_ul": 0.648284,
+        "measurement_error_ul": -0.411056,
+        "volume_sd_ul": 0.399037,
+        "estimated_concentration_um": 62.510194,
+        "estimated_concentration_error_fraction": 0.000163,
+        "concentration_error_fraction": 0.000248,
+        "true_volume_ul": 1000.648284,
+        "target_volume_error_ul": 0.648284,
+        "true_concentration_um": 62.484515
+      }
+    },
+    "score": 100,
+    "base": 90.842,
+    "worst_tube_margin_ul": 2.0055031498046105,
+    "O_fixed_margin_ul": 2.0055031498046105,
+    "recovery_success_rate": 1.0,
+    "penalties": []
+  },
+  {
+    "index": 26,
+    "seed": 5566395306508245649,
+    "metrics": {
+      "T1": {
+        "measurements_ul": [
+          501.766529,
+          500.663399,
+          500.989982
+        ],
+        "mean_volume_ul": 501.13997,
+        "volume_error_ul": 0.478294,
+        "measurement_error_ul": 0.661676,
+        "volume_sd_ul": 0.462671,
+        "estimated_concentration_um": 499.460705,
+        "estimated_concentration_error_fraction": 0.001079,
+        "concentration_error_fraction": 0.000242,
+        "true_volume_ul": 500.478294,
+        "target_volume_error_ul": 0.478294,
+        "true_concentration_um": 500.121036
+      },
+      "T2": {
+        "measurements_ul": [
+          499.404414,
+          499.731101,
+          501.11036
+        ],
+        "mean_volume_ul": 500.081958,
+        "volume_error_ul": 0.100594,
+        "measurement_error_ul": -0.018635,
+        "volume_sd_ul": 0.739319,
+        "estimated_concentration_um": 250.401782,
+        "estimated_concentration_error_fraction": 0.001607,
+        "concentration_error_fraction": 0.00157,
+        "true_volume_ul": 500.100594,
+        "target_volume_error_ul": 0.100594,
+        "true_concentration_um": 250.392451
+      },
+      "T3": {
+        "measurements_ul": [
+          498.165945,
+          500.298528,
+          496.44387
+        ],
+        "mean_volume_ul": 498.302781,
+        "volume_error_ul": -1.073737,
+        "measurement_error_ul": -0.623482,
+        "volume_sd_ul": 1.576629,
+        "estimated_concentration_um": 125.233193,
+        "estimated_concentration_error_fraction": 0.001866,
+        "concentration_error_fraction": 0.000614,
+        "true_volume_ul": 498.926263,
+        "target_volume_error_ul": -1.073737,
+        "true_concentration_um": 125.076695
+      },
+      "T4": {
+        "measurements_ul": [
+          999.858538,
+          999.689004,
+          1000.120317
+        ],
+        "mean_volume_ul": 999.889286,
+        "volume_error_ul": -0.364304,
+        "measurement_error_ul": 0.253591,
+        "volume_sd_ul": 0.17742,
+        "estimated_concentration_um": 62.450217,
+        "estimated_concentration_error_fraction": 0.000797,
+        "concentration_error_fraction": 0.000543,
+        "true_volume_ul": 999.635696,
+        "target_volume_error_ul": -0.364304,
+        "true_concentration_um": 62.46606
+      }
+    },
+    "score": 100,
+    "base": 93.0546,
+    "worst_tube_margin_ul": 3.926263040711774,
+    "O_fixed_margin_ul": 3.926263040711774,
+    "recovery_success_rate": 1.0,
+    "penalties": []
+  },
+  {
+    "index": 27,
+    "seed": 10541770540651121713,
+    "metrics": {
+      "T1": {
+        "measurements_ul": [
+          498.450375,
+          498.917331,
+          498.023835
+        ],
+        "mean_volume_ul": 498.463847,
+        "volume_error_ul": -1.977397,
+        "measurement_error_ul": 0.441244,
+        "volume_sd_ul": 0.364892,
+        "estimated_concentration_um": 499.442533,
+        "estimated_concentration_error_fraction": 0.001115,
+        "concentration_error_fraction": 0.00023,
+        "true_volume_ul": 498.022603,
+        "target_volume_error_ul": -1.977397,
+        "true_concentration_um": 499.885035
+      },
+      "T2": {
+        "measurements_ul": [
+          500.879982,
+          498.379669,
+          500.945853
+        ],
+        "mean_volume_ul": 500.068501,
+        "volume_error_ul": -0.015864,
+        "measurement_error_ul": 0.084365,
+        "volume_sd_ul": 1.194488,
+        "estimated_concentration_um": 250.538701,
+        "estimated_concentration_error_fraction": 0.002155,
+        "concentration_error_fraction": 0.002324,
+        "true_volume_ul": 499.984136,
+        "target_volume_error_ul": -0.015864,
+        "true_concentration_um": 250.580976
+      },
+      "T3": {
+        "measurements_ul": [
+          498.767483,
+          497.49632,
+          497.841817
+        ],
+        "mean_volume_ul": 498.035207,
+        "volume_error_ul": -1.553703,
+        "measurement_error_ul": -0.41109,
+        "volume_sd_ul": 0.536665,
+        "estimated_concentration_um": 125.388099,
+        "estimated_concentration_error_fraction": 0.003105,
+        "concentration_error_fraction": 0.002277,
+        "true_volume_ul": 498.446297,
+        "target_volume_error_ul": -1.553703,
+        "true_concentration_um": 125.284686
+      },
+      "T4": {
+        "measurements_ul": [
+          1002.477269,
+          1002.443829,
+          1002.00263
+        ],
+        "mean_volume_ul": 1002.307909,
+        "volume_error_ul": 1.756181,
+        "measurement_error_ul": 0.551728,
+        "volume_sd_ul": 0.216296,
+        "estimated_concentration_um": 62.495015,
+        "estimated_concentration_error_fraction": 8e-05,
+        "concentration_error_fraction": 0.000471,
+        "true_volume_ul": 1001.756181,
+        "target_volume_error_ul": 1.756181,
+        "true_concentration_um": 62.529435
+      }
+    },
+    "score": 100,
+    "base": 86.7439,
+    "worst_tube_margin_ul": 3.022602773628023,
+    "O_fixed_margin_ul": 3.022602773628023,
+    "recovery_success_rate": 1.0,
+    "penalties": []
+  },
+  {
+    "index": 28,
+    "seed": 12919613344605284462,
+    "metrics": {
+      "T1": {
+        "measurements_ul": [
+          497.946995,
+          497.786153,
+          498.523257
+        ],
+        "mean_volume_ul": 498.085468,
+        "volume_error_ul": -1.452802,
+        "measurement_error_ul": -0.46173,
+        "volume_sd_ul": 0.316451,
+        "estimated_concentration_um": 501.379654,
+        "estimated_concentration_error_fraction": 0.002759,
+        "concentration_error_fraction": 0.001831,
+        "true_volume_ul": 498.547198,
+        "target_volume_error_ul": -1.452802,
+        "true_concentration_um": 500.915301
+      },
+      "T2": {
+        "measurements_ul": [
+          498.767017,
+          498.850499,
+          499.547579
+        ],
+        "mean_volume_ul": 499.055032,
+        "volume_error_ul": -1.431939,
+        "measurement_error_ul": 0.486971,
+        "volume_sd_ul": 0.349947,
+        "estimated_concentration_um": 250.517603,
+        "estimated_concentration_error_fraction": 0.00207,
+        "concentration_error_fraction": 0.003049,
+        "true_volume_ul": 498.568061,
+        "target_volume_error_ul": -1.431939,
+        "true_concentration_um": 250.762293
+      },
+      "T3": {
+        "measurements_ul": [
+          499.146674,
+          500.960106,
+          499.724948
+        ],
+        "mean_volume_ul": 499.94391,
+        "volume_error_ul": -0.180732,
+        "measurement_error_ul": 0.124641,
+        "volume_sd_ul": 0.756347,
+        "estimated_concentration_um": 125.544443,
+        "estimated_concentration_error_fraction": 0.004356,
+        "concentration_error_fraction": 0.004606,
+        "true_volume_ul": 499.819268,
+        "target_volume_error_ul": -0.180732,
+        "true_concentration_um": 125.57575
+      },
+      "T4": {
+        "measurements_ul": [
+          1000.951516,
+          999.358685,
+          1001.076303
+        ],
+        "mean_volume_ul": 1000.462168,
+        "volume_error_ul": 0.384842,
+        "measurement_error_ul": 0.077327,
+        "volume_sd_ul": 0.781942,
+        "estimated_concentration_um": 62.781333,
+        "estimated_concentration_error_fraction": 0.004501,
+        "concentration_error_fraction": 0.004579,
+        "true_volume_ul": 1000.384842,
+        "target_volume_error_ul": 0.384842,
+        "true_concentration_um": 62.786185
+      }
+    },
+    "score": 100,
+    "base": 70.1454,
+    "worst_tube_margin_ul": 3.547197798023774,
+    "O_fixed_margin_ul": 3.547197798023774,
+    "recovery_success_rate": 1.0,
+    "penalties": []
+  },
+  {
+    "index": 29,
+    "seed": 4904356416164329136,
+    "metrics": {
+      "T1": {
+        "measurements_ul": [
+          498.912515,
+          499.852107,
+          499.622918
+        ],
+        "mean_volume_ul": 499.462513,
+        "volume_error_ul": -0.677513,
+        "measurement_error_ul": 0.140026,
+        "volume_sd_ul": 0.400005,
+        "estimated_concentration_um": 499.693702,
+        "estimated_concentration_error_fraction": 0.000613,
+        "concentration_error_fraction": 0.000332,
+        "true_volume_ul": 499.322487,
+        "target_volume_error_ul": -0.677513,
+        "true_concentration_um": 499.833832
+      },
+      "T2": {
+        "measurements_ul": [
+          497.294522,
+          496.452097,
+          498.215103
+        ],
+        "mean_volume_ul": 497.320574,
+        "volume_error_ul": -1.506868,
+        "measurement_error_ul": -1.172558,
+        "volume_sd_ul": 0.71998,
+        "estimated_concentration_um": 250.3628,
+        "estimated_concentration_error_fraction": 0.001451,
+        "concentration_error_fraction": 0.000904,
+        "true_volume_ul": 498.493132,
+        "target_volume_error_ul": -1.506868,
+        "true_concentration_um": 249.773896
+      },
+      "T3": {
+        "measurements_ul": [
+          500.750189,
+          503.1419,
+          502.070856
+        ],
+        "mean_volume_ul": 501.987648,
+        "volume_error_ul": 1.831779,
+        "measurement_error_ul": 0.155869,
+        "volume_sd_ul": 0.978183,
+        "estimated_concentration_um": 124.898127,
+        "estimated_concentration_error_fraction": 0.000815,
+        "concentration_error_fraction": 0.000505,
+        "true_volume_ul": 501.831779,
+        "target_volume_error_ul": 1.831779,
+        "true_concentration_um": 124.936921
+      },
+      "T4": {
+        "measurements_ul": [
+          999.423137,
+          999.543716,
+          1000.168244
+        ],
+        "mean_volume_ul": 999.711699,
+        "volume_error_ul": -0.454184,
+        "measurement_error_ul": 0.165883,
+        "volume_sd_ul": 0.326558,
+        "estimated_concentration_um": 62.430979,
+        "estimated_concentration_error_fraction": 0.001104,
+        "concentration_error_fraction": 0.000939,
+        "true_volume_ul": 999.545816,
+        "target_volume_error_ul": -0.454184,
+        "true_concentration_um": 62.44134
+      }
+    },
+    "score": 100,
+    "base": 92.4049,
+    "worst_tube_margin_ul": 3.168220853987634,
+    "O_fixed_margin_ul": 3.168220853987634,
+    "recovery_success_rate": 1.0,
+    "penalties": []
+  },
+  {
+    "index": 30,
+    "seed": 17595896767920053542,
+    "metrics": {
+      "T1": {
+        "measurements_ul": [
+          498.821476,
+          499.778074,
+          498.854667
+        ],
+        "mean_volume_ul": 499.151406,
+        "volume_error_ul": -0.318454,
+        "measurement_error_ul": -0.53014,
+        "volume_sd_ul": 0.443329,
+        "estimated_concentration_um": 500.952773,
+        "estimated_concentration_error_fraction": 0.001906,
+        "concentration_error_fraction": 0.000843,
+        "true_volume_ul": 499.681546,
+        "target_volume_error_ul": -0.318454,
+        "true_concentration_um": 500.421284
+      },
+      "T2": {
+        "measurements_ul": [
+          503.413596,
+          503.761808,
+          502.425794
+        ],
+        "mean_volume_ul": 503.2004,
+        "volume_error_ul": 2.666877,
+        "measurement_error_ul": 0.533522,
+        "volume_sd_ul": 0.565876,
+        "estimated_concentration_um": 250.133598,
+        "estimated_concentration_error_fraction": 0.000534,
+        "concentration_error_fraction": 0.001596,
+        "true_volume_ul": 502.666877,
+        "target_volume_error_ul": 2.666877,
+        "true_concentration_um": 250.399086
+      },
+      "T3": {
+        "measurements_ul": [
+          500.663193,
+          499.475182,
+          500.359895
+        ],
+        "mean_volume_ul": 500.16609,
+        "volume_error_ul": 0.840542,
+        "measurement_error_ul": -0.674452,
+        "volume_sd_ul": 0.503993,
+        "estimated_concentration_um": 125.234039,
+        "estimated_concentration_error_fraction": 0.001872,
+        "concentration_error_fraction": 0.000523,
+        "true_volume_ul": 500.840542,
+        "target_volume_error_ul": 0.840542,
+        "true_concentration_um": 125.065394
+      },
+      "T4": {
+        "measurements_ul": [
+          998.877808,
+          998.34397,
+          999.77644
+        ],
+        "mean_volume_ul": 998.999406,
+        "volume_error_ul": -0.923603,
+        "measurement_error_ul": -0.076991,
+        "volume_sd_ul": 0.591091,
+        "estimated_concentration_um": 62.402827,
+        "estimated_concentration_error_fraction": 0.001555,
+        "concentration_error_fraction": 0.001632,
+        "true_volume_ul": 999.076397,
+        "target_volume_error_ul": -0.923603,
+        "true_concentration_um": 62.398018
+      }
+    },
+    "score": 100,
+    "base": 88.4377,
+    "worst_tube_margin_ul": 2.333122858718127,
+    "O_fixed_margin_ul": 2.333122858718127,
+    "recovery_success_rate": 1.0,
+    "penalties": []
+  },
+  {
+    "index": 31,
+    "seed": 15104253159725918273,
+    "metrics": {
+      "T1": {
+        "measurements_ul": [
+          501.137932,
+          500.41725,
+          499.23888
+        ],
+        "mean_volume_ul": 500.264687,
+        "volume_error_ul": 0.475898,
+        "measurement_error_ul": -0.211211,
+        "volume_sd_ul": 0.782754,
+        "estimated_concentration_um": 499.958493,
+        "estimated_concentration_error_fraction": 8.3e-05,
+        "concentration_error_fraction": 0.000505,
+        "true_volume_ul": 500.475898,
+        "target_volume_error_ul": 0.475898,
+        "true_concentration_um": 499.747501
+      },
+      "T2": {
+        "measurements_ul": [
+          503.625777,
+          502.705536,
+          502.122859
+        ],
+        "mean_volume_ul": 502.818057,
+        "volume_error_ul": 3.315387,
+        "measurement_error_ul": -0.49733,
+        "volume_sd_ul": 0.618701,
+        "estimated_concentration_um": 249.610354,
+        "estimated_concentration_error_fraction": 0.001559,
+        "concentration_error_fraction": 0.002545,
+        "true_volume_ul": 503.315387,
+        "target_volume_error_ul": 3.315387,
+        "true_concentration_um": 249.363712
+      },
+      "T3": {
+        "measurements_ul": [
+          496.239564,
+          497.596051,
+          496.431527
+        ],
+        "mean_volume_ul": 496.755714,
+        "volume_error_ul": -2.350954,
+        "measurement_error_ul": -0.893332,
+        "volume_sd_ul": 0.599354,
+        "estimated_concentration_um": 124.828039,
+        "estimated_concentration_error_fraction": 0.001376,
+        "concentration_error_fraction": 0.003168,
+        "true_volume_ul": 497.649046,
+        "target_volume_error_ul": -2.350954,
+        "true_concentration_um": 124.603959
+      },
+      "T4": {
+        "measurements_ul": [
+          1002.414575,
+          1001.985408,
+          1000.683441
+        ],
+        "mean_volume_ul": 1001.694474,
+        "volume_error_ul": 0.860174,
+        "measurement_error_ul": 0.8343,
+        "volume_sd_ul": 0.736065,
+        "estimated_concentration_um": 62.368655,
+        "estimated_concentration_error_fraction": 0.002102,
+        "concentration_error_fraction": 0.00127,
+        "true_volume_ul": 1000.860174,
+        "target_volume_error_ul": 0.860174,
+        "true_concentration_um": 62.420645
+      }
+    },
+    "score": 100,
+    "base": 81.5225,
+    "worst_tube_margin_ul": 1.6846131175697678,
+    "O_fixed_margin_ul": 1.6846131175697678,
+    "recovery_success_rate": 1.0,
+    "penalties": []
+  },
+  {
+    "index": 32,
+    "seed": 18423723712967891646,
+    "metrics": {
+      "T1": {
+        "measurements_ul": [
+          499.645756,
+          498.574856,
+          499.036036
+        ],
+        "mean_volume_ul": 499.08555,
+        "volume_error_ul": -0.757407,
+        "measurement_error_ul": -0.157044,
+        "volume_sd_ul": 0.438593,
+        "estimated_concentration_um": 499.470584,
+        "estimated_concentration_error_fraction": 0.001059,
+        "concentration_error_fraction": 0.001373,
+        "true_volume_ul": 499.242593,
+        "target_volume_error_ul": -0.757407,
+        "true_concentration_um": 499.313469
+      },
+      "T2": {
+        "measurements_ul": [
+          500.64807,
+          501.728496,
+          503.022118
+        ],
+        "mean_volume_ul": 501.799561,
+        "volume_error_ul": 1.492339,
+        "measurement_error_ul": 0.307222,
+        "volume_sd_ul": 0.970503,
+        "estimated_concentration_um": 249.271938,
+        "estimated_concentration_error_fraction": 0.002912,
+        "concentration_error_fraction": 0.002301,
+        "true_volume_ul": 501.492339,
+        "target_volume_error_ul": 1.492339,
+        "true_concentration_um": 249.424646
+      },
+      "T3": {
+        "measurements_ul": [
+          500.39848,
+          497.338791,
+          497.988317
+        ],
+        "mean_volume_ul": 498.575196,
+        "volume_error_ul": 0.05705,
+        "measurement_error_ul": -1.481854,
+        "volume_sd_ul": 1.316243,
+        "estimated_concentration_um": 125.090765,
+        "estimated_concentration_error_fraction": 0.000726,
+        "concentration_error_fraction": 0.002239,
+        "true_volume_ul": 500.05705,
+        "target_volume_error_ul": 0.05705,
+        "true_concentration_um": 124.720074
+      },
+      "T4": {
+        "measurements_ul": [
+          999.011811,
+          1000.757193,
+          999.583842
+        ],
+        "mean_volume_ul": 999.784282,
+        "volume_error_ul": 0.245876,
+        "measurement_error_ul": -0.461594,
+        "volume_sd_ul": 0.726509,
+        "estimated_concentration_um": 62.365553,
+        "estimated_concentration_error_fraction": 0.002151,
+        "concentration_error_fraction": 0.002612,
+        "true_volume_ul": 1000.245876,
+        "target_volume_error_ul": 0.245876,
+        "true_concentration_um": 62.336773
+      }
+    },
+    "score": 100,
+    "base": 81.6726,
+    "worst_tube_margin_ul": 3.507661033386057,
+    "O_fixed_margin_ul": 3.507661033386057,
+    "recovery_success_rate": 1.0,
+    "penalties": []
+  },
+  {
+    "index": 33,
+    "seed": 9989030137675671715,
+    "metrics": {
+      "T1": {
+        "measurements_ul": [
+          500.282806,
+          501.126353,
+          500.568875
+        ],
+        "mean_volume_ul": 500.659344,
+        "volume_error_ul": -0.613949,
+        "measurement_error_ul": 1.273294,
+        "volume_sd_ul": 0.350268,
+        "estimated_concentration_um": 497.31045,
+        "estimated_concentration_error_fraction": 0.005379,
+        "concentration_error_fraction": 0.002843,
+        "true_volume_ul": 499.386051,
+        "target_volume_error_ul": -0.613949,
+        "true_concentration_um": 498.578452
+      },
+      "T2": {
+        "measurements_ul": [
+          501.863843,
+          503.070063,
+          503.319596
+        ],
+        "mean_volume_ul": 502.751167,
+        "volume_error_ul": 2.110006,
+        "measurement_error_ul": 0.641161,
+        "volume_sd_ul": 0.635649,
+        "estimated_concentration_um": 249.287089,
+        "estimated_concentration_error_fraction": 0.002852,
+        "concentration_error_fraction": 0.001578,
+        "true_volume_ul": 502.110006,
+        "target_volume_error_ul": 2.110006,
+        "true_concentration_um": 249.605412
+      },
+      "T3": {
+        "measurements_ul": [
+          500.194844,
+          499.039327,
+          498.144324
+        ],
+        "mean_volume_ul": 499.126165,
+        "volume_error_ul": -0.90632,
+        "measurement_error_ul": 0.032485,
+        "volume_sd_ul": 0.83937,
+        "estimated_concentration_um": 124.629399,
+        "estimated_concentration_error_fraction": 0.002965,
+        "concentration_error_fraction": 0.0029,
+        "true_volume_ul": 499.09368,
+        "target_volume_error_ul": -0.90632,
+        "true_concentration_um": 124.637511
+      },
+      "T4": {
+        "measurements_ul": [
+          999.83219,
+          1000.66186,
+          1001.965332
+        ],
+        "mean_volume_ul": 1000.819794,
+        "volume_error_ul": 0.312926,
+        "measurement_error_ul": 0.506868,
+        "volume_sd_ul": 0.877983,
+        "estimated_concentration_um": 62.28278,
+        "estimated_concentration_error_fraction": 0.003476,
+        "concentration_error_fraction": 0.002971,
+        "true_volume_ul": 1000.312926,
+        "target_volume_error_ul": 0.312926,
+        "true_concentration_um": 62.314339
+      }
+    },
+    "score": 100,
+    "base": 77.4445,
+    "worst_tube_margin_ul": 2.8899938732199075,
+    "O_fixed_margin_ul": 2.8899938732199075,
+    "recovery_success_rate": 1.0,
+    "penalties": []
+  },
+  {
+    "index": 34,
+    "seed": 9506508710488574240,
+    "metrics": {
+      "T1": {
+        "measurements_ul": [
+          499.399065,
+          499.554492,
+          497.991616
+        ],
+        "mean_volume_ul": 498.981724,
+        "volume_error_ul": -1.193574,
+        "measurement_error_ul": 0.175298,
+        "volume_sd_ul": 0.702982,
+        "estimated_concentration_um": 499.64937,
+        "estimated_concentration_error_fraction": 0.000701,
+        "concentration_error_fraction": 0.00035,
+        "true_volume_ul": 498.806426,
+        "target_volume_error_ul": -1.193574,
+        "true_concentration_um": 499.824964
+      },
+      "T2": {
+        "measurements_ul": [
+          500.100126,
+          498.126784,
+          498.454888
+        ],
+        "mean_volume_ul": 498.893933,
+        "volume_error_ul": -0.275295,
+        "measurement_error_ul": -0.830772,
+        "volume_sd_ul": 0.863361,
+        "estimated_concentration_um": 250.162509,
+        "estimated_concentration_error_fraction": 0.00065,
+        "concentration_error_fraction": 0.001014,
+        "true_volume_ul": 499.724705,
+        "target_volume_error_ul": -0.275295,
+        "true_concentration_um": 249.746624
+      },
+      "T3": {
+        "measurements_ul": [
+          498.410039,
+          499.389698,
+          499.0034
+        ],
+        "mean_volume_ul": 498.934379,
+        "volume_error_ul": -0.387237,
+        "measurement_error_ul": -0.678384,
+        "volume_sd_ul": 0.402911,
+        "estimated_concentration_um": 125.006635,
+        "estimated_concentration_error_fraction": 5.3e-05,
+        "concentration_error_fraction": 0.001305,
+        "true_volume_ul": 499.612763,
+        "target_volume_error_ul": -0.387237,
+        "true_concentration_um": 124.836899
+      },
+      "T4": {
+        "measurements_ul": [
+          1002.236906,
+          1001.999042,
+          1004.813058
+        ],
+        "mean_volume_ul": 1003.016335,
+        "volume_error_ul": 2.657091,
+        "measurement_error_ul": 0.359244,
+        "volume_sd_ul": 1.274181,
+        "estimated_concentration_um": 62.447654,
+        "estimated_concentration_error_fraction": 0.000838,
+        "concentration_error_fraction": 0.00048,
+        "true_volume_ul": 1002.657091,
+        "target_volume_error_ul": 2.657091,
+        "true_concentration_um": 62.470028
+      }
+    },
+    "score": 100,
+    "base": 91.4475,
+    "worst_tube_margin_ul": 2.3429092102617233,
+    "O_fixed_margin_ul": 2.3429092102617233,
+    "recovery_success_rate": 1.0,
+    "penalties": []
+  },
+  {
+    "index": 35,
+    "seed": 5099206082008732978,
+    "metrics": {
+      "T1": {
+        "measurements_ul": [
+          499.233232,
+          497.844717,
+          498.471426
+        ],
+        "mean_volume_ul": 498.516459,
+        "volume_error_ul": -1.77917,
+        "measurement_error_ul": 0.295629,
+        "volume_sd_ul": 0.567753,
+        "estimated_concentration_um": 499.957052,
+        "estimated_concentration_error_fraction": 8.6e-05,
+        "concentration_error_fraction": 0.000507,
+        "true_volume_ul": 498.22083,
+        "target_volume_error_ul": -1.77917,
+        "true_concentration_um": 500.253711
+      },
+      "T2": {
+        "measurements_ul": [
+          501.379184,
+          500.797688,
+          498.261172
+        ],
+        "mean_volume_ul": 500.146015,
+        "volume_error_ul": 0.617487,
+        "measurement_error_ul": -0.471472,
+        "volume_sd_ul": 1.353762,
+        "estimated_concentration_um": 250.756701,
+        "estimated_concentration_error_fraction": 0.003027,
+        "concentration_error_fraction": 0.002082,
+        "true_volume_ul": 500.617487,
+        "target_volume_error_ul": 0.617487,
+        "true_concentration_um": 250.520543
+      },
+      "T3": {
+        "measurements_ul": [
+          500.506362,
+          498.186372,
+          498.617639
+        ],
+        "mean_volume_ul": 499.103458,
+        "volume_error_ul": -0.323186,
+        "measurement_error_ul": -0.573356,
+        "volume_sd_ul": 1.007506,
+        "estimated_concentration_um": 125.22797,
+        "estimated_concentration_error_fraction": 0.001824,
+        "concentration_error_fraction": 0.000674,
+        "true_volume_ul": 499.676814,
+        "target_volume_error_ul": -0.323186,
+        "true_concentration_um": 125.084277
+      },
+      "T4": {
+        "measurements_ul": [
+          1001.395774,
+          1003.274088,
+          1001.812893
+        ],
+        "mean_volume_ul": 1002.160918,
+        "volume_error_ul": 1.52836,
+        "measurement_error_ul": 0.632559,
+        "volume_sd_ul": 0.805339,
+        "estimated_concentration_um": 62.418411,
+        "estimated_concentration_error_fraction": 0.001305,
+        "concentration_error_fraction": 0.000675,
+        "true_volume_ul": 1001.52836,
+        "target_volume_error_ul": 1.52836,
+        "true_concentration_um": 62.457834
+      }
+    },
+    "score": 100,
+    "base": 89.999,
+    "worst_tube_margin_ul": 3.220829676842527,
+    "O_fixed_margin_ul": 3.220829676842527,
+    "recovery_success_rate": 1.0,
+    "penalties": []
+  },
+  {
+    "index": 36,
+    "seed": 17171876500908048990,
+    "metrics": {
+      "T1": {
+        "measurements_ul": [
+          497.430506,
+          496.699681,
+          496.857546
+        ],
+        "mean_volume_ul": 496.995911,
+        "volume_error_ul": -2.059602,
+        "measurement_error_ul": -0.944487,
+        "volume_sd_ul": 0.313991,
+        "estimated_concentration_um": 501.903096,
+        "estimated_concentration_error_fraction": 0.003806,
+        "concentration_error_fraction": 0.001902,
+        "true_volume_ul": 497.940398,
+        "target_volume_error_ul": -2.059602,
+        "true_concentration_um": 500.951092
+      },
+      "T2": {
+        "measurements_ul": [
+          501.555242,
+          499.50566,
+          501.339655
+        ],
+        "mean_volume_ul": 500.800186,
+        "volume_error_ul": 1.139624,
+        "measurement_error_ul": -0.339438,
+        "volume_sd_ul": 0.919589,
+        "estimated_concentration_um": 251.289591,
+        "estimated_concentration_error_fraction": 0.005158,
+        "concentration_error_fraction": 0.004478,
+        "true_volume_ul": 501.139624,
+        "target_volume_error_ul": 1.139624,
+        "true_concentration_um": 251.119384
+      },
+      "T3": {
+        "measurements_ul": [
+          499.341728,
+          498.773584,
+          500.73061
+        ],
+        "mean_volume_ul": 499.615307,
+        "volume_error_ul": 1.090132,
+        "measurement_error_ul": -1.474825,
+        "volume_sd_ul": 0.822039,
+        "estimated_concentration_um": 125.825969,
+        "estimated_concentration_error_fraction": 0.006608,
+        "concentration_error_fraction": 0.003645,
+        "true_volume_ul": 501.090132,
+        "target_volume_error_ul": 1.090132,
+        "true_concentration_um": 125.455634
+      },
+      "T4": {
+        "measurements_ul": [
+          999.79505,
+          999.147349,
+          996.913729
+        ],
+        "mean_volume_ul": 998.61871,
+        "volume_error_ul": -1.932989,
+        "measurement_error_ul": 0.551699,
+        "volume_sd_ul": 1.23426,
+        "estimated_concentration_um": 62.575802,
+        "estimated_concentration_error_fraction": 0.001213,
+        "concentration_error_fraction": 0.001766,
+        "true_volume_ul": 998.067011,
+        "target_volume_error_ul": -1.932989,
+        "true_concentration_um": 62.610392
+      }
+    },
+    "score": 100,
+    "base": 73.3067,
+    "worst_tube_margin_ul": 2.940398342783851,
+    "O_fixed_margin_ul": 2.940398342783851,
+    "recovery_success_rate": 1.0,
+    "penalties": []
+  },
+  {
+    "index": 37,
+    "seed": 596033643153381699,
+    "metrics": {
+      "T1": {
+        "measurements_ul": [
+          502.556734,
+          502.452379,
+          502.024673
+        ],
+        "mean_volume_ul": 502.344595,
+        "volume_error_ul": 2.017025,
+        "measurement_error_ul": 0.327571,
+        "volume_sd_ul": 0.230196,
+        "estimated_concentration_um": 500.251692,
+        "estimated_concentration_error_fraction": 0.000503,
+        "concentration_error_fraction": 0.001156,
+        "true_volume_ul": 502.017025,
+        "target_volume_error_ul": 2.017025,
+        "true_concentration_um": 500.578111
+      },
+      "T2": {
+        "measurements_ul": [
+          498.870652,
+          499.462407,
+          497.775209
+        ],
+        "mean_volume_ul": 498.702756,
+        "volume_error_ul": 0.100574,
+        "measurement_error_ul": -1.397818,
+        "volume_sd_ul": 0.698952,
+        "estimated_concentration_um": 251.056749,
+        "estimated_concentration_error_fraction": 0.004227,
+        "concentration_error_fraction": 0.00142,
+        "true_volume_ul": 500.100574,
+        "target_volume_error_ul": 0.100574,
+        "true_concentration_um": 250.355027
+      },
+      "T3": {
+        "measurements_ul": [
+          498.822243,
+          498.245982,
+          499.032838
+        ],
+        "mean_volume_ul": 498.700354,
+        "volume_error_ul": -1.445872,
+        "measurement_error_ul": 0.146226,
+        "volume_sd_ul": 0.332594,
+        "estimated_concentration_um": 125.095412,
+        "estimated_concentration_error_fraction": 0.000763,
+        "concentration_error_fraction": 0.001057,
+        "true_volume_ul": 498.554128,
+        "target_volume_error_ul": -1.445872,
+        "true_concentration_um": 125.132103
+      },
+      "T4": {
+        "measurements_ul": [
+          997.051921,
+          996.501117,
+          1000.257088
+        ],
+        "mean_volume_ul": 997.936709,
+        "volume_error_ul": -2.742912,
+        "measurement_error_ul": 0.679621,
+        "volume_sd_ul": 1.656093,
+        "estimated_concentration_um": 62.595424,
+        "estimated_concentration_error_fraction": 0.001527,
+        "concentration_error_fraction": 0.002209,
+        "true_volume_ul": 997.257088,
+        "target_volume_error_ul": -2.742912,
+        "true_concentration_um": 62.638082
+      }
+    },
+    "score": 100,
+    "base": 85.1619,
+    "worst_tube_margin_ul": 2.2570879030208744,
+    "O_fixed_margin_ul": 2.2570879030208744,
+    "recovery_success_rate": 1.0,
+    "penalties": []
+  },
+  {
+    "index": 38,
+    "seed": 9686254111316188795,
+    "metrics": {
+      "T1": {
+        "measurements_ul": [
+          497.930319,
+          498.331074,
+          499.050465
+        ],
+        "mean_volume_ul": 498.437286,
+        "volume_error_ul": -0.760871,
+        "measurement_error_ul": -0.801843,
+        "volume_sd_ul": 0.463424,
+        "estimated_concentration_um": 501.241322,
+        "estimated_concentration_error_fraction": 0.002483,
+        "concentration_error_fraction": 0.000873,
+        "true_volume_ul": 499.239129,
+        "target_volume_error_ul": -0.760871,
+        "true_concentration_um": 500.436263
+      },
+      "T2": {
+        "measurements_ul": [
+          500.469053,
+          499.584001,
+          500.263912
+        ],
+        "mean_volume_ul": 500.105655,
+        "volume_error_ul": -0.98547,
+        "measurement_error_ul": 1.091126,
+        "volume_sd_ul": 0.378253,
+        "estimated_concentration_um": 249.379914,
+        "estimated_concentration_error_fraction": 0.00248,
+        "concentration_error_fraction": 0.000299,
+        "true_volume_ul": 499.01453,
+        "target_volume_error_ul": -0.98547,
+        "true_concentration_um": 249.925199
+      },
+      "T3": {
+        "measurements_ul": [
+          501.691976,
+          502.130874,
+          500.626077
+        ],
+        "mean_volume_ul": 501.482976,
+        "volume_error_ul": 2.731925,
+        "measurement_error_ul": -1.248949,
+        "volume_sd_ul": 0.631856,
+        "estimated_concentration_um": 125.37255,
+        "estimated_concentration_error_fraction": 0.00298,
+        "concentration_error_fraction": 0.000489,
+        "true_volume_ul": 502.731925,
+        "target_volume_error_ul": 2.731925,
+        "true_concentration_um": 125.061084
+      },
+      "T4": {
+        "measurements_ul": [
+          998.926306,
+          998.606591,
+          998.790563
+        ],
+        "mean_volume_ul": 998.774487,
+        "volume_error_ul": -1.356936,
+        "measurement_error_ul": 0.131423,
+        "volume_sd_ul": 0.131017,
+        "estimated_concentration_um": 62.45997,
+        "estimated_concentration_error_fraction": 0.00064,
+        "concentration_error_fraction": 0.000509,
+        "true_volume_ul": 998.643064,
+        "target_volume_error_ul": -1.356936,
+        "true_concentration_um": 62.46819
+      }
+    },
+    "score": 100,
+    "base": 92.7437,
+    "worst_tube_margin_ul": 2.268074962365347,
+    "O_fixed_margin_ul": 2.268074962365347,
+    "recovery_success_rate": 1.0,
+    "penalties": []
+  },
+  {
+    "index": 39,
+    "seed": 17468125378086809566,
+    "metrics": {
+      "T1": {
+        "measurements_ul": [
+          501.357475,
+          501.026383,
+          501.861671
+        ],
+        "mean_volume_ul": 501.415176,
+        "volume_error_ul": 1.178095,
+        "measurement_error_ul": 0.237082,
+        "volume_sd_ul": 0.343437,
+        "estimated_concentration_um": 498.798286,
+        "estimated_concentration_error_fraction": 0.002403,
+        "concentration_error_fraction": 0.001932,
+        "true_volume_ul": 501.178095,
+        "target_volume_error_ul": 1.178095,
+        "true_concentration_um": 499.034242
+      },
+      "T2": {
+        "measurements_ul": [
+          504.299717,
+          502.988856,
+          503.758549
+        ],
+        "mean_volume_ul": 503.682374,
+        "volume_error_ul": 2.465547,
+        "measurement_error_ul": 1.216827,
+        "volume_sd_ul": 0.537861,
+        "estimated_concentration_um": 248.784625,
+        "estimated_concentration_error_fraction": 0.004861,
+        "concentration_error_fraction": 0.002452,
+        "true_volume_ul": 502.465547,
+        "target_volume_error_ul": 2.465547,
+        "true_concentration_um": 249.38711
+      },
+      "T3": {
+        "measurements_ul": [
+          496.878305,
+          494.221377,
+          497.343626
+        ],
+        "mean_volume_ul": 496.147769,
+        "volume_error_ul": -3.092665,
+        "measurement_error_ul": -0.759565,
+        "volume_sd_ul": 1.375348,
+        "estimated_concentration_um": 124.740239,
+        "estimated_concentration_error_fraction": 0.002078,
+        "concentration_error_fraction": 0.003603,
+        "true_volume_ul": 496.907335,
+        "target_volume_error_ul": -3.092665,
+        "true_concentration_um": 124.549563
+      },
+      "T4": {
+        "measurements_ul": [
+          998.04506,
+          998.747396,
+          998.710892
+        ],
+        "mean_volume_ul": 998.501116,
+        "volume_error_ul": -1.287203,
+        "measurement_error_ul": -0.211681,
+        "volume_sd_ul": 0.322825,
+        "estimated_concentration_um": 62.466676,
+        "estimated_concentration_error_fraction": 0.000533,
+        "concentration_error_fraction": 0.000745,
+        "true_volume_ul": 998.712797,
+        "target_volume_error_ul": -1.287203,
+        "true_concentration_um": 62.453436
+      }
+    },
+    "score": 100,
+    "base": 78.5251,
+    "worst_tube_margin_ul": 1.9073347391075686,
+    "O_fixed_margin_ul": 1.9073347391075686,
+    "recovery_success_rate": 1.0,
+    "penalties": []
+  },
+  {
+    "index": 40,
+    "seed": 13721349670837098403,
+    "metrics": {
+      "T1": {
+        "measurements_ul": [
+          499.942577,
+          498.78946,
+          500.176532
+        ],
+        "mean_volume_ul": 499.636189,
+        "volume_error_ul": 0.172254,
+        "measurement_error_ul": -0.536065,
+        "volume_sd_ul": 0.606299,
+        "estimated_concentration_um": 502.006472,
+        "estimated_concentration_error_fraction": 0.004013,
+        "concentration_error_fraction": 0.002937,
+        "true_volume_ul": 500.172254,
+        "target_volume_error_ul": 0.172254,
+        "true_concentration_um": 501.468441
+      },
+      "T2": {
+        "measurements_ul": [
+          496.433558,
+          498.604632,
+          496.936531
+        ],
+        "mean_volume_ul": 497.324907,
+        "volume_error_ul": -2.07471,
+        "measurement_error_ul": -0.600383,
+        "volume_sd_ul": 0.927907,
+        "estimated_concentration_um": 251.035591,
+        "estimated_concentration_error_fraction": 0.004142,
+        "concentration_error_fraction": 0.002932,
+        "true_volume_ul": 497.92529,
+        "target_volume_error_ul": -2.07471,
+        "true_concentration_um": 250.7329
+      },
+      "T3": {
+        "measurements_ul": [
+          501.775726,
+          501.399081,
+          501.946565
+        ],
+        "mean_volume_ul": 501.707124,
+        "volume_error_ul": 2.044788,
+        "measurement_error_ul": -0.337664,
+        "volume_sd_ul": 0.228713,
+        "estimated_concentration_um": 125.54996,
+        "estimated_concentration_error_fraction": 0.0044,
+        "concentration_error_fraction": 0.003724,
+        "true_volume_ul": 502.044788,
+        "target_volume_error_ul": 2.044788,
+        "true_concentration_um": 125.465518
+      },
+      "T4": {
+        "measurements_ul": [
+          998.818341,
+          998.251403,
+          998.356907
+        ],
+        "mean_volume_ul": 998.47555,
+        "volume_error_ul": -2.356186,
+        "measurement_error_ul": 0.831736,
+        "volume_sd_ul": 0.246187,
+        "estimated_concentration_um": 62.66636,
+        "estimated_concentration_error_fraction": 0.002662,
+        "concentration_error_fraction": 0.003498,
+        "true_volume_ul": 997.643814,
+        "target_volume_error_ul": -2.356186,
+        "true_concentration_um": 62.718605
+      }
+    },
+    "score": 100,
+    "base": 70.4954,
+    "worst_tube_margin_ul": 2.643814012313669,
+    "O_fixed_margin_ul": 2.643814012313669,
+    "recovery_success_rate": 1.0,
+    "penalties": []
+  },
+  {
+    "index": 41,
+    "seed": 16801421090084631321,
+    "metrics": {
+      "T1": {
+        "measurements_ul": [
+          498.7167,
+          499.764706,
+          500.436757
+        ],
+        "mean_volume_ul": 499.639388,
+        "volume_error_ul": -0.367367,
+        "measurement_error_ul": 0.006754,
+        "volume_sd_ul": 0.707779,
+        "estimated_concentration_um": 500.0114,
+        "estimated_concentration_error_fraction": 2.3e-05,
+        "concentration_error_fraction": 3.6e-05,
+        "true_volume_ul": 499.632633,
+        "target_volume_error_ul": -0.367367,
+        "true_concentration_um": 500.018159
+      },
+      "T2": {
+        "measurements_ul": [
+          502.221534,
+          500.07946,
+          501.834583
+        ],
+        "mean_volume_ul": 501.378526,
+        "volume_error_ul": 0.331689,
+        "measurement_error_ul": 1.046836,
+        "volume_sd_ul": 0.932063,
+        "estimated_concentration_um": 249.318946,
+        "estimated_concentration_error_fraction": 0.002724,
+        "concentration_error_fraction": 0.000638,
+        "true_volume_ul": 500.331689,
+        "target_volume_error_ul": 0.331689,
+        "true_concentration_um": 249.840592
+      },
+      "T3": {
+        "measurements_ul": [
+          499.795081,
+          499.838247,
+          502.093727
+        ],
+        "mean_volume_ul": 500.575685,
+        "volume_error_ul": 1.064217,
+        "measurement_error_ul": -0.488532,
+        "volume_sd_ul": 1.073562,
+        "estimated_concentration_um": 125.134691,
+        "estimated_concentration_error_fraction": 0.001078,
+        "concentration_error_fraction": 0.000101,
+        "true_volume_ul": 501.064217,
+        "target_volume_error_ul": 1.064217,
+        "true_concentration_um": 125.012686
+      },
+      "T4": {
+        "measurements_ul": [
+          999.382643,
+          1000.189392,
+          997.608914
+        ],
+        "mean_volume_ul": 999.060316,
+        "volume_error_ul": -0.60326,
+        "measurement_error_ul": -0.336424,
+        "volume_sd_ul": 1.077849,
+        "estimated_concentration_um": 62.508594,
+        "estimated_concentration_error_fraction": 0.000138,
+        "concentration_error_fraction": 0.000199,
+        "true_volume_ul": 999.39674,
+        "target_volume_error_ul": -0.60326,
+        "true_concentration_um": 62.487552
+      }
+    },
+    "score": 100,
+    "base": 96.8675,
+    "worst_tube_margin_ul": 3.9357829057369145,
+    "O_fixed_margin_ul": 3.9357829057369145,
+    "recovery_success_rate": 1.0,
+    "penalties": []
+  },
+  {
+    "index": 42,
+    "seed": 3294716957320446184,
+    "metrics": {
+      "T1": {
+        "measurements_ul": [
+          498.517297,
+          500.095939,
+          499.467634
+        ],
+        "mean_volume_ul": 499.36029,
+        "volume_error_ul": -1.158727,
+        "measurement_error_ul": 0.519017,
+        "volume_sd_ul": 0.648932,
+        "estimated_concentration_um": 499.781467,
+        "estimated_concentration_error_fraction": 0.000437,
+        "concentration_error_fraction": 0.000603,
+        "true_volume_ul": 498.841273,
+        "target_volume_error_ul": -1.158727,
+        "true_concentration_um": 500.301462
+      },
+      "T2": {
+        "measurements_ul": [
+          500.378236,
+          500.668551,
+          499.541963
+        ],
+        "mean_volume_ul": 500.19625,
+        "volume_error_ul": 0.852305,
+        "measurement_error_ul": -0.656055,
+        "volume_sd_ul": 0.477591,
+        "estimated_concentration_um": 250.826284,
+        "estimated_concentration_error_fraction": 0.003305,
+        "concentration_error_fraction": 0.001991,
+        "true_volume_ul": 500.852305,
+        "target_volume_error_ul": 0.852305,
+        "true_concentration_um": 250.497732
+      },
+      "T3": {
+        "measurements_ul": [
+          499.696884,
+          498.53124,
+          500.221076
+        ],
+        "mean_volume_ul": 499.483066,
+        "volume_error_ul": -0.687472,
+        "measurement_error_ul": 0.170538,
+        "volume_sd_ul": 0.706246,
+        "estimated_concentration_um": 125.117492,
+        "estimated_concentration_error_fraction": 0.00094,
+        "concentration_error_fraction": 0.001282,
+        "true_volume_ul": 499.312528,
+        "target_volume_error_ul": -0.687472,
+        "true_concentration_um": 125.160225
+      },
+      "T4": {
+        "measurements_ul": [
+          1002.397973,
+          1000.980797,
+          1001.069437
+        ],
+        "mean_volume_ul": 1001.482736,
+        "volume_error_ul": 0.579002,
+        "measurement_error_ul": 0.903734,
+        "volume_sd_ul": 0.648181,
+        "estimated_concentration_um": 62.452596,
+        "estimated_concentration_error_fraction": 0.000758,
+        "concentration_error_fraction": 0.000144,
+        "true_volume_ul": 1000.579002,
+        "target_volume_error_ul": 0.579002,
+        "true_concentration_um": 62.509004
+      }
+    },
+    "score": 100,
+    "base": 90.3218,
+    "worst_tube_margin_ul": 3.8412729987042553,
+    "O_fixed_margin_ul": 3.8412729987042553,
+    "recovery_success_rate": 1.0,
+    "penalties": []
+  },
+  {
+    "index": 43,
+    "seed": 9834260468883510184,
+    "metrics": {
+      "T1": {
+        "measurements_ul": [
+          497.544609,
+          497.900251,
+          497.960617
+        ],
+        "mean_volume_ul": 497.801826,
+        "volume_error_ul": -1.975328,
+        "measurement_error_ul": -0.222846,
+        "volume_sd_ul": 0.183542,
+        "estimated_concentration_um": 500.430677,
+        "estimated_concentration_error_fraction": 0.000861,
+        "concentration_error_fraction": 0.000414,
+        "true_volume_ul": 498.024672,
+        "target_volume_error_ul": -1.975328,
+        "true_concentration_um": 500.206754
+      },
+      "T2": {
+        "measurements_ul": [
+          501.785661,
+          499.47057,
+          498.807615
+        ],
+        "mean_volume_ul": 500.021282,
+        "volume_error_ul": 0.448377,
+        "measurement_error_ul": -0.427095,
+        "volume_sd_ul": 1.276624,
+        "estimated_concentration_um": 249.914893,
+        "estimated_concentration_error_fraction": 0.00034,
+        "concentration_error_fraction": 0.001194,
+        "true_volume_ul": 500.448377,
+        "target_volume_error_ul": 0.448377,
+        "true_concentration_um": 249.70161
+      },
+      "T3": {
+        "measurements_ul": [
+          501.997553,
+          501.983071,
+          501.54093
+        ],
+        "mean_volume_ul": 501.840518,
+        "volume_error_ul": 2.191564,
+        "measurement_error_ul": -0.351046,
+        "volume_sd_ul": 0.211923,
+        "estimated_concentration_um": 124.835903,
+        "estimated_concentration_error_fraction": 0.001313,
+        "concentration_error_fraction": 0.002011,
+        "true_volume_ul": 502.191564,
+        "target_volume_error_ul": 2.191564,
+        "true_concentration_um": 124.748639
+      },
+      "T4": {
+        "measurements_ul": [
+          1002.734561,
+          1002.105803,
+          1002.384488
+        ],
+        "mean_volume_ul": 1002.408284,
+        "volume_error_ul": 1.99393,
+        "measurement_error_ul": 0.414354,
+        "volume_sd_ul": 0.25724,
+        "estimated_concentration_um": 62.335672,
+        "estimated_concentration_error_fraction": 0.002629,
+        "concentration_error_fraction": 0.002217,
+        "true_volume_ul": 1001.99393,
+        "target_volume_error_ul": 1.99393,
+        "true_concentration_um": 62.361449
+      }
+    },
+    "score": 100,
+    "base": 85.0259,
+    "worst_tube_margin_ul": 2.8084363880888645,
+    "O_fixed_margin_ul": 2.8084363880888645,
+    "recovery_success_rate": 1.0,
+    "penalties": []
+  },
+  {
+    "index": 44,
+    "seed": 7550592074996204861,
+    "metrics": {
+      "T1": {
+        "measurements_ul": [
+          501.066664,
+          501.009348,
+          501.064301
+        ],
+        "mean_volume_ul": 501.046771,
+        "volume_error_ul": 0.449496,
+        "measurement_error_ul": 0.597275,
+        "volume_sd_ul": 0.02648,
+        "estimated_concentration_um": 498.952857,
+        "estimated_concentration_error_fraction": 0.002094,
+        "concentration_error_fraction": 0.000903,
+        "true_volume_ul": 500.449496,
+        "target_volume_error_ul": 0.449496,
+        "true_concentration_um": 499.548345
+      },
+      "T2": {
+        "measurements_ul": [
+          500.256108,
+          500.032526,
+          499.810804
+        ],
+        "mean_volume_ul": 500.033146,
+        "volume_error_ul": -0.848699,
+        "measurement_error_ul": 0.881845,
+        "volume_sd_ul": 0.181795,
+        "estimated_concentration_um": 249.336937,
+        "estimated_concentration_error_fraction": 0.002652,
+        "concentration_error_fraction": 0.00089,
+        "true_volume_ul": 499.151301,
+        "target_volume_error_ul": -0.848699,
+        "true_concentration_um": 249.777438
+      },
+      "T3": {
+        "measurements_ul": [
+          501.689495,
+          500.280905,
+          500.24702
+        ],
+        "mean_volume_ul": 500.73914,
+        "volume_error_ul": 0.684725,
+        "measurement_error_ul": 0.054414,
+        "volume_sd_ul": 0.672145,
+        "estimated_concentration_um": 124.792181,
+        "estimated_concentration_error_fraction": 0.001663,
+        "concentration_error_fraction": 0.001554,
+        "true_volume_ul": 500.684725,
+        "target_volume_error_ul": 0.684725,
+        "true_concentration_um": 124.805743
+      },
+      "T4": {
+        "measurements_ul": [
+          995.84789,
+          997.304524,
+          997.519833
+        ],
+        "mean_volume_ul": 996.890749,
+        "volume_error_ul": -3.0685,
+        "measurement_error_ul": -0.040751,
+        "volume_sd_ul": 0.742633,
+        "estimated_concentration_um": 62.434965,
+        "estimated_concentration_error_fraction": 0.001041,
+        "concentration_error_fraction": 0.001081,
+        "true_volume_ul": 996.9315,
+        "target_volume_error_ul": -3.0685,
+        "true_concentration_um": 62.432413
+      }
+    },
+    "score": 100,
+    "base": 88.6163,
+    "worst_tube_margin_ul": 1.9314997908663827,
+    "O_fixed_margin_ul": 1.9314997908663827,
+    "recovery_success_rate": 1.0,
+    "penalties": []
+  },
+  {
+    "index": 45,
+    "seed": 12697941702029591794,
+    "metrics": {
+      "T1": {
+        "measurements_ul": [
+          500.661667,
+          500.323859,
+          499.947835
+        ],
+        "mean_volume_ul": 500.31112,
+        "volume_error_ul": 0.482522,
+        "measurement_error_ul": -0.171402,
+        "volume_sd_ul": 0.29156,
+        "estimated_concentration_um": 500.34268,
+        "estimated_concentration_error_fraction": 0.000685,
+        "concentration_error_fraction": 0.000343,
+        "true_volume_ul": 500.482522,
+        "target_volume_error_ul": 0.482522,
+        "true_concentration_um": 500.171326
+      },
+      "T2": {
+        "measurements_ul": [
+          497.811877,
+          498.648783,
+          498.864834
+        ],
+        "mean_volume_ul": 498.441831,
+        "volume_error_ul": -1.84296,
+        "measurement_error_ul": 0.284792,
+        "volume_sd_ul": 0.454093,
+        "estimated_concentration_um": 250.189634,
+        "estimated_concentration_error_fraction": 0.000759,
+        "concentration_error_fraction": 0.001331,
+        "true_volume_ul": 498.15704,
+        "target_volume_error_ul": -1.84296,
+        "true_concentration_um": 250.332665
+      },
+      "T3": {
+        "measurements_ul": [
+          499.239856,
+          496.83337,
+          495.717651
+        ],
+        "mean_volume_ul": 497.263626,
+        "volume_error_ul": -1.691523,
+        "measurement_error_ul": -1.044851,
+        "volume_sd_ul": 1.469767,
+        "estimated_concentration_um": 125.427724,
+        "estimated_concentration_error_fraction": 0.003422,
+        "concentration_error_fraction": 0.001318,
+        "true_volume_ul": 498.308477,
+        "target_volume_error_ul": -1.691523,
+        "true_concentration_um": 125.164728
+      },
+      "T4": {
+        "measurements_ul": [
+          1006.419256,
+          1003.424097,
+          1005.922929
+        ],
+        "mean_volume_ul": 1005.255427,
+        "volume_error_ul": 4.807548,
+        "measurement_error_ul": 0.447879,
+        "volume_sd_ul": 1.310703,
+        "estimated_concentration_um": 62.480245,
+        "estimated_concentration_error_fraction": 0.000316,
+        "concentration_error_fraction": 0.00013,
+        "true_volume_ul": 1004.807548,
+        "target_volume_error_ul": 4.807548,
+        "true_concentration_um": 62.508094
+      }
+    },
+    "score": 100,
+    "base": 89.3464,
+    "worst_tube_margin_ul": 0.19245229162254418,
+    "O_fixed_margin_ul": 0.19245229162254418,
+    "recovery_success_rate": 1.0,
+    "penalties": []
+  },
+  {
+    "index": 46,
+    "seed": 11856223007755761242,
+    "metrics": {
+      "T1": {
+        "measurements_ul": [
+          497.69286,
+          499.184102,
+          502.325029
+        ],
+        "mean_volume_ul": 499.733997,
+        "volume_error_ul": -0.100682,
+        "measurement_error_ul": -0.165321,
+        "volume_sd_ul": 1.930637,
+        "estimated_concentration_um": 499.507033,
+        "estimated_concentration_error_fraction": 0.000986,
+        "concentration_error_fraction": 0.001316,
+        "true_volume_ul": 499.899318,
+        "target_volume_error_ul": -0.100682,
+        "true_concentration_um": 499.341843
+      },
+      "T2": {
+        "measurements_ul": [
+          502.235859,
+          497.499677,
+          500.281423
+        ],
+        "mean_volume_ul": 500.005653,
+        "volume_error_ul": -0.764141,
+        "measurement_error_ul": 0.769794,
+        "volume_sd_ul": 1.943346,
+        "estimated_concentration_um": 249.313884,
+        "estimated_concentration_error_fraction": 0.002744,
+        "concentration_error_fraction": 0.001207,
+        "true_volume_ul": 499.235859,
+        "target_volume_error_ul": -0.764141,
+        "true_concentration_um": 249.698312
+      },
+      "T3": {
+        "measurements_ul": [
+          499.27915,
+          499.559725,
+          501.685961
+        ],
+        "mean_volume_ul": 500.174945,
+        "volume_error_ul": 0.96851,
+        "measurement_error_ul": -0.793564,
+        "volume_sd_ul": 1.074572,
+        "estimated_concentration_um": 125.065046,
+        "estimated_concentration_error_fraction": 0.00052,
+        "concentration_error_fraction": 0.001065,
+        "true_volume_ul": 500.96851,
+        "target_volume_error_ul": 0.96851,
+        "true_concentration_um": 124.866935
+      },
+      "T4": {
+        "measurements_ul": [
+          997.047927,
+          997.4892,
+          998.423878
+        ],
+        "mean_volume_ul": 997.653668,
+        "volume_error_ul": -1.794888,
+        "measurement_error_ul": -0.551444,
+        "volume_sd_ul": 0.573642,
+        "estimated_concentration_um": 62.352534,
+        "estimated_concentration_error_fraction": 0.002359,
+        "concentration_error_fraction": 0.002911,
+        "true_volume_ul": 998.205112,
+        "target_volume_error_ul": -1.794888,
+        "true_concentration_um": 62.318088
+      }
+    },
+    "score": 100,
+    "base": 85.1895,
+    "worst_tube_margin_ul": 3.205112023087281,
+    "O_fixed_margin_ul": 3.205112023087281,
+    "recovery_success_rate": 1.0,
+    "penalties": []
+  },
+  {
+    "index": 47,
+    "seed": 13079740503693013331,
+    "metrics": {
+      "T1": {
+        "measurements_ul": [
+          498.303823,
+          499.637122,
+          500.008575
+        ],
+        "mean_volume_ul": 499.316506,
+        "volume_error_ul": -0.122898,
+        "measurement_error_ul": -0.560595,
+        "volume_sd_ul": 0.731957,
+        "estimated_concentration_um": 501.572457,
+        "estimated_concentration_error_fraction": 0.003145,
+        "concentration_error_fraction": 0.00202,
+        "true_volume_ul": 499.877102,
+        "target_volume_error_ul": -0.122898,
+        "true_concentration_um": 501.009961
+      },
+      "T2": {
+        "measurements_ul": [
+          498.20824,
+          499.145234,
+          498.91864
+        ],
+        "mean_volume_ul": 498.757371,
+        "volume_error_ul": -1.236291,
+        "measurement_error_ul": -0.006338,
+        "volume_sd_ul": 0.399162,
+        "estimated_concentration_um": 250.774844,
+        "estimated_concentration_error_fraction": 0.003099,
+        "concentration_error_fraction": 0.003087,
+        "true_volume_ul": 498.763709,
+        "target_volume_error_ul": -1.236291,
+        "true_concentration_um": 250.771658
+      },
+      "T3": {
+        "measurements_ul": [
+          502.690525,
+          501.306025,
+          500.748852
+        ],
+        "mean_volume_ul": 501.581801,
+        "volume_error_ul": 1.391542,
+        "measurement_error_ul": 0.190258,
+        "volume_sd_ul": 0.816318,
+        "estimated_concentration_um": 125.097636,
+        "estimated_concentration_error_fraction": 0.000781,
+        "concentration_error_fraction": 0.001161,
+        "true_volume_ul": 501.391542,
+        "target_volume_error_ul": 1.391542,
+        "true_concentration_um": 125.145106
+      },
+      "T4": {
+        "measurements_ul": [
+          998.582251,
+          998.560693,
+          998.096493
+        ],
+        "mean_volume_ul": 998.413146,
+        "volume_error_ul": 0.045499,
+        "measurement_error_ul": -1.632354,
+        "volume_sd_ul": 0.22408,
+        "estimated_concentration_um": 62.707264,
+        "estimated_concentration_error_fraction": 0.003316,
+        "concentration_error_fraction": 0.001679,
+        "true_volume_ul": 1000.045499,
+        "target_volume_error_ul": 0.045499,
+        "true_concentration_um": 62.604909
+      }
+    },
+    "score": 100,
+    "base": 82.71,
+    "worst_tube_margin_ul": 3.6084576317561528,
+    "O_fixed_margin_ul": 3.6084576317561528,
+    "recovery_success_rate": 1.0,
+    "penalties": []
+  },
+  {
+    "index": 48,
+    "seed": 7510872976592410632,
+    "metrics": {
+      "T1": {
+        "measurements_ul": [
+          502.383624,
+          500.581157,
+          500.914931
+        ],
+        "mean_volume_ul": 501.293237,
+        "volume_error_ul": 0.423663,
+        "measurement_error_ul": 0.869574,
+        "volume_sd_ul": 0.782968,
+        "estimated_concentration_um": 497.82765,
+        "estimated_concentration_error_fraction": 0.004345,
+        "concentration_error_fraction": 0.002615,
+        "true_volume_ul": 500.423663,
+        "target_volume_error_ul": 0.423663,
+        "true_concentration_um": 498.692713
+      },
+      "T2": {
+        "measurements_ul": [
+          498.23638,
+          495.322702,
+          496.704348
+        ],
+        "mean_volume_ul": 496.754477,
+        "volume_error_ul": -2.553774,
+        "measurement_error_ul": -0.691749,
+        "volume_sd_ul": 1.190032,
+        "estimated_concentration_um": 249.628894,
+        "estimated_concentration_error_fraction": 0.001484,
+        "concentration_error_fraction": 0.002873,
+        "true_volume_ul": 497.446226,
+        "target_volume_error_ul": -2.553774,
+        "true_concentration_um": 249.28176
+      },
+      "T3": {
+        "measurements_ul": [
+          499.882244,
+          499.784251,
+          500.921496
+        ],
+        "mean_volume_ul": 500.195997,
+        "volume_error_ul": 0.205467,
+        "measurement_error_ul": -0.00947,
+        "volume_sd_ul": 0.514563,
+        "estimated_concentration_um": 124.851409,
+        "estimated_concentration_error_fraction": 0.001189,
+        "concentration_error_fraction": 0.001208,
+        "true_volume_ul": 500.205467,
+        "target_volume_error_ul": 0.205467,
+        "true_concentration_um": 124.849045
+      },
+      "T4": {
+        "measurements_ul": [
+          997.975345,
+          1000.461325,
+          1000.445239
+        ],
+        "mean_volume_ul": 999.627303,
+        "volume_error_ul": 0.10915,
+        "measurement_error_ul": -0.481847,
+        "volume_sd_ul": 1.168129,
+        "estimated_concentration_um": 62.345254,
+        "estimated_concentration_error_fraction": 0.002476,
+        "concentration_error_fraction": 0.002957,
+        "true_volume_ul": 1000.10915,
+        "target_volume_error_ul": 0.10915,
+        "true_concentration_um": 62.315216
+      }
+    },
+    "score": 100,
+    "base": 79.0505,
+    "worst_tube_margin_ul": 2.44622558182931,
+    "O_fixed_margin_ul": 2.44622558182931,
+    "recovery_success_rate": 1.0,
+    "penalties": []
+  },
+  {
+    "index": 49,
+    "seed": 8566148840148767947,
+    "metrics": {
+      "T1": {
+        "measurements_ul": [
+          504.293547,
+          501.46727,
+          502.574578
+        ],
+        "mean_volume_ul": 502.778465,
+        "volume_error_ul": 1.949151,
+        "measurement_error_ul": 0.829314,
+        "volume_sd_ul": 1.162795,
+        "estimated_concentration_um": 500.179333,
+        "estimated_concentration_error_fraction": 0.000359,
+        "concentration_error_fraction": 0.002011,
+        "true_volume_ul": 501.949151,
+        "target_volume_error_ul": 1.949151,
+        "true_concentration_um": 501.005723
+      },
+      "T2": {
+        "measurements_ul": [
+          498.917099,
+          499.787943,
+          500.151373
+        ],
+        "mean_volume_ul": 499.618805,
+        "volume_error_ul": -0.973191,
+        "measurement_error_ul": 0.591996,
+        "volume_sd_ul": 0.517889,
+        "estimated_concentration_um": 250.06587,
+        "estimated_concentration_error_fraction": 0.000263,
+        "concentration_error_fraction": 0.00145,
+        "true_volume_ul": 499.026809,
+        "target_volume_error_ul": -0.973191,
+        "true_concentration_um": 250.362523
+      },
+      "T3": {
+        "measurements_ul": [
+          499.923939,
+          499.377208,
+          499.386727
+        ],
+        "mean_volume_ul": 499.562625,
+        "volume_error_ul": -0.23515,
+        "measurement_error_ul": -0.202225,
+        "volume_sd_ul": 0.255518,
+        "estimated_concentration_um": 125.253904,
+        "estimated_concentration_error_fraction": 0.002031,
+        "concentration_error_fraction": 0.001626,
+        "true_volume_ul": 499.76485,
+        "target_volume_error_ul": -0.23515,
+        "true_concentration_um": 125.203221
+      },
+      "T4": {
+        "measurements_ul": [
+          1000.486777,
+          1000.429327,
+          1000.028395
+        ],
+        "mean_volume_ul": 1000.314833,
+        "volume_error_ul": 1.191734,
+        "measurement_error_ul": -0.876901,
+        "volume_sd_ul": 0.203896,
+        "estimated_concentration_um": 62.669477,
+        "estimated_concentration_error_fraction": 0.002712,
+        "concentration_error_fraction": 0.001833,
+        "true_volume_ul": 1001.191734,
+        "target_volume_error_ul": 1.191734,
+        "true_concentration_um": 62.614587
+      }
+    },
+    "score": 100,
+    "base": 83.984,
+    "worst_tube_margin_ul": 3.0508487936126585,
+    "O_fixed_margin_ul": 3.0508487936126585,
+    "recovery_success_rate": 1.0,
+    "penalties": []
+  },
+  {
+    "index": 50,
+    "seed": 15612355152479935256,
+    "metrics": {
+      "T1": {
+        "measurements_ul": [
+          498.27972,
+          498.845067,
+          499.595666
+        ],
+        "mean_volume_ul": 498.906818,
+        "volume_error_ul": 0.556128,
+        "measurement_error_ul": -1.64931,
+        "volume_sd_ul": 0.539004,
+        "estimated_concentration_um": 502.262659,
+        "estimated_concentration_error_fraction": 0.004525,
+        "concentration_error_fraction": 0.001215,
+        "true_volume_ul": 500.556128,
+        "target_volume_error_ul": 0.556128,
+        "true_concentration_um": 500.607726
+      },
+      "T2": {
+        "measurements_ul": [
+          501.87518,
+          502.873328,
+          500.018224
+        ],
+        "mean_volume_ul": 501.588911,
+        "volume_error_ul": 1.79866,
+        "measurement_error_ul": -0.20975,
+        "volume_sd_ul": 1.183038,
+        "estimated_concentration_um": 250.69907,
+        "estimated_concentration_error_fraction": 0.002796,
+        "concentration_error_fraction": 0.002377,
+        "true_volume_ul": 501.79866,
+        "target_volume_error_ul": 1.79866,
+        "true_concentration_um": 250.594279
+      },
+      "T3": {
+        "measurements_ul": [
+          495.700852,
+          495.470389,
+          496.850473
+        ],
+        "mean_volume_ul": 496.007238,
+        "volume_error_ul": -3.216988,
+        "measurement_error_ul": -0.775774,
+        "volume_sd_ul": 0.603635,
+        "estimated_concentration_um": 125.564931,
+        "estimated_concentration_error_fraction": 0.004519,
+        "concentration_error_fraction": 0.002951,
+        "true_volume_ul": 496.783012,
+        "target_volume_error_ul": -3.216988,
+        "true_concentration_um": 125.368849
+      },
+      "T4": {
+        "measurements_ul": [
+          998.875446,
+          998.941242,
+          999.197604
+        ],
+        "mean_volume_ul": 999.004764,
+        "volume_error_ul": -0.176597,
+        "measurement_error_ul": -0.818639,
+        "volume_sd_ul": 0.138979,
+        "estimated_concentration_um": 62.838811,
+        "estimated_concentration_error_fraction": 0.005421,
+        "concentration_error_fraction": 0.004598,
+        "true_volume_ul": 999.823403,
+        "target_volume_error_ul": -0.176597,
+        "true_concentration_um": 62.78736
+      }
+    },
+    "score": 100,
+    "base": 74.8436,
+    "worst_tube_margin_ul": 1.7830124547757578,
+    "O_fixed_margin_ul": 1.7830124547757578,
+    "recovery_success_rate": 1.0,
+    "penalties": []
+  },
+  {
+    "index": 51,
+    "seed": 9152300082016884639,
+    "metrics": {
+      "T1": {
+        "measurements_ul": [
+          499.601543,
+          498.899529,
+          501.028421
+        ],
+        "mean_volume_ul": 499.843164,
+        "volume_error_ul": -0.969875,
+        "measurement_error_ul": 0.813039,
+        "volume_sd_ul": 0.885751,
+        "estimated_concentration_um": 498.273396,
+        "estimated_concentration_error_fraction": 0.003453,
+        "concentration_error_fraction": 0.00183,
+        "true_volume_ul": 499.030125,
+        "target_volume_error_ul": -0.969875,
+        "true_concentration_um": 499.085202
+      },
+      "T2": {
+        "measurements_ul": [
+          497.8667,
+          498.317366,
+          499.434924
+        ],
+        "mean_volume_ul": 498.539664,
+        "volume_error_ul": -1.357582,
+        "measurement_error_ul": -0.102755,
+        "volume_sd_ul": 0.659239,
+        "estimated_concentration_um": 249.993713,
+        "estimated_concentration_error_fraction": 2.5e-05,
+        "concentration_error_fraction": 0.000231,
+        "true_volume_ul": 498.642418,
+        "target_volume_error_ul": -1.357582,
+        "true_concentration_um": 249.942197
+      },
+      "T3": {
+        "measurements_ul": [
+          499.433435,
+          501.888886,
+          501.04671
+        ],
+        "mean_volume_ul": 500.789677,
+        "volume_error_ul": 0.684591,
+        "measurement_error_ul": 0.105086,
+        "volume_sd_ul": 1.018777,
+        "estimated_concentration_um": 125.067216,
+        "estimated_concentration_error_fraction": 0.000538,
+        "concentration_error_fraction": 0.000748,
+        "true_volume_ul": 500.684591,
+        "target_volume_error_ul": 0.684591,
+        "true_concentration_um": 125.093466
+      },
+      "T4": {
+        "measurements_ul": [
+          999.443518,
+          998.928569,
+          998.177047
+        ],
+        "mean_volume_ul": 998.849711,
+        "volume_error_ul": -0.669987,
+        "measurement_error_ul": -0.480302,
+        "volume_sd_ul": 0.520033,
+        "estimated_concentration_um": 62.604935,
+        "estimated_concentration_error_fraction": 0.001679,
+        "concentration_error_fraction": 0.001198,
+        "true_volume_ul": 999.330013,
+        "target_volume_error_ul": -0.669987,
+        "true_concentration_um": 62.574846
+      }
+    },
+    "score": 100,
+    "base": 90.1469,
+    "worst_tube_margin_ul": 3.6424184324189355,
+    "O_fixed_margin_ul": 3.6424184324189355,
+    "recovery_success_rate": 1.0,
+    "penalties": []
+  },
+  {
+    "index": 52,
+    "seed": 8823542869984539245,
+    "metrics": {
+      "T1": {
+        "measurements_ul": [
+          501.354239,
+          502.593108,
+          502.591326
+        ],
+        "mean_volume_ul": 502.179558,
+        "volume_error_ul": 2.057051,
+        "measurement_error_ul": 0.122506,
+        "volume_sd_ul": 0.583589,
+        "estimated_concentration_um": 499.119028,
+        "estimated_concentration_error_fraction": 0.001762,
+        "concentration_error_fraction": 0.001518,
+        "true_volume_ul": 502.057051,
+        "target_volume_error_ul": 2.057051,
+        "true_concentration_um": 499.240817
+      },
+      "T2": {
+        "measurements_ul": [
+          501.331563,
+          502.346957,
+          501.910858
+        ],
+        "mean_volume_ul": 501.863126,
+        "volume_error_ul": 2.00693,
+        "measurement_error_ul": -0.143804,
+        "volume_sd_ul": 0.415905,
+        "estimated_concentration_um": 249.471955,
+        "estimated_concentration_error_fraction": 0.002112,
+        "concentration_error_fraction": 0.002398,
+        "true_volume_ul": 502.00693,
+        "target_volume_error_ul": 2.00693,
+        "true_concentration_um": 249.400492
+      },
+      "T3": {
+        "measurements_ul": [
+          495.658672,
+          496.607455,
+          496.748148
+        ],
+        "mean_volume_ul": 496.338092,
+        "volume_error_ul": -2.808926,
+        "measurement_error_ul": -0.852982,
+        "volume_sd_ul": 0.483843,
+        "estimated_concentration_um": 125.082797,
+        "estimated_concentration_error_fraction": 0.000662,
+        "concentration_error_fraction": 0.001054,
+        "true_volume_ul": 497.191074,
+        "target_volume_error_ul": -2.808926,
+        "true_concentration_um": 124.868205
+      },
+      "T4": {
+        "measurements_ul": [
+          1000.405927,
+          1001.529401,
+          1001.067252
+        ],
+        "mean_volume_ul": 1001.00086,
+        "volume_error_ul": 0.68459,
+        "measurement_error_ul": 0.31627,
+        "volume_sd_ul": 0.461053,
+        "estimated_concentration_um": 62.350429,
+        "estimated_concentration_error_fraction": 0.002393,
+        "concentration_error_fraction": 0.002078,
+        "true_volume_ul": 1000.68459,
+        "target_volume_error_ul": 0.68459,
+        "true_concentration_um": 62.370136
+      }
+    },
+    "score": 100,
+    "base": 82.1241,
+    "worst_tube_margin_ul": 2.19107359653691,
+    "O_fixed_margin_ul": 2.19107359653691,
+    "recovery_success_rate": 1.0,
+    "penalties": []
+  },
+  {
+    "index": 53,
+    "seed": 16531967954791824221,
+    "metrics": {
+      "T1": {
+        "measurements_ul": [
+          496.916167,
+          497.644309,
+          496.894695
+        ],
+        "mean_volume_ul": 497.151724,
+        "volume_error_ul": -1.965265,
+        "measurement_error_ul": -0.883012,
+        "volume_sd_ul": 0.348421,
+        "estimated_concentration_um": 500.190077,
+        "estimated_concentration_error_fraction": 0.00038,
+        "concentration_error_fraction": 0.001394,
+        "true_volume_ul": 498.034735,
+        "target_volume_error_ul": -1.965265,
+        "true_concentration_um": 499.303244
+      },
+      "T2": {
+        "measurements_ul": [
+          501.845152,
+          502.084357,
+          502.126451
+        ],
+        "mean_volume_ul": 502.018653,
+        "volume_error_ul": 1.377477,
+        "measurement_error_ul": 0.641176,
+        "volume_sd_ul": 0.123882,
+        "estimated_concentration_um": 248.788273,
+        "estimated_concentration_error_fraction": 0.004847,
+        "concentration_error_fraction": 0.003574,
+        "true_volume_ul": 501.377477,
+        "target_volume_error_ul": 1.377477,
+        "true_concentration_um": 249.106431
+      },
+      "T3": {
+        "measurements_ul": [
+          499.525219,
+          498.410825,
+          499.010889
+        ],
+        "mean_volume_ul": 498.982311,
+        "volume_error_ul": -0.83647,
+        "measurement_error_ul": -0.181218,
+        "volume_sd_ul": 0.455398,
+        "estimated_concentration_um": 124.588209,
+        "estimated_concentration_error_fraction": 0.003294,
+        "concentration_error_fraction": 0.003656,
+        "true_volume_ul": 499.16353,
+        "target_volume_error_ul": -0.83647,
+        "true_concentration_um": 124.542978
+      },
+      "T4": {
+        "measurements_ul": [
+          999.571089,
+          998.525425,
+          998.92362
+        ],
+        "mean_volume_ul": 999.006712,
+        "volume_error_ul": -1.521415,
+        "measurement_error_ul": 0.528127,
+        "volume_sd_ul": 0.430915,
+        "estimated_concentration_um": 62.187597,
+        "estimated_concentration_error_fraction": 0.004998,
+        "concentration_error_fraction": 0.004472,
+        "true_volume_ul": 998.478585,
+        "target_volume_error_ul": -1.521415,
+        "true_concentration_um": 62.22049
+      }
+    },
+    "score": 100,
+    "base": 70.9575,
+    "worst_tube_margin_ul": 3.0347353132421517,
+    "O_fixed_margin_ul": 3.0347353132421517,
+    "recovery_success_rate": 1.0,
+    "penalties": []
+  },
+  {
+    "index": 54,
+    "seed": 15902457328945812517,
+    "metrics": {
+      "T1": {
+        "measurements_ul": [
+          501.713028,
+          499.254857,
+          502.55447
+        ],
+        "mean_volume_ul": 501.174118,
+        "volume_error_ul": 1.597984,
+        "measurement_error_ul": -0.423866,
+        "volume_sd_ul": 1.399924,
+        "estimated_concentration_um": 499.809675,
+        "estimated_concentration_error_fraction": 0.000381,
+        "concentration_error_fraction": 0.001225,
+        "true_volume_ul": 501.597984,
+        "target_volume_error_ul": 1.597984,
+        "true_concentration_um": 499.38732
+      },
+      "T2": {
+        "measurements_ul": [
+          502.973629,
+          502.078207,
+          503.279936
+        ],
+        "mean_volume_ul": 502.777257,
+        "volume_error_ul": 2.145959,
+        "measurement_error_ul": 0.631299,
+        "volume_sd_ul": 0.509876,
+        "estimated_concentration_um": 249.505376,
+        "estimated_concentration_error_fraction": 0.001978,
+        "concentration_error_fraction": 0.000724,
+        "true_volume_ul": 502.145959,
+        "target_volume_error_ul": 2.145959,
+        "true_concentration_um": 249.819055
+      },
+      "T3": {
+        "measurements_ul": [
+          500.577071,
+          499.602606,
+          501.030913
+        ],
+        "mean_volume_ul": 500.40353,
+        "volume_error_ul": 0.415138,
+        "measurement_error_ul": -0.011607,
+        "volume_sd_ul": 0.595876,
+        "estimated_concentration_um": 124.749825,
+        "estimated_concentration_error_fraction": 0.002001,
+        "concentration_error_fraction": 0.002025,
+        "true_volume_ul": 500.415138,
+        "target_volume_error_ul": 0.415138,
+        "true_concentration_um": 124.746931
+      },
+      "T4": {
+        "measurements_ul": [
+          1000.081488,
+          1002.598754,
+          1001.580002
+        ],
+        "mean_volume_ul": 1001.420082,
+        "volume_error_ul": 0.752042,
+        "measurement_error_ul": 0.66804,
+        "volume_sd_ul": 1.033872,
+        "estimated_concentration_um": 62.326692,
+        "estimated_concentration_error_fraction": 0.002773,
+        "concentration_error_fraction": 0.002107,
+        "true_volume_ul": 1000.752042,
+        "target_volume_error_ul": 0.752042,
+        "true_concentration_um": 62.368297
+      }
+    },
+    "score": 100,
+    "base": 85.3826,
+    "worst_tube_margin_ul": 2.854041484799268,
+    "O_fixed_margin_ul": 2.854041484799268,
+    "recovery_success_rate": 1.0,
+    "penalties": []
+  },
+  {
+    "index": 55,
+    "seed": 9810363341593189403,
+    "metrics": {
+      "T1": {
+        "measurements_ul": [
+          501.858183,
+          500.522073,
+          501.602739
+        ],
+        "mean_volume_ul": 501.327665,
+        "volume_error_ul": 2.107013,
+        "measurement_error_ul": -0.779348,
+        "volume_sd_ul": 0.579107,
+        "estimated_concentration_um": 500.709398,
+        "estimated_concentration_error_fraction": 0.001419,
+        "concentration_error_fraction": 0.000136,
+        "true_volume_ul": 502.107013,
+        "target_volume_error_ul": 2.107013,
+        "true_concentration_um": 499.93222
+      },
+      "T2": {
+        "measurements_ul": [
+          497.300413,
+          497.292834,
+          498.612622
+        ],
+        "mean_volume_ul": 497.73529,
+        "volume_error_ul": -1.986763,
+        "measurement_error_ul": -0.277947,
+        "volume_sd_ul": 0.620375,
+        "estimated_concentration_um": 249.603166,
+        "estimated_concentration_error_fraction": 0.001587,
+        "concentration_error_fraction": 0.002145,
+        "true_volume_ul": 498.013237,
+        "target_volume_error_ul": -1.986763,
+        "true_concentration_um": 249.46386
+      },
+      "T3": {
+        "measurements_ul": [
+          502.416446,
+          499.199892,
+          500.547981
+        ],
+        "mean_volume_ul": 500.72144,
+        "volume_error_ul": 1.390135,
+        "measurement_error_ul": -0.668695,
+        "volume_sd_ul": 1.318868,
+        "estimated_concentration_um": 125.080529,
+        "estimated_concentration_error_fraction": 0.000644,
+        "concentration_error_fraction": 0.00069,
+        "true_volume_ul": 501.390135,
+        "target_volume_error_ul": 1.390135,
+        "true_concentration_um": 124.913711
+      },
+      "T4": {
+        "measurements_ul": [
+          1001.523048,
+          1000.172021,
+          1000.701285
+        ],
+        "mean_volume_ul": 1000.798785,
+        "volume_error_ul": -0.01591,
+        "measurement_error_ul": 0.814695,
+        "volume_sd_ul": 0.555847,
+        "estimated_concentration_um": 62.396414,
+        "estimated_concentration_error_fraction": 0.001657,
+        "concentration_error_fraction": 0.000844,
+        "true_volume_ul": 999.98409,
+        "target_volume_error_ul": -0.01591,
+        "true_concentration_um": 62.447249
+      }
+    },
+    "score": 100,
+    "base": 89.6212,
+    "worst_tube_margin_ul": 2.8929871048093787,
+    "O_fixed_margin_ul": 2.8929871048093787,
+    "recovery_success_rate": 1.0,
+    "penalties": []
+  },
+  {
+    "index": 56,
+    "seed": 2694595202955467909,
+    "metrics": {
+      "T1": {
+        "measurements_ul": [
+          496.742697,
+          497.257826,
+          496.506853
+        ],
+        "mean_volume_ul": 496.835792,
+        "volume_error_ul": -3.068556,
+        "measurement_error_ul": -0.095652,
+        "volume_sd_ul": 0.313571,
+        "estimated_concentration_um": 498.951282,
+        "estimated_concentration_error_fraction": 0.002097,
+        "concentration_error_fraction": 0.00229,
+        "true_volume_ul": 496.931444,
+        "target_volume_error_ul": -3.068556,
+        "true_concentration_um": 498.855242
+      },
+      "T2": {
+        "measurements_ul": [
+          503.522886,
+          503.074482,
+          501.936637
+        ],
+        "mean_volume_ul": 502.844668,
+        "volume_error_ul": 2.655956,
+        "measurement_error_ul": 0.188712,
+        "volume_sd_ul": 0.667661,
+        "estimated_concentration_um": 248.726922,
+        "estimated_concentration_error_fraction": 0.005092,
+        "concentration_error_fraction": 0.004719,
+        "true_volume_ul": 502.655956,
+        "target_volume_error_ul": 2.655956,
+        "true_concentration_um": 248.820301
+      },
+      "T3": {
+        "measurements_ul": [
+          499.775238,
+          499.017784,
+          498.746034
+        ],
+        "mean_volume_ul": 499.179685,
+        "volume_error_ul": -0.049378,
+        "measurement_error_ul": -0.770937,
+        "volume_sd_ul": 0.435488,
+        "estimated_concentration_um": 124.296738,
+        "estimated_concentration_error_fraction": 0.005626,
+        "concentration_error_fraction": 0.007159,
+        "true_volume_ul": 499.950622,
+        "target_volume_error_ul": -0.049378,
+        "true_concentration_um": 124.105069
+      },
+      "T4": {
+        "measurements_ul": [
+          998.988171,
+          1000.245218,
+          998.407007
+        ],
+        "mean_volume_ul": 999.213466,
+        "volume_error_ul": -0.418558,
+        "measurement_error_ul": -0.367977,
+        "volume_sd_ul": 0.767169,
+        "estimated_concentration_um": 62.034524,
+        "estimated_concentration_error_fraction": 0.007448,
+        "concentration_error_fraction": 0.007813,
+        "true_volume_ul": 999.581442,
+        "target_volume_error_ul": -0.418558,
+        "true_concentration_um": 62.011687
+      }
+    },
+    "score": 100,
+    "base": 52.9422,
+    "worst_tube_margin_ul": 1.9314438084695098,
+    "O_fixed_margin_ul": 1.9314438084695098,
+    "recovery_success_rate": 1.0,
+    "penalties": []
+  },
+  {
+    "index": 57,
+    "seed": 11562551081107004556,
+    "metrics": {
+      "T1": {
+        "measurements_ul": [
+          500.357169,
+          499.43324,
+          500.183859
+        ],
+        "mean_volume_ul": 499.991423,
+        "volume_error_ul": -0.59453,
+        "measurement_error_ul": 0.585953,
+        "volume_sd_ul": 0.400986,
+        "estimated_concentration_um": 499.725838,
+        "estimated_concentration_error_fraction": 0.000548,
+        "concentration_error_fraction": 0.000624,
+        "true_volume_ul": 499.40547,
+        "target_volume_error_ul": -0.59453,
+        "true_concentration_um": 500.312167
+      },
+      "T2": {
+        "measurements_ul": [
+          502.434651,
+          502.882696,
+          502.940037
+        ],
+        "mean_volume_ul": 502.752462,
+        "volume_error_ul": 2.327536,
+        "measurement_error_ul": 0.424926,
+        "volume_sd_ul": 0.225942,
+        "estimated_concentration_um": 250.206267,
+        "estimated_concentration_error_fraction": 0.000825,
+        "concentration_error_fraction": 0.001672,
+        "true_volume_ul": 502.327536,
+        "target_volume_error_ul": 2.327536,
+        "true_concentration_um": 250.417919
+      },
+      "T3": {
+        "measurements_ul": [
+          499.133497,
+          499.871379,
+          500.314897
+        ],
+        "mean_volume_ul": 499.773257,
+        "volume_error_ul": -0.342314,
+        "measurement_error_ul": 0.115571,
+        "volume_sd_ul": 0.487269,
+        "estimated_concentration_um": 125.055454,
+        "estimated_concentration_error_fraction": 0.000444,
+        "concentration_error_fraction": 0.000675,
+        "true_volume_ul": 499.657686,
+        "target_volume_error_ul": -0.342314,
+        "true_concentration_um": 125.08438
+      },
+      "T4": {
+        "measurements_ul": [
+          1001.276891,
+          999.950503,
+          998.939626
+        ],
+        "mean_volume_ul": 1000.055673,
+        "volume_error_ul": -0.820962,
+        "measurement_error_ul": 0.876635,
+        "volume_sd_ul": 0.957078,
+        "estimated_concentration_um": 62.460514,
+        "estimated_concentration_error_fraction": 0.000632,
+        "concentration_error_fraction": 0.000245,
+        "true_volume_ul": 999.179038,
+        "target_volume_error_ul": -0.820962,
+        "true_concentration_um": 62.515314
+      }
+    },
+    "score": 100,
+    "base": 91.5252,
+    "worst_tube_margin_ul": 2.672464128981346,
+    "O_fixed_margin_ul": 2.672464128981346,
+    "recovery_success_rate": 1.0,
+    "penalties": []
+  },
+  {
+    "index": 58,
+    "seed": 16048212092513395198,
+    "metrics": {
+      "T1": {
+        "measurements_ul": [
+          501.498103,
+          501.841716,
+          499.618782
+        ],
+        "mean_volume_ul": 500.986201,
+        "volume_error_ul": 1.434395,
+        "measurement_error_ul": -0.448194,
+        "volume_sd_ul": 0.977034,
+        "estimated_concentration_um": 500.593292,
+        "estimated_concentration_error_fraction": 0.001187,
+        "concentration_error_fraction": 0.000292,
+        "true_volume_ul": 501.434395,
+        "target_volume_error_ul": 1.434395,
+        "true_concentration_um": 500.145849
+      },
+      "T2": {
+        "measurements_ul": [
+          496.807691,
+          496.821312,
+          495.791358
+        ],
+        "mean_volume_ul": 496.473454,
+        "volume_error_ul": -3.650403,
+        "measurement_error_ul": 0.123857,
+        "volume_sd_ul": 0.482347,
+        "estimated_concentration_um": 249.655295,
+        "estimated_concentration_error_fraction": 0.001379,
+        "concentration_error_fraction": 0.00113,
+        "true_volume_ul": 496.349597,
+        "target_volume_error_ul": -3.650403,
+        "true_concentration_um": 249.717593
+      },
+      "T3": {
+        "measurements_ul": [
+          506.320397,
+          505.395942,
+          506.913995
+        ],
+        "mean_volume_ul": 506.210111,
+        "volume_error_ul": 6.041102,
+        "measurement_error_ul": 0.16901,
+        "volume_sd_ul": 0.62463,
+        "estimated_concentration_um": 124.728682,
+        "estimated_concentration_error_fraction": 0.002171,
+        "concentration_error_fraction": 0.001837,
+        "true_volume_ul": 506.041102,
+        "target_volume_error_ul": 6.041102,
+        "true_concentration_um": 124.77034
+      },
+      "T4": {
+        "measurements_ul": [
+          1001.377785,
+          1000.523049,
+          998.532399
+        ],
+        "mean_volume_ul": 1000.144411,
+        "volume_error_ul": 0.220344,
+        "measurement_error_ul": -0.075933,
+        "volume_sd_ul": 1.19208,
+        "estimated_concentration_um": 62.25058,
+        "estimated_concentration_error_fraction": 0.003991,
+        "concentration_error_fraction": 0.004066,
+        "true_volume_ul": 1000.220344,
+        "target_volume_error_ul": 0.220344,
+        "true_concentration_um": 62.245854
+      }
+    },
+    "score": 0,
+    "base": 79.677,
+    "worst_tube_margin_ul": -1.0411015355736595,
+    "O_fixed_margin_ul": -1.0411015355736595,
+    "recovery_success_rate": 1.0,
+    "penalties": [
+      "volume_auxiliary"
+    ]
+  },
+  {
+    "index": 59,
+    "seed": 9365649751492447501,
+    "metrics": {
+      "T1": {
+        "measurements_ul": [
+          498.568382,
+          498.848309,
+          499.042209
+        ],
+        "mean_volume_ul": 498.819634,
+        "volume_error_ul": -0.571639,
+        "measurement_error_ul": -0.608727,
+        "volume_sd_ul": 0.194499,
+        "estimated_concentration_um": 500.032026,
+        "estimated_concentration_error_fraction": 6.4e-05,
+        "concentration_error_fraction": 0.001155,
+        "true_volume_ul": 499.428361,
+        "target_volume_error_ul": -0.571639,
+        "true_concentration_um": 499.422563
+      },
+      "T2": {
+        "measurements_ul": [
+          501.264713,
+          498.277421,
+          498.998625
+        ],
+        "mean_volume_ul": 499.513586,
+        "volume_error_ul": -0.357733,
+        "measurement_error_ul": -0.128681,
+        "volume_sd_ul": 1.272757,
+        "estimated_concentration_um": 249.588482,
+        "estimated_concentration_error_fraction": 0.001646,
+        "concentration_error_fraction": 0.001903,
+        "true_volume_ul": 499.642267,
+        "target_volume_error_ul": -0.357733,
+        "true_concentration_um": 249.524202
+      },
+      "T3": {
+        "measurements_ul": [
+          501.998416,
+          501.826904,
+          501.828872
+        ],
+        "mean_volume_ul": 501.88473,
+        "volume_error_ul": 1.967724,
+        "measurement_error_ul": -0.082994,
+        "volume_sd_ul": 0.080392,
+        "estimated_concentration_um": 124.639479,
+        "estimated_concentration_error_fraction": 0.002884,
+        "concentration_error_fraction": 0.003049,
+        "true_volume_ul": 501.967724,
+        "target_volume_error_ul": 1.967724,
+        "true_concentration_um": 124.618871
+      },
+      "T4": {
+        "measurements_ul": [
+          1000.36102,
+          1000.245501,
+          1000.598704
+        ],
+        "mean_volume_ul": 1000.401742,
+        "volume_error_ul": 0.574943,
+        "measurement_error_ul": -0.173201,
+        "volume_sd_ul": 0.147042,
+        "estimated_concentration_um": 62.39113,
+        "estimated_concentration_error_fraction": 0.001742,
+        "concentration_error_fraction": 0.001915,
+        "true_volume_ul": 1000.574943,
+        "target_volume_error_ul": 0.574943,
+        "true_concentration_um": 62.38033
+      }
+    },
+    "score": 100,
+    "base": 82.2204,
+    "worst_tube_margin_ul": 3.0322756391699954,
+    "O_fixed_margin_ul": 3.0322756391699954,
+    "recovery_success_rate": 1.0,
+    "penalties": []
+  },
+  {
+    "index": 60,
+    "seed": 4175780522661185701,
+    "metrics": {
+      "T1": {
+        "measurements_ul": [
+          500.239502,
+          501.730566,
+          501.523368
+        ],
+        "mean_volume_ul": 501.164479,
+        "volume_error_ul": 1.177982,
+        "measurement_error_ul": -0.013503,
+        "volume_sd_ul": 0.659505,
+        "estimated_concentration_um": 500.147937,
+        "estimated_concentration_error_fraction": 0.000296,
+        "concentration_error_fraction": 0.000269,
+        "true_volume_ul": 501.177982,
+        "target_volume_error_ul": 1.177982,
+        "true_concentration_um": 500.134461
+      },
+      "T2": {
+        "measurements_ul": [
+          501.623954,
+          503.997015,
+          503.179593
+        ],
+        "mean_volume_ul": 502.933521,
+        "volume_error_ul": 2.187086,
+        "measurement_error_ul": 0.746435,
+        "volume_sd_ul": 0.984299,
+        "estimated_concentration_um": 249.480466,
+        "estimated_concentration_error_fraction": 0.002078,
+        "concentration_error_fraction": 0.000595,
+        "true_volume_ul": 502.187086,
+        "target_volume_error_ul": 2.187086,
+        "true_concentration_um": 249.851286
+      },
+      "T3": {
+        "measurements_ul": [
+          495.594581,
+          497.591043,
+          497.083452
+        ],
+        "mean_volume_ul": 496.756359,
+        "volume_error_ul": -2.575972,
+        "measurement_error_ul": -0.667669,
+        "volume_sd_ul": 0.847234,
+        "estimated_concentration_um": 125.182759,
+        "estimated_concentration_error_fraction": 0.001462,
+        "concentration_error_fraction": 0.000118,
+        "true_volume_ul": 497.424028,
+        "target_volume_error_ul": -2.575972,
+        "true_concentration_um": 125.014732
+      },
+      "T4": {
+        "measurements_ul": [
+          1001.079469,
+          1000.173943,
+          1001.154924
+        ],
+        "mean_volume_ul": 1000.802779,
+        "volume_error_ul": 0.025734,
+        "measurement_error_ul": 0.777045,
+        "volume_sd_ul": 0.44572,
+        "estimated_concentration_um": 62.624322,
+        "estimated_concentration_error_fraction": 0.001989,
+        "concentration_error_fraction": 0.002768,
+        "true_volume_ul": 1000.025734,
+        "target_volume_error_ul": 0.025734,
+        "true_concentration_um": 62.672983
+      }
+    },
+    "score": 100,
+    "base": 89.5179,
+    "worst_tube_margin_ul": 2.424027715539637,
+    "O_fixed_margin_ul": 2.424027715539637,
+    "recovery_success_rate": 1.0,
+    "penalties": []
+  },
+  {
+    "index": 61,
+    "seed": 4521700145501182705,
+    "metrics": {
+      "T1": {
+        "measurements_ul": [
+          501.027958,
+          503.582742,
+          502.607259
+        ],
+        "mean_volume_ul": 502.405986,
+        "volume_error_ul": 2.098174,
+        "measurement_error_ul": 0.307812,
+        "volume_sd_ul": 1.052652,
+        "estimated_concentration_um": 498.853044,
+        "estimated_concentration_error_fraction": 0.002294,
+        "concentration_error_fraction": 0.001682,
+        "true_volume_ul": 502.098174,
+        "target_volume_error_ul": 2.098174,
+        "true_concentration_um": 499.158868
+      },
+      "T2": {
+        "measurements_ul": [
+          498.240722,
+          496.718897,
+          496.82637
+        ],
+        "mean_volume_ul": 497.261996,
+        "volume_error_ul": -1.557034,
+        "measurement_error_ul": -1.18097,
+        "volume_sd_ul": 0.693453,
+        "estimated_concentration_um": 250.542351,
+        "estimated_concentration_error_fraction": 0.002169,
+        "concentration_error_fraction": 0.000205,
+        "true_volume_ul": 498.442966,
+        "target_volume_error_ul": -1.557034,
+        "true_concentration_um": 249.948736
+      },
+      "T3": {
+        "measurements_ul": [
+          500.288781,
+          501.679969,
+          501.797394
+        ],
+        "mean_volume_ul": 501.255381,
+        "volume_error_ul": 1.719549,
+        "measurement_error_ul": -0.464167,
+        "volume_sd_ul": 0.685169,
+        "estimated_concentration_um": 125.160375,
+        "estimated_concentration_error_fraction": 0.001283,
+        "concentration_error_fraction": 0.000357,
+        "true_volume_ul": 501.719549,
+        "target_volume_error_ul": 1.719549,
+        "true_concentration_um": 125.044582
+      },
+      "T4": {
+        "measurements_ul": [
+          998.062926,
+          997.941287,
+          998.057928
+        ],
+        "mean_volume_ul": 998.020714,
+        "volume_error_ul": -1.647531,
+        "measurement_error_ul": -0.331755,
+        "volume_sd_ul": 0.0562,
+        "estimated_concentration_um": 62.459186,
+        "estimated_concentration_error_fraction": 0.000653,
+        "concentration_error_fraction": 0.000985,
+        "true_volume_ul": 998.352469,
+        "target_volume_error_ul": -1.647531,
+        "true_concentration_um": 62.438431
+      }
+    },
+    "score": 100,
+    "base": 90.0307,
+    "worst_tube_margin_ul": 2.901826023908768,
+    "O_fixed_margin_ul": 2.901826023908768,
+    "recovery_success_rate": 1.0,
+    "penalties": []
+  },
+  {
+    "index": 62,
+    "seed": 9995523995107378646,
+    "metrics": {
+      "T1": {
+        "measurements_ul": [
+          499.635788,
+          501.053151,
+          500.749559
+        ],
+        "mean_volume_ul": 500.479499,
+        "volume_error_ul": 0.77597,
+        "measurement_error_ul": -0.29647,
+        "volume_sd_ul": 0.609332,
+        "estimated_concentration_um": 500.256431,
+        "estimated_concentration_error_fraction": 0.000513,
+        "concentration_error_fraction": 7.9e-05,
+        "true_volume_ul": 500.77597,
+        "target_volume_error_ul": 0.77597,
+        "true_concentration_um": 499.960268
+      },
+      "T2": {
+        "measurements_ul": [
+          499.063197,
+          499.317079,
+          500.090741
+        ],
+        "mean_volume_ul": 499.490339,
+        "volume_error_ul": -0.388788,
+        "measurement_error_ul": -0.120873,
+        "volume_sd_ul": 0.437017,
+        "estimated_concentration_um": 249.663732,
+        "estimated_concentration_error_fraction": 0.001345,
+        "concentration_error_fraction": 0.001587,
+        "true_volume_ul": 499.611212,
+        "target_volume_error_ul": -0.388788,
+        "true_concentration_um": 249.60333
+      },
+      "T3": {
+        "measurements_ul": [
+          500.932883,
+          504.354657,
+          502.708295
+        ],
+        "mean_volume_ul": 502.665278,
+        "volume_error_ul": 1.354657,
+        "measurement_error_ul": 1.310621,
+        "volume_sd_ul": 1.397264,
+        "estimated_concentration_um": 124.658429,
+        "estimated_concentration_error_fraction": 0.002733,
+        "concentration_error_fraction": 0.000126,
+        "true_volume_ul": 501.354657,
+        "target_volume_error_ul": 1.354657,
+        "true_concentration_um": 124.984306
+      },
+      "T4": {
+        "measurements_ul": [
+          996.799747,
+          997.223879,
+          996.547275
+        ],
+        "mean_volume_ul": 996.856967,
+        "volume_error_ul": -2.878289,
+        "measurement_error_ul": -0.264744,
+        "volume_sd_ul": 0.27917,
+        "estimated_concentration_um": 62.593117,
+        "estimated_concentration_error_fraction": 0.00149,
+        "concentration_error_fraction": 0.001224,
+        "true_volume_ul": 997.121711,
+        "target_volume_error_ul": -2.878289,
+        "true_concentration_um": 62.576498
+      }
+    },
+    "score": 100,
+    "base": 91.2698,
+    "worst_tube_margin_ul": 2.1217106143683395,
+    "O_fixed_margin_ul": 2.1217106143683395,
+    "recovery_success_rate": 1.0,
+    "penalties": []
+  },
+  {
+    "index": 63,
+    "seed": 12801790204511354641,
+    "metrics": {
+      "T1": {
+        "measurements_ul": [
+          499.455861,
+          498.377682,
+          498.428568
+        ],
+        "mean_volume_ul": 498.754037,
+        "volume_error_ul": -0.787042,
+        "measurement_error_ul": -0.458921,
+        "volume_sd_ul": 0.496699,
+        "estimated_concentration_um": 501.292072,
+        "estimated_concentration_error_fraction": 0.002584,
+        "concentration_error_fraction": 0.001662,
+        "true_volume_ul": 499.212958,
+        "target_volume_error_ul": -0.787042,
+        "true_concentration_um": 500.83124
+      },
+      "T2": {
+        "measurements_ul": [
+          499.996906,
+          501.023107,
+          500.302739
+        ],
+        "mean_volume_ul": 500.440917,
+        "volume_error_ul": 0.223873,
+        "measurement_error_ul": 0.217045,
+        "volume_sd_ul": 0.430188,
+        "estimated_concentration_um": 250.337382,
+        "estimated_concentration_error_fraction": 0.00135,
+        "concentration_error_fraction": 0.001784,
+        "true_volume_ul": 500.223873,
+        "target_volume_error_ul": 0.223873,
+        "true_concentration_um": 250.446002
+      },
+      "T3": {
+        "measurements_ul": [
+          501.092489,
+          500.998482,
+          500.227146
+        ],
+        "mean_volume_ul": 500.772706,
+        "volume_error_ul": 0.885047,
+        "measurement_error_ul": -0.112342,
+        "volume_sd_ul": 0.387673,
+        "estimated_concentration_um": 125.382873,
+        "estimated_concentration_error_fraction": 0.003063,
+        "concentration_error_fraction": 0.002838,
+        "true_volume_ul": 500.885047,
+        "target_volume_error_ul": 0.885047,
+        "true_concentration_um": 125.354751
+      },
+      "T4": {
+        "measurements_ul": [
+          998.253498,
+          1001.306177,
+          998.813187
+        ],
+        "mean_volume_ul": 999.457621,
+        "volume_error_ul": -0.96471,
+        "measurement_error_ul": 0.42233,
+        "volume_sd_ul": 1.326947,
+        "estimated_concentration_um": 62.693044,
+        "estimated_concentration_error_fraction": 0.003089,
+        "concentration_error_fraction": 0.003513,
+        "true_volume_ul": 999.03529,
+        "target_volume_error_ul": -0.96471,
+        "true_concentration_um": 62.719547
+      }
+    },
+    "score": 100,
+    "base": 78.9752,
+    "worst_tube_margin_ul": 4.035290193259016,
+    "O_fixed_margin_ul": 4.035290193259016,
+    "recovery_success_rate": 1.0,
+    "penalties": []
+  }
+]

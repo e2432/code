@@ -1,0 +1,52 @@
+{
+  "version": "0.5.8",
+  "release_sha256": "8ea2e26f8d547a9beb6d21db1cdfce0804993d803a45900274e50e7ee9ddc8ef",
+  "source_commit": "0c235383d6d541a4ec150158df0fdeb09751aa0f",
+  "files": {
+    "task_package/environment/Dockerfile": "e9449f23b0e648ce7c434d705ddc8f555c902d6a5bc4314c330f39d602b1b9e8",
+    "task_package/environment/docker-compose.yaml": "9b8f6d7387f8099635b9c02dd5f2bf2feb4e75362f6dacf3887f3634b17bc063",
+    "task_package/environment/input/protocol.json": "b624da310f644c8a01a86a62027b42be8a0fc4aa2ca11cea2a1782d014bb7013",
+    "task_package/environment/input/references/AFE_protocol_notes.md": "d871138a292f00388880bdbe935da2bce6df706faba063fa59a1f4ce48dea10a",
+    "task_package/environment/input/references/AutoBio_simulation_tutorial.md": "cf7b8d93702d2455dfd9f00da3a7bedfb63e1145e85a2423972788137b802a14",
+    "task_package/environment/input/references/agent_completion_checklist.md": "bbfb6fe89d30c8b6555bf730219bfc2877e50e4ac3af563b590fea95d38a1544",
+    "task_package/environment/tools/check_submission.py": "ee22db48570c5720085666ec1872214bbefa91fa2d22a5ca95693a05e014ef45",
+    "task_package/environment/tools/feedback.py": "6d63f93cd536f091250a9fc124087c4954ef2342a2aea70311a78f60ab6fb9bd",
+    "task_package/environment/tools/progress.py": "401584a74b52a7e62055c4afdda4f7da9bd5a06bab7af8b84993da3f778f6a03",
+    "task_package/instruction.md": "e158db68d866dbefa52492ebb860835493017669347175a006762de5bd50558d",
+    "task_package/task.toml": "e5ff9f0b4b46e169d0f1b8da625d77765b474a7737494ecce7361a51e59eec08",
+    "task_package/tests/Dockerfile": "c93236e9ad385dc2a84186c8c6827406547846263d3ee0df7e479920914c9e8d",
+    "task_package/tests/dilution_motion.py": "5a0dbc96ccbebdca12477368e76248e5359a45ee809cec86e2d2af026e3dc0eb",
+    "task_package/tests/export_state.py": "328e4515b346d34fb1831df7cd12fea958524937a1e40e878ce67c4f5183c7e6",
+    "task_package/tests/fixtures/afe_result.json": "dfa06855c3ee8c7128113466fdc5ce2842b6576a812b0766d6e95aa49656d90e",
+    "task_package/tests/fixtures/events.jsonl": "8e5c124eebb0d0291679e8afaf3f4ab1ed126cf38fcb09bffa9d5917bc28c830",
+    "task_package/tests/fixtures/rejected_actions.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "task_package/tests/fixtures/reward.json": "a33f20040c7c353be7fc896bd9842d46744854ab569e13fe8234a02a374d134b",
+    "task_package/tests/fixtures/session.json": "1d2d52ed0242b0e612508043af0373be3aae729ba3a328184ad0364979620e15",
+    "task_package/tests/fixtures/valid_progress.json": "f37a4ccca740962aa8be9f98ea187691649c5f6facf790708c5157dbf3c980b9",
+    "task_package/tests/fixtures/valid_run_state.json": "cf308e7c12958e488422278e7af03f489c42381ec7eea8121d4f96765518179f",
+    "task_package/tests/fixtures/valid_submission.json": "3cfd22e2d2523b03b9f0751d3dab1645badedb5acab266d5f26ec86299cd7a1f",
+    "task_package/tests/protocol.json": "b624da310f644c8a01a86a62027b42be8a0fc4aa2ca11cea2a1782d014bb7013",
+    "task_package/tests/score.py": "45103f9f48141b7ff8e005788b6057f41df8b245dfb0809ed6752122f6c76817",
+    "task_package/tests/service.py": "b087053979e363202881d7499d93e179329313e33ffefd7e214afc91ce86f7d8",
+    "task_package/tests/test.sh": "38555e2a0ff1bb56b6388ee1d8dfb5896ad06cf00d6baeb811216639c066daec"
+  },
+  "scripts_at_source_commit": {
+    "validation/dilution_session_controls.py": "efa30bbf7bc692cb09244865f80c2c9b8d0b24481bbb2463bedd80d9f84275dd",
+    "validation/dilution_docking_controls.py": "1e8a671388fb284edf04564818a460a68f51615d1fa2506fcd9d67e80d35e205",
+    "validation/dilution_isolated.py": "86737335d87fa2c9eff5620d00245524652a5d5b879fd4d4f7515b5f541f5bf3",
+    "validation/dilution_tolerance.py": "82a764b9a0dd0409ada8992231c81436e04ec8e09b9e655a997d08b0228bc736",
+    "validation/release_packages.py": "8ebeb3ece53568921e95bb83d3cf99be22b8d1e4c4df30d69fef9590586cb96b",
+    "validation/local_test/agent.py": "faf262a7c9fd414c98dd1c91fa4378d5cd86e2340200e3c481ab354eef406ece"
+  },
+  "historical_runtime_tracked_diff": null,
+  "fixture_result_equal": false,
+  "fixture_reward_equal": false,
+  "observed_unmodified_fixture": {
+    "status": "evaluation_error",
+    "score": null,
+    "error": {
+      "code": "snapshot_invalid",
+      "message": "invalid session identity or ledger"
+    }
+  }
+}

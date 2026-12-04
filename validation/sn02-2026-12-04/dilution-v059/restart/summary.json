@@ -1,0 +1,15 @@
+{
+  "prefix_before_kill": 6,
+  "after_resume": 37,
+  "recovered_score": 100,
+  "old_packet_sha256": "4b98c5e36cf498929e9a3acb86e57a6573b0e1525f524af62ba85c615525de97",
+  "second_writer_exit": 1,
+  "wrong_job": {
+    "status": "evaluation_error",
+    "score": null,
+    "error": {
+      "code": "snapshot_job_mismatch",
+      "message": "collected session belongs to another job"
+    }
+  }
+}
