@@ -1,0 +1,17 @@
+{
+  "collected_artifact": "/reaction_snapshot/verifier_session.json",
+  "result": {
+    "status": "evaluated",
+    "score": 100,
+    "raw": {
+      "penalties": [],
+      "expected_outcome": "reaction_passed",
+      "constant_mass_delta_g": 0.0,
+      "checkpoint": true,
+      "blank_ok": true,
+      "retained_yield_fraction": 0.98001998001998
+    }
+  },
+  "export_sha256": "5af8bffe8e83c1c02792962623c93b05547b7b5e10df15108105bd93454b59bf",
+  "directory": "/data/home/zdhs0203/project/agent/evidence/fixed-reaction-0b6mwknb/handoff"
+}

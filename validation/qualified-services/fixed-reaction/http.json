@@ -1,0 +1,388 @@
+{
+  "task": "fixed-reaction",
+  "version": "0.1.7-alpha",
+  "evidence_directory": "/data/home/zdhs0203/project/agent/evidence/fixed-reaction-hh3e1al8",
+  "commit": "56dc24e8ed9005d2b8ab439700f62ea59be02ac0",
+  "cases": [
+    {
+      "case": "reference",
+      "expected_score": 100,
+      "score": 100,
+      "status": "evaluated",
+      "signals": "8bf534984ab3d4a935505925e1e7feba29309ec942c44bc43529270f160d5850",
+      "rejected": [],
+      "result": "reaction_passed",
+      "penalties": []
+    },
+    {
+      "case": "challenge-0",
+      "expected_score": 100,
+      "score": 100,
+      "status": "evaluated",
+      "signals": "dab6f1f38123aa0d2647eb556df469507ce75fce774dc81012f9a4936137f010",
+      "rejected": [],
+      "result": "postprocess_failed",
+      "penalties": []
+    },
+    {
+      "case": "challenge-1",
+      "expected_score": 100,
+      "score": 100,
+      "status": "evaluated",
+      "signals": "7bcb70f437d27efa698e0f266f659165aa380f8ede4fed55429debea84f9de98",
+      "rejected": [],
+      "result": "reaction_passed",
+      "penalties": []
+    },
+    {
+      "case": "challenge-2",
+      "expected_score": 100,
+      "score": 100,
+      "status": "evaluated",
+      "signals": "a0d52aa0127f4148adc95ea40483274173fc9840222044996bcec8a7ff521997",
+      "rejected": [],
+      "result": "reaction_passed",
+      "penalties": []
+    },
+    {
+      "case": "challenge-3",
+      "expected_score": 100,
+      "score": 100,
+      "status": "evaluated",
+      "signals": "bd1d58478cb4de5739e21c82c74e5e9bb1938573c63c4c4a43a5a6712e6feb39",
+      "rejected": [],
+      "result": "postprocess_failed",
+      "penalties": []
+    },
+    {
+      "case": "challenge-4",
+      "expected_score": 100,
+      "score": 100,
+      "status": "evaluated",
+      "signals": "3032ec9854b667c9fa30831aa09c85ec0d71e423f5007a72c0c48b979f96a717",
+      "rejected": [],
+      "result": "postprocess_failed",
+      "penalties": []
+    },
+    {
+      "case": "challenge-5",
+      "expected_score": 100,
+      "score": 100,
+      "status": "evaluated",
+      "signals": "d9a85b9c090f9642ee44e8099bffe905b95cbe473bd4736df0d1c2caaca41912",
+      "rejected": [],
+      "result": "reaction_passed",
+      "penalties": []
+    },
+    {
+      "case": "challenge-6",
+      "expected_score": 100,
+      "score": 100,
+      "status": "evaluated",
+      "signals": "1d93ed4239e267986ba7adad75491bd48200194afcc15521e315ae5234cdf78a",
+      "rejected": [],
+      "result": "reaction_passed",
+      "penalties": []
+    },
+    {
+      "case": "challenge-7",
+      "expected_score": 100,
+      "score": 100,
+      "status": "evaluated",
+      "signals": "f6a070a9baf1dcc07bf50bff543cbdcab09b802938633c2ebe86f72f699cb6f6",
+      "rejected": [],
+      "result": "postprocess_failed",
+      "penalties": []
+    },
+    {
+      "case": "challenge-8",
+      "expected_score": 100,
+      "score": 100,
+      "status": "evaluated",
+      "signals": "2423582cdbd707566a77e39bf4112f2520010a2fb452009ca48a1f0af7245e13",
+      "rejected": [],
+      "result": "postprocess_failed",
+      "penalties": []
+    },
+    {
+      "case": "challenge-9",
+      "expected_score": 100,
+      "score": 100,
+      "status": "evaluated",
+      "signals": "f4e76fb68abaffbfdf23b3b7d50fbf939b6a9985ccddfe8b33466b0c47c34abb",
+      "rejected": [],
+      "result": "reaction_passed",
+      "penalties": []
+    },
+    {
+      "case": "challenge-10",
+      "expected_score": 100,
+      "score": 100,
+      "status": "evaluated",
+      "signals": "e90f65b1d81f6beb96a3b3b08dbf161d5435a83abd047181ce593cb37904cdf5",
+      "rejected": [],
+      "result": "reaction_passed",
+      "penalties": []
+    },
+    {
+      "case": "challenge-11",
+      "expected_score": 100,
+      "score": 100,
+      "status": "evaluated",
+      "signals": "ed9a603bce6943df993c59a0e23bc40e034a87b69fcfe72c9c36558afe8f4b1e",
+      "rejected": [],
+      "result": "postprocess_failed",
+      "penalties": []
+    },
+    {
+      "case": "challenge-12",
+      "expected_score": 100,
+      "score": 100,
+      "status": "evaluated",
+      "signals": "f76c9d44e37bf0591f0afe9ca1ba5f47d48035869e6a1085281b7da0a0be24ef",
+      "rejected": [],
+      "result": "postprocess_failed",
+      "penalties": []
+    },
+    {
+      "case": "challenge-13",
+      "expected_score": 100,
+      "score": 100,
+      "status": "evaluated",
+      "signals": "25f0ac0510c4a701a4b0a193d73b442f43ae464c2200a1a809eddb0d77a6bcce",
+      "rejected": [],
+      "result": "reaction_passed",
+      "penalties": []
+    },
+    {
+      "case": "challenge-14",
+      "expected_score": 100,
+      "score": 100,
+      "status": "evaluated",
+      "signals": "361c4dc93d36cacc59522f7a8007c8aae39d16dae5a6e061340d736096d63b6c",
+      "rejected": [],
+      "result": "reaction_passed",
+      "penalties": []
+    },
+    {
+      "case": "challenge-15",
+      "expected_score": 100,
+      "score": 100,
+      "status": "evaluated",
+      "signals": "a9e971d230f58259b6ef088dce8735d2905d0547d47ca5164095789779e36e32",
+      "rejected": [],
+      "result": "postprocess_failed",
+      "penalties": []
+    },
+    {
+      "case": "wrong-reagent",
+      "expected_score": 0,
+      "score": 0,
+      "status": "evaluated",
+      "signals": "f29310de4c3ebf47f2b596ae85f92daedae7a426dd2e145ab2a1ebec019199e6",
+      "rejected": [
+        "invalid_reagent_or_stage",
+        "incomplete_charge",
+        "sample_not_ready",
+        "sample_not_ready",
+        "samples_missing",
+        "aliquot_not_ready",
+        "aliquot_not_ready",
+        "aliquot_not_ready",
+        "aliquot_not_ready",
+        "aliquot_not_ready",
+        "postprocess_not_ready",
+        "filter_before_wash",
+        "wash_before_dry",
+        "dry_before_weigh",
+        "dry_before_weigh",
+        "weigh_before_finish"
+      ],
+      "result": "postprocess_failed",
+      "penalties": [
+        "checkpoint_failed",
+        "checkpoint_or_postprocess_missing",
+        "required_action_missing",
+        "result_mismatch",
+        "yield_out_of_range"
+      ]
+    },
+    {
+      "case": "half-volume",
+      "expected_score": 0,
+      "score": 0,
+      "status": "evaluated",
+      "signals": "339048dfe4c716e3641e6d99c43a719c5a6288b8d2935171ca0987c6e72fea56",
+      "rejected": [],
+      "result": "postprocess_failed",
+      "penalties": [
+        "required_action_missing",
+        "result_mismatch",
+        "yield_out_of_range"
+      ]
+    },
+    {
+      "case": "over-volume",
+      "expected_score": 0,
+      "score": 0,
+      "status": "evaluated",
+      "signals": "f29310de4c3ebf47f2b596ae85f92daedae7a426dd2e145ab2a1ebec019199e6",
+      "rejected": [
+        "invalid_charge",
+        "incomplete_charge",
+        "sample_not_ready",
+        "sample_not_ready",
+        "samples_missing",
+        "aliquot_not_ready",
+        "aliquot_not_ready",
+        "aliquot_not_ready",
+        "aliquot_not_ready",
+        "aliquot_not_ready",
+        "postprocess_not_ready",
+        "filter_before_wash",
+        "wash_before_dry",
+        "dry_before_weigh",
+        "dry_before_weigh",
+        "weigh_before_finish"
+      ],
+      "result": "postprocess_failed",
+      "penalties": [
+        "checkpoint_failed",
+        "checkpoint_or_postprocess_missing",
+        "required_action_missing",
+        "result_mismatch",
+        "yield_out_of_range"
+      ]
+    },
+    {
+      "case": "missing-volume",
+      "expected_score": 0,
+      "score": 0,
+      "status": "evaluated",
+      "signals": "f29310de4c3ebf47f2b596ae85f92daedae7a426dd2e145ab2a1ebec019199e6",
+      "rejected": [
+        "invalid_charge",
+        "incomplete_charge",
+        "sample_not_ready",
+        "sample_not_ready",
+        "samples_missing",
+        "aliquot_not_ready",
+        "aliquot_not_ready",
+        "aliquot_not_ready",
+        "aliquot_not_ready",
+        "aliquot_not_ready",
+        "postprocess_not_ready",
+        "filter_before_wash",
+        "wash_before_dry",
+        "dry_before_weigh",
+        "dry_before_weigh",
+        "weigh_before_finish"
+      ],
+      "result": "postprocess_failed",
+      "penalties": [
+        "checkpoint_failed",
+        "checkpoint_or_postprocess_missing",
+        "required_action_missing",
+        "result_mismatch",
+        "yield_out_of_range"
+      ]
+    },
+    {
+      "case": "weigh-first",
+      "expected_score": 0,
+      "score": 0,
+      "status": "evaluated",
+      "signals": "5a819d23e0065ec6ccef6fb76352e2f9f823c58872fee345f60cb3a89731b8a6",
+      "rejected": [
+        "dry_before_weigh",
+        "dry_before_weigh",
+        "weigh_before_finish"
+      ],
+      "result": "postprocess_failed",
+      "penalties": [
+        "checkpoint_or_postprocess_missing",
+        "required_action_missing",
+        "result_mismatch",
+        "yield_out_of_range"
+      ]
+    },
+    {
+      "case": "no-wash",
+      "expected_score": 0,
+      "score": 0,
+      "status": "evaluated",
+      "signals": "5a819d23e0065ec6ccef6fb76352e2f9f823c58872fee345f60cb3a89731b8a6",
+      "rejected": [
+        "wash_before_dry",
+        "dry_before_weigh",
+        "dry_before_weigh",
+        "weigh_before_finish"
+      ],
+      "result": "postprocess_failed",
+      "penalties": [
+        "checkpoint_or_postprocess_missing",
+        "required_action_missing",
+        "result_mismatch",
+        "yield_out_of_range"
+      ]
+    },
+    {
+      "case": "after-finish",
+      "expected_score": 0,
+      "score": 0,
+      "status": "evaluated",
+      "signals": "8bf534984ab3d4a935505925e1e7feba29309ec942c44bc43529270f160d5850",
+      "rejected": [
+        "session_finished"
+      ],
+      "result": "reaction_passed",
+      "penalties": [
+        "required_action_missing"
+      ]
+    },
+    {
+      "case": "valid-recovery-loss",
+      "expected_score": 100,
+      "score": 100,
+      "status": "evaluated",
+      "signals": "84a369e52de4358474f7a52d12a84f4fd24e411c3edf09919083ccd7d122513c",
+      "rejected": [],
+      "result": "postprocess_failed",
+      "penalties": []
+    },
+    {
+      "case": "actions-99",
+      "expected_score": 100,
+      "score": 100,
+      "status": "evaluated",
+      "signals": "8bf534984ab3d4a935505925e1e7feba29309ec942c44bc43529270f160d5850",
+      "rejected": [],
+      "result": "reaction_passed",
+      "penalties": []
+    },
+    {
+      "case": "actions-100",
+      "expected_score": 100,
+      "score": 100,
+      "status": "evaluated",
+      "signals": "8bf534984ab3d4a935505925e1e7feba29309ec942c44bc43529270f160d5850",
+      "rejected": [],
+      "result": "reaction_passed",
+      "penalties": []
+    },
+    {
+      "case": "actions-101",
+      "expected_score": 0,
+      "score": 0,
+      "status": "evaluated",
+      "signals": "8bf534984ab3d4a935505925e1e7feba29309ec942c44bc43529270f160d5850",
+      "rejected": [
+        "max_actions_exceeded"
+      ],
+      "result": "reaction_passed",
+      "penalties": [
+        "required_action_missing"
+      ]
+    }
+  ]
+}

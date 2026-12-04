@@ -1,0 +1,44 @@
+{
+  "scope": "Finite synthetic L1 task, maintainer self-review. Native Harbor and Docker daemon validation separately tracked.",
+  "version": "0.1.7-alpha",
+  "source_commit": "9982f3deff66657803e72db65bb90e9547c20cce",
+  "zip_sha256": "8a71e80b488e99bf1e5e5c350147cb35fc82c796e511f07a8347c9a66c846d1b",
+  "dimensions": {
+    "C1": {
+      "rating": 2,
+      "basis": "根据两种投料、过程检查点和实际回收质量判断合格或后处理损失。"
+    },
+    "C2": {
+      "rating": 2,
+      "basis": "限定两份50 mL的0.2 M合成溶液、采样、皮重和后处理顺序。"
+    },
+    "C3": {
+      "rating": 2,
+      "basis": "私有仪器与独立离线评分交接复评100。"
+    },
+    "C4": {
+      "rating": 2,
+      "basis": "一份投料减半使净质量0.981变为0.4905 g且得0；合规损失批次判对得100。"
+    },
+    "C5": {
+      "rating": 2,
+      "basis": "错试剂、缺体积、提前称量、缺洗涤、超预算及十进制产率端点均经回归。"
+    },
+    "C6": {
+      "rating": 2,
+      "basis": "真值与回收模型留在服务，主环境只提供协议与客户端。"
+    },
+    "C7": {
+      "rating": 2,
+      "basis": "28个HTTP、18个离线用例及默认导出交接可复核。"
+    },
+    "C8": {
+      "rating": 2,
+      "basis": "合成配方与适用范围、发行版本、源码及哈希可追溯。"
+    }
+  },
+  "http_cases": 28,
+  "offline_cases": 18,
+  "trusted_export_replay": 100,
+  "limitations": "固定浓度、理想沉淀和确定性称量；真实干燥动力学、检查点误差和真实损失分布未标定。"
+}
