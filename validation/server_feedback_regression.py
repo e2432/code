@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 sys.path.insert(0, str(ROOT))
-from task_package.tests.service import Session
+from tasks.serial_dilution.task_package.tests.service import Session
 from validation.local_test.agent import solve
 
 

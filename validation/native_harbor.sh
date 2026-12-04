@@ -52,7 +52,7 @@ if [[ "$slug" == serial-dilution-pipetting ]]; then
 fi
 echo "Evidence: $run"
 harbor run "${args[@]}" --print-config > "$run/resolved.json"
-docker info --format '{{.ServerVersion}}' > "$run/docker-version.txt"
+docker info --format '{{.ServerVersion}}' > "$run/docker-version.txt" 2>"$run/docker-error.log" || { cat "$run/docker-error.log" >&2; exit 1; }
 harbor run "${args[@]}" 2>&1 | tee "$run/harbor.log"
 python3 - "$run/jobs" "$mode" <<'PY'
 import json

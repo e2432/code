@@ -15,7 +15,7 @@ from pathlib import Path
 
 from afe_sim.common.bridge import BaseTaskBridge
 from afe_sim.common.constants import task_package
-from task_package.tests.dilution_motion import execute, scene
+from tasks.serial_dilution.task_package.tests.dilution_motion import execute, scene
 from afe_sim.common.episode import load_json
 
 
@@ -25,7 +25,7 @@ class DilutionService:
     """Evaluator-side adapter to the same engine used by the isolated service."""
 
     def __init__(self, episode_root, instance, seed):
-        from task_package.tests.service import Session
+        from tasks.serial_dilution.task_package.tests.service import Session
         self.path = Path(episode_root) / "private_services/dilution/session.json"
         self.session = Session(self.path, instance, seed)
 

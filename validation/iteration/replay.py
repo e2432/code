@@ -10,7 +10,7 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-from task_package.tests.service import Session
+from tasks.serial_dilution.task_package.tests.service import Session
 from afe_sim.common.constants import TASK_INFO, task_package
 
 TASKS = ("dilution", "multiwell", "microscopy", "xrd", "fixed_reaction")
