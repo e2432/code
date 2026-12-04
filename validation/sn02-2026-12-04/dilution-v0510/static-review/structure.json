@@ -1,0 +1,603 @@
+{
+  "schema_version": "1.0",
+  "rule_version": "2.0.0",
+  "profile": "afe-contract-1.0",
+  "generated_at": "2026-12-04T04:20:09.613247+00:00",
+  "package_root": "/data/home/zdhs0203/project/agent/evidence/dilution-0510/static-review/task_package",
+  "task_id": "task_package",
+  "mode": "static-only",
+  "groups": [
+    {
+      "id": "F1",
+      "name": "必需结构与入口",
+      "status": "通过",
+      "counts": {
+        "通过": 6
+      }
+    },
+    {
+      "id": "F2",
+      "name": "配置可解析与字段规范",
+      "status": "通过",
+      "counts": {
+        "通过": 17
+      }
+    },
+    {
+      "id": "F3",
+      "name": "agent/verifier配置边界",
+      "status": "通过",
+      "counts": {
+        "通过": 3
+      }
+    },
+    {
+      "id": "F4",
+      "name": "文件引用与入口契约",
+      "status": "通过",
+      "counts": {
+        "通过": 7
+      }
+    },
+    {
+      "id": "F5",
+      "name": "依赖、数据与版本声明",
+      "status": "待核实",
+      "counts": {
+        "通过": 2,
+        "待核实": 2
+      }
+    },
+    {
+      "id": "F6",
+      "name": "可见范围与工程卫生线索",
+      "status": "提醒",
+      "counts": {
+        "提醒": 1
+      }
+    },
+    {
+      "id": "F7",
+      "name": "Harbor lint",
+      "status": "待核实",
+      "counts": {
+        "待核实": 1
+      }
+    }
+  ],
+  "checks": [
+    {
+      "id": "F2.parse",
+      "group": "F2",
+      "status": "通过",
+      "reason": "TOML可解析",
+      "evidence": [
+        "task.toml"
+      ]
+    },
+    {
+      "id": "F2.schema",
+      "group": "F2",
+      "status": "通过",
+      "reason": "项目约定schema_version为字符串1.4",
+      "evidence": [
+        "task.toml:schema_version"
+      ]
+    },
+    {
+      "id": "F2.section",
+      "group": "F2",
+      "status": "通过",
+      "reason": "应存在TOML段：task",
+      "evidence": [
+        "task.toml:[task]"
+      ]
+    },
+    {
+      "id": "F2.section",
+      "group": "F2",
+      "status": "通过",
+      "reason": "应存在TOML段：metadata",
+      "evidence": [
+        "task.toml:[metadata]"
+      ]
+    },
+    {
+      "id": "F2.section",
+      "group": "F2",
+      "status": "通过",
+      "reason": "应存在TOML段：verifier",
+      "evidence": [
+        "task.toml:[verifier]"
+      ]
+    },
+    {
+      "id": "F2.section",
+      "group": "F2",
+      "status": "通过",
+      "reason": "应存在TOML段：agent",
+      "evidence": [
+        "task.toml:[agent]"
+      ]
+    },
+    {
+      "id": "F2.section",
+      "group": "F2",
+      "status": "通过",
+      "reason": "应存在TOML段：environment",
+      "evidence": [
+        "task.toml:[environment]"
+      ]
+    },
+    {
+      "id": "F2.name",
+      "group": "F2",
+      "status": "通过",
+      "reason": "AFE指南约定task.name为afe/<科学任务名>；这是项目命名要求",
+      "evidence": [
+        "task.toml:task.name"
+      ]
+    },
+    {
+      "id": "F2.directory",
+      "group": "F2",
+      "status": "通过",
+      "reason": "目录建议仅用小写字母、数字、下划线和短横线；不强令其等于task.name",
+      "evidence": [
+        "任务目录名"
+      ]
+    },
+    {
+      "id": "F2.resource",
+      "group": "F2",
+      "status": "通过",
+      "reason": "资源/时间须为有限正数；不判断科学预算是否足够",
+      "evidence": [
+        "task.toml:verifier.timeout_sec"
+      ]
+    },
+    {
+      "id": "F2.resource",
+      "group": "F2",
+      "status": "通过",
+      "reason": "资源/时间须为有限正数；不判断科学预算是否足够",
+      "evidence": [
+        "task.toml:agent.timeout_sec"
+      ]
+    },
+    {
+      "id": "F2.resource",
+      "group": "F2",
+      "status": "通过",
+      "reason": "资源/时间须为有限正数；不判断科学预算是否足够",
+      "evidence": [
+        "task.toml:environment.build_timeout_sec"
+      ]
+    },
+    {
+      "id": "F2.resource",
+      "group": "F2",
+      "status": "通过",
+      "reason": "资源/时间须为有限正数；不判断科学预算是否足够",
+      "evidence": [
+        "task.toml:environment.cpus"
+      ]
+    },
+    {
+      "id": "F2.resource",
+      "group": "F2",
+      "status": "通过",
+      "reason": "资源/时间须为有限正数；不判断科学预算是否足够",
+      "evidence": [
+        "task.toml:environment.memory_mb"
+      ]
+    },
+    {
+      "id": "F2.resource",
+      "group": "F2",
+      "status": "通过",
+      "reason": "资源/时间须为有限正数；不判断科学预算是否足够",
+      "evidence": [
+        "task.toml:environment.storage_mb"
+      ]
+    },
+    {
+      "id": "F2.resource",
+      "group": "F2",
+      "status": "通过",
+      "reason": "资源/时间须为有限非负数；不判断科学预算是否足够",
+      "evidence": [
+        "task.toml:environment.gpus"
+      ]
+    },
+    {
+      "id": "F2.metadata",
+      "group": "F2",
+      "status": "通过",
+      "reason": "AFE 1.0 元信息类型与必填项符合约定",
+      "evidence": [
+        "task.toml:[metadata.afe]"
+      ]
+    },
+    {
+      "id": "F3.separate",
+      "group": "F3",
+      "status": "通过",
+      "reason": "AFE要求verifier.environment_mode=separate",
+      "evidence": [
+        "task.toml:verifier.environment_mode"
+      ]
+    },
+    {
+      "id": "F3.artifacts",
+      "group": "F3",
+      "status": "通过",
+      "reason": "artifacts应为非空列表，条目可为绝对容器路径或含 source/可选 service 的对象",
+      "evidence": [
+        "task.toml:artifacts"
+      ]
+    },
+    {
+      "id": "F3.network",
+      "group": "F3",
+      "status": "通过",
+      "reason": "verifier网络须与依赖一致；指南默认no-network，例外需说明",
+      "evidence": [
+        "task.toml:verifier.environment.network_mode"
+      ]
+    },
+    {
+      "id": "F1.required",
+      "group": "F1",
+      "status": "通过",
+      "reason": "必需file存在",
+      "evidence": [
+        "task.toml"
+      ]
+    },
+    {
+      "id": "F1.required",
+      "group": "F1",
+      "status": "通过",
+      "reason": "必需file存在",
+      "evidence": [
+        "instruction.md"
+      ]
+    },
+    {
+      "id": "F1.required",
+      "group": "F1",
+      "status": "通过",
+      "reason": "必需file存在",
+      "evidence": [
+        "tests/test.sh"
+      ]
+    },
+    {
+      "id": "F1.required",
+      "group": "F1",
+      "status": "通过",
+      "reason": "必需file存在",
+      "evidence": [
+        "environment/Dockerfile"
+      ]
+    },
+    {
+      "id": "F1.required",
+      "group": "F1",
+      "status": "通过",
+      "reason": "必需file存在",
+      "evidence": [
+        "tests/Dockerfile"
+      ]
+    },
+    {
+      "id": "F5.image",
+      "group": "F5",
+      "status": "通过",
+      "reason": "声明了tag或digest，未联网验证镜像",
+      "evidence": [
+        "environment/Dockerfile:逻辑行1"
+      ]
+    },
+    {
+      "id": "F4.copy_source",
+      "group": "F4",
+      "status": "通过",
+      "reason": "按记录的构建上下文核对，来源存在；dockerignore语义另审",
+      "evidence": [
+        "environment/Dockerfile:逻辑行3",
+        "environment/input"
+      ]
+    },
+    {
+      "id": "F4.copy_source",
+      "group": "F4",
+      "status": "通过",
+      "reason": "按记录的构建上下文核对，来源存在；dockerignore语义另审",
+      "evidence": [
+        "environment/Dockerfile:逻辑行4",
+        "environment/tools"
+      ]
+    },
+    {
+      "id": "F5.image",
+      "group": "F5",
+      "status": "通过",
+      "reason": "声明了tag或digest，未联网验证镜像",
+      "evidence": [
+        "tests/Dockerfile:逻辑行1"
+      ]
+    },
+    {
+      "id": "F4.copy_source",
+      "group": "F4",
+      "status": "通过",
+      "reason": "按记录的构建上下文核对，来源存在；dockerignore语义另审",
+      "evidence": [
+        "tests/Dockerfile:逻辑行5",
+        "tests"
+      ]
+    },
+    {
+      "id": "F1.scorer",
+      "group": "F1",
+      "status": "通过",
+      "reason": "发现评分实现候选，实际科学作用另审",
+      "evidence": [
+        "tests/score.py",
+        "tests/service.py",
+        "tests/dilution_motion.py",
+        "tests/export_state.py"
+      ]
+    },
+    {
+      "id": "F4.reward",
+      "group": "F4",
+      "status": "通过",
+      "reason": "发现reward字面量，不证明实际写入正确",
+      "evidence": [
+        "tests/score.py"
+      ]
+    },
+    {
+      "id": "F4.script_ref",
+      "group": "F4",
+      "status": "通过",
+      "reason": "按COPY . /tests映射，包内入口存在",
+      "evidence": [
+        "tests/test.sh:3",
+        "tests/score.py"
+      ]
+    },
+    {
+      "id": "F5.provenance",
+      "group": "F5",
+      "status": "待核实",
+      "reason": "任务目录内未定位溯源文件；核对已提供的网页信息或包外补充材料，不强制authoring目录",
+      "evidence": [
+        "任务目录扫描范围；不含包外补充材料或网页"
+      ]
+    },
+    {
+      "id": "F5.evidence",
+      "group": "F5",
+      "status": "待核实",
+      "reason": "未发现常见命名的记录，可核对补充材料中的验证记录；提议可尚未验证",
+      "evidence": [
+        "任务目录扫描范围"
+      ]
+    },
+    {
+      "id": "F4.afe_resource",
+      "group": "F4",
+      "status": "通过",
+      "reason": "声明的包内资源存在；实际使用由内容审核确认",
+      "evidence": [
+        "tests/score.py"
+      ]
+    },
+    {
+      "id": "F4.afe_result",
+      "group": "F4",
+      "status": "通过",
+      "reason": "所附结果结构符合约定；不证明本轮运行成功",
+      "evidence": [
+        "tests/fixtures/afe_result.json"
+      ]
+    },
+    {
+      "id": "F6.coverage",
+      "group": "F6",
+      "status": "提醒",
+      "reason": "遍历不等于正文全查；未读取范围见coverage.skipped与content_not_scanned，不因此认定题包异常",
+      "evidence": [
+        "扫描记录"
+      ]
+    },
+    {
+      "id": "F7.lint",
+      "group": "F7",
+      "status": "待核实",
+      "reason": "本机无Harbor命令；指定版本lint未执行，可核对已有记录",
+      "evidence": [
+        "工具环境"
+      ]
+    }
+  ],
+  "coverage": {
+    "entries_seen": 32,
+    "regular_files_seen": 26,
+    "walk_complete": true,
+    "text_bytes_read": 163625,
+    "read_files": [
+      {
+        "path": "task.toml",
+        "bytes": 1252,
+        "sha256": "de46b35bacba7f5a1ee8391bf9834992f86470bd64d2603cce27affde7de0355"
+      },
+      {
+        "path": "environment/Dockerfile",
+        "bytes": 252,
+        "sha256": "e9449f23b0e648ce7c434d705ddc8f555c902d6a5bc4314c330f39d602b1b9e8"
+      },
+      {
+        "path": "tests/Dockerfile",
+        "bytes": 327,
+        "sha256": "c93236e9ad385dc2a84186c8c6827406547846263d3ee0df7e479920914c9e8d"
+      },
+      {
+        "path": "environment/docker-compose.yaml",
+        "bytes": 764,
+        "sha256": "c0333fd279394e551d56ea226798b0df9e35fccdc4155317d02d618d06f60fcc"
+      },
+      {
+        "path": "environment/input/protocol.json",
+        "bytes": 3973,
+        "sha256": "d22e228434735831b21ead4caee732eb93ccd5a7303e68449c34302eefe7e8c7"
+      },
+      {
+        "path": "environment/input/references/AFE_protocol_notes.md",
+        "bytes": 1782,
+        "sha256": "3504314bba43447b8e1e5572d929862ad4d4ebdc434df31a30206abc1c99dda1"
+      },
+      {
+        "path": "environment/input/references/AutoBio_simulation_tutorial.md",
+        "bytes": 12769,
+        "sha256": "cf7b8d93702d2455dfd9f00da3a7bedfb63e1145e85a2423972788137b802a14"
+      },
+      {
+        "path": "environment/input/references/agent_completion_checklist.md",
+        "bytes": 472,
+        "sha256": "bbfb6fe89d30c8b6555bf730219bfc2877e50e4ac3af563b590fea95d38a1544"
+      },
+      {
+        "path": "environment/tools/check_submission.py",
+        "bytes": 5254,
+        "sha256": "ee22db48570c5720085666ec1872214bbefa91fa2d22a5ca95693a05e014ef45"
+      },
+      {
+        "path": "environment/tools/feedback.py",
+        "bytes": 1012,
+        "sha256": "6d63f93cd536f091250a9fc124087c4954ef2342a2aea70311a78f60ab6fb9bd"
+      },
+      {
+        "path": "environment/tools/progress.py",
+        "bytes": 999,
+        "sha256": "401584a74b52a7e62055c4afdda4f7da9bd5a06bab7af8b84993da3f778f6a03"
+      },
+      {
+        "path": "instruction.md",
+        "bytes": 10240,
+        "sha256": "f654103f9b6ec903c0ba56a1af349ab6665463112d385995f689e42624dde8ff"
+      },
+      {
+        "path": "tests/dilution_motion.py",
+        "bytes": 4787,
+        "sha256": "f5c829ed6f823294f2b92eedae77aca8d67fbbfb94e809e9b3895f0cc508f3aa"
+      },
+      {
+        "path": "tests/export_state.py",
+        "bytes": 453,
+        "sha256": "328e4515b346d34fb1831df7cd12fea958524937a1e40e878ce67c4f5183c7e6"
+      },
+      {
+        "path": "tests/fixtures/afe_result.json",
+        "bytes": 46031,
+        "sha256": "ccb09b0fa7b5dcfa5f864d0a9cd1469a15821eeb136569eeeb02978f571999e6"
+      },
+      {
+        "path": "tests/fixtures/reward.json",
+        "bytes": 17,
+        "sha256": "9338cf1f77e7dfff97ccdeb08460cdfc306e183f2699ec2bd28eef355e8932e9"
+      },
+      {
+        "path": "tests/fixtures/session.json",
+        "bytes": 6637,
+        "sha256": "13a59a60a426283309de4ecd60d886abb7c85a62b7a84888d75a8f47f264f8a4"
+      },
+      {
+        "path": "tests/fixtures/valid_progress.json",
+        "bytes": 1191,
+        "sha256": "f37a4ccca740962aa8be9f98ea187691649c5f6facf790708c5157dbf3c980b9"
+      },
+      {
+        "path": "tests/fixtures/valid_run_state.json",
+        "bytes": 56,
+        "sha256": "cf308e7c12958e488422278e7af03f489c42381ec7eea8121d4f96765518179f"
+      },
+      {
+        "path": "tests/fixtures/valid_submission.json",
+        "bytes": 7853,
+        "sha256": "3cfd22e2d2523b03b9f0751d3dab1645badedb5acab266d5f26ec86299cd7a1f"
+      },
+      {
+        "path": "tests/protocol.json",
+        "bytes": 6527,
+        "sha256": "95820744253ef6e1d9c8f3c1f711900795303ab0262d20173aba2a959aa8fdfb"
+      },
+      {
+        "path": "tests/score.py",
+        "bytes": 43493,
+        "sha256": "24d46659cc553fa7904d8633990384efd8c3f1e968169ce6924b079fab10f505"
+      },
+      {
+        "path": "tests/service.py",
+        "bytes": 7442,
+        "sha256": "37bc8e74dc8654c532451c163153a723eef8772dafe89e85576facf8ab6a6b70"
+      },
+      {
+        "path": "tests/test.sh",
+        "bytes": 42,
+        "sha256": "38555e2a0ff1bb56b6388ee1d8dfb5896ad06cf00d6baeb811216639c066daec"
+      }
+    ],
+    "skipped": [],
+    "content_not_scanned": [
+      {
+        "path": "tests/fixtures/events.jsonl",
+        "reason": "文件类型未纳入自动文本扫描；按需人工检查元数据/小样本"
+      },
+      {
+        "path": "tests/fixtures/rejected_actions.jsonl",
+        "reason": "文件类型未纳入自动文本扫描；按需人工检查元数据/小样本"
+      }
+    ],
+    "dockerfiles_checked": [
+      {
+        "path": "environment/Dockerfile",
+        "build_context": "environment",
+        "context_source": "AFE主目录约定或调用者根据构建声明指定"
+      },
+      {
+        "path": "tests/Dockerfile",
+        "build_context": "tests",
+        "context_source": "AFE主目录约定或调用者根据构建声明指定"
+      }
+    ],
+    "evidence_candidates": [],
+    "limits": {
+      "max_entries": 12000,
+      "max_text_bytes": 524288,
+      "max_total_bytes": 8388608
+    },
+    "not_executed": [
+      "镜像构建",
+      "参考解",
+      "评分器",
+      "任务测试",
+      "Harbor lint",
+      "远程服务",
+      "大数据下载"
+    ]
+  },
+  "summary": {
+    "counts": {
+      "通过": 35,
+      "待核实": 3,
+      "提醒": 1
+    },
+    "has_failures": false,
+    "note": "结构事实与线索，不是科学正确性、运行成功或接收决定"
+  }
+}

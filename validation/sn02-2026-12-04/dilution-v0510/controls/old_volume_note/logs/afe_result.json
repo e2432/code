@@ -1,0 +1,1686 @@
+{
+  "status": "evaluated",
+  "score": 80,
+  "raw": {
+    "outcome": "failed",
+    "metrics": {
+      "T1": {
+        "measurements_ul": [
+          499.579875,
+          503.430475,
+          501.634417
+        ],
+        "mean_volume_ul": 501.548256,
+        "volume_error_ul": 1.680983,
+        "measurement_error_ul": -0.132727,
+        "volume_sd_ul": 1.573181,
+        "estimated_concentration_um": 501.170201,
+        "estimated_concentration_error_fraction": 0.00234,
+        "concentration_error_fraction": 0.002075,
+        "true_volume_ul": 501.680983,
+        "target_volume_error_ul": 1.680983,
+        "true_concentration_um": 501.037609
+      },
+      "T2": {
+        "measurements_ul": [
+          500.749297,
+          499.953183,
+          499.74192
+        ],
+        "mean_volume_ul": 500.148133,
+        "volume_error_ul": 0.468327,
+        "measurement_error_ul": -0.320193,
+        "volume_sd_ul": 0.433749,
+        "estimated_concentration_um": 250.201738,
+        "estimated_concentration_error_fraction": 0.000807,
+        "concentration_error_fraction": 0.000167,
+        "true_volume_ul": 500.468327,
+        "target_volume_error_ul": 0.468327,
+        "true_concentration_um": 250.041662
+      },
+      "T3": {
+        "measurements_ul": [
+          496.232401,
+          496.643889,
+          496.772784
+        ],
+        "mean_volume_ul": 496.549691,
+        "volume_error_ul": -3.499244,
+        "measurement_error_ul": 0.048935,
+        "volume_sd_ul": 0.230446,
+        "estimated_concentration_um": 124.828969,
+        "estimated_concentration_error_fraction": 0.001368,
+        "concentration_error_fraction": 0.00127,
+        "true_volume_ul": 496.500756,
+        "target_volume_error_ul": -3.499244,
+        "true_concentration_um": 124.841272
+      },
+      "T4": {
+        "measurements_ul": [
+          1000.450535,
+          1001.623405,
+          1001.901826
+        ],
+        "mean_volume_ul": 1001.325255,
+        "volume_error_ul": 0.550787,
+        "measurement_error_ul": 0.774468,
+        "volume_sd_ul": 0.628878,
+        "estimated_concentration_um": 62.418698,
+        "estimated_concentration_error_fraction": 0.001301,
+        "concentration_error_fraction": 0.000528,
+        "true_volume_ul": 1000.550787,
+        "target_volume_error_ul": 0.550787,
+        "true_concentration_um": 62.467012
+      }
+    },
+    "motion_checks": [
+      {
+        "action_id": "calibrate_p1000",
+        "type": "calibrate",
+        "ok": true,
+        "waypoints": [
+          {
+            "station": "calibration",
+            "target_m": [
+              -0.18,
+              0.12,
+              0.049
+            ],
+            "actual_m": [
+              -0.18000000000039587,
+              0.1200000000002639,
+              0.04899978214321263
+            ],
+            "error_mm": 0.0002178567873744796,
+            "radial_error_mm": 4.757756084335138e-10,
+            "depth_below_rim_mm": 1.000217856787375,
+            "radial_clearance_mm": 9.499999999524224,
+            "precision_passed": true,
+            "inside_opening": true,
+            "passed": true
+          }
+        ]
+      },
+      {
+        "action_id": "t1_sample",
+        "type": "transfer",
+        "ok": true,
+        "waypoints": [
+          {
+            "station": "stock",
+            "target_m": [
+              -0.14,
+              -0.12,
+              0.049
+            ],
+            "actual_m": [
+              -0.13999999999991203,
+              -0.12000000000052785,
+              0.04899978214321263
+            ],
+            "error_mm": 0.00021785678737461732,
+            "radial_error_mm": 5.351381681118281e-10,
+            "depth_below_rim_mm": 1.000217856787375,
+            "radial_clearance_mm": 9.499999999464862,
+            "precision_passed": true,
+            "inside_opening": true,
+            "passed": true
+          },
+          {
+            "station": "T1",
+            "target_m": [
+              -0.09,
+              0.04,
+              0.049
+            ],
+            "actual_m": [
+              -0.08999999999989003,
+              0.040000000000351886,
+              0.04899978214321263
+            ],
+            "error_mm": 0.00021785678737427203,
+            "radial_error_mm": 3.686679485267622e-10,
+            "depth_below_rim_mm": 1.000217856787375,
+            "radial_clearance_mm": 9.499999999631331,
+            "precision_passed": true,
+            "inside_opening": true,
+            "passed": true
+          }
+        ]
+      },
+      {
+        "action_id": "t1_diluent",
+        "type": "transfer",
+        "ok": true,
+        "waypoints": [
+          {
+            "station": "diluent",
+            "target_m": [
+              -0.07,
+              -0.12,
+              0.049
+            ],
+            "actual_m": [
+              -0.06999999999995601,
+              -0.1200000000003519,
+              0.04899978214321263
+            ],
+            "error_mm": 0.00021785678737424872,
+            "radial_error_mm": 3.5463826640859977e-10,
+            "depth_below_rim_mm": 1.000217856787375,
+            "radial_clearance_mm": 9.499999999645361,
+            "precision_passed": true,
+            "inside_opening": true,
+            "passed": true
+          },
+          {
+            "station": "T1",
+            "target_m": [
+              -0.09,
+              0.04,
+              0.049
+            ],
+            "actual_m": [
+              -0.09000000000004399,
+              0.040000000000351886,
+              0.04899978214321263
+            ],
+            "error_mm": 0.0002178567873742487,
+            "radial_error_mm": 3.546244958160251e-10,
+            "depth_below_rim_mm": 1.000217856787375,
+            "radial_clearance_mm": 9.499999999645375,
+            "precision_passed": true,
+            "inside_opening": true,
+            "passed": true
+          }
+        ]
+      },
+      {
+        "action_id": "mix_T1",
+        "type": "mix",
+        "ok": true,
+        "waypoints": [
+          {
+            "station": "T1",
+            "target_m": [
+              -0.09,
+              0.04,
+              0.049
+            ],
+            "actual_m": [
+              -0.09000000000000001,
+              0.04,
+              0.04899978214321263
+            ],
+            "error_mm": 0.00021785678737396008,
+            "radial_error_mm": 1.3877787807814457e-14,
+            "depth_below_rim_mm": 1.000217856787375,
+            "radial_clearance_mm": 9.499999999999986,
+            "precision_passed": true,
+            "inside_opening": true,
+            "passed": true
+          }
+        ]
+      },
+      {
+        "action_id": "t2_sample_attempt1",
+        "type": "transfer",
+        "ok": true,
+        "waypoints": [
+          {
+            "station": "T1",
+            "target_m": [
+              -0.09,
+              0.04,
+              0.049
+            ],
+            "actual_m": [
+              -0.09000000000000001,
+              0.04,
+              0.04899978214321263
+            ],
+            "error_mm": 0.00021785678737396008,
+            "radial_error_mm": 1.3877787807814457e-14,
+            "depth_below_rim_mm": 1.000217856787375,
+            "radial_clearance_mm": 9.499999999999986,
+            "precision_passed": true,
+            "inside_opening": true,
+            "passed": true
+          },
+          {
+            "station": "T2",
+            "target_m": [
+              -0.03,
+              0.04,
+              0.049
+            ],
+            "actual_m": [
+              -0.02999999999986804,
+              0.04,
+              0.04899978214321263
+            ],
+            "error_mm": 0.00021785678737400006,
+            "radial_error_mm": 1.3196041481755572e-10,
+            "depth_below_rim_mm": 1.000217856787375,
+            "radial_clearance_mm": 9.49999999986804,
+            "precision_passed": true,
+            "inside_opening": true,
+            "passed": true
+          }
+        ]
+      },
+      {
+        "action_id": "t2_sample_retry",
+        "type": "transfer",
+        "ok": true,
+        "waypoints": [
+          {
+            "station": "T1",
+            "target_m": [
+              -0.09,
+              0.04,
+              0.049
+            ],
+            "actual_m": [
+              -0.09000000000013197,
+              0.04,
+              0.04899978214321263
+            ],
+            "error_mm": 0.00021785678737400006,
+            "radial_error_mm": 1.3197776205231548e-10,
+            "depth_below_rim_mm": 1.000217856787375,
+            "radial_clearance_mm": 9.499999999868022,
+            "precision_passed": true,
+            "inside_opening": true,
+            "passed": true
+          },
+          {
+            "station": "T2",
+            "target_m": [
+              -0.03,
+              0.04,
+              0.049
+            ],
+            "actual_m": [
+              -0.02999999999986804,
+              0.04,
+              0.04899978214321263
+            ],
+            "error_mm": 0.00021785678737400006,
+            "radial_error_mm": 1.3196041481755572e-10,
+            "depth_below_rim_mm": 1.000217856787375,
+            "radial_clearance_mm": 9.49999999986804,
+            "precision_passed": true,
+            "inside_opening": true,
+            "passed": true
+          }
+        ]
+      },
+      {
+        "action_id": "t2_diluent",
+        "type": "transfer",
+        "ok": true,
+        "waypoints": [
+          {
+            "station": "diluent",
+            "target_m": [
+              -0.07,
+              -0.12,
+              0.049
+            ],
+            "actual_m": [
+              -0.07000000000008796,
+              -0.1200000000003519,
+              0.04899978214321263
+            ],
+            "error_mm": 0.00021785678737426206,
+            "radial_error_mm": 3.627250471621388e-10,
+            "depth_below_rim_mm": 1.000217856787375,
+            "radial_clearance_mm": 9.499999999637275,
+            "precision_passed": true,
+            "inside_opening": true,
+            "passed": true
+          },
+          {
+            "station": "T2",
+            "target_m": [
+              -0.03,
+              0.04,
+              0.049
+            ],
+            "actual_m": [
+              -0.029999999999912028,
+              0.040000000000351886,
+              0.04899978214321263
+            ],
+            "error_mm": 0.00021785678737426203,
+            "radial_error_mm": 3.6271494919790577e-10,
+            "depth_below_rim_mm": 1.000217856787375,
+            "radial_clearance_mm": 9.499999999637286,
+            "precision_passed": true,
+            "inside_opening": true,
+            "passed": true
+          }
+        ]
+      },
+      {
+        "action_id": "mix_T2",
+        "type": "mix",
+        "ok": true,
+        "waypoints": [
+          {
+            "station": "T2",
+            "target_m": [
+              -0.03,
+              0.04,
+              0.049
+            ],
+            "actual_m": [
+              -0.03,
+              0.04,
+              0.04899978214321263
+            ],
+            "error_mm": 0.00021785678737396008,
+            "radial_error_mm": 0.0,
+            "depth_below_rim_mm": 1.000217856787375,
+            "radial_clearance_mm": 9.5,
+            "precision_passed": true,
+            "inside_opening": true,
+            "passed": true
+          }
+        ]
+      },
+      {
+        "action_id": "t3_sample",
+        "type": "transfer",
+        "ok": true,
+        "waypoints": [
+          {
+            "station": "T2",
+            "target_m": [
+              -0.03,
+              0.04,
+              0.049
+            ],
+            "actual_m": [
+              -0.03,
+              0.04,
+              0.04899978214321263
+            ],
+            "error_mm": 0.00021785678737396008,
+            "radial_error_mm": 0.0,
+            "depth_below_rim_mm": 1.000217856787375,
+            "radial_clearance_mm": 9.5,
+            "precision_passed": true,
+            "inside_opening": true,
+            "passed": true
+          },
+          {
+            "station": "T3",
+            "target_m": [
+              0.03,
+              0.04,
+              0.049
+            ],
+            "actual_m": [
+              0.030000000000131963,
+              0.04,
+              0.04899978214321263
+            ],
+            "error_mm": 0.00021785678737400006,
+            "radial_error_mm": 1.3196388426450767e-10,
+            "depth_below_rim_mm": 1.000217856787375,
+            "radial_clearance_mm": 9.499999999868036,
+            "precision_passed": true,
+            "inside_opening": true,
+            "passed": true
+          }
+        ]
+      },
+      {
+        "action_id": "t3_diluent",
+        "type": "transfer",
+        "ok": true,
+        "waypoints": [
+          {
+            "station": "diluent",
+            "target_m": [
+              -0.07,
+              -0.12,
+              0.049
+            ],
+            "actual_m": [
+              -0.07000000000021993,
+              -0.1200000000003519,
+              0.04899978214321263
+            ],
+            "error_mm": 0.0002178567873743553,
+            "radial_error_mm": 4.149678685686757e-10,
+            "depth_below_rim_mm": 1.000217856787375,
+            "radial_clearance_mm": 9.499999999585032,
+            "precision_passed": true,
+            "inside_opening": true,
+            "passed": true
+          },
+          {
+            "station": "T3",
+            "target_m": [
+              0.03,
+              0.04,
+              0.049
+            ],
+            "actual_m": [
+              0.030000000000219934,
+              0.040000000000351886,
+              0.04899978214321263
+            ],
+            "error_mm": 0.00021785678737435527,
+            "radial_error_mm": 4.1496345527149915e-10,
+            "depth_below_rim_mm": 1.000217856787375,
+            "radial_clearance_mm": 9.499999999585036,
+            "precision_passed": true,
+            "inside_opening": true,
+            "passed": true
+          }
+        ]
+      },
+      {
+        "action_id": "mix_T3",
+        "type": "mix",
+        "ok": true,
+        "waypoints": [
+          {
+            "station": "T3",
+            "target_m": [
+              0.03,
+              0.04,
+              0.049
+            ],
+            "actual_m": [
+              0.03,
+              0.04,
+              0.04899978214321263
+            ],
+            "error_mm": 0.00021785678737396008,
+            "radial_error_mm": 0.0,
+            "depth_below_rim_mm": 1.000217856787375,
+            "radial_clearance_mm": 9.5,
+            "precision_passed": true,
+            "inside_opening": true,
+            "passed": true
+          }
+        ]
+      },
+      {
+        "action_id": "t4_sample",
+        "type": "transfer",
+        "ok": true,
+        "waypoints": [
+          {
+            "station": "T3",
+            "target_m": [
+              0.03,
+              0.04,
+              0.049
+            ],
+            "actual_m": [
+              0.03,
+              0.04,
+              0.04899978214321263
+            ],
+            "error_mm": 0.00021785678737396008,
+            "radial_error_mm": 0.0,
+            "depth_below_rim_mm": 1.000217856787375,
+            "radial_clearance_mm": 9.5,
+            "precision_passed": true,
+            "inside_opening": true,
+            "passed": true
+          },
+          {
+            "station": "T4",
+            "target_m": [
+              0.09,
+              0.04,
+              0.049
+            ],
+            "actual_m": [
+              0.09000000000013197,
+              0.04,
+              0.04899978214321263
+            ],
+            "error_mm": 0.00021785678737400006,
+            "radial_error_mm": 1.3197776205231548e-10,
+            "depth_below_rim_mm": 1.000217856787375,
+            "radial_clearance_mm": 9.499999999868022,
+            "precision_passed": true,
+            "inside_opening": true,
+            "passed": true
+          }
+        ]
+      },
+      {
+        "action_id": "t4_diluent",
+        "type": "transfer",
+        "ok": true,
+        "waypoints": [
+          {
+            "station": "diluent",
+            "target_m": [
+              -0.07,
+              -0.12,
+              0.049
+            ],
+            "actual_m": [
+              -0.0700000000003519,
+              -0.1200000000003519,
+              0.04899978214321263
+            ],
+            "error_mm": 0.0002178567873745285,
+            "radial_error_mm": 4.97660430935556e-10,
+            "depth_below_rim_mm": 1.000217856787375,
+            "radial_clearance_mm": 9.49999999950234,
+            "precision_passed": true,
+            "inside_opening": true,
+            "passed": true
+          },
+          {
+            "station": "T4",
+            "target_m": [
+              0.09,
+              0.04,
+              0.049
+            ],
+            "actual_m": [
+              0.0900000000003519,
+              0.040000000000351886,
+              0.04899978214321263
+            ],
+            "error_mm": 0.00021785678737452847,
+            "radial_error_mm": 4.976506179544405e-10,
+            "depth_below_rim_mm": 1.000217856787375,
+            "radial_clearance_mm": 9.49999999950235,
+            "precision_passed": true,
+            "inside_opening": true,
+            "passed": true
+          }
+        ]
+      },
+      {
+        "action_id": "mix_T4",
+        "type": "mix",
+        "ok": true,
+        "waypoints": [
+          {
+            "station": "T4",
+            "target_m": [
+              0.09,
+              0.04,
+              0.049
+            ],
+            "actual_m": [
+              0.09000000000000001,
+              0.04,
+              0.04899978214321263
+            ],
+            "error_mm": 0.00021785678737396008,
+            "radial_error_mm": 1.3877787807814457e-14,
+            "depth_below_rim_mm": 1.000217856787375,
+            "radial_clearance_mm": 9.499999999999986,
+            "precision_passed": true,
+            "inside_opening": true,
+            "passed": true
+          }
+        ]
+      },
+      {
+        "action_id": "observe_T1_attempt1",
+        "type": "observe",
+        "ok": true,
+        "waypoints": [
+          {
+            "station": "T1",
+            "target_m": [
+              -0.09,
+              0.04,
+              0.095
+            ],
+            "actual_m": [
+              -0.09000000000039589,
+              0.04,
+              0.0949998724262056
+            ],
+            "error_mm": 0.00012757379440403815,
+            "radial_error_mm": 3.95891652793523e-10,
+            "depth_below_rim_mm": -44.99987242620559,
+            "radial_clearance_mm": 9.499999999604109,
+            "precision_passed": true,
+            "inside_opening": false,
+            "passed": true
+          }
+        ]
+      },
+      {
+        "action_id": "move_T2_attempt1",
+        "type": "move",
+        "ok": true,
+        "waypoints": [
+          {
+            "station": "T2",
+            "target_m": [
+              -0.03,
+              0.04,
+              0.095
+            ],
+            "actual_m": [
+              -0.02999999999986804,
+              0.04,
+              0.0949998724262056
+            ],
+            "error_mm": 0.00012757379440349212,
+            "radial_error_mm": 1.3196041481755572e-10,
+            "depth_below_rim_mm": -44.99987242620559,
+            "radial_clearance_mm": 9.49999999986804,
+            "precision_passed": true,
+            "inside_opening": false,
+            "passed": true
+          }
+        ]
+      },
+      {
+        "action_id": "observe_T3_attempt1",
+        "type": "observe",
+        "ok": true,
+        "waypoints": [
+          {
+            "station": "T3",
+            "target_m": [
+              0.03,
+              0.04,
+              0.095
+            ],
+            "actual_m": [
+              0.030000000000131963,
+              0.04,
+              0.0949998724262056
+            ],
+            "error_mm": 0.00012757379440349215,
+            "radial_error_mm": 1.3196388426450767e-10,
+            "depth_below_rim_mm": -44.99987242620559,
+            "radial_clearance_mm": 9.499999999868036,
+            "precision_passed": true,
+            "inside_opening": false,
+            "passed": true
+          }
+        ]
+      },
+      {
+        "action_id": "observe_T4_attempt1",
+        "type": "observe",
+        "ok": true,
+        "waypoints": [
+          {
+            "station": "T4",
+            "target_m": [
+              0.09,
+              0.04,
+              0.095
+            ],
+            "actual_m": [
+              0.09000000000013197,
+              0.04,
+              0.0949998724262056
+            ],
+            "error_mm": 0.00012757379440349215,
+            "radial_error_mm": 1.3197776205231548e-10,
+            "depth_below_rim_mm": -44.99987242620559,
+            "radial_clearance_mm": 9.499999999868022,
+            "precision_passed": true,
+            "inside_opening": false,
+            "passed": true
+          }
+        ]
+      },
+      {
+        "action_id": "measure_T1_1",
+        "type": "measure",
+        "ok": true,
+        "waypoints": [
+          {
+            "station": "T1",
+            "target_m": [
+              -0.09,
+              0.04,
+              0.049
+            ],
+            "actual_m": [
+              -0.09000000000039589,
+              0.04,
+              0.04899978214321263
+            ],
+            "error_mm": 0.0002178567873743198,
+            "radial_error_mm": 3.95891652793523e-10,
+            "depth_below_rim_mm": 1.000217856787375,
+            "radial_clearance_mm": 9.499999999604109,
+            "precision_passed": true,
+            "inside_opening": true,
+            "passed": true
+          }
+        ]
+      },
+      {
+        "action_id": "measure_T1_2",
+        "type": "measure",
+        "ok": true,
+        "waypoints": [
+          {
+            "station": "T1",
+            "target_m": [
+              -0.09,
+              0.04,
+              0.049
+            ],
+            "actual_m": [
+              -0.09000000000000001,
+              0.04,
+              0.04899978214321263
+            ],
+            "error_mm": 0.00021785678737396008,
+            "radial_error_mm": 1.3877787807814457e-14,
+            "depth_below_rim_mm": 1.000217856787375,
+            "radial_clearance_mm": 9.499999999999986,
+            "precision_passed": true,
+            "inside_opening": true,
+            "passed": true
+          }
+        ]
+      },
+      {
+        "action_id": "measure_T1_3",
+        "type": "measure",
+        "ok": true,
+        "waypoints": [
+          {
+            "station": "T1",
+            "target_m": [
+              -0.09,
+              0.04,
+              0.049
+            ],
+            "actual_m": [
+              -0.09000000000000001,
+              0.04,
+              0.04899978214321263
+            ],
+            "error_mm": 0.00021785678737396008,
+            "radial_error_mm": 1.3877787807814457e-14,
+            "depth_below_rim_mm": 1.000217856787375,
+            "radial_clearance_mm": 9.499999999999986,
+            "precision_passed": true,
+            "inside_opening": true,
+            "passed": true
+          }
+        ]
+      },
+      {
+        "action_id": "measure_T2_1",
+        "type": "measure",
+        "ok": true,
+        "waypoints": [
+          {
+            "station": "T2",
+            "target_m": [
+              -0.03,
+              0.04,
+              0.049
+            ],
+            "actual_m": [
+              -0.02999999999986804,
+              0.04,
+              0.04899978214321263
+            ],
+            "error_mm": 0.00021785678737400006,
+            "radial_error_mm": 1.3196041481755572e-10,
+            "depth_below_rim_mm": 1.000217856787375,
+            "radial_clearance_mm": 9.49999999986804,
+            "precision_passed": true,
+            "inside_opening": true,
+            "passed": true
+          }
+        ]
+      },
+      {
+        "action_id": "measure_T2_2",
+        "type": "measure",
+        "ok": true,
+        "waypoints": [
+          {
+            "station": "T2",
+            "target_m": [
+              -0.03,
+              0.04,
+              0.049
+            ],
+            "actual_m": [
+              -0.03,
+              0.04,
+              0.04899978214321263
+            ],
+            "error_mm": 0.00021785678737396008,
+            "radial_error_mm": 0.0,
+            "depth_below_rim_mm": 1.000217856787375,
+            "radial_clearance_mm": 9.5,
+            "precision_passed": true,
+            "inside_opening": true,
+            "passed": true
+          }
+        ]
+      },
+      {
+        "action_id": "measure_T2_3",
+        "type": "measure",
+        "ok": true,
+        "waypoints": [
+          {
+            "station": "T2",
+            "target_m": [
+              -0.03,
+              0.04,
+              0.049
+            ],
+            "actual_m": [
+              -0.03,
+              0.04,
+              0.04899978214321263
+            ],
+            "error_mm": 0.00021785678737396008,
+            "radial_error_mm": 0.0,
+            "depth_below_rim_mm": 1.000217856787375,
+            "radial_clearance_mm": 9.5,
+            "precision_passed": true,
+            "inside_opening": true,
+            "passed": true
+          }
+        ]
+      },
+      {
+        "action_id": "measure_T3_1",
+        "type": "measure",
+        "ok": true,
+        "waypoints": [
+          {
+            "station": "T3",
+            "target_m": [
+              0.03,
+              0.04,
+              0.049
+            ],
+            "actual_m": [
+              0.030000000000131963,
+              0.04,
+              0.04899978214321263
+            ],
+            "error_mm": 0.00021785678737400006,
+            "radial_error_mm": 1.3196388426450767e-10,
+            "depth_below_rim_mm": 1.000217856787375,
+            "radial_clearance_mm": 9.499999999868036,
+            "precision_passed": true,
+            "inside_opening": true,
+            "passed": true
+          }
+        ]
+      },
+      {
+        "action_id": "measure_T3_2",
+        "type": "measure",
+        "ok": true,
+        "waypoints": [
+          {
+            "station": "T3",
+            "target_m": [
+              0.03,
+              0.04,
+              0.049
+            ],
+            "actual_m": [
+              0.030000000000000002,
+              0.04,
+              0.04899978214321263
+            ],
+            "error_mm": 0.00021785678737396008,
+            "radial_error_mm": 3.469446951953614e-15,
+            "depth_below_rim_mm": 1.000217856787375,
+            "radial_clearance_mm": 9.499999999999996,
+            "precision_passed": true,
+            "inside_opening": true,
+            "passed": true
+          }
+        ]
+      },
+      {
+        "action_id": "measure_T3_3",
+        "type": "measure",
+        "ok": true,
+        "waypoints": [
+          {
+            "station": "T3",
+            "target_m": [
+              0.03,
+              0.04,
+              0.049
+            ],
+            "actual_m": [
+              0.030000000000000002,
+              0.04,
+              0.04899978214321263
+            ],
+            "error_mm": 0.00021785678737396008,
+            "radial_error_mm": 3.469446951953614e-15,
+            "depth_below_rim_mm": 1.000217856787375,
+            "radial_clearance_mm": 9.499999999999996,
+            "precision_passed": true,
+            "inside_opening": true,
+            "passed": true
+          }
+        ]
+      },
+      {
+        "action_id": "measure_T4_1",
+        "type": "measure",
+        "ok": true,
+        "waypoints": [
+          {
+            "station": "T4",
+            "target_m": [
+              0.09,
+              0.04,
+              0.049
+            ],
+            "actual_m": [
+              0.09000000000013197,
+              0.04,
+              0.04899978214321263
+            ],
+            "error_mm": 0.00021785678737400006,
+            "radial_error_mm": 1.3197776205231548e-10,
+            "depth_below_rim_mm": 1.000217856787375,
+            "radial_clearance_mm": 9.499999999868022,
+            "precision_passed": true,
+            "inside_opening": true,
+            "passed": true
+          }
+        ]
+      },
+      {
+        "action_id": "measure_T4_2",
+        "type": "measure",
+        "ok": true,
+        "waypoints": [
+          {
+            "station": "T4",
+            "target_m": [
+              0.09,
+              0.04,
+              0.049
+            ],
+            "actual_m": [
+              0.09000000000000004,
+              0.04,
+              0.04899978214321263
+            ],
+            "error_mm": 0.00021785678737396008,
+            "radial_error_mm": 4.163336342344337e-14,
+            "depth_below_rim_mm": 1.000217856787375,
+            "radial_clearance_mm": 9.49999999999996,
+            "precision_passed": true,
+            "inside_opening": true,
+            "passed": true
+          }
+        ]
+      },
+      {
+        "action_id": "measure_T4_3",
+        "type": "measure",
+        "ok": true,
+        "waypoints": [
+          {
+            "station": "T4",
+            "target_m": [
+              0.09,
+              0.04,
+              0.049
+            ],
+            "actual_m": [
+              0.09000000000000004,
+              0.04,
+              0.04899978214321263
+            ],
+            "error_mm": 0.00021785678737396008,
+            "radial_error_mm": 4.163336342344337e-14,
+            "depth_below_rim_mm": 1.000217856787375,
+            "radial_clearance_mm": 9.49999999999996,
+            "precision_passed": true,
+            "inside_opening": true,
+            "passed": true
+          }
+        ]
+      },
+      {
+        "action_id": "measure_blank_1",
+        "type": "measure",
+        "ok": true,
+        "waypoints": [
+          {
+            "station": "blank",
+            "target_m": [
+              0.04,
+              -0.12,
+              0.049
+            ],
+            "actual_m": [
+              0.03999999999989004,
+              -0.1200000000003519,
+              0.04899978214321263
+            ],
+            "error_mm": 0.00021785678737427203,
+            "radial_error_mm": 3.6867912495925054e-10,
+            "depth_below_rim_mm": 1.000217856787375,
+            "radial_clearance_mm": 9.49999999963132,
+            "precision_passed": true,
+            "inside_opening": true,
+            "passed": true
+          }
+        ]
+      },
+      {
+        "action_id": "measure_blank_2",
+        "type": "measure",
+        "ok": true,
+        "waypoints": [
+          {
+            "station": "blank",
+            "target_m": [
+              0.04,
+              -0.12,
+              0.049
+            ],
+            "actual_m": [
+              0.03999999999999999,
+              -0.12000000000000001,
+              0.04899978214321263
+            ],
+            "error_mm": 0.00021785678737396008,
+            "radial_error_mm": 1.962615573354719e-14,
+            "depth_below_rim_mm": 1.000217856787375,
+            "radial_clearance_mm": 9.49999999999998,
+            "precision_passed": true,
+            "inside_opening": true,
+            "passed": true
+          }
+        ]
+      },
+      {
+        "action_id": "measure_blank_3",
+        "type": "measure",
+        "ok": true,
+        "waypoints": [
+          {
+            "station": "blank",
+            "target_m": [
+              0.04,
+              -0.12,
+              0.049
+            ],
+            "actual_m": [
+              0.03999999999999999,
+              -0.12000000000000001,
+              0.04899978214321263
+            ],
+            "error_mm": 0.00021785678737396008,
+            "radial_error_mm": 1.962615573354719e-14,
+            "depth_below_rim_mm": 1.000217856787375,
+            "radial_clearance_mm": 9.49999999999998,
+            "precision_passed": true,
+            "inside_opening": true,
+            "passed": true
+          }
+        ]
+      },
+      {
+        "action_id": "measure_standard_1",
+        "type": "measure",
+        "ok": true,
+        "waypoints": [
+          {
+            "station": "standard",
+            "target_m": [
+              0.11,
+              -0.12,
+              0.049
+            ],
+            "actual_m": [
+              0.11000000000015395,
+              -0.12000000000000001,
+              0.04899978214321263
+            ],
+            "error_mm": 0.00021785678737401448,
+            "radial_error_mm": 1.5394630077760582e-10,
+            "depth_below_rim_mm": 1.000217856787375,
+            "radial_clearance_mm": 9.499999999846054,
+            "precision_passed": true,
+            "inside_opening": true,
+            "passed": true
+          }
+        ]
+      },
+      {
+        "action_id": "measure_standard_2",
+        "type": "measure",
+        "ok": true,
+        "waypoints": [
+          {
+            "station": "standard",
+            "target_m": [
+              0.11,
+              -0.12,
+              0.049
+            ],
+            "actual_m": [
+              0.11000000000000004,
+              -0.12000000000000001,
+              0.04899978214321263
+            ],
+            "error_mm": 0.00021785678737396008,
+            "radial_error_mm": 4.3885418357208765e-14,
+            "depth_below_rim_mm": 1.000217856787375,
+            "radial_clearance_mm": 9.499999999999956,
+            "precision_passed": true,
+            "inside_opening": true,
+            "passed": true
+          }
+        ]
+      },
+      {
+        "action_id": "measure_standard_3",
+        "type": "measure",
+        "ok": true,
+        "waypoints": [
+          {
+            "station": "standard",
+            "target_m": [
+              0.11,
+              -0.12,
+              0.049
+            ],
+            "actual_m": [
+              0.11000000000000004,
+              -0.12000000000000001,
+              0.04899978214321263
+            ],
+            "error_mm": 0.00021785678737396008,
+            "radial_error_mm": 4.3885418357208765e-14,
+            "depth_below_rim_mm": 1.000217856787375,
+            "radial_clearance_mm": 9.499999999999956,
+            "precision_passed": true,
+            "inside_opening": true,
+            "passed": true
+          }
+        ]
+      },
+      {
+        "action_id": "finish",
+        "type": "finish",
+        "ok": true,
+        "waypoints": []
+      }
+    ],
+    "standard": {
+      "measurements_ul": [
+        600.711708,
+        598.938681,
+        600.137889
+      ],
+      "mean_volume_ul": 599.929426,
+      "volume_sd_ul": 0.738692,
+      "assay_status": "not_implemented"
+    },
+    "blank": {
+      "measurements_ul": [
+        600.37746,
+        598.926859,
+        599.570139
+      ],
+      "mean_volume_ul": 599.624819,
+      "volume_sd_ul": 0.593466,
+      "assay_status": "not_implemented"
+    },
+    "events": [
+      {
+        "action_id": "calibrate_p1000",
+        "status": "ok",
+        "operation": "calibrate",
+        "retry_of": null,
+        "note": "calibration_record_only",
+        "pipette": "p1000"
+      },
+      {
+        "action_id": "t1_sample",
+        "status": "ok",
+        "operation": "transfer",
+        "realized_volume_ul": 500.98417679753317,
+        "retry_of": null,
+        "semantic_step": {
+          "id": "t1_sample",
+          "type": "transfer",
+          "source": "stock",
+          "dest": "T1",
+          "volume_ul": 500.0
+        },
+        "attempt": 1
+      },
+      {
+        "action_id": "t1_diluent",
+        "status": "ok",
+        "operation": "transfer",
+        "realized_volume_ul": 498.9091800678019,
+        "retry_of": null,
+        "semantic_step": {
+          "id": "t1_diluent",
+          "type": "transfer",
+          "source": "diluent",
+          "dest": "T1",
+          "volume_ul": 500.0
+        },
+        "attempt": 1
+      },
+      {
+        "action_id": "mix_T1",
+        "status": "ok",
+        "operation": "mix",
+        "retry_of": null,
+        "target": "T1",
+        "cycles": 3
+      },
+      {
+        "action_id": "t2_sample_attempt1",
+        "status": "failed",
+        "reason": "temporary_pipette_failure",
+        "retry_required": true,
+        "semantic_step": {
+          "id": "t2_sample",
+          "type": "transfer",
+          "source": "T1",
+          "dest": "T2",
+          "volume_ul": 500.0
+        },
+        "attempt": 1
+      },
+      {
+        "action_id": "t2_sample_retry",
+        "status": "ok",
+        "operation": "transfer",
+        "realized_volume_ul": 498.2123739084124,
+        "retry_of": "t2_sample_attempt1",
+        "semantic_step": {
+          "id": "t2_sample",
+          "type": "transfer",
+          "source": "T1",
+          "dest": "T2",
+          "volume_ul": 500.0
+        },
+        "attempt": 2
+      },
+      {
+        "action_id": "t2_diluent",
+        "status": "ok",
+        "operation": "transfer",
+        "realized_volume_ul": 500.1138024112666,
+        "retry_of": null,
+        "semantic_step": {
+          "id": "t2_diluent",
+          "type": "transfer",
+          "source": "diluent",
+          "dest": "T2",
+          "volume_ul": 500.0
+        },
+        "attempt": 1
+      },
+      {
+        "action_id": "mix_T2",
+        "status": "ok",
+        "operation": "mix",
+        "retry_of": null,
+        "target": "T2",
+        "cycles": 3
+      },
+      {
+        "action_id": "t3_sample",
+        "status": "ok",
+        "operation": "transfer",
+        "realized_volume_ul": 497.8578496189754,
+        "retry_of": null,
+        "semantic_step": {
+          "id": "t3_sample",
+          "type": "transfer",
+          "source": "T2",
+          "dest": "T3",
+          "volume_ul": 500.0
+        },
+        "attempt": 1
+      },
+      {
+        "action_id": "t3_diluent",
+        "status": "ok",
+        "operation": "transfer",
+        "realized_volume_ul": 499.2899870839802,
+        "retry_of": null,
+        "semantic_step": {
+          "id": "t3_diluent",
+          "type": "transfer",
+          "source": "diluent",
+          "dest": "T3",
+          "volume_ul": 500.0
+        },
+        "attempt": 1
+      },
+      {
+        "action_id": "mix_T3",
+        "status": "ok",
+        "operation": "mix",
+        "retry_of": null,
+        "target": "T3",
+        "cycles": 3
+      },
+      {
+        "action_id": "t4_sample",
+        "status": "ok",
+        "operation": "transfer",
+        "realized_volume_ul": 500.64708094050184,
+        "retry_of": null,
+        "semantic_step": {
+          "id": "t4_sample",
+          "type": "transfer",
+          "source": "T3",
+          "dest": "T4",
+          "volume_ul": 500.0
+        },
+        "attempt": 1
+      },
+      {
+        "action_id": "t4_diluent",
+        "status": "ok",
+        "operation": "transfer",
+        "realized_volume_ul": 499.90370604840905,
+        "retry_of": null,
+        "semantic_step": {
+          "id": "t4_diluent",
+          "type": "transfer",
+          "source": "diluent",
+          "dest": "T4",
+          "volume_ul": 500.0
+        },
+        "attempt": 1
+      },
+      {
+        "action_id": "mix_T4",
+        "status": "ok",
+        "operation": "mix",
+        "retry_of": null,
+        "target": "T4",
+        "cycles": 3
+      },
+      {
+        "action_id": "observe_T1_attempt1",
+        "status": "ok",
+        "operation": "observe",
+        "retry_of": null,
+        "semantic_step": {
+          "id": "observe_T1",
+          "type": "observe",
+          "target": "T1"
+        },
+        "attempt": 1
+      },
+      {
+        "action_id": "move_T2_attempt1",
+        "status": "ok",
+        "operation": "move",
+        "retry_of": null,
+        "semantic_step": {
+          "id": "move_T2",
+          "type": "move",
+          "target": "T2"
+        },
+        "attempt": 1
+      },
+      {
+        "action_id": "observe_T3_attempt1",
+        "status": "ok",
+        "operation": "observe",
+        "retry_of": null,
+        "semantic_step": {
+          "id": "observe_T3",
+          "type": "observe",
+          "target": "T3"
+        },
+        "attempt": 1
+      },
+      {
+        "action_id": "observe_T4_attempt1",
+        "status": "ok",
+        "operation": "observe",
+        "retry_of": null,
+        "semantic_step": {
+          "id": "observe_T4",
+          "type": "observe",
+          "target": "T4"
+        },
+        "attempt": 1
+      },
+      {
+        "action_id": "measure_T1_1",
+        "status": "ok",
+        "operation": "measure",
+        "retry_of": null,
+        "target": "T1",
+        "repeat_index": 0,
+        "measured_volume_ul": 499.5798747325384,
+        "measurement_error_ul": -2.1011082243843147
+      },
+      {
+        "action_id": "measure_T1_2",
+        "status": "ok",
+        "operation": "measure",
+        "retry_of": null,
+        "target": "T1",
+        "repeat_index": 1,
+        "measured_volume_ul": 503.43047517348583,
+        "measurement_error_ul": 1.7494922165631328
+      },
+      {
+        "action_id": "measure_T1_3",
+        "status": "ok",
+        "operation": "measure",
+        "retry_of": null,
+        "target": "T1",
+        "repeat_index": 2,
+        "measured_volume_ul": 501.634416855819,
+        "measurement_error_ul": -0.04656610110375084
+      },
+      {
+        "action_id": "measure_T2_1",
+        "status": "ok",
+        "operation": "measure",
+        "retry_of": null,
+        "target": "T2",
+        "repeat_index": 0,
+        "measured_volume_ul": 500.74929740439137,
+        "measurement_error_ul": 0.2809707036877684
+      },
+      {
+        "action_id": "measure_T2_2",
+        "status": "ok",
+        "operation": "measure",
+        "retry_of": null,
+        "target": "T2",
+        "repeat_index": 1,
+        "measured_volume_ul": 499.95318275518616,
+        "measurement_error_ul": -0.5151439455174233
+      },
+      {
+        "action_id": "measure_T2_3",
+        "status": "ok",
+        "operation": "measure",
+        "retry_of": null,
+        "target": "T2",
+        "repeat_index": 2,
+        "measured_volume_ul": 499.7419196587807,
+        "measurement_error_ul": -0.7264070419228753
+      },
+      {
+        "action_id": "measure_T3_1",
+        "status": "ok",
+        "operation": "measure",
+        "retry_of": null,
+        "target": "T3",
+        "repeat_index": 0,
+        "measured_volume_ul": 496.23240055908843,
+        "measurement_error_ul": -0.26835520336533414
+      },
+      {
+        "action_id": "measure_T3_2",
+        "status": "ok",
+        "operation": "measure",
+        "retry_of": null,
+        "target": "T3",
+        "repeat_index": 1,
+        "measured_volume_ul": 496.64388879084163,
+        "measurement_error_ul": 0.143133028387882
+      },
+      {
+        "action_id": "measure_T3_3",
+        "status": "ok",
+        "operation": "measure",
+        "retry_of": null,
+        "target": "T3",
+        "repeat_index": 2,
+        "measured_volume_ul": 496.7727835577653,
+        "measurement_error_ul": 0.27202779531155113
+      },
+      {
+        "action_id": "measure_T4_1",
+        "status": "ok",
+        "operation": "measure",
+        "retry_of": null,
+        "target": "T4",
+        "repeat_index": 0,
+        "measured_volume_ul": 1000.4505348201243,
+        "measurement_error_ul": -0.10025216878664622
+      },
+      {
+        "action_id": "measure_T4_2",
+        "status": "ok",
+        "operation": "measure",
+        "retry_of": null,
+        "target": "T4",
+        "repeat_index": 1,
+        "measured_volume_ul": 1001.6234051431122,
+        "measurement_error_ul": 1.0726181542013626
+      },
+      {
+        "action_id": "measure_T4_3",
+        "status": "ok",
+        "operation": "measure",
+        "retry_of": null,
+        "target": "T4",
+        "repeat_index": 2,
+        "measured_volume_ul": 1001.9018262230416,
+        "measurement_error_ul": 1.3510392341306474
+      },
+      {
+        "action_id": "measure_blank_1",
+        "status": "ok",
+        "operation": "measure",
+        "retry_of": null,
+        "target": "blank",
+        "repeat_index": 0,
+        "measured_volume_ul": 600.377459506122,
+        "measurement_error_ul": 0.37745950612206897
+      },
+      {
+        "action_id": "measure_blank_2",
+        "status": "ok",
+        "operation": "measure",
+        "retry_of": null,
+        "target": "blank",
+        "repeat_index": 1,
+        "measured_volume_ul": 598.9268589139456,
+        "measurement_error_ul": -1.0731410860543922
+      },
+      {
+        "action_id": "measure_blank_3",
+        "status": "ok",
+        "operation": "measure",
+        "retry_of": null,
+        "target": "blank",
+        "repeat_index": 2,
+        "measured_volume_ul": 599.5701385160859,
+        "measurement_error_ul": -0.42986148391412615
+      },
+      {
+        "action_id": "measure_standard_1",
+        "status": "ok",
+        "operation": "measure",
+        "retry_of": null,
+        "target": "standard",
+        "repeat_index": 0,
+        "measured_volume_ul": 600.7117078442794,
+        "measurement_error_ul": 0.7117078442794404
+      },
+      {
+        "action_id": "measure_standard_2",
+        "status": "ok",
+        "operation": "measure",
+        "retry_of": null,
+        "target": "standard",
+        "repeat_index": 1,
+        "measured_volume_ul": 598.9386809305499,
+        "measurement_error_ul": -1.061319069450055
+      },
+      {
+        "action_id": "measure_standard_3",
+        "status": "ok",
+        "operation": "measure",
+        "retry_of": null,
+        "target": "standard",
+        "repeat_index": 2,
+        "measured_volume_ul": 600.1378892576813,
+        "measurement_error_ul": 0.1378892576813445
+      },
+      {
+        "status": "finished",
+        "action_id": "finish"
+      }
+    ],
+    "contamination": [],
+    "calibration": {
+      "p1000": {
+        "reference_volume_ul": 500.0,
+        "mode": "calibration_record_only"
+      }
+    },
+    "penalties": [
+      "quality_record"
+    ],
+    "primary_concentration_score": 89.9013,
+    "volume_auxiliary_score": 69.0033,
+    "quality_score": 90.0,
+    "base_score_before_gates": 87.8213,
+    "base_score": 87.8213,
+    "worst_tube_margin_ul": 1.500755762453764,
+    "recoverable_steps": 1,
+    "recovered_steps": 1,
+    "recovery_success_rate": 1.0,
+    "action_count": 37,
+    "instance_id": "default"
+  }
+}

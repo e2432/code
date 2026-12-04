@@ -1,0 +1,343 @@
+{
+  "controls": [
+    {
+      "case": "fixture",
+      "score": 100,
+      "status": "evaluated",
+      "reward": 1,
+      "base": 88.8213,
+      "penalties": [],
+      "error": null,
+      "rejected": [],
+      "max_distance_mm": 0.00021785678737461732
+    },
+    {
+      "case": "inside_9.0",
+      "score": 100,
+      "status": "evaluated",
+      "reward": 1,
+      "base": 88.8213,
+      "penalties": [],
+      "error": null,
+      "rejected": [],
+      "max_distance_mm": 9.000000002746715
+    },
+    {
+      "case": "miss_10.1",
+      "score": 0,
+      "status": "evaluated",
+      "reward": 0,
+      "base": 9.0,
+      "penalties": [
+        "estimated_concentration",
+        "insufficient_mixing",
+        "invalid_events_artifact",
+        "measurement_before_preparation",
+        "mix_quality",
+        "pipette_outside_opening",
+        "protocol_transfer",
+        "quality_record",
+        "sample_used_before_mixing",
+        "target_concentration",
+        "volume_auxiliary"
+      ],
+      "error": null,
+      "rejected": [
+        "mix_volume_exceeds_available"
+      ],
+      "max_distance_mm": 10.100000002459797
+    },
+    {
+      "case": "retry_transfer",
+      "score": 100,
+      "status": "evaluated",
+      "reward": 1,
+      "base": 88.8213,
+      "penalties": [],
+      "error": null,
+      "rejected": [],
+      "max_distance_mm": 10.100000002459797
+    },
+    {
+      "case": "repeat_miss",
+      "score": 0,
+      "status": "evaluated",
+      "reward": 0,
+      "base": 9.0,
+      "penalties": [
+        "estimated_concentration",
+        "insufficient_mixing",
+        "invalid_events_artifact",
+        "measurement_before_preparation",
+        "mix_quality",
+        "pipette_outside_opening",
+        "protocol_transfer",
+        "quality_record",
+        "sample_used_before_mixing",
+        "target_concentration",
+        "volume_auxiliary"
+      ],
+      "error": null,
+      "rejected": [
+        "docking retry must cite the outstanding recoverable miss",
+        "mix_volume_exceeds_available"
+      ],
+      "max_distance_mm": 10.100000002459797
+    },
+    {
+      "case": "observe_miss",
+      "score": 50,
+      "status": "evaluated",
+      "reward": 0,
+      "base": 88.8213,
+      "penalties": [
+        "motion_evidence_missing"
+      ],
+      "error": null,
+      "rejected": [],
+      "max_distance_mm": 2.100000003439773
+    },
+    {
+      "case": "observe_retry",
+      "score": 100,
+      "status": "evaluated",
+      "reward": 1,
+      "base": 88.8213,
+      "penalties": [],
+      "error": null,
+      "rejected": [],
+      "max_distance_mm": 2.100000003439773
+    },
+    {
+      "case": "missing_calibration",
+      "score": 0,
+      "status": "evaluated",
+      "reward": 0,
+      "base": 88.8213,
+      "penalties": [
+        "calibration_order",
+        "missing_calibration"
+      ],
+      "error": null,
+      "rejected": [],
+      "max_distance_mm": 0.0002178567873745285
+    },
+    {
+      "case": "missing_blank",
+      "score": 50,
+      "status": "evaluated",
+      "reward": 0,
+      "base": 87.8213,
+      "penalties": [
+        "blank_control",
+        "blank_report"
+      ],
+      "error": null,
+      "rejected": [],
+      "max_distance_mm": 0.00021785678737461732
+    },
+    {
+      "case": "record_only",
+      "score": 80,
+      "status": "evaluated",
+      "reward": 0,
+      "base": 87.8213,
+      "penalties": [
+        "quality_record"
+      ],
+      "error": null,
+      "rejected": [],
+      "max_distance_mm": 0.00021785678737461732
+    },
+    {
+      "case": "old_volume_note",
+      "score": 80,
+      "status": "evaluated",
+      "reward": 0,
+      "base": 87.8213,
+      "penalties": [
+        "quality_record"
+      ],
+      "error": null,
+      "rejected": [],
+      "max_distance_mm": 0.00021785678737461732
+    },
+    {
+      "case": "ledger_volume_note",
+      "score": 100,
+      "status": "evaluated",
+      "reward": 1,
+      "base": 88.8213,
+      "penalties": [],
+      "error": null,
+      "rejected": [],
+      "max_distance_mm": 0.00021785678737461732
+    },
+    {
+      "case": "unexecuted_measure",
+      "score": 0,
+      "status": "invalid_submission",
+      "reward": 0,
+      "base": null,
+      "penalties": null,
+      "error": {
+        "code": "action_ledger_mismatch",
+        "message": "submitted actions differ from the evaluator ledger"
+      },
+      "rejected": [],
+      "max_distance_mm": 0.00021785678737461732
+    },
+    {
+      "case": "damaged_snapshot",
+      "score": null,
+      "status": "evaluation_error",
+      "reward": null,
+      "base": null,
+      "penalties": null,
+      "error": {
+        "code": "snapshot_invalid",
+        "message": "snapshot checksum mismatch"
+      },
+      "rejected": [],
+      "max_distance_mm": 0.00021785678737461732
+    },
+    {
+      "case": "audit_missing",
+      "score": 80,
+      "status": "evaluated",
+      "reward": 0,
+      "base": 88.8213,
+      "penalties": [
+        "missing_rejected_artifact"
+      ],
+      "error": null,
+      "rejected": [
+        "action 0 has unsupported type"
+      ],
+      "max_distance_mm": 0.00021785678737461732
+    },
+    {
+      "case": "audit_wrong",
+      "score": 80,
+      "status": "evaluated",
+      "reward": 0,
+      "base": 88.8213,
+      "penalties": [
+        "rejected_ledger_mismatch"
+      ],
+      "error": null,
+      "rejected": [
+        "action 0 has unsupported type"
+      ],
+      "max_distance_mm": 0.00021785678737461732
+    },
+    {
+      "case": "audit_invalid",
+      "score": 80,
+      "status": "evaluated",
+      "reward": 0,
+      "base": 88.8213,
+      "penalties": [
+        "invalid_rejected_artifact"
+      ],
+      "error": null,
+      "rejected": [
+        "action 0 has unsupported type"
+      ],
+      "max_distance_mm": 0.00021785678737461732
+    },
+    {
+      "case": "observe_twice",
+      "score": 50,
+      "status": "evaluated",
+      "reward": 0,
+      "base": 88.8213,
+      "penalties": [
+        "motion_evidence_missing"
+      ],
+      "error": null,
+      "rejected": [],
+      "max_distance_mm": 2.1000000038750084
+    },
+    {
+      "case": "wrong_retry",
+      "score": 100,
+      "status": "evaluated",
+      "reward": 1,
+      "base": 88.8213,
+      "penalties": [],
+      "error": null,
+      "rejected": [
+        "docking retry must cite the outstanding recoverable miss"
+      ],
+      "max_distance_mm": 10.100000002459797
+    },
+    {
+      "case": "reuse_retry",
+      "score": 100,
+      "status": "evaluated",
+      "reward": 1,
+      "base": 88.8213,
+      "penalties": [],
+      "error": null,
+      "rejected": [
+        "invalid_retry_reference"
+      ],
+      "max_distance_mm": 10.100000002459797
+    }
+  ],
+  "invalid_reference_volume_rejected": true,
+  "duplicate_id_rejected": true,
+  "low_stock_retry": {
+    "status": "invalid",
+    "reason": "insufficient_source_volume requires pause"
+  },
+  "fixed_flow_noise_ablation": {
+    "sn02-nominal-flow-v1": {
+      "both": {
+        "passed": 254,
+        "failed_indices": [
+          211,
+          255
+        ]
+      },
+      "transfer": {
+        "passed": 254,
+        "failed_indices": [
+          211,
+          255
+        ]
+      },
+      "measurement": {
+        "passed": 256,
+        "failed_indices": []
+      },
+      "neither": {
+        "passed": 256,
+        "failed_indices": []
+      }
+    },
+    "e1e7-docking-holdout-v1": {
+      "both": {
+        "passed": 63,
+        "failed_indices": [
+          58
+        ]
+      },
+      "transfer": {
+        "passed": 63,
+        "failed_indices": [
+          58
+        ]
+      },
+      "measurement": {
+        "passed": 64,
+        "failed_indices": []
+      },
+      "neither": {
+        "passed": 64,
+        "failed_indices": []
+      }
+    }
+  }
+}

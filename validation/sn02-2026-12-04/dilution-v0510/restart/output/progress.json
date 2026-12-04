@@ -1,0 +1,73 @@
+{
+  "instance_id": "default",
+  "steps": [
+    {
+      "id": "calibrate",
+      "status": "completed"
+    },
+    {
+      "id": "t1_sample",
+      "status": "completed"
+    },
+    {
+      "id": "t1_diluent",
+      "status": "completed"
+    },
+    {
+      "id": "t2_sample",
+      "status": "completed"
+    },
+    {
+      "id": "t2_diluent",
+      "status": "completed"
+    },
+    {
+      "id": "t3_sample",
+      "status": "completed"
+    },
+    {
+      "id": "t3_diluent",
+      "status": "completed"
+    },
+    {
+      "id": "t4_sample",
+      "status": "completed"
+    },
+    {
+      "id": "t4_diluent",
+      "status": "completed"
+    },
+    {
+      "id": "observe_T1",
+      "status": "completed"
+    },
+    {
+      "id": "move_T2",
+      "status": "completed"
+    },
+    {
+      "id": "observe_T3",
+      "status": "completed"
+    },
+    {
+      "id": "observe_T4",
+      "status": "completed"
+    },
+    {
+      "id": "blank_control",
+      "status": "completed"
+    },
+    {
+      "id": "repeat_measurements",
+      "status": "completed"
+    },
+    {
+      "id": "quality_report",
+      "status": "completed"
+    },
+    {
+      "id": "finish",
+      "status": "completed"
+    }
+  ]
+}
