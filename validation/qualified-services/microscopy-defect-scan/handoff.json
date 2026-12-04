@@ -1,0 +1,15 @@
+{
+  "collected_artifact": "/microscope_snapshot/verifier_session.json",
+  "result": {
+    "status": "evaluated",
+    "score": 100,
+    "raw": {
+      "penalties": [],
+      "missed_defects": 0,
+      "false_positives": 0,
+      "expected_outcome": "conforming"
+    }
+  },
+  "export_sha256": "4d421fa7d45e0fb99930766304631551ebdab30929c80405b5361f523e8afeba",
+  "directory": "/data/home/zdhs0203/project/agent/evidence/microscopy-defect-scan-72vs721e/handoff"
+}

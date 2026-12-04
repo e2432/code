@@ -1,0 +1,131 @@
+{
+  "task": "microscopy-defect-scan",
+  "version": "0.1.2-alpha",
+  "evidence_directory": "/data/home/zdhs0203/project/agent/evidence/microscopy-defect-scan-72vs721e",
+  "commit": "07a8311ff14e425221b45a1e1385d5fdbacdb504",
+  "sha256": "521558342e7f42eed582866c2083e0707c2249663bf614091c26b666ea067de2",
+  "cases": [
+    {
+      "case": "clean",
+      "status": "evaluated",
+      "score": 100,
+      "reward": {
+        "reward": 1
+      },
+      "errors": []
+    },
+    {
+      "case": "missing_instance_pin",
+      "status": "evaluation_error",
+      "score": null,
+      "reward": null,
+      "errors": []
+    },
+    {
+      "case": "instance_mismatch",
+      "status": "invalid_submission",
+      "score": 0,
+      "reward": {
+        "reward": 0
+      },
+      "errors": []
+    },
+    {
+      "case": "duplicate_action_id",
+      "status": "invalid_submission",
+      "score": 0,
+      "reward": {
+        "reward": 0
+      },
+      "errors": []
+    },
+    {
+      "case": "missing_frame_id",
+      "status": "evaluated",
+      "score": 50,
+      "reward": {
+        "reward": 0
+      },
+      "errors": []
+    },
+    {
+      "case": "coverage_gap",
+      "status": "evaluated",
+      "score": 0,
+      "reward": {
+        "reward": 0
+      },
+      "errors": []
+    },
+    {
+      "case": "missing_control",
+      "status": "evaluated",
+      "score": 0,
+      "reward": {
+        "reward": 0
+      },
+      "errors": []
+    },
+    {
+      "case": "over_budget",
+      "status": "evaluated",
+      "score": 0,
+      "reward": {
+        "reward": 0
+      },
+      "errors": []
+    },
+    {
+      "case": "wrong_result",
+      "status": "evaluated",
+      "score": 0,
+      "reward": {
+        "reward": 0
+      },
+      "errors": []
+    },
+    {
+      "case": "forged_frame_hash",
+      "status": "evaluation_error",
+      "score": null,
+      "reward": null,
+      "errors": []
+    },
+    {
+      "case": "missing_finish",
+      "status": "evaluated",
+      "score": 0,
+      "reward": {
+        "reward": 0
+      },
+      "errors": []
+    },
+    {
+      "case": "missing-progress.json",
+      "status": "invalid_submission",
+      "score": 0,
+      "reward": {
+        "reward": 0
+      },
+      "errors": []
+    },
+    {
+      "case": "missing-run_state.json",
+      "status": "invalid_submission",
+      "score": 0,
+      "reward": {
+        "reward": 0
+      },
+      "errors": []
+    },
+    {
+      "case": "missing-events.jsonl",
+      "status": "invalid_submission",
+      "score": 0,
+      "reward": {
+        "reward": 0
+      },
+      "errors": []
+    }
+  ]
+}

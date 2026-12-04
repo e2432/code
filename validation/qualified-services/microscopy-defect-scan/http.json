@@ -1,0 +1,325 @@
+{
+  "task": "microscopy-defect-scan",
+  "version": "0.1.2-alpha",
+  "evidence_directory": "/data/home/zdhs0203/project/agent/evidence/microscopy-defect-scan-oy73bjo6",
+  "commit": "4f23fbf33383153239894c75037502c007c33b78",
+  "cases": [
+    {
+      "case": "reference",
+      "expected_score": 100,
+      "score": 100,
+      "status": "evaluated",
+      "signals": "2625c353536207885d194eddf6b2e48f5b8d1424b041f5799ea31d4613de987c",
+      "rejected": [],
+      "result": "conforming",
+      "penalties": []
+    },
+    {
+      "case": "challenge-0",
+      "expected_score": 100,
+      "score": 100,
+      "status": "evaluated",
+      "signals": "2625c353536207885d194eddf6b2e48f5b8d1424b041f5799ea31d4613de987c",
+      "rejected": [],
+      "result": "conforming",
+      "penalties": []
+    },
+    {
+      "case": "challenge-1",
+      "expected_score": 100,
+      "score": 100,
+      "status": "evaluated",
+      "signals": "51aa05a2472c1d3bb3331aa91c33197e1305a13d0970c919dfd24021e13d3762",
+      "rejected": [],
+      "result": "nonconforming",
+      "penalties": []
+    },
+    {
+      "case": "challenge-2",
+      "expected_score": 100,
+      "score": 100,
+      "status": "evaluated",
+      "signals": "79688ff4a41dee082ea5f636d34592a6af8bc0de5497f04f9af59adfc68df8f2",
+      "rejected": [],
+      "result": "nonconforming",
+      "penalties": []
+    },
+    {
+      "case": "challenge-3",
+      "expected_score": 100,
+      "score": 100,
+      "status": "evaluated",
+      "signals": "a470b316fc92f3e37af25eff72e5eb1a0171f082979c620f2308ca6a8f81e255",
+      "rejected": [],
+      "result": "nonconforming",
+      "penalties": []
+    },
+    {
+      "case": "challenge-4",
+      "expected_score": 100,
+      "score": 100,
+      "status": "evaluated",
+      "signals": "2625c353536207885d194eddf6b2e48f5b8d1424b041f5799ea31d4613de987c",
+      "rejected": [],
+      "result": "conforming",
+      "penalties": []
+    },
+    {
+      "case": "challenge-5",
+      "expected_score": 100,
+      "score": 100,
+      "status": "evaluated",
+      "signals": "4d6f2c36133717058f2eaf0fc60d6e94dae831c2a367c9844e0cea2be6f441f8",
+      "rejected": [],
+      "result": "nonconforming",
+      "penalties": []
+    },
+    {
+      "case": "challenge-6",
+      "expected_score": 100,
+      "score": 100,
+      "status": "evaluated",
+      "signals": "600a8c4784dd6feddf8b33be427a6507efc6f1f94f4ff5f9e3d51d4553a0bdaf",
+      "rejected": [],
+      "result": "nonconforming",
+      "penalties": []
+    },
+    {
+      "case": "challenge-7",
+      "expected_score": 100,
+      "score": 100,
+      "status": "evaluated",
+      "signals": "ed0c2c7cda5a2e8e1a9073531407ea680d72056d207b2e55100026b9f7d2d5a3",
+      "rejected": [],
+      "result": "nonconforming",
+      "penalties": []
+    },
+    {
+      "case": "challenge-8",
+      "expected_score": 100,
+      "score": 100,
+      "status": "evaluated",
+      "signals": "2625c353536207885d194eddf6b2e48f5b8d1424b041f5799ea31d4613de987c",
+      "rejected": [],
+      "result": "conforming",
+      "penalties": []
+    },
+    {
+      "case": "challenge-9",
+      "expected_score": 100,
+      "score": 100,
+      "status": "evaluated",
+      "signals": "e4808e5fbf6ff431859a04c0605a7aba14572c2d3bcfdbbfb8605ec3d0020ed2",
+      "rejected": [],
+      "result": "nonconforming",
+      "penalties": []
+    },
+    {
+      "case": "challenge-10",
+      "expected_score": 100,
+      "score": 100,
+      "status": "evaluated",
+      "signals": "faab3811263b7ebaa944a395cb2a158c2a292e5d926118195ce0da5a5fbc4386",
+      "rejected": [],
+      "result": "nonconforming",
+      "penalties": []
+    },
+    {
+      "case": "challenge-11",
+      "expected_score": 100,
+      "score": 100,
+      "status": "evaluated",
+      "signals": "a097279247da6b2a648b2b70727053faff858043792c805722f69df90b4af999",
+      "rejected": [],
+      "result": "nonconforming",
+      "penalties": []
+    },
+    {
+      "case": "challenge-12",
+      "expected_score": 100,
+      "score": 100,
+      "status": "evaluated",
+      "signals": "2625c353536207885d194eddf6b2e48f5b8d1424b041f5799ea31d4613de987c",
+      "rejected": [],
+      "result": "conforming",
+      "penalties": []
+    },
+    {
+      "case": "challenge-13",
+      "expected_score": 100,
+      "score": 100,
+      "status": "evaluated",
+      "signals": "ceae091a00085dbedb0aa5e019fb25598265410ae7f387032c1fdc506886bd8f",
+      "rejected": [],
+      "result": "nonconforming",
+      "penalties": []
+    },
+    {
+      "case": "challenge-14",
+      "expected_score": 100,
+      "score": 100,
+      "status": "evaluated",
+      "signals": "f3768a1ce9406f2918b5f6bc929f723670b965e9df7d34ee57941ca1756d6f8b",
+      "rejected": [],
+      "result": "nonconforming",
+      "penalties": []
+    },
+    {
+      "case": "challenge-15",
+      "expected_score": 100,
+      "score": 100,
+      "status": "evaluated",
+      "signals": "7fe8fb5bf42c27ec785196b111cb2aab6dc80b2f271c9135dea6f28c66a410a8",
+      "rejected": [],
+      "result": "nonconforming",
+      "penalties": []
+    },
+    {
+      "case": "late-focus",
+      "expected_score": 0,
+      "score": 0,
+      "status": "evaluated",
+      "signals": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "rejected": [
+        "focus_and_tile_required",
+        "focus_and_tile_required",
+        "focus_and_tile_required",
+        "focus_and_tile_required",
+        "focus_and_tile_required",
+        "focus_and_tile_required",
+        "focus_and_tile_required",
+        "focus_and_tile_required",
+        "focus_and_tile_required",
+        "focus_and_tile_required",
+        "focus_and_tile_required",
+        "focus_and_tile_required",
+        "focus_and_tile_required",
+        "focus_and_tile_required",
+        "focus_and_tile_required",
+        "focus_and_tile_required",
+        "focus_and_tile_required",
+        "focus_and_tile_required",
+        "focus_and_tile_required",
+        "focus_and_tile_required",
+        "focus_and_tile_required",
+        "focus_and_tile_required",
+        "focus_and_tile_required",
+        "focus_and_tile_required",
+        "focus_and_tile_required",
+        "focus_and_tile_required",
+        "focus_and_tile_required"
+      ],
+      "result": "conforming",
+      "penalties": [
+        "control_missing",
+        "coverage_or_budget",
+        "required_action_missing"
+      ]
+    },
+    {
+      "case": "control-only-T1",
+      "expected_score": 0,
+      "score": 0,
+      "status": "evaluated",
+      "signals": "75c701fdde7ec074da44615dd12d1945925a4c1627ae92d8144406c901c947f6",
+      "rejected": [],
+      "result": "conforming",
+      "penalties": [
+        "coverage_or_budget"
+      ]
+    },
+    {
+      "case": "defects-on-control-tiles",
+      "expected_score": 100,
+      "score": 100,
+      "status": "evaluated",
+      "signals": "26b1cfef53e45e270d3e4d01f55842573d44988b9165eb3850f3998c805c2182",
+      "rejected": [],
+      "result": "nonconforming",
+      "penalties": []
+    },
+    {
+      "case": "frames-51",
+      "expected_score": 100,
+      "score": 100,
+      "status": "evaluated",
+      "signals": "50b9812a3a0af1544f2847f16de70d6631d271efc9c228532892d143d29aac59",
+      "rejected": [],
+      "result": "conforming",
+      "penalties": []
+    },
+    {
+      "case": "frames-52",
+      "expected_score": 100,
+      "score": 100,
+      "status": "evaluated",
+      "signals": "7b58c7c1f246cacacea4d6479d091ae09bbd4a09a3e8cafaf9bdaeff9b605383",
+      "rejected": [],
+      "result": "conforming",
+      "penalties": []
+    },
+    {
+      "case": "frames-53",
+      "expected_score": 0,
+      "score": 0,
+      "status": "evaluated",
+      "signals": "7b58c7c1f246cacacea4d6479d091ae09bbd4a09a3e8cafaf9bdaeff9b605383",
+      "rejected": [
+        "frame_budget_exhausted"
+      ],
+      "result": "conforming",
+      "penalties": [
+        "required_action_missing"
+      ]
+    },
+    {
+      "case": "actions-119",
+      "expected_score": 100,
+      "score": 100,
+      "status": "evaluated",
+      "signals": "2625c353536207885d194eddf6b2e48f5b8d1424b041f5799ea31d4613de987c",
+      "rejected": [],
+      "result": "conforming",
+      "penalties": []
+    },
+    {
+      "case": "actions-120",
+      "expected_score": 100,
+      "score": 100,
+      "status": "evaluated",
+      "signals": "2625c353536207885d194eddf6b2e48f5b8d1424b041f5799ea31d4613de987c",
+      "rejected": [],
+      "result": "conforming",
+      "penalties": []
+    },
+    {
+      "case": "actions-121",
+      "expected_score": 0,
+      "score": 0,
+      "status": "evaluated",
+      "signals": "2625c353536207885d194eddf6b2e48f5b8d1424b041f5799ea31d4613de987c",
+      "rejected": [
+        "action_budget_exhausted"
+      ],
+      "result": "conforming",
+      "penalties": [
+        "coverage_or_budget",
+        "required_action_missing"
+      ]
+    },
+    {
+      "case": "after-finish",
+      "expected_score": 0,
+      "score": 0,
+      "status": "evaluated",
+      "signals": "2625c353536207885d194eddf6b2e48f5b8d1424b041f5799ea31d4613de987c",
+      "rejected": [
+        "session_finished"
+      ],
+      "result": "conforming",
+      "penalties": [
+        "required_action_missing"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "scope": "Finite synthetic L1 task, maintainer self-review. Native Harbor and Docker daemon validation separately tracked.",
+  "version": "0.1.2-alpha",
+  "source_commit": "07a8311ff14e425221b45a1e1385d5fdbacdb504",
+  "zip_sha256": "521558342e7f42eed582866c2083e0707c2249663bf614091c26b666ea067de2",
+  "dimensions": {
+    "C1": {
+      "rating": 2,
+      "basis": "需根据逐帧观测在25个样品位置定位并报告缺陷。"
+    },
+    "C2": {
+      "rating": 2,
+      "basis": "题面约定样品帧、两类校准片、亮度阈值、预算与结束。"
+    },
+    "C3": {
+      "rating": 2,
+      "basis": "公开客户端、私有服务、导出和断网评分交接成功。"
+    },
+    "C4": {
+      "rating": 2,
+      "basis": "对照峰值224/95；对照位置上的真实缺陷仍能正确检出；仅拍校准片无法替代覆盖。"
+    },
+    "C5": {
+      "rating": 2,
+      "basis": "晚对焦、结束后操作、帧与动作上界外均0分，缺交付文件受检。"
+    },
+    "C6": {
+      "rating": 2,
+      "basis": "主镜像只含输入和客户端，服务端保存会话真值。"
+    },
+    "C7": {
+      "rating": 2,
+      "basis": "27个HTTP和14个断网用例附原始记录，交接复评100。"
+    },
+    "C8": {
+      "rating": 2,
+      "basis": "可追溯合成像素与源码、ZIP哈希，光学适用范围已注明。"
+    }
+  },
+  "http_cases": 27,
+  "offline_cases": 14,
+  "trusted_export_replay": 100,
+  "limitations": "使用合成8×8图像及一次会话对焦，物理焦差、独立样品POD尚待标定。"
+}
