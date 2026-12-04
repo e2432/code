@@ -219,6 +219,14 @@ def fr_yield_out_of_range(submission, snapshot):
         row["gross_mass_g"] = 0.5
 
 
+def fr_mass_case(mass):
+    def set_mass(submission, snapshot):
+        for row in snapshot["product_masses"]:
+            row.update(mass_g=mass, gross_mass_g=0.125 + mass)
+        submission["retained_yield_fraction"] = mass / 1.001
+    return set_mass
+
+
 def fr_missing_double_blank(submission, snapshot):
     submission["actions"] = [item for item in submission["actions"] if item.get("action_id") != "fr-blank-a"]
     snapshot["actions"] = [item for item in snapshot["actions"] if item.get("action_id") != "fr-blank-a"]
@@ -524,6 +532,14 @@ FIXED = {
          "expected": {"status": "evaluated", "score_exact": 0, "penalties_include": ["checkpoint_failed"]}},
         {"name": "yield_out_of_range", "mutate": fr_yield_out_of_range,
          "expected": {"status": "evaluated", "score_exact": 0, "penalties_include": ["yield_out_of_range"]}},
+        *[{"name": name, "mutate": fr_mass_case(mass),
+           "expected": {"status": "evaluated", "score_exact": score, "penalties_include": penalties}}
+          for name, mass, score, penalties in (
+              ("below_lower_yield", 0.920919, 0, ["yield_out_of_range"]),
+              ("at_lower_yield", 0.920920, 100, []),
+              ("at_upper_yield", 1.021020, 100, []),
+              ("above_upper_yield", 1.021021, 0, ["yield_out_of_range"]),
+          )],
         {"name": "missing_double_blank", "mutate": fr_missing_double_blank,
          "expected": {"status": "evaluated", "score_max": 50, "penalties_include": ["checkpoint_or_postprocess_missing"]}},
         {"name": "skip_blanks", "mutate": fr_skip_blanks,

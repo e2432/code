@@ -37,7 +37,7 @@ echo "$AFE_RUN_ROOT"
 | multiwell-bio | 0.1.4-alpha | reader |
 | microscopy-defect-scan | 0.1.1-alpha | microscope |
 | xrd-powder | 0.1.4-alpha | xrd |
-| fixed-reaction | 0.1.5-alpha | reaction |
+| fixed-reaction | 0.1.6-alpha | reaction |
 
 ## 3. 先跑连续稀释的有效交付
 

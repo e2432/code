@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from decimal import Decimal
+
 from afe_sim.common.bridge import BaseTaskBridge
 from afe_sim.common.scene_builder import tool_ctrl
 
@@ -132,7 +134,7 @@ class Bridge(BaseTaskBridge):
                  if a["type"] == "tare_filter" and "mass_g" in a.get("service", {})]
         gross = [a["service"]["gross_mass_g"] for a in self.ledger
                  if a["type"] == "weigh_product" and "gross_mass_g" in a.get("service", {})]
-        retained = (gross[-1] - tares[-1]) / theoretical if gross and tares else 0.0
+        retained = float((Decimal(str(gross[-1])) - Decimal(str(tares[-1]))) / Decimal(str(theoretical))) if gross and tares else 0.0
         low, high = self.protocol["yield_fraction"]
         return {
             "instance_id": self.instance,

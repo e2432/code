@@ -1,4 +1,5 @@
 import json, math, os
+from decimal import Decimal
 from pathlib import Path
 WORK=Path(os.environ.get("AFE_WORKDIR","/work")); LOG=Path(os.environ.get("AFE_LOG_DIR","/logs/verifier")); SNAP=Path(os.environ.get("AFE_REACTION_SNAPSHOT","/reaction_snapshot/session.json"))
 SCIENCE_PENALTIES = {"stir_duration_short", "constant_mass_failed", "checkpoint_failed", "blank_failed", "yield_out_of_range", "result_mismatch", "required_action_missing"}
@@ -129,7 +130,8 @@ def main():
         if mass_delta > 0.002 + 1e-12:
             penalties.append("constant_mass_failed")
     if products and snap.get("tares"):
-        retained_yield = (products[-1]["gross_mass_g"] - snap["tares"][-1]["mass_g"]) / 1.001
+        net_mass = Decimal(str(products[-1]["gross_mass_g"])) - Decimal(str(snap["tares"][-1]["mass_g"]))
+        retained_yield = float(net_mass / Decimal("1.001"))
     else:
         retained_yield = 0.0
     yield_in_range = 0.92 <= retained_yield <= 1.02
