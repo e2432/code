@@ -1,0 +1,45 @@
+{
+  "collected_artifact": "/reader_snapshot/verifier_session.json",
+  "result": {
+    "status": "evaluated",
+    "score": 100,
+    "raw": {
+      "outcome": "completed",
+      "penalties": [],
+      "curve": {
+        "intercept": 100.0,
+        "slope": 10.0,
+        "rms": 0.0,
+        "estimates_um": {
+          "U1": 40.0,
+          "U2": 160.0,
+          "U3": 160.0,
+          "U4": 40.0,
+          "U5": 160.0
+        }
+      },
+      "expected_outcome": "completed",
+      "band_half_width_um": 8.0,
+      "band_status": "pending_calibration",
+      "loaded_unknown_wells": [
+        "B1",
+        "B10",
+        "B11",
+        "B12",
+        "B2",
+        "B3",
+        "B4",
+        "B5",
+        "B6",
+        "B7",
+        "B8",
+        "B9",
+        "C1",
+        "C2",
+        "C3"
+      ]
+    }
+  },
+  "export_sha256": "7c7e65b7a170b52766bb89a6ac4a0c92e106f6ac369e4e8b80aad0b1acdd28ad",
+  "directory": "/data/home/zdhs0203/project/agent/evidence/multiwell-bio-4u59p7z8/handoff"
+}

@@ -1,0 +1,44 @@
+{
+  "scope": "Finite synthetic L1 task, maintainer self-review. Native Harbor and Docker daemon validation separately tracked.",
+  "version": "0.1.5-alpha",
+  "source_commit": "b119e4d85f63091bd9cfe90d3743a5f70ddab635",
+  "zip_sha256": "751c563a4176e68722b0a7dc443117d23a1d0ca4de5df3bff16a59d504a81403",
+  "dimensions": {
+    "C1": {
+      "rating": 2,
+      "basis": "五个未知样本需要按观测拟合、估计并做阈值分类，覆盖16个临界样品组合。"
+    },
+    "C2": {
+      "rating": 2,
+      "basis": "题文给出了剂量字段、加样孔图、600秒合成孵育、预算和交付格式。"
+    },
+    "C3": {
+      "rating": 2,
+      "basis": "服务收集路径与评分默认路径一致，独立断网导出与消费得100。"
+    },
+    "C4": {
+      "rating": 2,
+      "basis": "同一科学报告下，提前读板和不足600秒都不能满分；16组临界挑战按预期判定。"
+    },
+    "C5": {
+      "rating": 2,
+      "basis": "119/120/121请求和三个缺失过程文件均经过验证。"
+    },
+    "C6": {
+      "rating": 2,
+      "basis": "主环境只复制输入和客户端，教师配置留在服务，评分端独立，部署时按实例固定。"
+    },
+    "C7": {
+      "rating": 2,
+      "basis": "http.json、offline.json、handoff.json可关联原始记录与ZIP。"
+    },
+    "C8": {
+      "rating": 2,
+      "basis": "作者合成样品，ZIP绑定已提交源码、版本和哈希；适用范围列于题面。"
+    }
+  },
+  "http_cases": 24,
+  "offline_cases": 24,
+  "trusted_export_replay": 100,
+  "limitations": "信号无测量噪声，600秒为有限模型工艺规格，独立生物QC和真实误判率待标定。"
+}

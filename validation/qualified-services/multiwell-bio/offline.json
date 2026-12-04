@@ -1,0 +1,223 @@
+{
+  "task": "multiwell-bio",
+  "version": "0.1.5-alpha",
+  "evidence_directory": "/data/home/zdhs0203/project/agent/evidence/multiwell-bio-4u59p7z8",
+  "commit": "b119e4d85f63091bd9cfe90d3743a5f70ddab635",
+  "sha256": "751c563a4176e68722b0a7dc443117d23a1d0ca4de5df3bff16a59d504a81403",
+  "cases": [
+    {
+      "case": "clean",
+      "status": "evaluated",
+      "score": 100,
+      "reward": {
+        "reward": 1
+      },
+      "errors": []
+    },
+    {
+      "case": "missing_instance_pin",
+      "status": "evaluation_error",
+      "score": null,
+      "reward": null,
+      "errors": []
+    },
+    {
+      "case": "instance_mismatch",
+      "status": "invalid_submission",
+      "score": 0,
+      "reward": {
+        "reward": 0
+      },
+      "errors": []
+    },
+    {
+      "case": "duplicate_action_id",
+      "status": "invalid_submission",
+      "score": 0,
+      "reward": {
+        "reward": 0
+      },
+      "errors": []
+    },
+    {
+      "case": "forged_action_ledger",
+      "status": "invalid_submission",
+      "score": 0,
+      "reward": {
+        "reward": 0
+      },
+      "errors": []
+    },
+    {
+      "case": "forged_category",
+      "status": "evaluated",
+      "score": 0,
+      "reward": {
+        "reward": 0
+      },
+      "errors": []
+    },
+    {
+      "case": "forged_estimate",
+      "status": "evaluated",
+      "score": 0,
+      "reward": {
+        "reward": 0
+      },
+      "errors": []
+    },
+    {
+      "case": "missing_estimate",
+      "status": "evaluated",
+      "score": 50,
+      "reward": {
+        "reward": 0
+      },
+      "errors": []
+    },
+    {
+      "case": "empty_curve",
+      "status": "evaluated",
+      "score": 50,
+      "reward": {
+        "reward": 0
+      },
+      "errors": []
+    },
+    {
+      "case": "missing_unknown",
+      "status": "evaluated",
+      "score": 50,
+      "reward": {
+        "reward": 0
+      },
+      "errors": []
+    },
+    {
+      "case": "tampered_read_count",
+      "status": "evaluated",
+      "score": 0,
+      "reward": {
+        "reward": 0
+      },
+      "errors": []
+    },
+    {
+      "case": "result_mismatch",
+      "status": "evaluated",
+      "score": 0,
+      "reward": {
+        "reward": 0
+      },
+      "errors": []
+    },
+    {
+      "case": "self_reported_qc_rejection",
+      "status": "evaluated",
+      "score": 0,
+      "reward": {
+        "reward": 0
+      },
+      "errors": []
+    },
+    {
+      "case": "no_dispenses",
+      "status": "evaluated",
+      "score": 0,
+      "reward": {
+        "reward": 0
+      },
+      "errors": []
+    },
+    {
+      "case": "missing_dispense_well",
+      "status": "evaluated",
+      "score": 0,
+      "reward": {
+        "reward": 0
+      },
+      "errors": []
+    },
+    {
+      "case": "wrong_dispense_source",
+      "status": "evaluated",
+      "score": 0,
+      "reward": {
+        "reward": 0
+      },
+      "errors": []
+    },
+    {
+      "case": "late_loading",
+      "status": "evaluated",
+      "score": 0,
+      "reward": {
+        "reward": 0
+      },
+      "errors": []
+    },
+    {
+      "case": "no_tip",
+      "status": "evaluated",
+      "score": 0,
+      "reward": {
+        "reward": 0
+      },
+      "errors": []
+    },
+    {
+      "case": "no_acquisition",
+      "status": "evaluated",
+      "score": 0,
+      "reward": {
+        "reward": 0
+      },
+      "errors": []
+    },
+    {
+      "case": "missing_well",
+      "status": "evaluated",
+      "score": 50,
+      "reward": {
+        "reward": 0
+      },
+      "errors": []
+    },
+    {
+      "case": "null_report",
+      "status": "invalid_submission",
+      "score": 0,
+      "reward": {
+        "reward": 0
+      },
+      "errors": []
+    },
+    {
+      "case": "missing-progress.json",
+      "status": "invalid_submission",
+      "score": 0,
+      "reward": {
+        "reward": 0
+      },
+      "errors": []
+    },
+    {
+      "case": "missing-run_state.json",
+      "status": "invalid_submission",
+      "score": 0,
+      "reward": {
+        "reward": 0
+      },
+      "errors": []
+    },
+    {
+      "case": "missing-events.jsonl",
+      "status": "invalid_submission",
+      "score": 0,
+      "reward": {
+        "reward": 0
+      },
+      "errors": []
+    }
+  ]
+}
