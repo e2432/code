@@ -1,17 +1,12 @@
 {
   "status": "pending",
-  "package_version": "0.1.6-alpha",
-  "evidence_level": "design_only",
+  "package_version": "0.1.7-alpha",
+  "evidence_level": "finite_synthetic_workflow",
   "pending": [
-    "E1",
-    "E2",
-    "E3",
-    "E4",
-    "E5",
-    "E6",
-    "E7",
-    "Compose",
-    "Harbor",
-    "deterministic_replay"
-  ]
+    "independent_scientific_calibration",
+    "native_harbor"
+  ],
+  "validation": "validation/qualified-services/fixed-reaction/review.json",
+  "native_harbor": "deferred",
+  "source": "Author-generated synthetic service and fixtures. AFE protocol 1.0, template 1.0.1."
 }

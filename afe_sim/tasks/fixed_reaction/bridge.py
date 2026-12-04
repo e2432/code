@@ -106,8 +106,10 @@ class Bridge(BaseTaskBridge):
     def reference_plan(self) -> list[dict]:
         return [
             {"type": "observe", "action_id": "fr-observe", "step_id": "observe"},
-            {"type": "measure_reagent", "action_id": "fr-reagent", "step_id": "measure_reagent"},
-            {"type": "dispense", "action_id": "fr-dispense", "step_id": "dispense"},
+            {"type": "measure_reagent", "action_id": "fr-measure_reagent-CaCl2", "step_id": "measure_reagent", "reagent": "CaCl2"},
+            {"type": "dispense", "action_id": "fr-dispense-CaCl2", "step_id": "dispense", "reagent": "CaCl2", "volume_ml": 50},
+            {"type": "measure_reagent", "action_id": "fr-measure_reagent-Na2CO3", "step_id": "measure_reagent", "reagent": "Na2CO3"},
+            {"type": "dispense", "action_id": "fr-dispense-Na2CO3", "step_id": "dispense", "reagent": "Na2CO3", "volume_ml": 50},
             {"type": "stir", "action_id": "fr-stir", "step_id": "stir", "seconds": 120},
             {"type": "sample_aliquot", "action_id": "fr-sample-upper", "step_id": "sample_upper", "position": "upper"},
             {"type": "sample_aliquot", "action_id": "fr-sample-lower", "step_id": "sample_lower", "position": "lower"},
@@ -119,9 +121,9 @@ class Bridge(BaseTaskBridge):
             {"type": "measure_turbidity", "action_id": "fr-turb-30", "step_id": "turbidity_30s", "time_s": 30},
             {"type": "measure_turbidity", "action_id": "fr-turb-60", "step_id": "turbidity_60s", "time_s": 60},
             {"type": "measure_turbidity", "action_id": "fr-turb-120", "step_id": "turbidity_120s", "time_s": 120},
+            {"type": "tare_filter", "action_id": "fr-tare", "step_id": "tare_filter"},
             {"type": "filter", "action_id": "fr-filter", "step_id": "filter"},
             {"type": "wash", "action_id": "fr-wash", "step_id": "wash"},
-            {"type": "tare_filter", "action_id": "fr-tare", "step_id": "tare_filter"},
             {"type": "dry", "action_id": "fr-dry", "step_id": "dry"},
             {"type": "weigh_product", "action_id": "fr-weigh-1", "step_id": "weigh_product_1"},
             {"type": "weigh_product", "action_id": "fr-weigh-2", "step_id": "weigh_product_2"},

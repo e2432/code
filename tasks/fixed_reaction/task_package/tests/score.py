@@ -1,7 +1,8 @@
 import json, math, os
 from decimal import Decimal
 from pathlib import Path
-WORK=Path(os.environ.get("AFE_WORKDIR","/work")); LOG=Path(os.environ.get("AFE_LOG_DIR","/logs/verifier")); SNAP=Path(os.environ.get("AFE_REACTION_SNAPSHOT","/reaction_snapshot/session.json"))
+from process_records import check_records
+WORK=Path(os.environ.get("AFE_WORKDIR","/work")); LOG=Path(os.environ.get("AFE_LOG_DIR","/logs/verifier")); SNAP=Path(os.environ.get("AFE_REACTION_SNAPSHOT","/reaction_snapshot/verifier_session.json"))
 SCIENCE_PENALTIES = {"stir_duration_short", "constant_mass_failed", "checkpoint_failed", "blank_failed", "yield_out_of_range", "result_mismatch", "required_action_missing"}
 EVIDENCE_PENALTIES = {"checkpoint_or_postprocess_missing", "yield_mismatch"}
 RECORD_PENALTIES = {"quality_record_missing"}
@@ -92,10 +93,33 @@ def main():
     submitted_ledger = [(a.get("action_id"), a.get("type")) for a in actions]
     recorded_ledger = [(a.get("action_id"), a.get("type")) for a in recorded_actions]
     if submitted_ledger != recorded_ledger: return out({"status":"invalid_submission","score":0,"error":{"code":"action_ledger_mismatch", "message": "Action ledger mismatch."}})
+    if not check_records(WORK / "output", pin, recorded_actions):
+        return error("invalid_submission", "process_records", "Missing or inconsistent progress, run state or events.")
     penalties=[]; types={a.get("type") for a in recorded_actions if a.get("status") == "accepted"}
     required=("observe","measure_reagent","dispense","stir","sample_aliquot","filter_aliquot","measure_blank","measure_residual_ca","measure_turbidity","filter","wash","tare_filter","dry","weigh_product","finish")
     for kind in required:
         if kind not in types: penalties.append("required_action_missing")
+    measured = set()
+    charges = {}
+    for a in recorded_actions:
+        if a.get("status") != "accepted":
+            penalties.append("required_action_missing")
+            continue
+        if a["type"] == "measure_reagent":
+            measured.add(a.get("reagent"))
+        if a["type"] == "dispense":
+            reagent = a.get("reagent")
+            if reagent in charges or reagent not in measured:
+                penalties.append("required_action_missing")
+            charges[reagent] = a.get("volume_ml")
+        if a["type"] == "stir" and charges != {"CaCl2":50,"Na2CO3":50}:
+            penalties.append("required_action_missing")
+    ordered = [a["type"] for a in recorded_actions]
+    recovery = ["tare_filter","filter","wash","dry","weigh_product"]
+    if (ordered[-1] != "finish" or ordered.count("finish") != 1 or len(ordered) > 100
+            or any(k not in ordered for k in recovery)
+            or [ordered.index(k) for k in recovery if k in ordered] != sorted(ordered.index(k) for k in recovery if k in ordered)):
+        penalties.append("required_action_missing")
     stir_seconds = 0
     for action in recorded_actions:
         if action.get("status") != "accepted":
