@@ -38,7 +38,7 @@ def package_files(commit, prefix):
     slug = next(name for name, directory in PACKAGES.items() if directory == prefix)
     if not git("ls-tree", commit, "--", prefix.rstrip("/")):
         prefix = LEGACY_PREFIX[slug]
-    paths = [prefix + "task_package", *(EXTRA if slug == "serial-dilution-pipetting" else [prefix + "supplementary"])]
+    paths = [prefix + "task_package", prefix + "supplementary", *(EXTRA if slug == "serial-dilution-pipetting" else [])]
     entries = []
     for entry in git("ls-tree", "-rz", commit, "--", *paths).split(b"\0"):
         if not entry:

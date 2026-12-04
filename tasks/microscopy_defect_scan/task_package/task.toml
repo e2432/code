@@ -3,8 +3,8 @@ artifacts = ["/work/output", { source = "/microscope_snapshot/verifier_session.j
 [task]
 name = "afe/microscopy-defect-scan"
 version = "0.1.2-alpha"
-description = "显微镜导航与缺陷扫描的 L1 合成首版任务包"
-authors = [{ name = "AFE scientific embodied intelligence" }]
+description = "科学具身智能任务。显微镜导航与缺陷扫描的 L1 合成首版任务包"
+authors = [{ name = "Kangxiang Zheng" }, { name = "Qi Wang" }]
 [metadata.afe]
 protocol_version = "1.0"
 level = "L1"

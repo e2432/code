@@ -3,10 +3,10 @@
   "package_version": "0.1.7-alpha",
   "evidence_level": "finite_synthetic_workflow",
   "pending": [
-    "independent_scientific_calibration",
-    "native_harbor"
+    "independent_scientific_calibration"
   ],
   "validation": "validation/qualified-services/fixed-reaction/review.json",
-  "native_harbor": "deferred",
-  "source": "Author-generated synthetic service and fixtures. AFE protocol 1.0, template 1.0.1."
+  "native_harbor": "prior_release_verified_on_wp",
+  "source": "Author-generated synthetic service and fixtures. AFE protocol 1.0, template 1.0.1.",
+  "native_harbor_evidence": "reproduction/README.md"
 }

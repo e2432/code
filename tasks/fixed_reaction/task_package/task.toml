@@ -3,8 +3,8 @@ artifacts = ["/work/output", { source = "/reaction_snapshot/verifier_session.jso
 [task]
 name = "afe/fixed-formula-reaction"
 version = "0.1.7-alpha"
-description = "固定配方沉淀反应的 L1 合成首版任务包"
-authors = [{ name = "AFE scientific embodied intelligence" }]
+description = "科学具身智能任务。固定配方沉淀反应的 L1 合成首版任务包"
+authors = [{ name = "Kangxiang Zheng" }, { name = "Qi Wang" }]
 [metadata.afe]
 protocol_version = "1.0"
 level = "L1"
