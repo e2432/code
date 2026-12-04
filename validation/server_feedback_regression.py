@@ -31,7 +31,7 @@ def execute_case(path, actions, pin):
 
 
 def run_score(package, snapshot_name="session.json", mutate=None):
-    package_root = ROOT / "first_versions" / package / "task_package"
+    package_root = ROOT / "tasks" / package.removesuffix("_v0.1.0") / "task_package"
     fixture = package_root / "tests" / "fixtures"
     with tempfile.TemporaryDirectory(prefix="afe-regression-") as temp:
         work = Path(temp)
@@ -58,7 +58,7 @@ def run_score(package, snapshot_name="session.json", mutate=None):
 
 def run_task1(instance_id="default", mutate=None, include_artifacts=True):
     """Run the first package with its fixture artifacts in a clean workdir."""
-    package_root = ROOT / "task_package"
+    package_root = ROOT / "tasks/serial_dilution/task_package"
     fixture = package_root / "tests" / "fixtures"
     with tempfile.TemporaryDirectory(prefix="afe-task1-regression-") as temp:
         work = Path(temp)
@@ -119,11 +119,11 @@ def run_task1(instance_id="default", mutate=None, include_artifacts=True):
 
 
 def assert_task1_protocol_hash_is_format_stable():
-    score_path = ROOT / "task_package" / "tests" / "score.py"
+    score_path = ROOT / "tasks/serial_dilution/task_package" / "tests" / "score.py"
     spec = importlib.util.spec_from_file_location("afe_task1_score", score_path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
-    raw = (ROOT / "task_package" / "tests" / "protocol.json").read_bytes()
+    raw = (ROOT / "tasks/serial_dilution/task_package" / "tests" / "protocol.json").read_bytes()
     parsed = json.loads(raw.decode("utf-8-sig"))
     variants = [
         raw,
@@ -144,7 +144,7 @@ def main():
     assert_task1_protocol_hash_is_format_stable()
     with tempfile.TemporaryDirectory(prefix="afe-reference-pause-") as temp:
         work = Path(temp)
-        package = ROOT / "task_package"
+        package = ROOT / "tasks/serial_dilution/task_package"
         for name in ("tools", "input"):
             shutil.copytree(package / "environment" / name, work / name)
         (work / "output").mkdir()
@@ -211,7 +211,7 @@ def main():
     unknown = run_task1(instance_id="unknown_instance")
     assert_equal(unknown["status"], "evaluation_error", "unknown forced instance status")
     assert_equal(unknown["score"], None, "unknown forced instance score")
-    test_sh = (ROOT / "task_package" / "tests" / "test.sh").read_text(encoding="utf-8")
+    test_sh = (ROOT / "tasks/serial_dilution/task_package" / "tests" / "test.sh").read_text(encoding="utf-8")
     if "AFE_INSTANCE_ID:-default" in test_sh:
         raise AssertionError("test.sh must not invent a default evaluator instance")
 
@@ -295,7 +295,7 @@ def main():
         "fixed_reaction_v0.1.0": "afe-fixed-reaction",
     }
     for package, name in compose_expectations.items():
-        compose = (ROOT / "first_versions" / package / "task_package" / "environment" / "docker-compose.yaml").read_text(encoding="utf-8")
+        compose = (ROOT / "tasks" / package.removesuffix("_v0.1.0") / "task_package" / "environment" / "docker-compose.yaml").read_text(encoding="utf-8")
         if f"name: {name}" not in compose:
             raise AssertionError(f"{package}: unique Compose name missing")
 

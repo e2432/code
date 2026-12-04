@@ -75,7 +75,7 @@ def main():
         for check in ("", " --check"):
             remote(prefix + worker + f"prepare {root} {task}{check}")
         public = json.loads(remote(prefix + f"cat {root}/{task}/train/input.json"))
-        package = ROOT / "task_package" if folder is None else ROOT / "first_versions" / (folder + "_v0.1.0") / "task_package"
+        package = ROOT / "tasks/serial_dilution/task_package" if folder is None else ROOT / "tasks" / folder / "task_package"
         text = (package / "instruction.md").read_text(encoding="utf-8")
         policy = 'def decide(packet):\n    return packet["draft"]\n'
         history = []

@@ -15,7 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent.parent
 BASE = ROOT / "_local_test_runs" / "default" / "work"
 OUT = ROOT / "_local_test_revision_probes"
-SCORE = ROOT / "task_package" / "tests" / "score.py"
+SCORE = ROOT / "tasks/serial_dilution/task_package" / "tests" / "score.py"
 
 
 def run_case(name, mutate, pin="default"):
@@ -52,8 +52,8 @@ def run_private_protocol_case(name, mutate_protocol, mutate_submission, pin, bas
 
     tests = case / "tests"
     tests.mkdir()
-    score_text = (ROOT / "task_package" / "tests" / "score.py").read_text(encoding="utf-8")
-    protocol = json.loads((ROOT / "task_package" / "tests" / "protocol.json").read_text(encoding="utf-8"))
+    score_text = (ROOT / "tasks/serial_dilution/task_package" / "tests" / "score.py").read_text(encoding="utf-8")
+    protocol = json.loads((ROOT / "tasks/serial_dilution/task_package" / "tests" / "protocol.json").read_text(encoding="utf-8"))
     mutate_protocol(protocol)
     protocol_path = tests / "protocol.json"
     protocol_path.write_text(json.dumps(protocol, ensure_ascii=False, indent=2), encoding="utf-8")

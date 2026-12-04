@@ -30,11 +30,12 @@ def main():
     with zipfile.ZipFile(args.archive) as bundle:
         info = json.loads(bundle.read("supplementary/BUILD_INFO.json"))
         commit = info["commit"]
+        prefix = "tasks/serial_dilution/" if git("ls-tree", commit, "--", "tasks/serial_dilution") else ""
         files = {}
         for name in bundle.namelist():
             if name.startswith("task_package/"):
                 data = bundle.read(name)
-                if data != git("show", f"{commit}:{name}") or data != (release / name).read_bytes():
+                if data != git("show", f"{commit}:{prefix}{name}") or data != (release / name).read_bytes():
                     raise ValueError(f"package drift: {name}")
                 files[name] = digest(data)
     pkg = release / "task_package"

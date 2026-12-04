@@ -4,11 +4,11 @@
 
 | 评审包 | 修订实例各轮分数 | 冻结策略的四个附加检查 | 原始策略在同四例得分 |
 |---|---|---|---|
-| [连续稀释 v0.5.5](../dist/iteration-review/dilution-iteration-review.zip) | 0 → 50 → 50 → 50 → 100 | 4/4，低库存暂停，变换动作编号、前置观测和凭据缺失类型 | 0、0、50、50 |
-| [多孔板 v0.1.3-alpha](../dist/iteration-review/multiwell-iteration-review.zip) | 0 → 100 | 4/4，重新生成四块板，每块有五个待估样品 | 0、0、0、0 |
-| [显微镜 v0.1.1-alpha](../dist/iteration-review/microscopy-iteration-review.zip) | 0 → 100 | 4/4，依次含 0、1、2、3 个合成标记，按帧和像素位置核验 | 100、0、0、0 |
-| [粉末 XRD v0.1.3-alpha](../dist/iteration-review/xrd-iteration-review.zip) | 0 → 100 | 4/4，四种公开库内物相各一次，重新生成谱图 | 0、100、0、0 |
-| [固定反应 v0.1.3-alpha](../dist/iteration-review/fixed_reaction-iteration-review.zip) | 0 → 100 | 4/4，四个保留质量值，覆盖规格以内及上下限以外 | 0、50、0、50 |
+| [连续稀释 v0.5.5](../validation/iteration/archives/dilution-iteration-review.zip) | 0 → 50 → 50 → 50 → 100 | 4/4，低库存暂停，变换动作编号、前置观测和凭据缺失类型 | 0、0、50、50 |
+| [多孔板 v0.1.3-alpha](../validation/iteration/archives/multiwell-iteration-review.zip) | 0 → 100 | 4/4，重新生成四块板，每块有五个待估样品 | 0、0、0、0 |
+| [显微镜 v0.1.1-alpha](../validation/iteration/archives/microscopy-iteration-review.zip) | 0 → 100 | 4/4，依次含 0、1、2、3 个合成标记，按帧和像素位置核验 | 100、0、0、0 |
+| [粉末 XRD v0.1.3-alpha](../validation/iteration/archives/xrd-iteration-review.zip) | 0 → 100 | 4/4，四种公开库内物相各一次，重新生成谱图 | 0、100、0、0 |
+| [固定反应 v0.1.3-alpha](../validation/iteration/archives/fixed_reaction-iteration-review.zip) | 0 → 100 | 4/4，四个保留质量值，覆盖规格以内及上下限以外 | 0、50、0、50 |
 
 第零轮执行“沿用历史草稿”的初始策略。连续稀释使用先前实际失分的低库存交付；其他四包沿用默认样品上合格的报告字段，配对样品的实际操作和仪器记录照常交接。从第一轮修订开始，各版策略均由模型产生，迭代器只返回分数、状态和问题类别；每个任务预留四次修订。早期草稿由实验提供，四个服务任务都在一次修订后达标。连续稀释还记录了模型对自身 50 分版本的后续修订。各包另复测了一个既有对照；评分器、样品和判据在每次修订实验内固定。
 

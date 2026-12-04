@@ -75,11 +75,11 @@ def main():
     rows = []
     for slug, prefix in RELEASES.items():
         version = tomllib.loads((ROOT / prefix / "task_package/task.toml").read_text())["task"]["version"]
-        archive = ROOT / "dist" / f"afe-{slug}-v{version}{'' if prefix else '-submission'}.zip"
+        archive = ROOT / "dist" / f"afe-{slug}-v{version}{'-submission' if slug == 'serial-dilution-pipetting' else ''}.zip"
         path = dest / slug
         with zipfile.ZipFile(archive) as bundle:
             bundle.extractall(path / "release")
-        service = next((p for p in SERVICES.values() if prefix == f"first_versions/{p['dir']}/"), None)
+        service = next((p for p in SERVICES.values() if prefix == f"tasks/{p['dir'].removesuffix('_v0.1.0')}/"), None)
         cases = [{"name": "clean", "expected": {"status": "evaluated", "score_exact": 100}}]
         if service:
             cases.extend(service["probes"])

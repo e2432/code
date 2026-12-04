@@ -18,7 +18,7 @@ CONFIG = runpy.run_path(str(ROOT / "validation/server_feedback_2026-12-01/alpha_
 
 
 def service_episode(pkg, instance, plan, directory):
-    package = ROOT / "first_versions" / pkg["dir"] / "task_package"
+    package = ROOT / "tasks" / pkg["dir"].removesuffix("_v0.1.0") / "task_package"
     spec = importlib.util.spec_from_file_location("science_service", package / pkg["service_ctx"] / "server.py")
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
@@ -53,7 +53,7 @@ def service_episode(pkg, instance, plan, directory):
 
 
 def verify(pkg, directory, snapshot, submission, status, score, code=None):
-    package = ROOT / "first_versions" / pkg["dir"] / "task_package"
+    package = ROOT / "tasks" / pkg["dir"].removesuffix("_v0.1.0") / "task_package"
     logs = directory / "logs"
     output = directory / "output"
     output.mkdir(exist_ok=True)
@@ -76,7 +76,7 @@ def verify(pkg, directory, snapshot, submission, status, score, code=None):
 
 
 def save_fixture(pkg, snapshot, submission, result):
-    fixtures = ROOT / "first_versions" / pkg["dir"] / "task_package/tests/fixtures"
+    fixtures = ROOT / "tasks" / pkg["dir"].removesuffix("_v0.1.0") / "task_package/tests/fixtures"
     for name, value in [("session", snapshot), ("valid_submission", submission), ("afe_result", result)]:
         (fixtures / f"{name}.json").write_text(json.dumps(value, indent=2) + "\n", encoding="utf-8")
 

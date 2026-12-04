@@ -80,8 +80,8 @@ TASK_INFO = {
 
 def task_package(task: str) -> Path:
     if task == "dilution":
-        return REPO_ROOT / "task_package"
-    return REPO_ROOT / "first_versions" / TASK_INFO[task]["package_dir"] / "task_package"
+        return REPO_ROOT / "tasks/serial_dilution/task_package"
+    return REPO_ROOT / "tasks" / TASK_INFO[task]["package_dir"].removesuffix("_v0.1.0") / "task_package"
 
 
 def service_server(task: str) -> Path:

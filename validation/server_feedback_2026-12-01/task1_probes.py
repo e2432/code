@@ -29,11 +29,11 @@ REPORT = Path(os.environ.get("AFE_REPORT_DIR", SCRIPT_DIR / "server_report"))
 OUT = REPORT / "probes" / "task1"
 ACTIONS_OUT = REPORT / "actions"
 SCORING_OUT = REPORT / "scoring"
-SCORE = ROOT / "task_package" / "tests" / "score.py"
-TESTS = ROOT / "task_package" / "tests"
+SCORE = ROOT / "tasks/serial_dilution/task_package" / "tests" / "score.py"
+TESTS = ROOT / "tasks/serial_dilution/task_package" / "tests"
 FIXT = TESTS / "fixtures"
-PUBLIC_PROTOCOL = ROOT / "task_package" / "environment" / "input" / "protocol.json"
-FEEDBACK = ROOT / "task_package" / "environment" / "tools" / "feedback.py"
+PUBLIC_PROTOCOL = ROOT / "tasks/serial_dilution/task_package" / "environment" / "input" / "protocol.json"
+FEEDBACK = ROOT / "tasks/serial_dilution/task_package" / "environment" / "tools" / "feedback.py"
 COMMIT = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
 
 

@@ -11,12 +11,19 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "dist"
-PACKAGES = {
+LEGACY_PREFIX = {
     "serial-dilution-pipetting": "",
     "multiwell-bio": "first_versions/multiwell_bio_v0.1.0/",
     "microscopy-defect-scan": "first_versions/microscopy_defect_scan_v0.1.0/",
     "xrd-powder": "first_versions/xrd_powder_v0.1.0/",
     "fixed-reaction": "first_versions/fixed_reaction_v0.1.0/",
+}
+PACKAGES = {
+    "serial-dilution-pipetting": "tasks/serial_dilution/",
+    "multiwell-bio": "tasks/multiwell_bio/",
+    "microscopy-defect-scan": "tasks/microscopy_defect_scan/",
+    "xrd-powder": "tasks/xrd_powder/",
+    "fixed-reaction": "tasks/fixed_reaction/",
 }
 EXTRA = ("docs/VALIDATION_SUMMARY.md", "docs/sources.md", "docs/服务器验证回传数据清单.md")
 INFO = "supplementary/BUILD_INFO.json"
@@ -28,7 +35,10 @@ def git(*args, data=None):
 
 
 def package_files(commit, prefix):
-    paths = [prefix + "task_package", prefix + "supplementary"] if prefix else ["task_package", *EXTRA]
+    slug = next(name for name, directory in PACKAGES.items() if directory == prefix)
+    if not git("ls-tree", commit, "--", prefix.rstrip("/")):
+        prefix = LEGACY_PREFIX[slug]
+    paths = [prefix + "task_package", *(EXTRA if slug == "serial-dilution-pipetting" else [prefix + "supplementary"])]
     entries = []
     for entry in git("ls-tree", "-rz", commit, "--", *paths).split(b"\0"):
         if not entry:
@@ -72,7 +82,7 @@ def main():
             continue
         files = package_files(head, prefix)
         version = tomllib.loads(files["task_package/task.toml"][1].decode())["task"]["version"]
-        suffix = "" if prefix else "-submission"
+        suffix = "-submission" if slug == "serial-dilution-pipetting" else ""
         archive = DIST / f"afe-{slug}-v{version}{suffix}.zip"
         if args.build:
             date, info = metadata(head, version, files)

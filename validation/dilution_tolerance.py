@@ -12,7 +12,7 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-PACKAGE = ROOT / "task_package"
+PACKAGE = ROOT / "tasks/serial_dilution/task_package"
 
 
 def load_module(name, path):

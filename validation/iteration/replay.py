@@ -27,7 +27,7 @@ def save(path, value):
 
 
 def package(task):
-    return ROOT / "task_package" if task == "dilution" else task_package(task)
+    return ROOT / "tasks/serial_dilution/task_package" if task == "dilution" else task_package(task)
 
 
 def prepare(study, evidence, task, check):
