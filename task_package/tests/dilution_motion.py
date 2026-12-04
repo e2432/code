@@ -5,8 +5,7 @@ from functools import lru_cache
 POSITIONS = {"stock": (-.14, -.12), "diluent": (-.07, -.12),
              "T1": (-.09, .04), "T2": (-.03, .04), "T3": (.03, .04), "T4": (.09, .04),
              "blank": (.04, -.12), "standard": (.11, -.12), "calibration": (-.18, .12)}
-CONTAINER_OPENING_RADIUS_MM = 10.0
-TIP_RADIUS_MM = 0.5
+INSERTION_DEPTH_M = .001  # Nominal position inside the synthetic vessel.
 PRECISION_TOLERANCE_MM = 2.0
 
 
@@ -22,7 +21,8 @@ def scene():
             '<body name="pipette" pos="0 0 .16">'
             '<joint name="x" type="slide" axis="1 0 0"/><joint name="y" type="slide" axis="0 1 0"/>'
             '<joint name="z" type="slide" axis="0 0 1"/>'
-            '<geom type="capsule" fromto="0 0 0 0 0 .045" size=".005" mass=".025"/>'
+            '<geom name="tip" type="cylinder" fromto="0 0 0 0 0 .015" size=".0005" mass=".001"/>'
+            '<geom type="capsule" fromto="0 0 .021 0 0 .045" size=".005" mass=".024"/>'
             '<site name="tool_site" size=".0015"/><camera name="camera_wrist" pos="0 0 .04"/>'
             '</body></worldbody><actuator>' +
             ''.join(f'<position name="{axis}" joint="{axis}" kp="350"/>' for axis in 'xyz') +
@@ -53,8 +53,11 @@ def execute(model, data, action, advance):
         if not isinstance(name, str) or name not in POSITIONS:
             raise ValueError("unknown docking station")
         target = data.site("dock_" + name).xpos.copy()
-        if action["type"] in ("observe", "move"):
+        hover = action["type"] in ("observe", "move")
+        if hover:
             target[2] += .045
+        else:
+            target[2] -= INSERTION_DEPTH_M
         command = [v + delta / 1000 for v, delta in zip(target, offset)]
         command[2] -= .16  # joint origin in world coordinates
         data.ctrl[:] = (data.qpos[0], data.qpos[1], 0)
@@ -67,13 +70,18 @@ def execute(model, data, action, advance):
         error = math.dist(actual, target) * 1000
         radial_error = math.dist(actual[:2], target[:2]) * 1000
         precision_passed = error <= PRECISION_TOLERANCE_MM
-        inside_opening = radial_error + TIP_RADIUS_MM <= CONTAINER_OPENING_RADIUS_MM
+        radius, half_height = model.geom(name).size[:2]
+        center_z = data.geom(name).xpos[2]
+        depth_mm = (center_z + half_height - actual[2]) * 1000
+        clearance_mm = (radius - model.geom("tip").size[0]) * 1000 - radial_error
+        inside = clearance_mm >= 0 and 0 < depth_mm < 2000 * half_height
+        passed = precision_passed if hover else inside
         rows.append({"station": name, "target_m": target.tolist(), "actual_m": actual,
                      "error_mm": error, "radial_error_mm": radial_error,
-                     "precision_passed": precision_passed,
-                     "inside_opening": inside_opening,
-                     "passed": inside_opening})
-        if not inside_opening:
+                     "depth_below_rim_mm": depth_mm, "radial_clearance_mm": clearance_mm,
+                     "precision_passed": precision_passed, "inside_opening": bool(inside),
+                     "passed": bool(passed)})
+        if not passed:
             break
     return {"action_id": action.get("action_id"), "type": action.get("type"),
             "ok": all(r["passed"] for r in rows), "waypoints": rows}

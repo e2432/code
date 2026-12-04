@@ -19,7 +19,7 @@ def main():
     agent = Path(__file__).resolve().parent / "local_test/agent.py"
     rows = []
     instances = json.loads((pkg / "tests/protocol.json").read_bytes())["instances"]
-    instances.append({"id": "blind-01"})
+    instances.append({"id": "blind-01", "seed": 20261125})
     for instance in instances:
         pin = instance["id"]
         case = root / pin
@@ -33,7 +33,7 @@ def main():
         state = f"{case}/state:/run/afe-verifier"
         solver = [f"{case}/endpoint:/run/dilution:ro", f"{pkg}/environment/tools:/work/tools:ro",
                   f"{pkg}/environment/input:/work/input:ro", f"{case}/output:/work/output", f"{agent}:/driver.py:ro"]
-        options = ["--profile", instance["profile"]] if "profile" in instance else ([] if "profile" not in instance else ["--profile", instance["profile"]])
+        options = ["--profile", instance["profile"]] if "profile" in instance else []
         if "profile" not in instance and "seed" in instance:
             options = ["--seed", str(instance["seed"])]
         server_command = cmd([tests, state, f"{case}/endpoint:/run/dilution"], "python3", "/tests/service.py",
@@ -61,7 +61,7 @@ def main():
                          "assert all(not row['accessible'] for row in checks)\n"
                          "assert socket.if_nameindex()==[(1,'lo')]\n"
                          "print(json.dumps({'uid':os.getuid(),'interfaces':socket.if_nameindex(),'private_probes':checks}))")
-                checks = subprocess.check_output(cmd(solver, "python3", "-c", probe), text=True).strip()
+                checks = json.loads(subprocess.check_output(cmd(solver, "python3", "-c", probe), text=True))
                 subprocess.run(cmd(solver, "python3", "/driver.py", "/work"), check=True)
                 assert not (case / "output/feedback_state.json").exists()
                 subprocess.run(cmd([tests, state], "python3", "/tests/export_state.py"), check=True)

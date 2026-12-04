@@ -117,8 +117,7 @@ class Bridge(BaseTaskBridge):
                 "result": "paused" if self.instance == "low_stock" else "completed"}
 
     def _state_artifacts(self, submission: dict):
-        completed = ["calibrate", "prepare_T1", "prepare_T2", "prepare_T3", "prepare_T4",
-                     "blank_control", "repeat_measurements", "quality_report", "finish"]
+        completed = self.protocol["progress_steps"]
         if self.instance == "low_stock":
             progress = {"instance_id": self.instance,
                         "steps": [{"id": item, "status": "completed" if item == "calibrate" else "pending"} for item in completed]}

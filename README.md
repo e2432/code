@@ -2,7 +2,7 @@
 
 本仓库包含五个独立的 AFE L1 合成仿真任务。当前发行包见下表。四个服务型任务处于 alpha 阶段，科学参数仍待标定。
 
-连续稀释 v0.5.8 已在 sn02 验证私有服务账本、逐动作反馈重放及对接失败恢复。E2 仅覆盖合成噪声。[当前验证记录及复核命令](docs/validation_record.md)
+连续稀释 v0.5.9 已在 sn02 验证私有服务账本、逐动作反馈重放、三维入管边界及服务重启恢复。E2 仅覆盖合成噪声。[当前验证记录及复核命令](docs/validation_record.md)
 
 上一轮五包 E1–E7 分项验证中，连续稀释 v0.5.6 从 MuJoCo 实际末端位姿核验每次到位，固定反应 v0.1.4-alpha 从服务账本核对取样前搅拌时长。[实验范围、未通过项与服务器复核命令](docs/sn02-E1-E7.md)
 
@@ -10,7 +10,7 @@
 
 | 任务 | 当前发行包 | 本版评分关注点 |
 |---|---|---|
-| 连续稀释与定量移液 | [v0.5.8](dist/afe-serial-dilution-pipetting-v0.5.8-submission.zip) | 标准样例 100 分、reward 1，仅作诊断的连续基础分 88.8213。预设低库存正确暂停且证据齐全得 100 |
+| 连续稀释与定量移液 | [v0.5.9](dist/afe-serial-dilution-pipetting-v0.5.9-submission.zip) | 标准样例 100 分、reward 1，仅作诊断的连续基础分 88.8213。预设低库存正确暂停且证据齐全得 100 |
 | 多孔板 | [v0.1.3-alpha](dist/afe-multiwell-bio-v0.1.3-alpha.zip) | 按公开标准曲线复算估计量，区分提交缺失和服务账本缺失 |
 | 显微镜 | [v0.1.1-alpha](dist/afe-microscopy-defect-scan-v0.1.1-alpha.zip) | 8×8 合成像素、逐帧哈希、候选位置、干净与带标记样品配对 |
 | 粉末制样与 XRD | [v0.1.3-alpha](dist/afe-xrd-powder-v0.1.3-alpha.zip) | 诊断峰一一匹配，记录匹配峰位残差 |
@@ -93,7 +93,7 @@ python3 validation/service_evidence_regression.py
 │   ├── xrd_powder_v0.1.0/                # 粉末 XRD alpha 首版
 │   └── fixed_reaction_v0.1.0/             # 固定配方化学 alpha 首版
 └── dist/
-    ├── afe-serial-dilution-pipetting-v0.5.8-submission.zip
+    ├── afe-serial-dilution-pipetting-v0.5.9-submission.zip
     ├── afe-serial-dilution-pipetting-v0.5.1-submission.zip
     ├── afe-serial-dilution-pipetting-v0.5.1-teacher-review.zip
     ├── afe-multiwell-bio-v0.1.3-alpha.zip

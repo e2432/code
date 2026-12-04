@@ -13,6 +13,7 @@ services:
     network_mode: none
     environment:
       AFE_INSTANCE_ID: ${AFE_INSTANCE_ID:-}
+      AFE_RUN_ID: ${AFE_RUN_ID:-}
     command: ["python3", "/tests/service.py"]
     volumes: ["endpoint:/run/dilution", "snapshot:/run/afe-verifier"]
     healthcheck:

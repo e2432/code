@@ -206,7 +206,7 @@
       ]
     }
   ],
-  "version": "0.5.8",
+  "version": "0.5.9",
   "instance_selection": {
     "production": "AFE_INSTANCE_ID",
     "local_debug": "submission.instance_id"

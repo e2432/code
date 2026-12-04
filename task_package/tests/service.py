@@ -1,6 +1,7 @@
 """Evaluator-owned, single-writer dilution session. The socket accepts one action per request."""
 import argparse
 import hashlib
+import socket
 import json
 import os
 import secrets
@@ -18,7 +19,7 @@ BLIND_PROFILES = ("default", "failure_t3", "vision_motion", "position_label_erro
 
 
 class Session:
-    def __init__(self, path, instance_id, seed=None, profile=None):
+    def __init__(self, path, instance_id, seed=None, profile=None, run_id=None, new_job=False):
         self.path = Path(path)
         self.protocol = json.loads(score.PROTOCOL.read_bytes())
         if score.canonical_protocol_hash(score.PROTOCOL.read_bytes()) != score.PROTOCOL_SHA256:
@@ -36,11 +37,35 @@ class Session:
         self.rejected = []
         self.closed = False
         self.path.parent.mkdir(parents=True, exist_ok=True)
-        # A named Compose volume can survive a previous job. Each new process
-        # starts a fresh session and leaves the old file untouched only when
-        # the runner has already archived it.
+        self.run_id = run_id
+        self.rotated_from = None
         if self.path.exists():
-            self.path.unlink()
+            if not run_id:
+                raise FileExistsError(f"existing ledger requires a runner job ID: {self.path}")
+            previous = self.path.read_bytes()
+            packet = json.loads(previous)
+            prior = packet["session"]
+            if hashlib.sha256(score.canonical(prior)).hexdigest() != packet["sha256"]:
+                raise ValueError("prior session checksum mismatch")
+            if prior.get("run_id") == run_id:
+                prior = score.read_snapshot(self.path, instance_id, allow_empty=True)
+                self.profile = prior.get("profile", instance_id)
+                self.instance = {**profiles[self.profile], "id": instance_id}
+                self.seed = prior["seed"]
+                self.actions = prior["actions"]
+                self.responses = prior["response_sha256"]
+                self.rejected = prior["rejected"]
+                self.rotated_from = prior.get("rotated_from")
+                self.reset_engine()
+                self.closed = bool(self.actions and self.actions[-1]["type"] in {"pause", "finish"})
+                return
+            terminal = prior["actions"] and prior["actions"][-1]["type"] in {"finish", "pause"}
+            if not terminal and not new_job:
+                raise ValueError("prior job unfinished; supply its original AFE_RUN_ID to resume")
+            self.rotated_from = hashlib.sha256(previous).hexdigest()
+            archive = self.path.parent / f"session.prev.{self.rotated_from}.json"
+            if not archive.exists():
+                os.link(self.path, archive)
         self.reset_engine()
         self.persist()
 
@@ -54,6 +79,10 @@ class Session:
         session = {"instance_id": self.instance["id"], "seed": self.seed,
                    "protocol_sha256": score.PROTOCOL_SHA256, "actions": self.actions,
                    "response_sha256": self.responses, "rejected": self.rejected}
+        if self.run_id:
+            session["run_id"] = self.run_id
+        if self.rotated_from:
+            session["rotated_from"] = self.rotated_from
         if self.instance["id"] != self.profile:
             session["profile"] = self.profile
         packet = {"session": session, "sha256": hashlib.sha256(score.canonical(session)).hexdigest()}
@@ -62,15 +91,16 @@ class Session:
         tmp.replace(self.path)
 
     def request(self, action):
-        if self.closed or not isinstance(action, dict):
-            response = {"status": "invalid", "reason": "session_closed_or_invalid_action"}
-            self.rejected.append({"action": action, "response": response})
-            self.persist()
-            return response
+        # Non-JSON values cannot be included in a checksummed JSON session.
         try:
             score.canonical(action)
         except (TypeError, ValueError) as exc:
             response = {"status": "invalid", "reason": str(exc)}
+            self.rejected.append({"unserializable_action": repr(action), "response": response})
+            self.persist()
+            return response
+        if self.closed or not isinstance(action, dict):
+            response = {"status": "invalid", "reason": "session_closed_or_invalid_action"}
             self.rejected.append({"action": action, "response": response})
             self.persist()
             return response
@@ -117,13 +147,19 @@ def main():
     args = parser.parse_args()
     socket_path = Path(args.socket)
     socket_path.parent.mkdir(parents=True, exist_ok=True)
-    if socket_path.exists():
-        socket_path.unlink()
-    session = Session(args.state, os.environ["AFE_INSTANCE_ID"], args.seed, args.profile)
-    with socketserver.UnixStreamServer(args.socket, Handler) as server:
-        os.chmod(args.socket, 0o666)
-        server.session = session
-        server.serve_forever()
+    import fcntl
+    state = Path(args.state)
+    state.parent.mkdir(parents=True, exist_ok=True)
+    with state.with_suffix(".lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        run_id = os.environ.get("AFE_RUN_ID") or socket.gethostname()
+        session = Session(state, os.environ["AFE_INSTANCE_ID"], args.seed, args.profile, run_id, new_job=bool(os.environ.get("AFE_RUN_ID")))
+        if socket_path.is_socket():
+            socket_path.unlink()
+        with socketserver.UnixStreamServer(args.socket, Handler) as server:
+            os.chmod(args.socket, 0o666)
+            server.session = session
+            server.serve_forever()
 
 
 if __name__ == "__main__":

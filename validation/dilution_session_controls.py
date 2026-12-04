@@ -36,7 +36,8 @@ def main():
                            ("retry_transfer", 100), ("repeat_miss", 0), ("observe_miss", 50),
                            ("observe_retry", 100), ("missing_calibration", 0), ("missing_blank", 50),
                            ("record_only", 80), ("unexecuted_measure", 0), ("damaged_snapshot", None),
-                           ("wrong_retry", 100), ("reuse_retry", 100)):
+                           ("audit_missing", 80), ("audit_wrong", 80), ("audit_invalid", 80),
+                           ("observe_twice", 50), ("wrong_retry", 100), ("reuse_retry", 100)):
         case = output / name
         out = case / "output"
         out.mkdir(parents=True)
@@ -51,16 +52,20 @@ def main():
             else:
                 events.append(reply)
             return reply
+        if name.startswith("audit_"):
+            assert send({"type": "unsupported", "action_id": "invalid"})["status"] == "invalid"
         for original in submission["actions"]:
             kind = original["type"]
             if name == "missing_calibration" and kind == "calibrate":
                 continue
             if name == "missing_blank" and kind == "measure" and original["target"] == "blank":
                 continue
-            if kind == "finish" and name in {"observe_miss", "observe_retry"}:
+            if kind == "finish" and name in {"observe_miss", "observe_retry", "observe_twice"}:
                 action = {"action_id": "obs", "step_id": "observe_T1", "type": "observe",
                           "target": "T1", "aim_offset_mm": [2.1, 0, 0]}
                 assert send(action)["retry_required"]
+                if name == "observe_twice":
+                    assert send({**action, "action_id": "still_missed", "retry_of": "obs"})["retry_required"] is False
                 if name == "observe_retry":
                     assert send({**action, "action_id": "realigned", "aim_offset_mm": [0, 0, 0],
                                  "retry_of": "obs"})["status"] == "ok"
@@ -97,6 +102,13 @@ def main():
         (out / "events.jsonl").write_text("".join(json.dumps(e) + "\n" for e in events))
         (out / "rejected_actions.jsonl").write_text(
             "".join(json.dumps(e) + "\n" for e in session.rejected))
+        audit = out / "rejected_actions.jsonl"
+        if name == "audit_missing":
+            audit.unlink()
+        if name == "audit_wrong":
+            audit.write_text('{"action":{},"response":{}}')
+        if name == "audit_invalid":
+            audit.write_text('{')
         env = dict(os.environ, AFE_INSTANCE_ID="default", AFE_DILUTION_SNAPSHOT=str(session.path),
                    AFE_WORKDIR=str(case), AFE_LOG_DIR=str(case / "logs"))
         subprocess.run([sys.executable, str(tests / "score.py")], env=env, check=True)

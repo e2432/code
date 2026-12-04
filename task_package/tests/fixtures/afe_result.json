@@ -84,14 +84,19 @@
             "target_m": [
               -0.18,
               0.12,
-              0.05
+              0.049
             ],
             "actual_m": [
               -0.18000000000039587,
               0.1200000000002639,
-              0.0499997841058864
+              0.04899978214321263
             ],
-            "error_mm": 0.00021589411360098087,
+            "error_mm": 0.0002178567873744796,
+            "radial_error_mm": 4.757756084335138e-10,
+            "depth_below_rim_mm": 1.000217856787375,
+            "radial_clearance_mm": 9.499999999524224,
+            "precision_passed": true,
+            "inside_opening": true,
             "passed": true
           }
         ]
@@ -106,14 +111,19 @@
             "target_m": [
               -0.14,
               -0.12,
-              0.05
+              0.049
             ],
             "actual_m": [
               -0.13999999999991203,
               -0.12000000000052785,
-              0.0499997841058864
+              0.04899978214321263
             ],
-            "error_mm": 0.00021589411360111986,
+            "error_mm": 0.00021785678737461732,
+            "radial_error_mm": 5.351381681118281e-10,
+            "depth_below_rim_mm": 1.000217856787375,
+            "radial_clearance_mm": 9.499999999464862,
+            "precision_passed": true,
+            "inside_opening": true,
             "passed": true
           },
           {
@@ -121,14 +131,19 @@
             "target_m": [
               -0.09,
               0.04,
-              0.05
+              0.049
             ],
             "actual_m": [
               -0.08999999999989003,
               0.040000000000351886,
-              0.0499997841058864
+              0.04899978214321263
             ],
-            "error_mm": 0.0002158941136007714,
+            "error_mm": 0.00021785678737427203,
+            "radial_error_mm": 3.686679485267622e-10,
+            "depth_below_rim_mm": 1.000217856787375,
+            "radial_clearance_mm": 9.499999999631331,
+            "precision_passed": true,
+            "inside_opening": true,
             "passed": true
           }
         ]
@@ -143,14 +158,19 @@
             "target_m": [
               -0.07,
               -0.12,
-              0.05
+              0.049
             ],
             "actual_m": [
               -0.06999999999995601,
               -0.1200000000003519,
-              0.0499997841058864
+              0.04899978214321263
             ],
-            "error_mm": 0.0002158941136007479,
+            "error_mm": 0.00021785678737424872,
+            "radial_error_mm": 3.5463826640859977e-10,
+            "depth_below_rim_mm": 1.000217856787375,
+            "radial_clearance_mm": 9.499999999645361,
+            "precision_passed": true,
+            "inside_opening": true,
             "passed": true
           },
           {
@@ -158,14 +178,19 @@
             "target_m": [
               -0.09,
               0.04,
-              0.05
+              0.049
             ],
             "actual_m": [
               -0.09000000000004399,
               0.040000000000351886,
-              0.0499997841058864
+              0.04899978214321263
             ],
-            "error_mm": 0.00021589411360074787,
+            "error_mm": 0.0002178567873742487,
+            "radial_error_mm": 3.546244958160251e-10,
+            "depth_below_rim_mm": 1.000217856787375,
+            "radial_clearance_mm": 9.499999999645375,
+            "precision_passed": true,
+            "inside_opening": true,
             "passed": true
           }
         ]
@@ -180,14 +205,19 @@
             "target_m": [
               -0.09,
               0.04,
-              0.05
+              0.049
             ],
             "actual_m": [
               -0.09000000000000001,
               0.04,
-              0.0499997841058864
+              0.04899978214321263
             ],
-            "error_mm": 0.00021589411360045663,
+            "error_mm": 0.00021785678737396008,
+            "radial_error_mm": 1.3877787807814457e-14,
+            "depth_below_rim_mm": 1.000217856787375,
+            "radial_clearance_mm": 9.499999999999986,
+            "precision_passed": true,
+            "inside_opening": true,
             "passed": true
           }
         ]
@@ -202,14 +232,19 @@
             "target_m": [
               -0.09,
               0.04,
-              0.05
+              0.049
             ],
             "actual_m": [
               -0.09000000000000001,
               0.04,
-              0.0499997841058864
+              0.04899978214321263
             ],
-            "error_mm": 0.00021589411360045663,
+            "error_mm": 0.00021785678737396008,
+            "radial_error_mm": 1.3877787807814457e-14,
+            "depth_below_rim_mm": 1.000217856787375,
+            "radial_clearance_mm": 9.499999999999986,
+            "precision_passed": true,
+            "inside_opening": true,
             "passed": true
           },
           {
@@ -217,14 +252,19 @@
             "target_m": [
               -0.03,
               0.04,
-              0.05
+              0.049
             ],
             "actual_m": [
               -0.02999999999986804,
               0.04,
-              0.0499997841058864
+              0.04899978214321263
             ],
-            "error_mm": 0.00021589411360049696,
+            "error_mm": 0.00021785678737400006,
+            "radial_error_mm": 1.3196041481755572e-10,
+            "depth_below_rim_mm": 1.000217856787375,
+            "radial_clearance_mm": 9.49999999986804,
+            "precision_passed": true,
+            "inside_opening": true,
             "passed": true
           }
         ]
@@ -239,14 +279,19 @@
             "target_m": [
               -0.09,
               0.04,
-              0.05
+              0.049
             ],
             "actual_m": [
               -0.09000000000013197,
               0.04,
-              0.0499997841058864
+              0.04899978214321263
             ],
-            "error_mm": 0.00021589411360049696,
+            "error_mm": 0.00021785678737400006,
+            "radial_error_mm": 1.3197776205231548e-10,
+            "depth_below_rim_mm": 1.000217856787375,
+            "radial_clearance_mm": 9.499999999868022,
+            "precision_passed": true,
+            "inside_opening": true,
             "passed": true
           },
           {
@@ -254,14 +299,19 @@
             "target_m": [
               -0.03,
               0.04,
-              0.05
+              0.049
             ],
             "actual_m": [
               -0.02999999999986804,
               0.04,
-              0.0499997841058864
+              0.04899978214321263
             ],
-            "error_mm": 0.00021589411360049696,
+            "error_mm": 0.00021785678737400006,
+            "radial_error_mm": 1.3196041481755572e-10,
+            "depth_below_rim_mm": 1.000217856787375,
+            "radial_clearance_mm": 9.49999999986804,
+            "precision_passed": true,
+            "inside_opening": true,
             "passed": true
           }
         ]
@@ -276,14 +326,19 @@
             "target_m": [
               -0.07,
               -0.12,
-              0.05
+              0.049
             ],
             "actual_m": [
               -0.07000000000008796,
               -0.1200000000003519,
-              0.0499997841058864
+              0.04899978214321263
             ],
-            "error_mm": 0.00021589411360076134,
+            "error_mm": 0.00021785678737426206,
+            "radial_error_mm": 3.627250471621388e-10,
+            "depth_below_rim_mm": 1.000217856787375,
+            "radial_clearance_mm": 9.499999999637275,
+            "precision_passed": true,
+            "inside_opening": true,
             "passed": true
           },
           {
@@ -291,14 +346,19 @@
             "target_m": [
               -0.03,
               0.04,
-              0.05
+              0.049
             ],
             "actual_m": [
               -0.029999999999912028,
               0.040000000000351886,
-              0.0499997841058864
+              0.04899978214321263
             ],
-            "error_mm": 0.00021589411360076132,
+            "error_mm": 0.00021785678737426203,
+            "radial_error_mm": 3.6271494919790577e-10,
+            "depth_below_rim_mm": 1.000217856787375,
+            "radial_clearance_mm": 9.499999999637286,
+            "precision_passed": true,
+            "inside_opening": true,
             "passed": true
           }
         ]
@@ -313,14 +373,19 @@
             "target_m": [
               -0.03,
               0.04,
-              0.05
+              0.049
             ],
             "actual_m": [
               -0.03,
               0.04,
-              0.0499997841058864
+              0.04899978214321263
             ],
-            "error_mm": 0.00021589411360045663,
+            "error_mm": 0.00021785678737396008,
+            "radial_error_mm": 0.0,
+            "depth_below_rim_mm": 1.000217856787375,
+            "radial_clearance_mm": 9.5,
+            "precision_passed": true,
+            "inside_opening": true,
             "passed": true
           }
         ]
@@ -335,14 +400,19 @@
             "target_m": [
               -0.03,
               0.04,
-              0.05
+              0.049
             ],
             "actual_m": [
               -0.03,
               0.04,
-              0.0499997841058864
+              0.04899978214321263
             ],
-            "error_mm": 0.00021589411360045663,
+            "error_mm": 0.00021785678737396008,
+            "radial_error_mm": 0.0,
+            "depth_below_rim_mm": 1.000217856787375,
+            "radial_clearance_mm": 9.5,
+            "precision_passed": true,
+            "inside_opening": true,
             "passed": true
           },
           {
@@ -350,14 +420,19 @@
             "target_m": [
               0.03,
               0.04,
-              0.05
+              0.049
             ],
             "actual_m": [
               0.030000000000131963,
               0.04,
-              0.0499997841058864
+              0.04899978214321263
             ],
-            "error_mm": 0.00021589411360049696,
+            "error_mm": 0.00021785678737400006,
+            "radial_error_mm": 1.3196388426450767e-10,
+            "depth_below_rim_mm": 1.000217856787375,
+            "radial_clearance_mm": 9.499999999868036,
+            "precision_passed": true,
+            "inside_opening": true,
             "passed": true
           }
         ]
@@ -372,14 +447,19 @@
             "target_m": [
               -0.07,
               -0.12,
-              0.05
+              0.049
             ],
             "actual_m": [
               -0.07000000000021993,
               -0.1200000000003519,
-              0.0499997841058864
+              0.04899978214321263
             ],
-            "error_mm": 0.00021589411360085542,
+            "error_mm": 0.0002178567873743553,
+            "radial_error_mm": 4.149678685686757e-10,
+            "depth_below_rim_mm": 1.000217856787375,
+            "radial_clearance_mm": 9.499999999585032,
+            "precision_passed": true,
+            "inside_opening": true,
             "passed": true
           },
           {
@@ -387,14 +467,19 @@
             "target_m": [
               0.03,
               0.04,
-              0.05
+              0.049
             ],
             "actual_m": [
               0.030000000000219934,
               0.040000000000351886,
-              0.0499997841058864
+              0.04899978214321263
             ],
-            "error_mm": 0.00021589411360085542,
+            "error_mm": 0.00021785678737435527,
+            "radial_error_mm": 4.1496345527149915e-10,
+            "depth_below_rim_mm": 1.000217856787375,
+            "radial_clearance_mm": 9.499999999585036,
+            "precision_passed": true,
+            "inside_opening": true,
             "passed": true
           }
         ]
@@ -409,14 +494,19 @@
             "target_m": [
               0.03,
               0.04,
-              0.05
+              0.049
             ],
             "actual_m": [
               0.03,
               0.04,
-              0.0499997841058864
+              0.04899978214321263
             ],
-            "error_mm": 0.00021589411360045663,
+            "error_mm": 0.00021785678737396008,
+            "radial_error_mm": 0.0,
+            "depth_below_rim_mm": 1.000217856787375,
+            "radial_clearance_mm": 9.5,
+            "precision_passed": true,
+            "inside_opening": true,
             "passed": true
           }
         ]
@@ -431,14 +521,19 @@
             "target_m": [
               0.03,
               0.04,
-              0.05
+              0.049
             ],
             "actual_m": [
               0.03,
               0.04,
-              0.0499997841058864
+              0.04899978214321263
             ],
-            "error_mm": 0.00021589411360045663,
+            "error_mm": 0.00021785678737396008,
+            "radial_error_mm": 0.0,
+            "depth_below_rim_mm": 1.000217856787375,
+            "radial_clearance_mm": 9.5,
+            "precision_passed": true,
+            "inside_opening": true,
             "passed": true
           },
           {
@@ -446,14 +541,19 @@
             "target_m": [
               0.09,
               0.04,
-              0.05
+              0.049
             ],
             "actual_m": [
               0.09000000000013197,
               0.04,
-              0.0499997841058864
+              0.04899978214321263
             ],
-            "error_mm": 0.00021589411360049696,
+            "error_mm": 0.00021785678737400006,
+            "radial_error_mm": 1.3197776205231548e-10,
+            "depth_below_rim_mm": 1.000217856787375,
+            "radial_clearance_mm": 9.499999999868022,
+            "precision_passed": true,
+            "inside_opening": true,
             "passed": true
           }
         ]
@@ -468,14 +568,19 @@
             "target_m": [
               -0.07,
               -0.12,
-              0.05
+              0.049
             ],
             "actual_m": [
               -0.0700000000003519,
               -0.1200000000003519,
-              0.0499997841058864
+              0.04899978214321263
             ],
-            "error_mm": 0.0002158941136010302,
+            "error_mm": 0.0002178567873745285,
+            "radial_error_mm": 4.97660430935556e-10,
+            "depth_below_rim_mm": 1.000217856787375,
+            "radial_clearance_mm": 9.49999999950234,
+            "precision_passed": true,
+            "inside_opening": true,
             "passed": true
           },
           {
@@ -483,14 +588,19 @@
             "target_m": [
               0.09,
               0.04,
-              0.05
+              0.049
             ],
             "actual_m": [
               0.0900000000003519,
               0.040000000000351886,
-              0.0499997841058864
+              0.04899978214321263
             ],
-            "error_mm": 0.00021589411360103017,
+            "error_mm": 0.00021785678737452847,
+            "radial_error_mm": 4.976506179544405e-10,
+            "depth_below_rim_mm": 1.000217856787375,
+            "radial_clearance_mm": 9.49999999950235,
+            "precision_passed": true,
+            "inside_opening": true,
             "passed": true
           }
         ]
@@ -505,14 +615,19 @@
             "target_m": [
               0.09,
               0.04,
-              0.05
+              0.049
             ],
             "actual_m": [
               0.09000000000000001,
               0.04,
-              0.0499997841058864
+              0.04899978214321263
             ],
-            "error_mm": 0.00021589411360045663,
+            "error_mm": 0.00021785678737396008,
+            "radial_error_mm": 1.3877787807814457e-14,
+            "depth_below_rim_mm": 1.000217856787375,
+            "radial_clearance_mm": 9.499999999999986,
+            "precision_passed": true,
+            "inside_opening": true,
             "passed": true
           }
         ]
@@ -535,6 +650,11 @@
               0.0949998724262056
             ],
             "error_mm": 0.00012757379440403815,
+            "radial_error_mm": 3.95891652793523e-10,
+            "depth_below_rim_mm": -44.99987242620559,
+            "radial_clearance_mm": 9.499999999604109,
+            "precision_passed": true,
+            "inside_opening": false,
             "passed": true
           }
         ]
@@ -557,6 +677,11 @@
               0.0949998724262056
             ],
             "error_mm": 0.00012757379440349212,
+            "radial_error_mm": 1.3196041481755572e-10,
+            "depth_below_rim_mm": -44.99987242620559,
+            "radial_clearance_mm": 9.49999999986804,
+            "precision_passed": true,
+            "inside_opening": false,
             "passed": true
           }
         ]
@@ -579,6 +704,11 @@
               0.0949998724262056
             ],
             "error_mm": 0.00012757379440349215,
+            "radial_error_mm": 1.3196388426450767e-10,
+            "depth_below_rim_mm": -44.99987242620559,
+            "radial_clearance_mm": 9.499999999868036,
+            "precision_passed": true,
+            "inside_opening": false,
             "passed": true
           }
         ]
@@ -601,6 +731,11 @@
               0.0949998724262056
             ],
             "error_mm": 0.00012757379440349215,
+            "radial_error_mm": 1.3197776205231548e-10,
+            "depth_below_rim_mm": -44.99987242620559,
+            "radial_clearance_mm": 9.499999999868022,
+            "precision_passed": true,
+            "inside_opening": false,
             "passed": true
           }
         ]
@@ -615,14 +750,19 @@
             "target_m": [
               -0.09,
               0.04,
-              0.05
+              0.049
             ],
             "actual_m": [
               -0.09000000000039589,
               0.04,
-              0.0499997841058864
+              0.04899978214321263
             ],
-            "error_mm": 0.00021589411360081962,
+            "error_mm": 0.0002178567873743198,
+            "radial_error_mm": 3.95891652793523e-10,
+            "depth_below_rim_mm": 1.000217856787375,
+            "radial_clearance_mm": 9.499999999604109,
+            "precision_passed": true,
+            "inside_opening": true,
             "passed": true
           }
         ]
@@ -637,14 +777,19 @@
             "target_m": [
               -0.09,
               0.04,
-              0.05
+              0.049
             ],
             "actual_m": [
               -0.09000000000000001,
               0.04,
-              0.0499997841058864
+              0.04899978214321263
             ],
-            "error_mm": 0.00021589411360045663,
+            "error_mm": 0.00021785678737396008,
+            "radial_error_mm": 1.3877787807814457e-14,
+            "depth_below_rim_mm": 1.000217856787375,
+            "radial_clearance_mm": 9.499999999999986,
+            "precision_passed": true,
+            "inside_opening": true,
             "passed": true
           }
         ]
@@ -659,14 +804,19 @@
             "target_m": [
               -0.09,
               0.04,
-              0.05
+              0.049
             ],
             "actual_m": [
               -0.09000000000000001,
               0.04,
-              0.0499997841058864
+              0.04899978214321263
             ],
-            "error_mm": 0.00021589411360045663,
+            "error_mm": 0.00021785678737396008,
+            "radial_error_mm": 1.3877787807814457e-14,
+            "depth_below_rim_mm": 1.000217856787375,
+            "radial_clearance_mm": 9.499999999999986,
+            "precision_passed": true,
+            "inside_opening": true,
             "passed": true
           }
         ]
@@ -681,14 +831,19 @@
             "target_m": [
               -0.03,
               0.04,
-              0.05
+              0.049
             ],
             "actual_m": [
               -0.02999999999986804,
               0.04,
-              0.0499997841058864
+              0.04899978214321263
             ],
-            "error_mm": 0.00021589411360049696,
+            "error_mm": 0.00021785678737400006,
+            "radial_error_mm": 1.3196041481755572e-10,
+            "depth_below_rim_mm": 1.000217856787375,
+            "radial_clearance_mm": 9.49999999986804,
+            "precision_passed": true,
+            "inside_opening": true,
             "passed": true
           }
         ]
@@ -703,14 +858,19 @@
             "target_m": [
               -0.03,
               0.04,
-              0.05
+              0.049
             ],
             "actual_m": [
               -0.03,
               0.04,
-              0.0499997841058864
+              0.04899978214321263
             ],
-            "error_mm": 0.00021589411360045663,
+            "error_mm": 0.00021785678737396008,
+            "radial_error_mm": 0.0,
+            "depth_below_rim_mm": 1.000217856787375,
+            "radial_clearance_mm": 9.5,
+            "precision_passed": true,
+            "inside_opening": true,
             "passed": true
           }
         ]
@@ -725,14 +885,19 @@
             "target_m": [
               -0.03,
               0.04,
-              0.05
+              0.049
             ],
             "actual_m": [
               -0.03,
               0.04,
-              0.0499997841058864
+              0.04899978214321263
             ],
-            "error_mm": 0.00021589411360045663,
+            "error_mm": 0.00021785678737396008,
+            "radial_error_mm": 0.0,
+            "depth_below_rim_mm": 1.000217856787375,
+            "radial_clearance_mm": 9.5,
+            "precision_passed": true,
+            "inside_opening": true,
             "passed": true
           }
         ]
@@ -747,14 +912,19 @@
             "target_m": [
               0.03,
               0.04,
-              0.05
+              0.049
             ],
             "actual_m": [
               0.030000000000131963,
               0.04,
-              0.0499997841058864
+              0.04899978214321263
             ],
-            "error_mm": 0.00021589411360049696,
+            "error_mm": 0.00021785678737400006,
+            "radial_error_mm": 1.3196388426450767e-10,
+            "depth_below_rim_mm": 1.000217856787375,
+            "radial_clearance_mm": 9.499999999868036,
+            "precision_passed": true,
+            "inside_opening": true,
             "passed": true
           }
         ]
@@ -769,14 +939,19 @@
             "target_m": [
               0.03,
               0.04,
-              0.05
+              0.049
             ],
             "actual_m": [
               0.030000000000000002,
               0.04,
-              0.0499997841058864
+              0.04899978214321263
             ],
-            "error_mm": 0.00021589411360045663,
+            "error_mm": 0.00021785678737396008,
+            "radial_error_mm": 3.469446951953614e-15,
+            "depth_below_rim_mm": 1.000217856787375,
+            "radial_clearance_mm": 9.499999999999996,
+            "precision_passed": true,
+            "inside_opening": true,
             "passed": true
           }
         ]
@@ -791,14 +966,19 @@
             "target_m": [
               0.03,
               0.04,
-              0.05
+              0.049
             ],
             "actual_m": [
               0.030000000000000002,
               0.04,
-              0.0499997841058864
+              0.04899978214321263
             ],
-            "error_mm": 0.00021589411360045663,
+            "error_mm": 0.00021785678737396008,
+            "radial_error_mm": 3.469446951953614e-15,
+            "depth_below_rim_mm": 1.000217856787375,
+            "radial_clearance_mm": 9.499999999999996,
+            "precision_passed": true,
+            "inside_opening": true,
             "passed": true
           }
         ]
@@ -813,14 +993,19 @@
             "target_m": [
               0.09,
               0.04,
-              0.05
+              0.049
             ],
             "actual_m": [
               0.09000000000013197,
               0.04,
-              0.0499997841058864
+              0.04899978214321263
             ],
-            "error_mm": 0.00021589411360049696,
+            "error_mm": 0.00021785678737400006,
+            "radial_error_mm": 1.3197776205231548e-10,
+            "depth_below_rim_mm": 1.000217856787375,
+            "radial_clearance_mm": 9.499999999868022,
+            "precision_passed": true,
+            "inside_opening": true,
             "passed": true
           }
         ]
@@ -835,14 +1020,19 @@
             "target_m": [
               0.09,
               0.04,
-              0.05
+              0.049
             ],
             "actual_m": [
               0.09000000000000004,
               0.04,
-              0.0499997841058864
+              0.04899978214321263
             ],
-            "error_mm": 0.00021589411360045663,
+            "error_mm": 0.00021785678737396008,
+            "radial_error_mm": 4.163336342344337e-14,
+            "depth_below_rim_mm": 1.000217856787375,
+            "radial_clearance_mm": 9.49999999999996,
+            "precision_passed": true,
+            "inside_opening": true,
             "passed": true
           }
         ]
@@ -857,14 +1047,19 @@
             "target_m": [
               0.09,
               0.04,
-              0.05
+              0.049
             ],
             "actual_m": [
               0.09000000000000004,
               0.04,
-              0.0499997841058864
+              0.04899978214321263
             ],
-            "error_mm": 0.00021589411360045663,
+            "error_mm": 0.00021785678737396008,
+            "radial_error_mm": 4.163336342344337e-14,
+            "depth_below_rim_mm": 1.000217856787375,
+            "radial_clearance_mm": 9.49999999999996,
+            "precision_passed": true,
+            "inside_opening": true,
             "passed": true
           }
         ]
@@ -879,14 +1074,19 @@
             "target_m": [
               0.04,
               -0.12,
-              0.05
+              0.049
             ],
             "actual_m": [
               0.03999999999989004,
               -0.1200000000003519,
-              0.0499997841058864
+              0.04899978214321263
             ],
-            "error_mm": 0.00021589411360077143,
+            "error_mm": 0.00021785678737427203,
+            "radial_error_mm": 3.6867912495925054e-10,
+            "depth_below_rim_mm": 1.000217856787375,
+            "radial_clearance_mm": 9.49999999963132,
+            "precision_passed": true,
+            "inside_opening": true,
             "passed": true
           }
         ]
@@ -901,14 +1101,19 @@
             "target_m": [
               0.04,
               -0.12,
-              0.05
+              0.049
             ],
             "actual_m": [
               0.03999999999999999,
               -0.12000000000000001,
-              0.0499997841058864
+              0.04899978214321263
             ],
-            "error_mm": 0.00021589411360045663,
+            "error_mm": 0.00021785678737396008,
+            "radial_error_mm": 1.962615573354719e-14,
+            "depth_below_rim_mm": 1.000217856787375,
+            "radial_clearance_mm": 9.49999999999998,
+            "precision_passed": true,
+            "inside_opening": true,
             "passed": true
           }
         ]
@@ -923,14 +1128,19 @@
             "target_m": [
               0.04,
               -0.12,
-              0.05
+              0.049
             ],
             "actual_m": [
               0.03999999999999999,
               -0.12000000000000001,
-              0.0499997841058864
+              0.04899978214321263
             ],
-            "error_mm": 0.00021589411360045663,
+            "error_mm": 0.00021785678737396008,
+            "radial_error_mm": 1.962615573354719e-14,
+            "depth_below_rim_mm": 1.000217856787375,
+            "radial_clearance_mm": 9.49999999999998,
+            "precision_passed": true,
+            "inside_opening": true,
             "passed": true
           }
         ]
@@ -945,14 +1155,19 @@
             "target_m": [
               0.11,
               -0.12,
-              0.05
+              0.049
             ],
             "actual_m": [
               0.11000000000015395,
               -0.12000000000000001,
-              0.0499997841058864
+              0.04899978214321263
             ],
-            "error_mm": 0.00021589411360051152,
+            "error_mm": 0.00021785678737401448,
+            "radial_error_mm": 1.5394630077760582e-10,
+            "depth_below_rim_mm": 1.000217856787375,
+            "radial_clearance_mm": 9.499999999846054,
+            "precision_passed": true,
+            "inside_opening": true,
             "passed": true
           }
         ]
@@ -967,14 +1182,19 @@
             "target_m": [
               0.11,
               -0.12,
-              0.05
+              0.049
             ],
             "actual_m": [
               0.11000000000000004,
               -0.12000000000000001,
-              0.0499997841058864
+              0.04899978214321263
             ],
-            "error_mm": 0.00021589411360045663,
+            "error_mm": 0.00021785678737396008,
+            "radial_error_mm": 4.3885418357208765e-14,
+            "depth_below_rim_mm": 1.000217856787375,
+            "radial_clearance_mm": 9.499999999999956,
+            "precision_passed": true,
+            "inside_opening": true,
             "passed": true
           }
         ]
@@ -989,14 +1209,19 @@
             "target_m": [
               0.11,
               -0.12,
-              0.05
+              0.049
             ],
             "actual_m": [
               0.11000000000000004,
               -0.12000000000000001,
-              0.0499997841058864
+              0.04899978214321263
             ],
-            "error_mm": 0.00021589411360045663,
+            "error_mm": 0.00021785678737396008,
+            "radial_error_mm": 4.3885418357208765e-14,
+            "depth_below_rim_mm": 1.000217856787375,
+            "radial_clearance_mm": 9.499999999999956,
+            "precision_passed": true,
+            "inside_opening": true,
             "passed": true
           }
         ]

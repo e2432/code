@@ -22,14 +22,19 @@ def main():
     dest.mkdir(parents=True, exist_ok=False)
     original = json.loads((tests / "fixtures/valid_submission.json").read_bytes())
     rows = []
-    for name, offset, expected in (("center", 0, 100), ("precision_warning", 2.1, 100), ("inside", 9.0, 100), ("miss", 10.1, 0)):
+    cases = [("center", [0, 0, 0], 100), ("precision_warning", [2.1, 0, 0], 100),
+             ("inside", [9.4, 0, 0], 100), ("outside", [9.6, 0, 0], 0),
+             ("below_rim", [0, 0, 0.9], 100), ("above_rim", [0, 0, 1.1], 0),
+             ("below_floor", [0, 0, -50], 0)]
+    cases.extend((f"hover_{dz}", [0, 0, dz], 0) for dz in (10, 40, 49))
+    for name, offset, expected in cases:
         work = dest / name / "output"
         work.mkdir(parents=True)
         logs = work.parent / "logs"
         logs.mkdir()
         sub = copy.deepcopy(original)
         action = next(a for a in sub["actions"] if a["type"] == "transfer")
-        action["aim_offset_mm"] = [offset, 0, 0]
+        action["aim_offset_mm"] = offset
         session = Session(work.parent / "session.json", "default", 20261125)
         for command in sub["actions"]:
             session.request(command)

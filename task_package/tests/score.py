@@ -14,7 +14,7 @@ LOGDIR = Path(os.environ.get("AFE_LOG_DIR", "/logs/verifier"))
 # The verifier owns the protocol.  Reading /work/input would let a malformed or
 # modified agent-side input change the scientific ground truth.
 PROTOCOL = Path(__file__).resolve().parent / "protocol.json"
-PROTOCOL_SHA256 = "004c19b3309dff13cbd23a2e3a3598ba0ac5c8179739f2bf960589851ec70870"
+PROTOCOL_SHA256 = "eed6fddf3a7c2d4e89052190c8ec29e51441d95a4e3ad726885e3c886a46199b"
 SUBMISSION = WORKDIR / "output/submission.json"
 RESULT = LOGDIR / "afe_result.json"
 REWARD = LOGDIR / "reward.json"
@@ -223,6 +223,10 @@ def main():
     except (OSError, ValueError, TypeError, KeyError) as exc:
         fail("snapshot_invalid", str(exc), status="evaluation_error")
         return
+    run_id = os.environ.get("AFE_RUN_ID")
+    if run_id and snapshot.get("run_id") != run_id:
+        fail("snapshot_job_mismatch", "collected session belongs to another job", status="evaluation_error")
+        return
     profile = snapshot.get("profile", instance_id)
     if not isinstance(profile, str) or profile not in instances or (profile != instance_id and not instance_id.startswith("blind-")):
         fail("snapshot_invalid", "invalid private instance profile", status="evaluation_error")
@@ -232,20 +236,18 @@ def main():
         fail("action_ledger_mismatch", "submitted actions differ from the evaluator ledger")
         return
     rejected_path = WORKDIR / "output/rejected_actions.jsonl"
-    if rejected_path.exists():
-        try:
-            submitted_rejected = [json.loads(line) for line in rejected_path.read_text(encoding="utf-8-sig").splitlines() if line.strip()]
-        except Exception as exc:
-            fail("invalid_rejected_artifact", str(exc))
-            return
-        if canonical(submitted_rejected) != canonical(snapshot.get("rejected", [])):
-            fail("rejected_ledger_mismatch", "rejected action audit differs from the evaluator ledger")
-            return
-    elif snapshot.get("rejected"):
-        report = dict(report)
-        report["_missing_rejected_artifact"] = True
+    record_penalty = None
     try:
-        engine = replay(protocol, {**instance, "seed": snapshot["seed"]}, actions, report)
+        submitted_rejected = [json.loads(line) for line in rejected_path.read_text(encoding="utf-8-sig").splitlines() if line.strip()]
+        if canonical(submitted_rejected) != canonical(snapshot["rejected"]):
+            record_penalty = "rejected_ledger_mismatch"
+    except FileNotFoundError:
+        if snapshot["rejected"]:
+            record_penalty = "missing_rejected_artifact"
+    except (ValueError, OSError):
+        record_penalty = "invalid_rejected_artifact"
+    try:
+        engine = replay(protocol, {**instance, "seed": snapshot["seed"]}, actions, report, record_penalty)
         for expected in snapshot["response_sha256"]:
             if hashlib.sha256(canonical(next(engine))).hexdigest() != expected:
                 fail("response_replay_mismatch", "public observation differs from replay", status="evaluation_error")
@@ -261,22 +263,22 @@ def canonical(value):
     return json.dumps(value, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
 
 
-def read_snapshot(path, instance_id):
+def read_snapshot(path, instance_id, allow_empty=False):
     packet = json.loads(path.read_bytes())
     data = packet["session"]
     if hashlib.sha256(canonical(data)).hexdigest() != packet["sha256"]:
         raise ValueError("snapshot checksum mismatch")
     if (data["instance_id"] != instance_id or data["protocol_sha256"] != PROTOCOL_SHA256
             or type(data["seed"]) is not int or not isinstance(data["actions"], list)
-            or not data["actions"] or not isinstance(data["response_sha256"], list)
+            or (not allow_empty and not data["actions"]) or not isinstance(data["response_sha256"], list)
             or len(data["actions"]) != len(data["response_sha256"])
             or any(not isinstance(a, dict) for a in data["actions"])
-            or not isinstance(data.get("rejected", []), list)):
+            or not isinstance(data["rejected"], list)):
         raise ValueError("invalid session identity or ledger")
     return data
 
 
-def replay(protocol, instance, actions, report=None):
+def replay(protocol, instance, actions, report=None, record_penalty=None):
     """Yield the public response after each action. Only the verifier supplies a report."""
     instance_id = instance["id"]
     simulation = dict(protocol["simulation"])
@@ -314,8 +316,8 @@ def replay(protocol, instance, actions, report=None):
     events = []
     contamination = []
     penalties = []
-    if isinstance(report, dict) and report.get("_missing_rejected_artifact"):
-        penalties.append("missing_rejected_artifact")
+    if record_penalty:
+        penalties.append(record_penalty)
     failed_ids = set()
     retry_required_failures = set()
     failed_semantics = {}
@@ -401,21 +403,6 @@ def replay(protocol, instance, actions, report=None):
                            "retry_required": can_retry, "semantic_step": key, "attempt": attempt_number})
             yield {**events[-1], "motion": motion}
             continue
-        precision_miss = kind in {"observe", "move"} and any(
-            not row.get("precision_passed", True) for row in motion.get("waypoints", []))
-        if precision_miss:
-            exhausted = pending is not None or (attempt_number is not None and attempt_number >= max_attempts)
-            if pending:
-                del docking_pending[pending]
-            docking_pending[key_text] = action_id
-            dock_misses[action_id] = {"type": kind, "exhausted": exhausted}
-            failed_ids.add(action_id)
-            failed_semantics[action_id] = key
-            failed_reasons[action_id] = "mujoco_precision_miss"
-            events.append({"action_id": action_id, "status": "failed", "reason": "mujoco_precision_miss",
-                           "semantic_step": key, "retry_required": not exhausted})
-            yield {**events[-1], "motion": motion}
-            continue
         if not motion["ok"]:
             exhausted = pending is not None or (attempt_number is not None and attempt_number >= max_attempts)
             if pending:
@@ -424,8 +411,9 @@ def replay(protocol, instance, actions, report=None):
             dock_misses[action_id] = {"type": kind, "exhausted": exhausted}
             failed_ids.add(action_id)
             failed_semantics[action_id] = key
-            failed_reasons[action_id] = "pipette_outside_opening"
-            events.append({"action_id": action_id, "status": "failed", "reason": "pipette_outside_opening",
+            reason = "mujoco_precision_miss" if kind in {"observe", "move"} else "pipette_outside_opening"
+            failed_reasons[action_id] = reason
+            events.append({"action_id": action_id, "status": "failed", "reason": reason,
                            "semantic_step": key, "retry_required": not exhausted})
             yield {**events[-1], "motion": motion}
             continue
