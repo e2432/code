@@ -5,15 +5,16 @@ from functools import lru_cache
 POSITIONS = {"stock": (-.14, -.12), "diluent": (-.07, -.12),
              "T1": (-.09, .04), "T2": (-.03, .04), "T3": (.03, .04), "T4": (.09, .04),
              "blank": (.04, -.12), "standard": (.11, -.12), "calibration": (-.18, .12)}
-DOCK_SITE_RADIUS_M = .002
-TOLERANCE_MM = DOCK_SITE_RADIUS_M * 1000
+CONTAINER_OPENING_RADIUS_MM = 10.0
+TIP_RADIUS_MM = 0.5
+PRECISION_TOLERANCE_MM = 2.0
 
 
 def scene():
     stations = []
     for name, (x, y) in POSITIONS.items():
         stations.append(f'<geom name="{name}" type="cylinder" size=".01 .025" pos="{x} {y} .025"/>'
-                        f'<site name="dock_{name}" pos="{x} {y} .05" size="{DOCK_SITE_RADIUS_M}"/>')
+                        f'<site name="dock_{name}" pos="{x} {y} .05" size=".001"/>')
     return ('<mujoco model="serial_dilution"><option gravity="0 0 0" timestep=".002"/>'
             '<default><geom contype="0" conaffinity="0"/><joint damping="5"/></default>'
             '<worldbody><light pos="0 0 .6"/><camera name="camera_main" pos="0 0 .6"/>'
@@ -64,9 +65,15 @@ def execute(model, data, action, advance):
         advance(80)
         actual = data.site("tool_site").xpos.tolist()
         error = math.dist(actual, target) * 1000
+        radial_error = math.dist(actual[:2], target[:2]) * 1000
+        precision_passed = error <= PRECISION_TOLERANCE_MM
+        inside_opening = radial_error + TIP_RADIUS_MM <= CONTAINER_OPENING_RADIUS_MM
         rows.append({"station": name, "target_m": target.tolist(), "actual_m": actual,
-                     "error_mm": error, "passed": error <= TOLERANCE_MM})
-        if error > TOLERANCE_MM:
+                     "error_mm": error, "radial_error_mm": radial_error,
+                     "precision_passed": precision_passed,
+                     "inside_opening": inside_opening,
+                     "passed": inside_opening})
+        if not inside_opening:
             break
     return {"action_id": action.get("action_id"), "type": action.get("type"),
             "ok": all(r["passed"] for r in rows), "waypoints": rows}

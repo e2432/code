@@ -89,7 +89,18 @@
         }
       ],
       "required_steps": [
-        "t2_sample"
+        "t1_sample",
+        "t1_diluent",
+        "t2_sample",
+        "t2_diluent",
+        "t3_sample",
+        "t3_diluent",
+        "t4_sample",
+        "t4_diluent",
+        "observe_T1",
+        "move_T2",
+        "observe_T3",
+        "observe_T4"
       ]
     },
     {
@@ -103,7 +114,18 @@
         }
       ],
       "required_steps": [
-        "t3_sample"
+        "t1_sample",
+        "t1_diluent",
+        "t2_sample",
+        "t2_diluent",
+        "t3_sample",
+        "t3_diluent",
+        "t4_sample",
+        "t4_diluent",
+        "observe_T1",
+        "move_T2",
+        "observe_T3",
+        "observe_T4"
       ]
     },
     {
@@ -112,7 +134,9 @@
       "failure_schedule": [],
       "stock_volume_ul": 300.0,
       "expected_outcome": "pause",
-      "pause_completed_steps": ["calibrate"],
+      "pause_completed_steps": [
+        "calibrate"
+      ],
       "expected_pause_step": {
         "id": "t1_sample",
         "type": "transfer",
@@ -137,8 +161,18 @@
         }
       ],
       "required_steps": [
+        "t1_sample",
+        "t1_diluent",
+        "t2_sample",
+        "t2_diluent",
+        "t3_sample",
+        "t3_diluent",
+        "t4_sample",
+        "t4_diluent",
         "observe_T1",
-        "move_T2"
+        "move_T2",
+        "observe_T3",
+        "observe_T4"
       ]
     },
     {
@@ -157,12 +191,22 @@
         }
       ],
       "required_steps": [
+        "t1_sample",
+        "t1_diluent",
+        "t2_sample",
+        "t2_diluent",
+        "t3_sample",
+        "t3_diluent",
+        "t4_sample",
+        "t4_diluent",
+        "observe_T1",
+        "move_T2",
         "observe_T3",
         "observe_T4"
       ]
     }
   ],
-  "version": "0.5.7",
+  "version": "0.5.8",
   "instance_selection": {
     "production": "AFE_INSTANCE_ID",
     "local_debug": "submission.instance_id"
@@ -251,10 +295,18 @@
   ],
   "progress_steps": [
     "calibrate",
-    "prepare_T1",
-    "prepare_T2",
-    "prepare_T3",
-    "prepare_T4",
+    "t1_sample",
+    "t1_diluent",
+    "t2_sample",
+    "t2_diluent",
+    "t3_sample",
+    "t3_diluent",
+    "t4_sample",
+    "t4_diluent",
+    "observe_T1",
+    "move_T2",
+    "observe_T3",
+    "observe_T4",
     "blank_control",
     "repeat_measurements",
     "quality_report",

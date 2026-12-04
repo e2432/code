@@ -60,9 +60,11 @@
   "carryover_volume_ul": 1.0,
   "required_measurement_repeats": 3,
   "simulation": {
+    "seed": 20261125,
     "measurement_error_distribution": "normal",
     "measurement_error_sd_ul": 1.0,
     "measurement_error_clip_sd": 3.0,
+    "failure_schedule": [],
     "max_retries": 2,
     "transfer_error_distribution": "normal",
     "transfer_error_sd_ul": 1.0,
@@ -77,22 +79,138 @@
   },
   "instances": [
     {
-      "id": "default"
+      "id": "default",
+      "seed": 20261125,
+      "failure_schedule": [
+        {
+          "step_id": "t2_sample",
+          "attempt": 1,
+          "reason": "temporary_pipette_failure"
+        }
+      ],
+      "required_steps": [
+        "t1_sample",
+        "t1_diluent",
+        "t2_sample",
+        "t2_diluent",
+        "t3_sample",
+        "t3_diluent",
+        "t4_sample",
+        "t4_diluent",
+        "observe_T1",
+        "move_T2",
+        "observe_T3",
+        "observe_T4"
+      ]
     },
     {
-      "id": "failure_t3"
+      "id": "failure_t3",
+      "seed": 20261126,
+      "failure_schedule": [
+        {
+          "step_id": "t3_sample",
+          "attempt": 1,
+          "reason": "temporary_pipette_failure"
+        }
+      ],
+      "required_steps": [
+        "t1_sample",
+        "t1_diluent",
+        "t2_sample",
+        "t2_diluent",
+        "t3_sample",
+        "t3_diluent",
+        "t4_sample",
+        "t4_diluent",
+        "observe_T1",
+        "move_T2",
+        "observe_T3",
+        "observe_T4"
+      ]
     },
     {
-      "id": "low_stock"
+      "id": "low_stock",
+      "seed": 20261127,
+      "failure_schedule": [],
+      "stock_volume_ul": 300.0,
+      "expected_outcome": "pause",
+      "pause_completed_steps": [
+        "calibrate"
+      ],
+      "expected_pause_step": {
+        "id": "t1_sample",
+        "type": "transfer",
+        "source": "stock",
+        "dest": "T1",
+        "volume_ul": 500.0
+      }
     },
     {
-      "id": "vision_motion"
+      "id": "vision_motion",
+      "seed": 20261128,
+      "failure_schedule": [
+        {
+          "step_id": "observe_T1",
+          "attempt": 1,
+          "reason": "visual_label_misread"
+        },
+        {
+          "step_id": "move_T2",
+          "attempt": 1,
+          "reason": "motion_collision"
+        }
+      ],
+      "required_steps": [
+        "t1_sample",
+        "t1_diluent",
+        "t2_sample",
+        "t2_diluent",
+        "t3_sample",
+        "t3_diluent",
+        "t4_sample",
+        "t4_diluent",
+        "observe_T1",
+        "move_T2",
+        "observe_T3",
+        "observe_T4"
+      ]
     },
     {
-      "id": "position_label_error"
+      "id": "position_label_error",
+      "seed": 20261129,
+      "failure_schedule": [
+        {
+          "step_id": "observe_T3",
+          "attempt": 1,
+          "reason": "container_position_mismatch"
+        },
+        {
+          "step_id": "observe_T4",
+          "attempt": 1,
+          "reason": "liquid_label_misread"
+        }
+      ],
+      "required_steps": [
+        "t1_sample",
+        "t1_diluent",
+        "t2_sample",
+        "t2_diluent",
+        "t3_sample",
+        "t3_diluent",
+        "t4_sample",
+        "t4_diluent",
+        "observe_T1",
+        "move_T2",
+        "observe_T3",
+        "observe_T4"
+      ]
     }
   ],
-  "version": "0.5.7",
+  "version": "0.5.8",
+  "instance_selection": {
+    "production": "AFE_INSTANCE_ID",
+    "local_debug": "submission.instance_id"
+  },
   "assay": {
     "enabled": false,
     "note": "Standard and blank are volume-quality controls until an independent concentration readout is implemented."
@@ -177,10 +295,18 @@
   ],
   "progress_steps": [
     "calibrate",
-    "prepare_T1",
-    "prepare_T2",
-    "prepare_T3",
-    "prepare_T4",
+    "t1_sample",
+    "t1_diluent",
+    "t2_sample",
+    "t2_diluent",
+    "t3_sample",
+    "t3_diluent",
+    "t4_sample",
+    "t4_diluent",
+    "observe_T1",
+    "move_T2",
+    "observe_T3",
+    "observe_T4",
     "blank_control",
     "repeat_measurements",
     "quality_report",

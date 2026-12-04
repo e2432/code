@@ -22,7 +22,7 @@ def main():
     dest.mkdir(parents=True, exist_ok=False)
     original = json.loads((tests / "fixtures/valid_submission.json").read_bytes())
     rows = []
-    for name, offset, expected in (("center", 0, 100), ("inside", 1, 100), ("miss", 8, 0)):
+    for name, offset, expected in (("center", 0, 100), ("precision_warning", 2.1, 100), ("inside", 9.0, 100), ("miss", 10.1, 0)):
         work = dest / name / "output"
         work.mkdir(parents=True)
         logs = work.parent / "logs"
@@ -47,7 +47,7 @@ def main():
         check = next(row for row in raw["motion_checks"] if row["action_id"] == action["action_id"])
         assert res["status"] == "evaluated" and res["score"] == expected and reward == int(expected == 100)
         assert check["ok"] == (expected == 100)
-        assert ("mujoco_target_missed" in raw["penalties"]) == (expected == 0)
+        assert ("pipette_outside_opening" in raw["penalties"]) == (expected == 0)
         rows.append(dict(case=name, command_mm=offset, score=res["score"], reward=reward,
                          report_sha256=hashlib.sha256(json.dumps(sub["report"], sort_keys=True).encode()).hexdigest(),
                          check=check, base=raw["base_score"], penalties=raw["penalties"]))

@@ -14,6 +14,7 @@ else:
 
 DEFAULT_SOCKET = "/run/dilution/action.sock"
 DEFAULT_STATE = "/run/afe-verifier/session.json"
+BLIND_PROFILES = ("default", "failure_t3", "vision_motion", "position_label_error")
 
 
 class Session:
@@ -24,7 +25,7 @@ class Session:
             raise ValueError("private protocol checksum mismatch")
         profiles = {row["id"]: row for row in self.protocol["instances"]}
         if instance_id.startswith("blind-"):
-            profile = profile or secrets.choice(tuple(profiles))
+            profile = profile or secrets.choice(BLIND_PROFILES)
         elif profile and profile != instance_id:
             raise ValueError("named fixture must use its declared profile")
         self.profile = profile or instance_id
@@ -32,10 +33,14 @@ class Session:
         self.seed = secrets.randbits(63) if seed is None else seed
         self.actions = []
         self.responses = []
+        self.rejected = []
         self.closed = False
         self.path.parent.mkdir(parents=True, exist_ok=True)
-        # Never reuse a previous job's ledger or allow two writers.
-        self.path.touch(exist_ok=False)
+        # A named Compose volume can survive a previous job. Each new process
+        # starts a fresh session and leaves the old file untouched only when
+        # the runner has already archived it.
+        if self.path.exists():
+            self.path.unlink()
         self.reset_engine()
         self.persist()
 
@@ -48,7 +53,7 @@ class Session:
     def persist(self):
         session = {"instance_id": self.instance["id"], "seed": self.seed,
                    "protocol_sha256": score.PROTOCOL_SHA256, "actions": self.actions,
-                   "response_sha256": self.responses}
+                   "response_sha256": self.responses, "rejected": self.rejected}
         if self.instance["id"] != self.profile:
             session["profile"] = self.profile
         packet = {"session": session, "sha256": hashlib.sha256(score.canonical(session)).hexdigest()}
@@ -58,11 +63,17 @@ class Session:
 
     def request(self, action):
         if self.closed or not isinstance(action, dict):
-            return {"status": "invalid", "reason": "session_closed_or_invalid_action"}
+            response = {"status": "invalid", "reason": "session_closed_or_invalid_action"}
+            self.rejected.append({"action": action, "response": response})
+            self.persist()
+            return response
         try:
             score.canonical(action)
         except (TypeError, ValueError) as exc:
-            return {"status": "invalid", "reason": str(exc)}
+            response = {"status": "invalid", "reason": str(exc)}
+            self.rejected.append({"action": action, "response": response})
+            self.persist()
+            return response
         self.actions.append(action)
         try:
             response = next(self.engine)
@@ -70,7 +81,10 @@ class Session:
         except (ValueError, TypeError, OverflowError) as exc:
             self.actions.pop()
             self.reset_engine()
-            return {"status": "invalid", "reason": str(exc)}
+            response = {"status": "invalid", "reason": str(exc)}
+            self.rejected.append({"action": action, "response": response})
+            self.persist()
+            return response
         self.responses.append(digest)
         self.closed = response["status"] in {"finished", "paused"}
         try:
@@ -101,6 +115,10 @@ def main():
     parser.add_argument("--seed", type=int, help="evaluator-only deterministic replay")
     parser.add_argument("--profile", help="private profile override for a blind instance")
     args = parser.parse_args()
+    socket_path = Path(args.socket)
+    socket_path.parent.mkdir(parents=True, exist_ok=True)
+    if socket_path.exists():
+        socket_path.unlink()
     session = Session(args.state, os.environ["AFE_INSTANCE_ID"], args.seed, args.profile)
     with socketserver.UnixStreamServer(args.socket, Handler) as server:
         os.chmod(args.socket, 0o666)

@@ -19,7 +19,7 @@ def main():
     agent = Path(__file__).resolve().parent / "local_test/agent.py"
     rows = []
     instances = json.loads((pkg / "tests/protocol.json").read_bytes())["instances"]
-    instances.append({"id": "blind-01", "profile": "low_stock"})
+    instances.append({"id": "blind-01"})
     for instance in instances:
         pin = instance["id"]
         case = root / pin
@@ -33,7 +33,9 @@ def main():
         state = f"{case}/state:/run/afe-verifier"
         solver = [f"{case}/endpoint:/run/dilution:ro", f"{pkg}/environment/tools:/work/tools:ro",
                   f"{pkg}/environment/input:/work/input:ro", f"{case}/output:/work/output", f"{agent}:/driver.py:ro"]
-        options = ["--profile", instance["profile"]] if "profile" in instance else ["--seed", str(instance["seed"])]
+        options = ["--profile", instance["profile"]] if "profile" in instance else ([] if "profile" not in instance else ["--profile", instance["profile"]])
+        if "profile" not in instance and "seed" in instance:
+            options = ["--seed", str(instance["seed"])]
         server_command = cmd([tests, state, f"{case}/endpoint:/run/dilution"], "python3", "/tests/service.py",
                              *options)
         with (case / "service.log").open("w") as log:
@@ -47,11 +49,18 @@ def main():
                     time.sleep(.1)
                 else:
                     raise TimeoutError("service did not create socket")
-                probe = ("import os,socket; from pathlib import Path; "
-                         "assert os.getuid()!=0 and Path('/run/dilution/action.sock').is_socket(); "
-                         "assert not any(Path(p).exists() for p in ('/tests/score.py','/run/afe-verifier/session.json')); "
-                         "assert socket.if_nameindex()==[(1,'lo')]; "
-                         "print('uid',os.getuid(),'interfaces',socket.if_nameindex())")
+                probe = ("import json,os,socket\n"
+                         "from pathlib import Path\n"
+                         "checks=[]\n"
+                         "for p in ('/run/afe-verifier/session.json','/tests/protocol.json'):\n"
+                         "  try:\n"
+                         "    open(p).close(); checks.append({'path':p,'accessible':True,'errno':None})\n"
+                         "  except OSError as e:\n"
+                         "    checks.append({'path':p,'accessible':False,'errno':e.errno})\n"
+                         "assert os.getuid()!=0 and Path('/run/dilution/action.sock').is_socket()\n"
+                         "assert all(not row['accessible'] for row in checks)\n"
+                         "assert socket.if_nameindex()==[(1,'lo')]\n"
+                         "print(json.dumps({'uid':os.getuid(),'interfaces':socket.if_nameindex(),'private_probes':checks}))")
                 checks = subprocess.check_output(cmd(solver, "python3", "-c", probe), text=True).strip()
                 subprocess.run(cmd(solver, "python3", "/driver.py", "/work"), check=True)
                 assert not (case / "output/feedback_state.json").exists()

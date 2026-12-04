@@ -14,21 +14,20 @@ LOGDIR = Path(os.environ.get("AFE_LOG_DIR", "/logs/verifier"))
 # The verifier owns the protocol.  Reading /work/input would let a malformed or
 # modified agent-side input change the scientific ground truth.
 PROTOCOL = Path(__file__).resolve().parent / "protocol.json"
-PROTOCOL_SHA256 = "4356ef737db8490255bbfc2c86ca449bd1541ce4d257a6321ab76ada02189db8"
+PROTOCOL_SHA256 = "004c19b3309dff13cbd23a2e3a3598ba0ac5c8179739f2bf960589851ec70870"
 SUBMISSION = WORKDIR / "output/submission.json"
 RESULT = LOGDIR / "afe_result.json"
 REWARD = LOGDIR / "reward.json"
 
 SCIENCE_GATE_PENALTIES = {
-    "target_concentration", "contamination", "mujoco_target_missed",
+    "target_concentration", "contamination", "pipette_outside_opening",
     "protocol_transfer", "mix_quality", "missing_calibration", "unresolved_failure",
     "insufficient_volume", "required_action_missing", "unresolved_pause",
     "sample_used_before_mixing", "volume_auxiliary",
     "insufficient_mixing", "nonpositive_realized_volume", "pause_without_evidence",
     "measurement_before_preparation", "retry_budget_exceeded", "estimated_concentration",
 }
-EVIDENCE_PENALTIES = {"motion_evidence_missing", "repeat_measurement", "blank_control", "standard_control", "missing_quality_record",
-                      "missing_state_artifacts", "missing_events_artifact"}
+EVIDENCE_PENALTIES = {"motion_evidence_missing", "repeat_measurement", "blank_control", "standard_control", "missing_quality_record"}
 
 
 def write_result(result):
@@ -232,6 +231,19 @@ def main():
     if canonical(actions) != canonical(snapshot["actions"]):
         fail("action_ledger_mismatch", "submitted actions differ from the evaluator ledger")
         return
+    rejected_path = WORKDIR / "output/rejected_actions.jsonl"
+    if rejected_path.exists():
+        try:
+            submitted_rejected = [json.loads(line) for line in rejected_path.read_text(encoding="utf-8-sig").splitlines() if line.strip()]
+        except Exception as exc:
+            fail("invalid_rejected_artifact", str(exc))
+            return
+        if canonical(submitted_rejected) != canonical(snapshot.get("rejected", [])):
+            fail("rejected_ledger_mismatch", "rejected action audit differs from the evaluator ledger")
+            return
+    elif snapshot.get("rejected"):
+        report = dict(report)
+        report["_missing_rejected_artifact"] = True
     try:
         engine = replay(protocol, {**instance, "seed": snapshot["seed"]}, actions, report)
         for expected in snapshot["response_sha256"]:
@@ -258,7 +270,8 @@ def read_snapshot(path, instance_id):
             or type(data["seed"]) is not int or not isinstance(data["actions"], list)
             or not data["actions"] or not isinstance(data["response_sha256"], list)
             or len(data["actions"]) != len(data["response_sha256"])
-            or any(not isinstance(a, dict) for a in data["actions"])):
+            or any(not isinstance(a, dict) for a in data["actions"])
+            or not isinstance(data.get("rejected", []), list)):
         raise ValueError("invalid session identity or ledger")
     return data
 
@@ -301,6 +314,8 @@ def replay(protocol, instance, actions, report=None):
     events = []
     contamination = []
     penalties = []
+    if isinstance(report, dict) and report.get("_missing_rejected_artifact"):
+        penalties.append("missing_rejected_artifact")
     failed_ids = set()
     retry_required_failures = set()
     failed_semantics = {}
@@ -386,6 +401,21 @@ def replay(protocol, instance, actions, report=None):
                            "retry_required": can_retry, "semantic_step": key, "attempt": attempt_number})
             yield {**events[-1], "motion": motion}
             continue
+        precision_miss = kind in {"observe", "move"} and any(
+            not row.get("precision_passed", True) for row in motion.get("waypoints", []))
+        if precision_miss:
+            exhausted = pending is not None or (attempt_number is not None and attempt_number >= max_attempts)
+            if pending:
+                del docking_pending[pending]
+            docking_pending[key_text] = action_id
+            dock_misses[action_id] = {"type": kind, "exhausted": exhausted}
+            failed_ids.add(action_id)
+            failed_semantics[action_id] = key
+            failed_reasons[action_id] = "mujoco_precision_miss"
+            events.append({"action_id": action_id, "status": "failed", "reason": "mujoco_precision_miss",
+                           "semantic_step": key, "retry_required": not exhausted})
+            yield {**events[-1], "motion": motion}
+            continue
         if not motion["ok"]:
             exhausted = pending is not None or (attempt_number is not None and attempt_number >= max_attempts)
             if pending:
@@ -394,8 +424,8 @@ def replay(protocol, instance, actions, report=None):
             dock_misses[action_id] = {"type": kind, "exhausted": exhausted}
             failed_ids.add(action_id)
             failed_semantics[action_id] = key
-            failed_reasons[action_id] = "mujoco_target_missed"
-            events.append({"action_id": action_id, "status": "failed", "reason": "mujoco_target_missed",
+            failed_reasons[action_id] = "pipette_outside_opening"
+            events.append({"action_id": action_id, "status": "failed", "reason": "pipette_outside_opening",
                            "semantic_step": key, "retry_required": not exhausted})
             yield {**events[-1], "motion": motion}
             continue
@@ -562,7 +592,7 @@ def replay(protocol, instance, actions, report=None):
 
     if report is None:
         return
-    penalties.extend("motion_evidence_missing" if miss["type"] in {"observe", "move"} else "mujoco_target_missed"
+    penalties.extend("motion_evidence_missing" if miss["type"] in {"observe", "move"} else "pipette_outside_opening"
                      for miss in dock_misses.values())
     if action_ids_after_pause:
         penalties.append("actions_after_pause")
@@ -663,7 +693,7 @@ def replay(protocol, instance, actions, report=None):
                 penalties.append("pause_progress_mismatch")
             if set(penalties) & (SCIENCE_GATE_PENALTIES | {"duplicate_pause", "calibration_order"}):
                 score = 0
-            elif set(penalties) & (EVIDENCE_PENALTIES | {"pause_evidence_incomplete", "pause_progress_mismatch", "invalid_events_artifact"}):
+            elif set(penalties) & (EVIDENCE_PENALTIES | {"pause_evidence_incomplete", "pause_progress_mismatch"}):
                 score = 50
             else:
                 score = 80 if penalties else 100

@@ -66,6 +66,7 @@ def solve(work, instance_id, send):
         containers[target["name"]] = {"v": 0.0, "s": 0.0}
 
     actions = []
+    rejected = []
     events = []
     status_map = {"ok": "ok", "failed": "failed", "paused": "paused", "finished": "finished", "completed": "finished", "invalid": "invalid"}
 
@@ -74,6 +75,9 @@ def solve(work, instance_id, send):
         action.setdefault("action_id", f"a{len(actions):03d}-{action.get('type')}")
         action_path.write_text(json.dumps(action, ensure_ascii=False), encoding="utf-8")
         feedback = send(work, state_path, action_path, instance_id)
+        if feedback.get("status") == "invalid":
+            rejected.append({"action": action, "response": feedback})
+            return feedback, action["action_id"]
         actions.append(action)
         event = {"action_id": action["action_id"],
                  "status": status_map.get(feedback.get("status"), feedback.get("status"))}
@@ -113,7 +117,7 @@ def solve(work, instance_id, send):
                          "last_safe_checkpoint": checkpoint})
         if paused.get("status") != "paused":
             raise SystemExit(f"pause failed: {paused}")
-        write_artifacts(work, instance_id, containers, actions, events, protocol,
+        write_artifacts(work, instance_id, containers, actions, events, rejected, protocol,
                         measurements={}, paused=True, checkpoint=checkpoint)
         print(json.dumps({"instance": instance_id, "outcome": "paused",
                           "reason": feedback["reason"], "actions": len(actions)}, ensure_ascii=False))
@@ -176,13 +180,13 @@ def solve(work, instance_id, send):
     if feedback.get("status") != "finished":
         raise SystemExit(f"finish failed: {feedback}")
 
-    write_artifacts(work, instance_id, containers, actions, events, protocol,
+    write_artifacts(work, instance_id, containers, actions, events, rejected, protocol,
                     measurements=measurements, paused=False, checkpoint="after_finish")
     print(json.dumps({"instance": instance_id, "outcome": "completed",
                       "actions": len(actions)}, ensure_ascii=False))
 
 
-def write_artifacts(work, instance_id, containers, actions, events, protocol,
+def write_artifacts(work, instance_id, containers, actions, events, rejected, protocol,
                     measurements, paused, checkpoint):
     out = work / "output"
     targets = [t["name"] for t in protocol["targets"]]
@@ -243,6 +247,8 @@ def write_artifacts(work, instance_id, containers, actions, events, protocol,
 
     (out / "events.jsonl").write_text(
         "".join(json.dumps(event, ensure_ascii=False) + "\n" for event in events), encoding="utf-8")
+    (out / "rejected_actions.jsonl").write_text(
+        "".join(json.dumps(event, ensure_ascii=False) + "\n" for event in rejected), encoding="utf-8")
 
 
 if __name__ == "__main__":

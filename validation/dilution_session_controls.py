@@ -32,7 +32,7 @@ def main():
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=False)
     rows = []
-    for name, expected in (("fixture", 100), ("inside_1.9", 100), ("miss_2.1", 0),
+    for name, expected in (("fixture", 100), ("inside_9.0", 100), ("miss_10.1", 0),
                            ("retry_transfer", 100), ("repeat_miss", 0), ("observe_miss", 50),
                            ("observe_retry", 100), ("missing_calibration", 0), ("missing_blank", 50),
                            ("record_only", 80), ("unexecuted_measure", 0), ("damaged_snapshot", None),
@@ -65,11 +65,11 @@ def main():
                     assert send({**action, "action_id": "realigned", "aim_offset_mm": [0, 0, 0],
                                  "retry_of": "obs"})["status"] == "ok"
             if original.get("step_id") == "t1_sample" and name in {
-                    "inside_1.9", "miss_2.1", "retry_transfer", "repeat_miss", "wrong_retry", "reuse_retry"}:
-                if name == "inside_1.9":
-                    assert send({**original, "aim_offset_mm": [1.9, 0, 0]})["status"] == "ok"
+                    "inside_9.0", "miss_10.1", "retry_transfer", "repeat_miss", "wrong_retry", "reuse_retry"}:
+                if name == "inside_9.0":
+                    assert send({**original, "aim_offset_mm": [9.0, 0, 0]})["status"] == "ok"
                     continue
-                miss = {**original, "action_id": "miss", "aim_offset_mm": [2.1, 0, 0]}
+                miss = {**original, "action_id": "miss", "aim_offset_mm": [10.1, 0, 0]}
                 assert send(miss)["retry_required"]
                 if name == "wrong_retry":
                     assert send({**original, "retry_of": "absent"})["status"] == "invalid"
@@ -95,6 +95,8 @@ def main():
             shutil.copyfile(fixtures / f"valid_{file}.json", out / f"{file}.json")
         write(out / "submission.json", submission)
         (out / "events.jsonl").write_text("".join(json.dumps(e) + "\n" for e in events))
+        (out / "rejected_actions.jsonl").write_text(
+            "".join(json.dumps(e) + "\n" for e in session.rejected))
         env = dict(os.environ, AFE_INSTANCE_ID="default", AFE_DILUTION_SNAPSHOT=str(session.path),
                    AFE_WORKDIR=str(case), AFE_LOG_DIR=str(case / "logs"))
         subprocess.run([sys.executable, str(tests / "score.py")], env=env, check=True)

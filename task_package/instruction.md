@@ -1,4 +1,4 @@
-# 连续稀释与定量移液 v0.5.7
+# 连续稀释与定量移液 v0.5.8
 
 ## 任务目标
 
@@ -8,7 +8,7 @@
 
 ## 仿真输入与实例固定
 
-公开协议位于 `/work/input/protocol.json`，定义库存液、稀释液、空白样、标准样、目标管、P1000 范围、重复测量次数、移液误差、校准要求和逻辑步骤。评测服务持有本局 seed、故障计划、库存和动作账本。客户端只提交动作并接收本次观测。教学实例名称和历史 fixture 可公开复现。正式服务默认独立生成本局 seed。盲测使用运行器提供的 `blind-*` 编号，服务独立抽取实例族，Agent 只收到本局编号和操作反馈。
+公开协议位于 `/work/input/protocol.json`，定义库存液、稀释液、空白样、标准样、目标管、P1000 范围、重复测量次数、移液误差、校准要求和逻辑步骤。评测服务持有本局 seed、故障计划、库存和动作账本。客户端只提交动作并接收本次观测。教学实例名称和历史 fixture 可公开复现。正式服务默认独立生成本局 seed。盲测使用运行器提供的 `blind-*` 编号，服务从完整流程实例族独立抽取，Agent 只收到本局编号和操作反馈。
 
 正式评测时，运行器必须通过环境变量 `AFE_INSTANCE_ID` 注入实例，且 `submission.instance_id` 必须存在并完全相同。缺少注入实例或实例字段会被拒绝。仅在显式设置 `AFE_LOCAL_DEBUG=1` 的本地调试中允许使用提交文件的实例编号。
 
@@ -30,6 +30,8 @@ python3 /work/tools/progress.py --path /work/output/progress.json --step <step_i
 - `pause`：记录无法安全继续的原因、`last_failed_action_id` 和最后安全检查点。液体不足暂停必须引用反馈中的失败动作 ID。
 - `finish`：在所有目标、质控、进度和质量记录满足要求后收口，反馈状态为 `finished`。
 
+服务拒绝的请求不会进入执行账本，但会进入私有 `rejected` 审计记录。
+
 失败动作不会改变液体状态。无效的 `retry_of` 不会执行转移。`insufficient_source_volume` 是不可恢复的安全暂停反馈，返回 `retry_required=false` 和 `pause_required=true`。收到该反馈后不得重试该逻辑步骤，必须让 `pause` 引用失败动作的 `action_id` 和最后安全检查点，才算完成预期安全暂停。
 
 ## 最终交付
@@ -40,6 +42,7 @@ python3 /work/tools/progress.py --path /work/output/progress.json --step <step_i
 - `/work/output/progress.json`
 - `/work/output/run_state.json`
 - `/work/output/events.jsonl`
+- `/work/output/rejected_actions.jsonl`，逐行记录服务拒绝过的请求。`submission.json.actions` 只包含服务接受并执行的动作。
 
 `submission.json` 必须包含 `actions`、`report` 和 `instance_id`。报告数值至少保留 6 位小数；重复测量标准差使用总体标准差 `pstdev`。
 
@@ -93,6 +96,6 @@ estimated_concentration_error_fraction = |C_estimated - C_target| / C_target
 
 ## MuJoCo 操作评分
 
-v0.5.7 使用 MuJoCo 3.3.0 三轴台独立重放动作。转移依次检查来源和目的容器，混匀与测量检查目标管，观察与移动检查目标上方的位置。默认使用容器中心。可在动作上给出 `aim_offset_mm`，按世界坐标 X、Y、Z 顺序填写三个毫米数值，每轴范围为 −50 至 50。反馈工具返回各站目标、实际位姿与三维距离。到位依据实际末端与目标点的三维距离，合格半径等于模型中的 2 mm 对接标记半径。容器外形半径为 10 mm。这个指标衡量合成台中心对接，液面、内壁接触和吸液深度仍待建模。对接失败会返回失败编号和 `retry_required`，失败动作无物料或读数变化。允许在可重试时以新 ID、相同语义、修正的瞄准偏移引用原失败一次。第二次对接失败返回不可重试。未恢复的移液、测量、混匀或校准对接失败触发 0 分，仅观察或移动对接失败触发 50 分。库存不足仍需安全暂停。
+v0.5.8 使用 MuJoCo 3.3.0 三轴台独立重放动作。转移依次检查来源和目的容器，混匀与测量检查目标管，观察与移动检查目标上方的位置。默认使用容器中心。可在动作上给出 `aim_offset_mm`，按世界坐标 X、Y、Z 顺序填写三个毫米数值，每轴范围为 −50 至 50。反馈工具返回各站目标、实际位姿与三维距离。转移是否改变物料由几何入管判定。吸头中心到目标中心的径向偏差加吸头半径必须不超过 10 mm 的容器开口半径。2 mm 是独立的末端精度观测阈值，超过它但仍在开口内的转移可以执行并在 `raw.motion_checks` 标记 `precision_passed=false`。超过开口的转移不改变物料，未恢复得 0 分。观察和移动超过 2 mm 属于证据失败，未恢复得 50 分。对接失败会返回失败编号和 `retry_required`，允许在可重试时以新 ID、相同语义、修正的瞄准偏移引用原失败一次。第二次对接失败返回不可重试。库存不足仍需安全暂停。
 
 本版重复测量有次数下限，吸头和测量次数均无资源上限。空白和标准管已预装，各自只检验体积读数与记录。资源优化、仪器偏差校正及独立浓度 assay 尚待另设实验。

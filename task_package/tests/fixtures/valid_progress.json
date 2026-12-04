@@ -6,19 +6,51 @@
       "status": "completed"
     },
     {
-      "id": "prepare_T1",
+      "id": "t1_sample",
       "status": "completed"
     },
     {
-      "id": "prepare_T2",
+      "id": "t1_diluent",
       "status": "completed"
     },
     {
-      "id": "prepare_T3",
+      "id": "t2_sample",
       "status": "completed"
     },
     {
-      "id": "prepare_T4",
+      "id": "t2_diluent",
+      "status": "completed"
+    },
+    {
+      "id": "t3_sample",
+      "status": "completed"
+    },
+    {
+      "id": "t3_diluent",
+      "status": "completed"
+    },
+    {
+      "id": "t4_sample",
+      "status": "completed"
+    },
+    {
+      "id": "t4_diluent",
+      "status": "completed"
+    },
+    {
+      "id": "observe_T1",
+      "status": "completed"
+    },
+    {
+      "id": "move_T2",
+      "status": "completed"
+    },
+    {
+      "id": "observe_T3",
+      "status": "completed"
+    },
+    {
+      "id": "observe_T4",
       "status": "completed"
     },
     {
