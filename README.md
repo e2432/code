@@ -24,9 +24,10 @@
 
 ## 已有验证
 
-连续稀释在 sn02 完成了 20 个评分对照、10 个三维边界对照和 6 个 Apptainer 断网实例；原生 Harbor 作业在环境启动时受阻。其余四包为 alpha，科学参数待标定。历史报告中的旧路径对应报告记录的源码版本。
+连续稀释在 sn02 完成了 20 个评分对照、10 个三维边界对照和 6 个 Apptainer 断网实例；原生 Harbor 作业在环境启动时受阻。四个服务包为 alpha，已测确定性边界。适用样品范围、漏检和误判仍需独立观测验证。历史报告中的旧路径对应报告记录的源码版本。
 
-- [四个服务包初审 ZIP 的 SHA-256、版本与静态检查](validation/sn02-2026-12-04/four-review/manifest.json) · [58 个断网用例的 verifier 输出](validation/sn02-2026-12-04/four-review/verifier-results.json) · [新旧评分器同输入对照](validation/sn02-2026-12-04/four-review/old-new.json) · [合成 HTTP 服务实验](validation/sn02-2026-12-04/four-review/http-services.json)
+- [四包逐点边界、固定反应上限修订和当前发行验收](validation/sn02-2026-12-04/four-boundaries/)
+- [29774ee 四个服务包初审 ZIP 的 SHA-256、版本与静态检查](validation/sn02-2026-12-04/four-review/manifest.json) · [58 个断网用例的 verifier 输出](validation/sn02-2026-12-04/four-review/verifier-results.json) · [新旧评分器同输入对照](validation/sn02-2026-12-04/four-review/old-new.json) · [合成 HTTP 服务实验](validation/sn02-2026-12-04/four-review/http-services.json)
 - [连续稀释发行验证摘要](docs/VALIDATION_SUMMARY.md) · [各版验证记录](docs/validation_record.md)
 - [五包 Agent 自主修订记录](docs/五包Agent自主修订实证.md) · [E1–E7 科学标定进度](docs/sn02-E1-E7.md)
 - [Apptainer 服务器实验记录](docs/sn02-Apptainer验证记录.md) · [服务器验证回传清单](docs/服务器验证回传数据清单.md)
