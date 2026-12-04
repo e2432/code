@@ -2,10 +2,11 @@ import hashlib
 import json
 import os
 from pathlib import Path
+from process_records import check_records
 
 WORK = Path(os.environ.get("AFE_WORKDIR", "/work"))
 LOG = Path(os.environ.get("AFE_LOG_DIR", "/logs/verifier"))
-SNAPSHOT = Path(os.environ.get("AFE_MICROSCOPE_SNAPSHOT", "/microscope_snapshot/session.json"))
+SNAPSHOT = Path(os.environ.get("AFE_MICROSCOPE_SNAPSHOT", "/microscope_snapshot/verifier_session.json"))
 SCIENCE_PENALTIES = {
     "coverage_or_budget", "control_missing", "detection_mismatch", "result_mismatch", "required_action_missing",
 }
@@ -74,6 +75,8 @@ def main():
     recorded_ledger = [(a.get("action_id"), a.get("type")) for a in recorded_actions]
     if submitted_ledger != recorded_ledger:
         return write_result({"status": "invalid_submission", "score": 0, "error": {"code": "action_ledger_mismatch", "message": "Action ledger mismatch."}})
+    if not check_records(WORK / "output", pin, recorded_actions):
+        return error("invalid_submission", "process_records", "Missing or inconsistent progress, run state or events.")
     records = snapshot.get("frame_records")
     if not isinstance(records, list):
         return error("evaluation_error", "snapshot_invalid", "Missing frame records.")
@@ -99,10 +102,18 @@ def main():
     required = {"observe", "navigate", "focus_probe", "move_tile", "acquire", "finish"}
     if not required.issubset(types):
         penalties.append("required_action_missing")
-    tiles = {frame.get("tile_id") for frame in records}
-    if snapshot.get("frames", 0) > 52 or not {f"T{i}" for i in range(1, 26)}.issubset(tiles):
+    ordered = [a.get("type") for a in recorded_actions]
+    if (ordered[-1] != "finish" or ordered.count("finish") != 1 or
+            any(a.get("status") != "accepted" for a in recorded_actions) or
+            "acquire" in ordered and ("focus_probe" not in ordered or ordered.index("focus_probe") > ordered.index("acquire"))):
+        penalties.append("required_action_missing")
+    tiles = {frame.get("tile_id") for frame in records if frame.get("control") is None}
+    if len(ordered) > 120 or len(records) != snapshot.get("frames") or snapshot.get("frames", 0) > 52 or not {f"T{i}" for i in range(1, 26)}.issubset(tiles):
         penalties.append("coverage_or_budget")
-    if not {"positive", "negative"}.issubset({frame.get("control") for frame in records}):
+    positive = [f for f in records if f.get("control") == "positive"]
+    negative = [f for f in records if f.get("control") == "negative"]
+    if (not positive or not negative or any(f["pixels"][0] < 160 for f in positive)
+            or any(max(f["pixels"]) >= 160 for f in negative)):
         penalties.append("control_missing")
     submitted = submission.get("frame_ids", [])
     if not isinstance(submitted, list) or any(not isinstance(fid, str) or fid not in frames for fid in submitted):
@@ -125,6 +136,8 @@ def main():
         index = item.get("pixel_index")
         if type(index) is not int or not 0 <= index < 64:
             return error("invalid_submission", "invalid_detection", "Pixel index must be in [0, 63].")
+        if frames[item["frame_id"]].get("control"):
+            penalties.append("detection_mismatch")
         found.add((frames[item["frame_id"]]["tile_id"], index))
     defects = snapshot.get("defects")
     if not isinstance(defects, list) or any(

@@ -6,7 +6,7 @@
 |---|---|---|
 | 连续稀释与定量移液 | [v0.5.10](dist/afe-serial-dilution-pipetting-v0.5.10-submission.zip) | 标准样例 100 分、reward 1，仅作诊断的连续基础分 88.8213。预设低库存正确暂停且证据齐全得 100 |
 | 多孔板 | [v0.1.5-alpha](dist/afe-multiwell-bio-v0.1.5-alpha.zip) | 末次读板前按孔图加齐 15 个未知孔，按标准曲线复算估计量 |
-| 显微镜 | [v0.1.1-alpha](dist/afe-microscopy-defect-scan-v0.1.1-alpha.zip) | 8×8 合成像素、逐帧哈希、候选位置、干净与带标记样品配对 |
+| 显微镜 | [v0.1.2-alpha](dist/afe-microscopy-defect-scan-v0.1.2-alpha.zip) | 8×8 合成像素、逐帧哈希、候选位置、干净与带标记样品配对 |
 | 粉末制样与 XRD | [v0.1.4-alpha](dist/afe-xrd-powder-v0.1.4-alpha.zip) | 报告峰、实测谱峰和相库峰须共同匹配至少三组，记录峰位残差 |
 | 固定配方化学反应 | [v0.1.6-alpha](dist/afe-fixed-reaction-v0.1.6-alpha.zip) | 浊度时刻、空白身份、上下部位置、测量 ID、皮重、恒重和保留产率 |
 

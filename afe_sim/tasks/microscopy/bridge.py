@@ -69,7 +69,7 @@ class Bridge(BaseTaskBridge):
                 "step_id": f"tile_{index}",
             }
             if control:
-                acquire["control"] = control
+                actions.append({**acquire, "control": control, "action_id": f"ms-control-{index}"})
             actions.append(acquire)
         actions.append({"type": "finish", "action_id": "ms-finish", "step_id": "finish"})
         return actions
@@ -79,7 +79,7 @@ class Bridge(BaseTaskBridge):
                   if entry.get("type") == "acquire" and entry.get("service", {}).get("frame_id")]
         detections = [
             {"frame_id": frame["frame_id"], "pixel_index": index}
-            for frame in frames for index, value in enumerate(frame["pixels"]) if value >= 160
+            for frame in frames if not frame.get("control") for index, value in enumerate(frame["pixels"]) if value >= 160
         ]
         return {
             "instance_id": self.instance,

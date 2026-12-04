@@ -1,273 +1,5 @@
 {
   "instance_id": "default",
-  "actions": [
-    {
-      "type": "observe",
-      "action_id": "observe"
-    },
-    {
-      "type": "navigate",
-      "action_id": "navigate"
-    },
-    {
-      "type": "focus_probe",
-      "action_id": "focus_probe"
-    },
-    {
-      "type": "move_tile",
-      "action_id": "move-1",
-      "tile_id": "T1"
-    },
-    {
-      "type": "acquire",
-      "action_id": "acquire-1",
-      "control": "positive"
-    },
-    {
-      "type": "move_tile",
-      "action_id": "move-2",
-      "tile_id": "T2"
-    },
-    {
-      "type": "acquire",
-      "action_id": "acquire-2",
-      "control": "negative"
-    },
-    {
-      "type": "move_tile",
-      "action_id": "move-3",
-      "tile_id": "T3"
-    },
-    {
-      "type": "acquire",
-      "action_id": "acquire-3",
-      "control": null
-    },
-    {
-      "type": "move_tile",
-      "action_id": "move-4",
-      "tile_id": "T4"
-    },
-    {
-      "type": "acquire",
-      "action_id": "acquire-4",
-      "control": null
-    },
-    {
-      "type": "move_tile",
-      "action_id": "move-5",
-      "tile_id": "T5"
-    },
-    {
-      "type": "acquire",
-      "action_id": "acquire-5",
-      "control": null
-    },
-    {
-      "type": "move_tile",
-      "action_id": "move-6",
-      "tile_id": "T6"
-    },
-    {
-      "type": "acquire",
-      "action_id": "acquire-6",
-      "control": null
-    },
-    {
-      "type": "move_tile",
-      "action_id": "move-7",
-      "tile_id": "T7"
-    },
-    {
-      "type": "acquire",
-      "action_id": "acquire-7",
-      "control": null
-    },
-    {
-      "type": "move_tile",
-      "action_id": "move-8",
-      "tile_id": "T8"
-    },
-    {
-      "type": "acquire",
-      "action_id": "acquire-8",
-      "control": null
-    },
-    {
-      "type": "move_tile",
-      "action_id": "move-9",
-      "tile_id": "T9"
-    },
-    {
-      "type": "acquire",
-      "action_id": "acquire-9",
-      "control": null
-    },
-    {
-      "type": "move_tile",
-      "action_id": "move-10",
-      "tile_id": "T10"
-    },
-    {
-      "type": "acquire",
-      "action_id": "acquire-10",
-      "control": null
-    },
-    {
-      "type": "move_tile",
-      "action_id": "move-11",
-      "tile_id": "T11"
-    },
-    {
-      "type": "acquire",
-      "action_id": "acquire-11",
-      "control": null
-    },
-    {
-      "type": "move_tile",
-      "action_id": "move-12",
-      "tile_id": "T12"
-    },
-    {
-      "type": "acquire",
-      "action_id": "acquire-12",
-      "control": null
-    },
-    {
-      "type": "move_tile",
-      "action_id": "move-13",
-      "tile_id": "T13"
-    },
-    {
-      "type": "acquire",
-      "action_id": "acquire-13",
-      "control": null
-    },
-    {
-      "type": "move_tile",
-      "action_id": "move-14",
-      "tile_id": "T14"
-    },
-    {
-      "type": "acquire",
-      "action_id": "acquire-14",
-      "control": null
-    },
-    {
-      "type": "move_tile",
-      "action_id": "move-15",
-      "tile_id": "T15"
-    },
-    {
-      "type": "acquire",
-      "action_id": "acquire-15",
-      "control": null
-    },
-    {
-      "type": "move_tile",
-      "action_id": "move-16",
-      "tile_id": "T16"
-    },
-    {
-      "type": "acquire",
-      "action_id": "acquire-16",
-      "control": null
-    },
-    {
-      "type": "move_tile",
-      "action_id": "move-17",
-      "tile_id": "T17"
-    },
-    {
-      "type": "acquire",
-      "action_id": "acquire-17",
-      "control": null
-    },
-    {
-      "type": "move_tile",
-      "action_id": "move-18",
-      "tile_id": "T18"
-    },
-    {
-      "type": "acquire",
-      "action_id": "acquire-18",
-      "control": null
-    },
-    {
-      "type": "move_tile",
-      "action_id": "move-19",
-      "tile_id": "T19"
-    },
-    {
-      "type": "acquire",
-      "action_id": "acquire-19",
-      "control": null
-    },
-    {
-      "type": "move_tile",
-      "action_id": "move-20",
-      "tile_id": "T20"
-    },
-    {
-      "type": "acquire",
-      "action_id": "acquire-20",
-      "control": null
-    },
-    {
-      "type": "move_tile",
-      "action_id": "move-21",
-      "tile_id": "T21"
-    },
-    {
-      "type": "acquire",
-      "action_id": "acquire-21",
-      "control": null
-    },
-    {
-      "type": "move_tile",
-      "action_id": "move-22",
-      "tile_id": "T22"
-    },
-    {
-      "type": "acquire",
-      "action_id": "acquire-22",
-      "control": null
-    },
-    {
-      "type": "move_tile",
-      "action_id": "move-23",
-      "tile_id": "T23"
-    },
-    {
-      "type": "acquire",
-      "action_id": "acquire-23",
-      "control": null
-    },
-    {
-      "type": "move_tile",
-      "action_id": "move-24",
-      "tile_id": "T24"
-    },
-    {
-      "type": "acquire",
-      "action_id": "acquire-24",
-      "control": null
-    },
-    {
-      "type": "move_tile",
-      "action_id": "move-25",
-      "tile_id": "T25"
-    },
-    {
-      "type": "acquire",
-      "action_id": "acquire-25",
-      "control": null
-    },
-    {
-      "type": "finish",
-      "action_id": "finish"
-    }
-  ],
   "frame_ids": [
     "frame-1",
     "frame-2",
@@ -293,10 +25,12 @@
     "frame-22",
     "frame-23",
     "frame-24",
-    "frame-25"
+    "frame-25",
+    "frame-26",
+    "frame-27"
   ],
   "frame_hashes": {
-    "frame-1": "716aabc86c5e127456ed6001fea50d42270094a5b1db8950d85920dfbf7b1245",
+    "frame-1": "9a5d4c246eb0875cfd73c77ee1721b599451d5f474c40225f5ae920a5d6d24ef",
     "frame-2": "245ab2d76d456c41214f76fc33d32efa9ec4db0e4b13a87f2fa8947d2efd0f98",
     "frame-3": "5cccc19fb59fd1a9e665d91674fe208bf9b6f5d42c2570b9b8d208f17d213aa0",
     "frame-4": "bf60bf9f19554bd34643adebed2280d40a2f501e109e0d448244d9dc3f076ddd",
@@ -320,8 +54,292 @@
     "frame-22": "725068f3a3f4d6f355071011a49a2c14361a5732aff692827235b0a9b7ede1ea",
     "frame-23": "6f01303ef575fd493c051c4656b63999f441ea2a8efbece585762ae21f55b3a1",
     "frame-24": "913c58798799c7ce31345cd9a779978ce8dbf2a22d13aed43f9b6b058a37a0e4",
-    "frame-25": "8e32e62e97795ff314d5f5501401d337d4e6bd3418f1403bfbb603ee4558db00"
+    "frame-25": "8e32e62e97795ff314d5f5501401d337d4e6bd3418f1403bfbb603ee4558db00",
+    "frame-26": "afb944a438611168842139d3fb0482f70169f2e2083077074e616e3263e57320",
+    "frame-27": "3e11e7a511d2ad77d09ac4eed0bee97d990030fb189f1d0bac9a140b1147b7c9"
   },
   "detections": [],
-  "result": "conforming"
+  "result": "conforming",
+  "actions": [
+    {
+      "type": "observe",
+      "action_id": "ms-observe",
+      "step_id": null
+    },
+    {
+      "type": "navigate",
+      "action_id": "ms-navigate",
+      "step_id": null
+    },
+    {
+      "type": "focus_probe",
+      "action_id": "ms-focus",
+      "step_id": null
+    },
+    {
+      "type": "move_tile",
+      "action_id": "ms-move-1",
+      "step_id": null
+    },
+    {
+      "type": "acquire",
+      "action_id": "ms-control-1",
+      "step_id": null
+    },
+    {
+      "type": "acquire",
+      "action_id": "ms-acquire-1",
+      "step_id": null
+    },
+    {
+      "type": "move_tile",
+      "action_id": "ms-move-2",
+      "step_id": null
+    },
+    {
+      "type": "acquire",
+      "action_id": "ms-control-2",
+      "step_id": null
+    },
+    {
+      "type": "acquire",
+      "action_id": "ms-acquire-2",
+      "step_id": null
+    },
+    {
+      "type": "move_tile",
+      "action_id": "ms-move-3",
+      "step_id": null
+    },
+    {
+      "type": "acquire",
+      "action_id": "ms-acquire-3",
+      "step_id": null
+    },
+    {
+      "type": "move_tile",
+      "action_id": "ms-move-4",
+      "step_id": null
+    },
+    {
+      "type": "acquire",
+      "action_id": "ms-acquire-4",
+      "step_id": null
+    },
+    {
+      "type": "move_tile",
+      "action_id": "ms-move-5",
+      "step_id": null
+    },
+    {
+      "type": "acquire",
+      "action_id": "ms-acquire-5",
+      "step_id": null
+    },
+    {
+      "type": "move_tile",
+      "action_id": "ms-move-6",
+      "step_id": null
+    },
+    {
+      "type": "acquire",
+      "action_id": "ms-acquire-6",
+      "step_id": null
+    },
+    {
+      "type": "move_tile",
+      "action_id": "ms-move-7",
+      "step_id": null
+    },
+    {
+      "type": "acquire",
+      "action_id": "ms-acquire-7",
+      "step_id": null
+    },
+    {
+      "type": "move_tile",
+      "action_id": "ms-move-8",
+      "step_id": null
+    },
+    {
+      "type": "acquire",
+      "action_id": "ms-acquire-8",
+      "step_id": null
+    },
+    {
+      "type": "move_tile",
+      "action_id": "ms-move-9",
+      "step_id": null
+    },
+    {
+      "type": "acquire",
+      "action_id": "ms-acquire-9",
+      "step_id": null
+    },
+    {
+      "type": "move_tile",
+      "action_id": "ms-move-10",
+      "step_id": null
+    },
+    {
+      "type": "acquire",
+      "action_id": "ms-acquire-10",
+      "step_id": null
+    },
+    {
+      "type": "move_tile",
+      "action_id": "ms-move-11",
+      "step_id": null
+    },
+    {
+      "type": "acquire",
+      "action_id": "ms-acquire-11",
+      "step_id": null
+    },
+    {
+      "type": "move_tile",
+      "action_id": "ms-move-12",
+      "step_id": null
+    },
+    {
+      "type": "acquire",
+      "action_id": "ms-acquire-12",
+      "step_id": null
+    },
+    {
+      "type": "move_tile",
+      "action_id": "ms-move-13",
+      "step_id": null
+    },
+    {
+      "type": "acquire",
+      "action_id": "ms-acquire-13",
+      "step_id": null
+    },
+    {
+      "type": "move_tile",
+      "action_id": "ms-move-14",
+      "step_id": null
+    },
+    {
+      "type": "acquire",
+      "action_id": "ms-acquire-14",
+      "step_id": null
+    },
+    {
+      "type": "move_tile",
+      "action_id": "ms-move-15",
+      "step_id": null
+    },
+    {
+      "type": "acquire",
+      "action_id": "ms-acquire-15",
+      "step_id": null
+    },
+    {
+      "type": "move_tile",
+      "action_id": "ms-move-16",
+      "step_id": null
+    },
+    {
+      "type": "acquire",
+      "action_id": "ms-acquire-16",
+      "step_id": null
+    },
+    {
+      "type": "move_tile",
+      "action_id": "ms-move-17",
+      "step_id": null
+    },
+    {
+      "type": "acquire",
+      "action_id": "ms-acquire-17",
+      "step_id": null
+    },
+    {
+      "type": "move_tile",
+      "action_id": "ms-move-18",
+      "step_id": null
+    },
+    {
+      "type": "acquire",
+      "action_id": "ms-acquire-18",
+      "step_id": null
+    },
+    {
+      "type": "move_tile",
+      "action_id": "ms-move-19",
+      "step_id": null
+    },
+    {
+      "type": "acquire",
+      "action_id": "ms-acquire-19",
+      "step_id": null
+    },
+    {
+      "type": "move_tile",
+      "action_id": "ms-move-20",
+      "step_id": null
+    },
+    {
+      "type": "acquire",
+      "action_id": "ms-acquire-20",
+      "step_id": null
+    },
+    {
+      "type": "move_tile",
+      "action_id": "ms-move-21",
+      "step_id": null
+    },
+    {
+      "type": "acquire",
+      "action_id": "ms-acquire-21",
+      "step_id": null
+    },
+    {
+      "type": "move_tile",
+      "action_id": "ms-move-22",
+      "step_id": null
+    },
+    {
+      "type": "acquire",
+      "action_id": "ms-acquire-22",
+      "step_id": null
+    },
+    {
+      "type": "move_tile",
+      "action_id": "ms-move-23",
+      "step_id": null
+    },
+    {
+      "type": "acquire",
+      "action_id": "ms-acquire-23",
+      "step_id": null
+    },
+    {
+      "type": "move_tile",
+      "action_id": "ms-move-24",
+      "step_id": null
+    },
+    {
+      "type": "acquire",
+      "action_id": "ms-acquire-24",
+      "step_id": null
+    },
+    {
+      "type": "move_tile",
+      "action_id": "ms-move-25",
+      "step_id": null
+    },
+    {
+      "type": "acquire",
+      "action_id": "ms-acquire-25",
+      "step_id": null
+    },
+    {
+      "type": "finish",
+      "action_id": "ms-finish",
+      "step_id": null
+    }
+  ]
 }
