@@ -2,7 +2,8 @@ import math
 import hashlib
 import json, os
 from pathlib import Path
-WORK=Path(os.environ.get("AFE_WORKDIR","/work")); LOG=Path(os.environ.get("AFE_LOG_DIR","/logs/verifier")); SNAP=Path(os.environ.get("AFE_XRD_SNAPSHOT","/xrd_snapshot/session.json"))
+from process_records import check_records
+WORK=Path(os.environ.get("AFE_WORKDIR","/work")); LOG=Path(os.environ.get("AFE_LOG_DIR","/logs/verifier")); SNAP=Path(os.environ.get("AFE_XRD_SNAPSHOT","/xrd_snapshot/verifier_session.json"))
 SCIENCE_PENALTIES = {"diagnostic_peaks", "phase_mismatch", "scan_not_ready", "required_action_missing", "budget_exceeded"}
 EVIDENCE_PENALTIES = {"scan_evidence_missing", "spectrum_evidence_missing"}
 RECORD_PENALTIES = {"quality_record_missing"}
@@ -82,7 +83,17 @@ def main():
     submitted_ledger = [(a.get("action_id"), a.get("type")) for a in actions]
     recorded_ledger = [(a.get("action_id"), a.get("type")) for a in recorded_actions]
     if submitted_ledger != recorded_ledger: return out({"status":"invalid_submission","score":0,"error":{"code":"action_ledger_mismatch", "message": "Action ledger mismatch."}})
+    if not check_records(WORK / "output", pin, recorded_actions):
+        return error("invalid_submission", "process_records", "Missing or inconsistent progress, run state or events.")
     penalties=[]; types={a.get("type") for a in actions}
+    ordered = [a.get("type") for a in recorded_actions]
+    preparation = ["weigh", "grind", "sieve", "load_holder", "level", "inspect_mount", "lock_holder", "scan"]
+    if (ordered[0] != "observe" or ordered[-1] != "finish" or ordered.count("finish") != 1
+            or [kind for kind in ordered if kind in preparation] != preparation
+            or any(a.get("status") != "accepted" for a in recorded_actions)):
+        penalties.append("required_action_missing")
+    if len(ordered) > 80:
+        penalties.append("budget_exceeded")
     for required in ("observe","weigh","grind","sieve","load_holder","level","inspect_mount","lock_holder","scan","finish"):
         if required not in types: penalties.append("required_action_missing")
     if not snap.get("locked") or not snap.get("scanned"): penalties.append("scan_not_ready")

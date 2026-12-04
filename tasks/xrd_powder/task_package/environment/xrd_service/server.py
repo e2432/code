@@ -1,6 +1,7 @@
 import hashlib
 import json
 import os
+from secrets import SystemRandom
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 
@@ -47,6 +48,14 @@ class Handler(BaseHTTPRequestHandler):
         try:
             query = json.loads(self.rfile.read(int(self.headers.get("Content-Length", "0"))))
             instance_id, action = query["instance_id"], query["action"]
+            pinned = os.environ.get("AFE_INSTANCE_ID")
+            if pinned and instance_id != pinned:
+                return self.reply(409, {"error": "instance_mismatch"})
+            if pinned and pinned.startswith("blind-") and pinned not in PRIVATE:
+                rng = SystemRandom()
+                sample = rng.choice([PRIVATE["default"],PRIVATE["sample_b"], {"phase":"aragonite","peaks":[26.2,27.2,33.1,45.9]}, {"phase":"halite","peaks":[27.3,31.7,45.5,56.5]}])
+                shift = rng.uniform(-0.06,0.06)
+                PRIVATE[pinned] = {"phase":sample["phase"],"expected_outcome":"phase_identified","peaks":[peak+shift for peak in sample["peaks"]]}
             if instance_id not in PRIVATE:
                 raise ValueError("unknown_instance")
             if not getattr(self.server, "state", None):
@@ -72,11 +81,24 @@ class Handler(BaseHTTPRequestHandler):
             state["requests"].append(request)
             state["actions"].append(request)
 
-            if len([item for item in state["actions"] if item.get("counted")]) > 80:
+            if len(state["requests"]) > 80:
                 request.update({"status": "rejected", "counted": False, "error_code": "max_actions_exceeded"})
                 save(state)
                 return self.reply(200, {"status": "failed", "reason": "max_actions_exceeded", "action_id": action_id})
 
+            reason = None
+            if state.get("finished"):
+                reason = "session_finished"
+            elif kind == "finish" and not state["scanned"]:
+                reason = "scan_before_finish"
+            elif kind not in PREPARATION_ORDER + ["observe","finish","pick_tip"]:
+                reason = "unknown_action"
+            if reason:
+                request.update(status="rejected", counted=False, error_code=reason)
+                save(state)
+                return self.reply(200, {"status":"failed","reason":reason,"action_id":action_id})
+            if kind == "finish":
+                state["finished"] = True
             if kind == "observe":
                 save(state)
                 return self.reply(200, {"status": "ok", "action_id": action_id})

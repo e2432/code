@@ -9,6 +9,8 @@ services:
     image: afe-xrd-xrd:${AFE_BUILD_ID:-dev}
     build: {context: ./xrd_service}
     command: ["python3", "/service/server.py"]
+    environment:
+      AFE_INSTANCE_ID: "${AFE_INSTANCE_ID:-default}"
     expose: ["8000"]
     healthcheck:
       test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]

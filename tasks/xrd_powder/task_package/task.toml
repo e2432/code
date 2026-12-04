@@ -2,7 +2,7 @@ schema_version = "1.4"
 artifacts = ["/work/output", { source = "/xrd_snapshot/verifier_session.json", service = "xrd" }]
 [task]
 name = "afe/powder-xrd"
-version = "0.1.4-alpha"
+version = "0.1.5-alpha"
 description = "粉末制样与有限参考谱库 XRD 判定首版"
 authors = [{ name = "AFE scientific embodied intelligence" }]
 [metadata.afe]
